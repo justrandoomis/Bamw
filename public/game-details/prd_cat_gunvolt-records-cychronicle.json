@@ -1,0 +1,165 @@
+{
+  "id": "prd_cat_gunvolt-records-cychronicle",
+  "slug": "gunvolt-records-cychronicle",
+  "title": "GUNVOLT RECORDS Cychronicle",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:17:30.976Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "INTI CREATES",
+    "publisher": "Inti Creates",
+    "genres": [
+      "Music"
+    ],
+    "completionMain": 2,
+    "completionAll": 5.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/gunvolt-records-cychronicle-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-02-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.1 GB",
+    "downloadSizeGb": 1.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_GunvoltRecordsCychronicle_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gunvoltrecordscychronicle/NSwitchDS_GunvoltRecordsCychronicle_01_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gunvoltrecordscychronicle/NSwitchDS_GunvoltRecordsCychronicle_02_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gunvoltrecordscychronicle/NSwitchDS_GunvoltRecordsCychronicle_03_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gunvoltrecordscychronicle/NSwitchDS_GunvoltRecordsCychronicle_04_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gunvoltrecordscychronicle/NSwitchDS_GunvoltRecordsCychronicle_05_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gunvoltrecordscychronicle/NSwitchDS_GunvoltRecordsCychronicle_06_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068803/3ec583e33c08821a68875aac83ea986d2610f296f998dc930124058255d5d7db",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068803/2946861aedd15b0604c99b5bf09bd08de59c1825ca3972d32a403c8ca84e145f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068803/97b970115c1997bb67e4a90beb493d23a6f229e0efb903adc921b31ee06b09cb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068803/c712df822cc814d9677dec7d9ee141f781faacab1045e9fb88a2638004588269",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068803/712b7740130c70060dd34f24bc3f4f18c9305b306ad5f5ae464efaa8467ad2cb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068803/cdef996cec600c397db9841892f5bd749c8120eeb7cb57655c6f350658be6734",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/kldqccnahqg0bfqi71j0.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/GUNVOLT-RECORDS-Cychronicle-2517239.html",
+        "updatedAt": "2026-12-29T21:04:54.588Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/gunvolt-records-cychronicle-switch/",
+        "updatedAt": "2026-12-29T21:04:54.588Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/gunvolt-records-cychronicle",
+        "updatedAt": "2026-12-29T21:04:54.588Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "GUNVOLT RECORDS Cychronicle Song Pack 7 Lola: ♪Kindled Spirits ♪Inner Alarm ♪Wordplay Magic ♪Sparkling Elation ♪"
+      },
+      {
+        "name": "GUNVOLT RECORDS Cychronicle Song Pack 6 Lumen & Luxia: ♪Nebulous Clock ♪Iolite ♪Paradox Stage ♪Afsān"
+      },
+      {
+        "name": "GUNVOLT RECORDS Cychronicle Song Pack 5 Lumen: ♪Sakura Efflorescence ♪Cyanotype ♪Tabula Rasa ♪Reincarnation Fateful"
+      },
+      {
+        "name": "GUNVOLT RECORDS Cychronicle Song Pack 4 Lola: ♪Raison d'Etre ♪Search Light ♪Beyond Probability ♪Love's Sanctuary"
+      },
+      {
+        "name": "GUNVOLT RECORDS Cychronicle Song Pack 3 Lumen: ♪Last Station ♪Traces ♪Reality ♪Sign"
+      },
+      {
+        "name": "GUNVOLT RECORDS Cychronicle Song Pack 2 Lumen: ♪Pain From the Past ♪Stratosphere ♪Struggling to Dream ♪Twilight Skyline"
+      },
+      {
+        "name": "GUNVOLT RECORDS Cychronicle Song Pack 1 Lumen: ♪Rouge Shimmer ♪Parallel World ♪Glass Paradise ♪Last Wish"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_GunvoltRecordsCychronicle_image500w.jpg"
+  }
+}

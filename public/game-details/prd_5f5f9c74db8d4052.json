@@ -1,0 +1,106 @@
+{
+  "id": "prd_5f5f9c74db8d4052",
+  "slug": "xenoblade-chronicles-2-switch-2-edition",
+  "title": "Xenoblade Chronicles 2 – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:03:59.726Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "releaseDate": "2026-07-30",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "37.68 GB",
+    "downloadSizeGb": 37.67578125,
+    "product_code": "HACPADENB",
+    "nintendoGameCode": "HACPADENB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/xenoblade-chronicles-2-nintendo-switch-2-edition-switch-2/",
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122691/e6fd2a34d9cb9dd63889d759b540bbf622604c01ff81a12339425f49a533a446",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122691/ef6114ddcef249fea7aded8e7b8d0b53091171918bad8ef11fb19631ec7de004",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122691/fae6c64f216eff7244ff5a9c2d802da5a63d734d6d3c9a77101cb9c9495c8d12",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122691/870bdc7c0928eee7d52522894cb5eeb02097957acbcad85553967cb64a5ac761",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122691/b31e0140a4c5086e9516b7aab417c3193169ce9615c2315c10030737ee32f314",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122691/f53ef66b741c844ad04b9ecacd6e4f4ee53496a891c8e0be59b30cebb7b4dae4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122691/5dd5bbbfb53bded13bf105666954fbf156d627c7e92e0738743b007795621037",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122691/0b5203297ed99f852939ed0b246786078b7b7330b2b582e975235c345d5d7d25",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122691/Video/498b9e34daea9316a37d52870c064d98331ae4754aa0b187c9ea4ebd67deb8a2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122691/Video/498b9e34daea9316a37d52870c064d98331ae4754aa0b187c9ea4ebd67deb8a2.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122691/Video/e084ac27bf4480d13e9a99814e1360cbcf0e7f14773f5e836cf7926a2d361657.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122691/Video/e084ac27bf4480d13e9a99814e1360cbcf0e7f14773f5e836cf7926a2d361657.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/xenoblade-chronicles-2-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:49:35.001Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/xenoblade-chronicles-2-nintendo-switch-2-edition",
+        "updatedAt": "2026-12-29T18:49:35.001Z"
+      }
+    ]
+  }
+}

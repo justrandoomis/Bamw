@@ -1,0 +1,171 @@
+{
+  "id": "prd_cat_voice-of-cards-the-forsaken-maiden",
+  "slug": "voice-of-cards-the-forsaken-maiden",
+  "title": "Voice of Cards: The Forsaken Maiden",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:10:17.691Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SQUARE ENIX",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "Communication",
+      "Board Game",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 19.5,
+    "completionExtras": 23.5,
+    "completionAll": 32,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/voice-of-cards-the-forsaken-maiden-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-02-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4)",
+    "mpLocalPlayers": "2-4",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_VoiceOfCardsTheForsakenMaiden_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_voiceofcardstheforsakenmaiden/NSwitchDS_VoiceOfCardsTheForsakenMaiden_01_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_voiceofcardstheforsakenmaiden/NSwitchDS_VoiceOfCardsTheForsakenMaiden_02_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_voiceofcardstheforsakenmaiden/NSwitchDS_VoiceOfCardsTheForsakenMaiden_03_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_voiceofcardstheforsakenmaiden/NSwitchDS_VoiceOfCardsTheForsakenMaiden_04_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_voiceofcardstheforsakenmaiden/NSwitchDS_VoiceOfCardsTheForsakenMaiden_05_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_voiceofcardstheforsakenmaiden/NSwitchDS_VoiceOfCardsTheForsakenMaiden_06_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000045141/3e76ae79cd3dbe7a556d26b1c030ee0cf8e80fdff64c6f28bddda2a84a64843f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000045141/dade26e80cf78b26d22a1ebce307879b510e6fd4c0662df895d43599c2129ac9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000045141/f71dd55a2dfd27e054e75260e57902185b2c1b559800d93c415ea48403440f88",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/g6oidscbwosh1edlisea.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045141/Video/05b6e13f9ff0d05ce9b313a8fc08ee79e9f84c7f3cc456a234e6ac7d2ce68606.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045141/Video/05b6e13f9ff0d05ce9b313a8fc08ee79e9f84c7f3cc456a234e6ac7d2ce68606.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045141/Video/f1258e84323a642a1775e8dca08f3f47a4b535500f139a579bc38114817ff110.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045141/Video/f1258e84323a642a1775e8dca08f3f47a4b535500f139a579bc38114817ff110.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Voice-of-Cards-The-Forsaken-Maiden-2166806.html",
+        "updatedAt": "2026-12-29T20:15:15.563Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/voice-of-cards-the-forsaken-maiden-switch/",
+        "updatedAt": "2026-12-29T20:15:15.563Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/voice-of-cards-the-forsaken-maiden",
+        "updatedAt": "2026-12-29T20:15:15.563Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Voice of Cards: The Forsaken Maiden Puppets' Costume"
+      },
+      {
+        "name": "Voice of Cards: The Forsaken Maiden YoRHa Emblem"
+      },
+      {
+        "name": "Voice of Cards: The Forsaken Maiden 2B Avatar"
+      },
+      {
+        "name": "Voice of Cards: The Forsaken Maiden The Copied City Board"
+      },
+      {
+        "name": "Voice of Cards: The Forsaken Maiden Machine Lifeform Table"
+      },
+      {
+        "name": "Voice of Cards: The Forsaken Maiden Resistance Jukebox"
+      },
+      {
+        "name": "Voice of Cards: The Forsaken Maiden Automata Dice"
+      },
+      {
+        "name": "Voice of Cards: The Forsaken Maiden Pixel Art Set"
+      },
+      {
+        "name": "Voice of Cards: The Forsaken Maiden 243rd Descent Mission Support Set"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_VoiceOfCardsTheForsakenMaiden_image500w.jpg"
+  }
+}

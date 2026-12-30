@@ -1,0 +1,145 @@
+{
+  "id": "prd_cat_dungeons-dragons-neverwinter-nights-2-enhanced-edition",
+  "slug": "dungeons-dragons-neverwinter-nights-2-enhanced-edition",
+  "title": "Dungeons & Dragons Neverwinter Nights 2: Enhanced Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:17:08.231Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Aspyr",
+    "publisher": "Aspyr",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 49.5,
+    "completionExtras": 74,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dungeons-and-dragons-neverwinter-nights-2-enhanced-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-07-15",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Russian",
+    "languages": "English, Spanish, French, German, Italian, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "22.2 GB",
+    "downloadSizeGb": 22.2,
+    "numberOfPlayers": "Single System (1), Online (2-4)",
+    "mpOnlinePlayers": "2-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonsdragonsneverwinternights2enhancededition/2x1_DungeonsDragonsNeverwinterNights2EnhancedEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonsdragonsneverwinternights2enhancededition/nswitch_dungeonsdragonsneverwinternights2enhancededition/DungeonsDragonsNeverwinterNights2EnhancedEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonsdragonsneverwinternights2enhancededition/nswitch_dungeonsdragonsneverwinternights2enhancededition/DungeonsDragonsNeverwinterNights2EnhancedEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonsdragonsneverwinternights2enhancededition/nswitch_dungeonsdragonsneverwinternights2enhancededition/DungeonsDragonsNeverwinterNights2EnhancedEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonsdragonsneverwinternights2enhancededition/nswitch_dungeonsdragonsneverwinternights2enhancededition/DungeonsDragonsNeverwinterNights2EnhancedEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonsdragonsneverwinternights2enhancededition/nswitch_dungeonsdragonsneverwinternights2enhancededition/DungeonsDragonsNeverwinterNights2EnhancedEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonsdragonsneverwinternights2enhancededition/nswitch_dungeonsdragonsneverwinternights2enhancededition/DungeonsDragonsNeverwinterNights2EnhancedEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076844/5217a38987a22bedaa6bedd1e52844a121f0d10fa85381ab6d4856299ee844da",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076844/9abb0e72cd3ac6369b7cebb9c85b5c17a01d07832c67849b7ff7c765a93035f0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076844/0dca7a501abfea6139f7bc311d1ea1202e4531b399fdf5b066419524471d9f1f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000076844/Video/25c646576b07a9421280f86522fd61908c798005df94b59583d53d334d3f4806.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000076844/Video/25c646576b07a9421280f86522fd61908c798005df94b59583d53d334d3f4806.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Dungeons-Dragons-Neverwinter-Nights-2-Enhanced-Edition-2851425.html",
+        "updatedAt": "2026-12-30T13:17:08.375Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dungeons-and-dragons-neverwinter-nights-2-enhanced-edition-switch/",
+        "updatedAt": "2026-12-30T13:17:08.375Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dungeons-and-dragons-neverwinter-nights-2-enhanced-edition",
+        "updatedAt": "2026-12-30T13:17:08.375Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonsdragonsneverwinternights2enhancededition/1x1_DungeonsDragonsNeverwinterNights2EnhancedEdition_image500w.jpg"
+  }
+}

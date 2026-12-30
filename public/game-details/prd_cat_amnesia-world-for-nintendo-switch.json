@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_amnesia-world-for-nintendo-switch",
+  "slug": "amnesia-world-for-nintendo-switch",
+  "title": "AMNESIA World for Nintendo Switch",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:10:57.853Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw07bd35ed/products/D70010000040021/heroBanner/dbf77ab2079bc753ca89cd1654f05bf0ddc3ef26911f563dda2d4d24631e23e3.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbc744e20/products/D70010000040021/squareHeroBanner/93486a7e107cfe9e33b6b288bd07cd1de1b53ecde1d17b331fd95321571c9ca9.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc18cda7f/products/D70010000040021/screenShot/414a733c49ff924090670cc3050237383b9d9d8d897818e4f02051c6cb4b1baa.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw369ed37c/products/D70010000040021/screenShot/9eaa71745de378574b36e877aac5e120f0cd306321413b64b89eea0b18b4c611.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf6bb28cd/products/D70010000040021/screenShot/5e085d519378c4f58a415254a629808a8248aed72c5e5f8cba3708926e5c6f02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb8d85d2b/products/D70010000040021/screenShot/ed9230c3f2a8f38f34b3c19467b366338bbcb51ba7663ba0e2a2a72635e9c469.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw29df4dab/products/D70010000040021/screenShot/3dd98321671a7bf89a2c210de8640d2be280205565dcd4768dfd0ed78641bf8b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1697987e/products/D70010000040021/screenShot/1293c1b9daa19f6ec711a96b4cec91f583a9ff2c8822946a792b7d5f769652ea.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000040021",
+        "updatedAt": "2026-12-29T21:09:54.367Z"
+      }
+    ]
+  }
+}

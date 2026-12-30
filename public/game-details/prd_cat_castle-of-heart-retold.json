@@ -1,0 +1,113 @@
+{
+  "id": "prd_cat_castle-of-heart-retold",
+  "slug": "castle-of-heart-retold",
+  "title": "Castle of Heart: Retold",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:32:10.570Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "7Levels",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/castle-of-heart-retold-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-10-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.5 GB",
+    "downloadSizeGb": 3.5,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/castleofheartretold/16x9_CastleOfHeartRetold_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/castleofheartretold/nswitch_castleofheartretold/CastleOfHeartRetold_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/castleofheartretold/nswitch_castleofheartretold/CastleOfHeartRetold_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/castleofheartretold/nswitch_castleofheartretold/CastleOfHeartRetold_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/castleofheartretold/nswitch_castleofheartretold/CastleOfHeartRetold_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/castleofheartretold/nswitch_castleofheartretold/CastleOfHeartRetold_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/castleofheartretold/nswitch_castleofheartretold/CastleOfHeartRetold_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/qqtfgn6diffxzuumnhyi.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000098196/Video/9a506a56e3caee2545fca3f6472de014359fa7d37fa06969383a014c98570118.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000098196/Video/9a506a56e3caee2545fca3f6472de014359fa7d37fa06969383a014c98570118.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Castle-of-Heart-Retold-2909495.html",
+        "updatedAt": "2026-12-29T19:09:43.153Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/castle-of-heart-retold-switch/",
+        "updatedAt": "2026-12-29T19:09:43.153Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/castleofheartretold/1x1_CastleOfHeartRetold_image500w.jpg"
+  }
+}

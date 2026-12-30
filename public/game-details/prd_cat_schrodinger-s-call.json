@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_schrodinger-s-call",
+  "slug": "schrodinger-s-call",
+  "title": "Schrodinger's Call",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:39:38.811Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Acrobatic Chirimenjako",
+    "publisher": "SHUEISHA GAMES",
+    "genres": [
+      "Narrative adventure"
+    ],
+    "completionMain": 10,
+    "completionExtras": 11.5,
+    "completionAll": 11,
+    "releaseDate": "2026-10-28",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1",
+    "size": "3.48 GB",
+    "downloadSizeGb": 3.48046875,
+    "product_code": "BEEPACG3A",
+    "nintendoGameCode": "BEEPACG3A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/schrodingers-call-switch-2/",
+    "supportedLanguages": "Japanese, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127698/915f08db3a61a054db9d614842409b8fcfa2db9062dd1c96cbadb1ce919cf2b3",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127698/fb48acbf7ea776b0a599c486dad9589c5288a5262b8e14dbaf25b5b6accf3df2",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127698/2270043c4c3e4cb525a7ac6881a4645fb3dbc6dd288e92e534dc1aceb433b4df",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127698/14c46428f00d2a8b35ba63b2d4a9ae3ff0e075dfe539ccd0c051bd238e443107",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127698/572579a1ad836d82f8c815cfc8339251f253af1e7505fd42cc868e88432bd0c5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127698/54cb200897515ac473d892942560f20fcdd6d137dc229797fc050af3c3cc0929",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127698/05ae8ba9b33328204910e3cd57d6fee193019c2f8577c94fab9f19f52b544a77",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127698/2e33bfd7bd5e303928bb1574d89f9a78b02681bcf05e15bcaece59b73adb58e7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000117198/32de44e10b080ae4e9225ab566457fd0e87fd54b1885908459f919cc10306897",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000117198/9396f58dc9931e5922b7df0973ca98c7de43ef8faf98567a8adcfff5b3e06f5f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000117198/4a5b1f33f202c4f7410fc98c4c2b96624031ff5ce77fff88faa52efae0ac64be",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000117198/c4f6fb8852ad6e954b69fa1cada0aa8b91259befa335ce9bb79cb3ae9005d409",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000117198/807809f8224abea5c38a1c5d52e8b286dae5f7169ede750e8e2a0f48e8ccbf24",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000127698/Video/2b7b7a4a9196a6ab97a3f5e81b28b9a8f261afafbf514ec1392da2befec27f5e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000127698/Video/2b7b7a4a9196a6ab97a3f5e81b28b9a8f261afafbf514ec1392da2befec27f5e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/schrodingers-call-switch-2/",
+        "updatedAt": "2026-12-29T19:18:36.691Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/schrodingers-call",
+        "updatedAt": "2026-12-29T19:18:36.691Z"
+      }
+    ]
+  }
+}

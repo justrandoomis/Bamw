@@ -1,0 +1,128 @@
+{
+  "id": "prd_cat_etrian-odyssey-origins-collection",
+  "slug": "etrian-odyssey-origins-collection",
+  "title": "Etrian Odyssey Origins Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:17:53.068Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ATLUS",
+    "publisher": "SEGA",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/etrian-odyssey-origins-collection-switch/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-06-01",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_EtrianOdysseyOriginsCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_etrianodysseyoriginscollection/NSwitchDS_EtrianOdysseyOriginsCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_etrianodysseyoriginscollection/NSwitchDS_EtrianOdysseyOriginsCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_etrianodysseyoriginscollection/NSwitchDS_EtrianOdysseyOriginsCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_etrianodysseyoriginscollection/NSwitchDS_EtrianOdysseyOriginsCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_etrianodysseyoriginscollection/NSwitchDS_EtrianOdysseyOriginsCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_etrianodysseyoriginscollection/NSwitchDS_EtrianOdysseyOriginsCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000016658/fa8fd6c9c36cc61e57e18bd0231a8e1c9fd3eef10d0ecb8e7a6054a611a8a197",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000016658/33181feec1d46cabe5d8ad214ec68f4d7e724e6f850d8fe9c2b802f4e07afbdc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/dy2srdbf3pr9l8zvsah3.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/dy2srdbf3pr9l8zvsah3.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70070000016658/Video/a676ad479d845182b77c606d6ae63b3ca206b96e5313746256f9ad020e366fb4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70070000016658/Video/a676ad479d845182b77c606d6ae63b3ca206b96e5313746256f9ad020e366fb4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Etrian-Odyssey-Origins-Collection-2339172.html",
+        "updatedAt": "2026-12-29T21:46:52.995Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/etrian-odyssey-origins-collection-switch/",
+        "updatedAt": "2026-12-29T21:46:52.995Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/etrian-odyssey-origins-collection",
+        "updatedAt": "2026-12-29T21:46:52.995Z"
+      }
+    ],
+    "numberOfPlayers": "1-5",
+    "nintendoGameCode": "HACYBBYHA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_EtrianOdysseyOriginsCollection_image500w.jpg"
+  }
+}

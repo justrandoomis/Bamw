@@ -1,0 +1,100 @@
+{
+  "id": "prd_cat_everspace-2-galactic-edition",
+  "slug": "everspace-2-galactic-edition",
+  "title": "EVERSPACE 2: Galactic Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:49:12.201Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ROCKFISH Games",
+    "publisher": "ROCKFISH Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG",
+      "Shooter"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/everspace-2-galactic-edition-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-08-12",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "34.4 GB",
+    "downloadSizeGb": 34.4,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/jqyt4u0lbpqocebxqe50",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131856/9c0436d83a03628c2e1cb0492d70c1524444621b94d5c67e120f6f74e63315d5",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/i8tljzetel3dsu16vzjg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fsicq9lszfnjdiwvfwnm",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/httzjzwuzizry8tjo9hu",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/exoj9gqtgojad2ca6sqz",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/cahppnhcsuawiwhdcgbl",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/kqcsmnz7592uuhwokoxr",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/kkyn9r6dimcfkotevoi0.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/EVERSPACE-2-Galactic-Edition-3172817.html",
+        "updatedAt": "2026-12-29T18:27:32.466Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/everspace-2-galactic-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:27:32.466Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/everspace-2-galactic-edition",
+        "updatedAt": "2026-12-29T18:27:32.466Z"
+      }
+    ]
+  }
+}

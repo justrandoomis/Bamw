@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_card-en-ciel",
+  "slug": "card-en-ciel",
+  "title": "Card-en-Ciel",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:09:14.389Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "INTI CREATES",
+    "publisher": "Inti Creates",
+    "genres": [
+      "Role-Playing"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 18,
+    "completionAll": 56.5,
+    "numberOfPlayers": "Offline (1), Online (2)",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106166/ec162ad59a3f20ddbf611d1a821ceec1d214d58f0b31f00102f3f0766b69f175",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106166/feb85c50c1c0f7a804c79e2cec7ac6135ad33ef90d51533fdb53320e60a7f5bc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106166/29de39bf1e8cf9761e6f258a4ac135a98b3c3216968c4d3781717901d3203c73",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106166/58eb7efc71978d554a96f98590bd0a9c398dd59d67973d2b3c18f75bd4647b62",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106166/561e394fe27192f5cb5b942f289089855a3b50bc0cf9a8bbbf1d4bab13eef074",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106166/33aab7a635f23ead86be9bceb589be78fef1efdddd3e6741ff66dc64e57a4113",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/card-en-ciel",
+        "updatedAt": "2026-12-29T20:12:54.273Z"
+      }
+    ]
+  }
+}

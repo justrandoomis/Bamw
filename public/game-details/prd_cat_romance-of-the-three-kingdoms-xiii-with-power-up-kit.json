@@ -1,0 +1,74 @@
+{
+  "id": "prd_cat_romance-of-the-three-kingdoms-xiii-with-power-up-kit",
+  "slug": "romance-of-the-three-kingdoms-xiii-with-power-up-kit",
+  "title": "Romance of the Three Kingdoms XIII with Power Up Kit",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:16.385Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "株式会社コーエーテクモゲームス",
+    "publisher": "KOEI TECMO GAMES",
+    "genres": [
+      "Simulation"
+    ],
+    "numberOfPlayers": "Single System (1), Online (1)",
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw79ad82ea/products/D70010000000095/heroBanner/e856e38b07dcd7f229ce7b18f903c3dbcba8ebed2bd141b15bb1c50109ece74b.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwea1a1bd7/products/D70010000000095/squareHeroBanner/32e245d280590b70244de017d8d6e2ed2d539f1ed480b5b7f652f41f02bac494.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw87d83e5e/products/D70010000000095/screenShot/d906536f4a5e1d05c98d116553ca59ee2863f06b5eb9099b5a3cd1117ea83804.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa280e8b4/products/D70010000000095/screenShot/971f2de30792189b9afe30cfbc866febb61b80b155377fe15f295c8472cd8b4c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2c44955d/products/D70010000000095/screenShot/d6c91a7949521488b4840df77fdf976da973f30fec6a07f0562176ca5c09f763.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw957680e7/products/D70010000000095/screenShot/b2fe1ee7fa953577ba7de15c16ff088c1a18c5e2f94197e18bac75aa6df32313.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf88e2339/products/D70010000000095/screenShot/70860a103c495d78446205a4d8f9c5dbd190908a1836c469d04af79ffdd9cfa8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw34f28b67/products/D70010000000095/screenShot/910aed6ce0ea0c5c65e0e7b50e593266fece53270c3bc732749ec2fccad5076b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000000095",
+        "updatedAt": "2026-12-29T22:32:00.237Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/romance-of-the-three-kingdoms-xiii-with-power-up-kit",
+        "updatedAt": "2026-12-29T22:32:00.237Z"
+      }
+    ]
+  }
+}

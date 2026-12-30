@@ -1,0 +1,107 @@
+{
+  "id": "prd_cat_queen-s-domain-switch-2",
+  "slug": "queen-s-domain-switch-2",
+  "title": "Queen's Domain",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:30.588Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Freshly Baked Games",
+    "publisher": "Future Friends Games",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 26.5,
+    "completionExtras": 38,
+    "completionAll": 54.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/queens-domain-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-10-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.8 GB",
+    "downloadSizeGb": 1.8,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/queensdomain/16x9_QueensDomain_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129932/1656534ce4dc7df8af004b3cd5a3a9bb475188c9eaf1a01da2048530f3b6815e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129932/4deb9af79756ca7c6d4171844ab33f0ccaf72241b71780a0ea7a51fc5bb897d5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129932/1437521462b38a5501aa4b750ee98fd789f1762bf2e50ffcfed49cc4891a6167",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129932/24286f8703c596a80a861653e9729a9c6132c4e64fc5a8c0b85a3fe5dacdd442",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129932/acf6cc0491a4a00a992e00c9d3ed451f6cd4fdcc55af1e817ac9127ecc238fc6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129932/c12d40749287c0d7631e1fd7ec2c600400996506a0650cee90b719e962a781b3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/kes6roa7l0eogxubh5ex.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000129932/Video/0ebe49320dc0c312ff9c6ddf7fb87b81ade19a985026f70c28e92458336e3f57.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000129932/Video/0ebe49320dc0c312ff9c6ddf7fb87b81ade19a985026f70c28e92458336e3f57.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000129932/Video/4528073f238b1900ae4121e4c68aec6a56a58b76ec5ea473d6ecf8d1b5fd08f7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000129932/Video/4528073f238b1900ae4121e4c68aec6a56a58b76ec5ea473d6ecf8d1b5fd08f7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Queen-s-Domain-3211820.html",
+        "updatedAt": "2026-12-29T18:20:31.236Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/queens-domain-switch-2/",
+        "updatedAt": "2026-12-29T18:20:31.236Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/queens-domain",
+        "updatedAt": "2026-12-29T18:20:31.236Z"
+      }
+    ],
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/tlumpjgfs1zrkwyo3q0n"
+  }
+}

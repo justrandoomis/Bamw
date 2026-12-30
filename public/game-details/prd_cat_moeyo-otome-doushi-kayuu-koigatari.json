@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_moeyo-otome-doushi-kayuu-koigatari",
+  "slug": "moeyo-otome-doushi-kayuu-koigatari",
+  "title": "Moeyo! Otome Doushi: Kayuu Koigatari",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:30.954Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc0c0292d/products/D70010000079870/heroBanner/1a9f6c46ee251b77fd5e587d300edd62eba3dffca61ac0c929a5dfe193e9de4b.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc7a7f07d/products/D70010000079870/squareHeroBanner/0b95c94e1ac7eb2773faf2dd01dae79a4ab6a41b7221f34caf94fa0325cee7c5.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw367fbe01/products/D70010000079870/screenShot/2bc6a210d8f42c717140dece245a7b1ef79eacfaa745763c07c91a3e38c9c71e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw09372e8e/products/D70010000079870/screenShot/d9dd313422c0bf95603e568ecfa4c5a284d4d5037aab9f24dd87ce69ec02bae2.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw85e717cd/products/D70010000079870/screenShot/7b521d4ec0b2e5918420b23b59d5b8610bfc35d0bb05936171740481c97eaebf.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw94a56480/products/D70010000079870/screenShot/31ab272da6c2547bd164aef3061b149c9095b11a2bd43bdbbcb4d02d32526ae0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwaaf02f4a/products/D70010000079870/screenShot/d3e438900ddbfd2bfa76c291a7f9eb4c935893bdbe38957248d0bf0116754af7.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwcc906a8a/products/D70010000079870/screenShot/70f5f218f2cfb72155e683923bbb80beade5bf1c922ce6e480cae0a3520cae57.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000079870",
+        "updatedAt": "2026-12-29T22:25:26.129Z"
+      }
+    ]
+  }
+}

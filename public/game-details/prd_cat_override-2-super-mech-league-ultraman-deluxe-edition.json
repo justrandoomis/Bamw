@@ -1,0 +1,29 @@
+{
+  "id": "prd_cat_override-2-super-mech-league-ultraman-deluxe-edition",
+  "slug": "override-2-super-mech-league-ultraman-deluxe-edition",
+  "title": "Override 2: Super Mech League – Ultraman Deluxe Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:04:16.702Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Maximum Entertainment",
+    "publisher": "Maximum Entertainment",
+    "releaseDate": "2020-12-22",
+    "genres": [
+      "Action",
+      "Fighting",
+      "Party",
+      "Multiplayer"
+    ],
+    "numberOfPlayers": "Offline (1 - 2), Online (2 - 4)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/override-2-super-mech-league-ultraman-deluxe-edition",
+        "updatedAt": "2026-12-30T00:04:16.805Z"
+      }
+    ]
+  }
+}

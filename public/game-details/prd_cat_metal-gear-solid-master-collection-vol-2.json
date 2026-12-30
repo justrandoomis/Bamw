@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_metal-gear-solid-master-collection-vol-2",
+  "slug": "metal-gear-solid-master-collection-vol-2",
+  "title": "METAL GEAR SOLID: MASTER COLLECTION Vol.2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:20:55.609Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KONAMI",
+    "publisher": "KONAMI",
+    "genres": [
+      "Action"
+    ],
+    "releaseDate": "2026-08-27",
+    "ageRating": "ESRB Teen to Mature",
+    "product_code": "BEEYABXQA",
+    "nintendoGameCode": "BEEYABXQA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/metal-gear-solid-master-collection-vol-2-switch-2/",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70070000033532/dd9a07cc5c76d74558491fed649fe67d3692cdad651d5511642914ec9e0bed13",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70070000033532/e205a6db3cba51ddb98a25278b4e110eed702a81b17f563ea638cf20616a5b07",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70070000033532/120739d4d836ff03109861571a2dfb52506d747d35da939438a3c508688ccd86",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70070000033532/15857b8f96c565f5fda638819dca9198ea66f6754bdb85a6bbbc1c436008645c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70070000033532/a61304c9c0a06d003884fa8e37084fcc4aafcd68c3c0fc31d4c5edde68a5259e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70070000033532/87cdcbb5616347739c76b5446eec8361f8cd0f86a17c00fd77aaaf82148ad847",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70070000033532/6320f281c6a90c4fff93d9c5051a3d6a2dfcbaba009ab781939ab59f7286e3fb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000033533/85bbf15fcb5ba88c5abf2a6c4682f566fe91a1567cebdedae39d9454ddc27c91",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000033533/3fca2a47aa598aac75e287085477e7a0cfcbd2caf035f8ad99998ca275404cb0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000033533/02d259a32b26f0746045351f750cf790645230cb6c367e42b130a5004123ed3f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000033533/a1a9af4b3e43c1f97b496fd46c24bdd2fa658b81826e7583626772a6d5cfc430",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000033533/fa289c5363c969fd6ba09b3f875d62b0b07f3bf80c91e95f44df2629057af541",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000033533/a1c11467070d93200377d0d9477849dea0e73fb315c961074a6751ab1d24b43d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/metal-gear-solid-master-collection-vol-2-switch-2/",
+        "updatedAt": "2026-12-29T19:00:12.512Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/metal-gear-solid-master-collection-vol-2",
+        "updatedAt": "2026-12-29T19:00:12.512Z"
+      }
+    ]
+  }
+}

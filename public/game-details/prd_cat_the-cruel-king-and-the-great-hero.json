@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_the-cruel-king-and-the-great-hero",
+  "slug": "the-cruel-king-and-the-great-hero",
+  "title": "The Cruel King and the Great Hero",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:17:29.596Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nippon Ichi Software, Inc.",
+    "publisher": "NIS America",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 15,
+    "completionExtras": 23,
+    "completionAll": 37,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-cruel-king-and-the-great-hero-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-03-11",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TheCruelKingAndTheGreatHero_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thecruelkingandthegreathero/NSwitch_TheCruelKingAndTheGreatHero_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thecruelkingandthegreathero/NSwitch_TheCruelKingAndTheGreatHero_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thecruelkingandthegreathero/NSwitch_TheCruelKingAndTheGreatHero_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thecruelkingandthegreathero/NSwitch_TheCruelKingAndTheGreatHero_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thecruelkingandthegreathero/NSwitch_TheCruelKingAndTheGreatHero_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thecruelkingandthegreathero/NSwitch_TheCruelKingAndTheGreatHero_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/vosmnfhf98sqlickyd34.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042254/Video/8dff65b7b88e1b15e30ec26d41e11775677c5c81e14102ee0f7ec89c0238f4ab.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042254/Video/8dff65b7b88e1b15e30ec26d41e11775677c5c81e14102ee0f7ec89c0238f4ab.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Cruel-King-and-the-Great-Hero-2166106.html",
+        "updatedAt": "2026-12-29T21:04:51.320Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-cruel-king-and-the-great-hero-switch/",
+        "updatedAt": "2026-12-29T21:04:51.320Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-cruel-king-and-the-great-hero",
+        "updatedAt": "2026-12-29T21:04:51.320Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AX4QB.jpg",
+        "updatedAt": "2026-12-30T00:17:29.596Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AX4QB-US-c391ebb40229.jpg"
+  }
+}

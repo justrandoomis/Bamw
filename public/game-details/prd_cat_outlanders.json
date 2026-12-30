@@ -1,0 +1,154 @@
+{
+  "id": "prd_cat_outlanders",
+  "slug": "outlanders",
+  "title": "Outlanders",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:12:23.154Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Pomelo Games",
+    "developer": "Pomelo Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/outlanders-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Simulation",
+      "Strategy",
+      "Lifestyle"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-11-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/outlanders/16x9_Outlanders_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/outlanders/nswitch_outlanders/Outlanders_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/outlanders/nswitch_outlanders/Outlanders_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/outlanders/nswitch_outlanders/Outlanders_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/outlanders/nswitch_outlanders/Outlanders_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/outlanders/nswitch_outlanders/Outlanders_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/outlanders/nswitch_outlanders/Outlanders_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/uso9uiirzofwswamgmof.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/njcqy2blftu3udrxeul1.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000097751/Video/6f8e20c7eebf41c88b9fd04627c8185466f488b03d41bafec555e70e332e1282.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000097751/Video/6f8e20c7eebf41c88b9fd04627c8185466f488b03d41bafec555e70e332e1282.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000097751/Video/1058218e28c5b02854fd2a33d5bd5c2bc2c38e423c137ef671389f92e44d5bdc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000097751/Video/1058218e28c5b02854fd2a33d5bd5c2bc2c38e423c137ef671389f92e44d5bdc.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Outlanders-2936158.html",
+        "updatedAt": "2026-12-29T20:19:31.860Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/outlanders-switch/",
+        "updatedAt": "2026-12-29T20:19:31.860Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Heir of the Roads"
+      },
+      {
+        "name": "Flood and Fire"
+      },
+      {
+        "name": "Life of Yolotli"
+      },
+      {
+        "name": "Home is where the heart is"
+      },
+      {
+        "name": "The Keeper's Shanty"
+      },
+      {
+        "name": "Wandering Stars"
+      },
+      {
+        "name": "A Taste for Trouble"
+      },
+      {
+        "name": "The Culinary Diaries"
+      },
+      {
+        "name": "DLC Pack 1"
+      },
+      {
+        "name": "DLC Pack 2"
+      },
+      {
+        "name": "DLC Pack 1 & 2"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/outlanders/1x1_Outlanders_image500w.jpg"
+  }
+}

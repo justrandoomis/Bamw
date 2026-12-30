@@ -1,0 +1,116 @@
+{
+  "id": "prd_cat_dog-man-bark-in-action",
+  "slug": "dog-man-bark-in-action",
+  "title": "Dog Man: Bark in Action",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:15:59.036Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Floor 84",
+    "publisher": "Mindscape",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "Arcade"
+    ],
+    "completionMain": 2.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dog-man-bark-in-action-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-10-27",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.4 GB",
+    "downloadSizeGb": 2.4,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ubm4kpsawxu5rao2yqeq",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000125588/10d9fccb85485cdab8ad582ca1db0e178443a922a1cc71e0dfc9aa16d9a37662",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/aj8r6ykyft9kxqi4i1v8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ggmyblatqd3pg3l3134v",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/cdsvgj8p3jz13whzmgla",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/htaj4nwwwgatwvhsdxgx",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/exflfdq4kvyce6ugalyu",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/oc0ywigqrfpj0ht109ia",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000125588/Video/b35a892e4cc38871c4da3db600f064909fbe2d32a12145d63abc0fe6794a90ad.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000125588/Video/b35a892e4cc38871c4da3db600f064909fbe2d32a12145d63abc0fe6794a90ad.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Dog-Man-Bark-in-Action-3198450.html",
+        "updatedAt": "2026-12-29T21:26:08.731Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dog-man-bark-in-action-switch/",
+        "updatedAt": "2026-12-29T21:26:08.731Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dog-man-bark-in-action",
+        "updatedAt": "2026-12-29T21:26:08.731Z"
+      }
+    ]
+  }
+}

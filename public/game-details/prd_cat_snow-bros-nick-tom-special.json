@@ -1,0 +1,96 @@
+{
+  "id": "prd_cat_snow-bros-nick-tom-special",
+  "slug": "snow-bros-nick-tom-special",
+  "title": "Snow Bros. Nick & Tom Special",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:39:06.982Z",
+  "origin": "matched",
+  "patch": {
+    "completionMain": 1.5,
+    "completionExtras": 2,
+    "publisher": "Clear River Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-05-19",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "667.0 MB",
+    "downloadSizeGb": 0.6513671875,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_SnowBrosNickAndTomSpecial_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snowbrosnickandtomspecial/NSwitch_SnowBrosNickAndTomSpecial_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snowbrosnickandtomspecial/NSwitch_SnowBrosNickAndTomSpecial_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snowbrosnickandtomspecial/NSwitch_SnowBrosNickAndTomSpecial_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snowbrosnickandtomspecial/NSwitch_SnowBrosNickAndTomSpecial_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snowbrosnickandtomspecial/NSwitch_SnowBrosNickAndTomSpecial_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snowbrosnickandtomspecial/NSwitch_SnowBrosNickAndTomSpecial_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/phcljzys8o90lutkjkkw.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/phcljzys8o90lutkjkkw.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Snow-Bros-Nick-Tom-Special-2213320.html",
+        "updatedAt": "2026-12-29T23:39:07.089Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/snow-bros-nick-tom-special",
+        "updatedAt": "2026-12-29T23:39:07.089Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA7S7B",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_SnowBrosNickAndTomSpecial_Pegi_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_SnowBrosNickAndTomSpecial_image500w.jpg"
+  }
+}

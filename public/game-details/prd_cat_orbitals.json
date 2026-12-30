@@ -1,0 +1,175 @@
+{
+  "id": "prd_cat_orbitals",
+  "slug": "orbitals",
+  "title": "Orbitals",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:52:06.353Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Kepler Interactive",
+    "developer": "Shapefarm",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/orbitals-switch-2/",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-09-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "size": "13.5 GB",
+    "downloadSizeGb": 13.5,
+    "numberOfPlayers": "Single System (2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/16x9_Orbitals_new_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000098973/d95bf88fc72723693a42928083a3376454f1f1b045737afdda46a553053a5b88",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/Orbitals_01.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/Orbitals_02.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/Orbitals_03.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/Orbitals_04.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/Orbitals_05.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/Orbitals_06.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/characters_1/Orbitals_Characters_Friendspass_CMM_big.png",
+        "category": "characters",
+        "width": 265,
+        "height": 360
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/Orbitals_01_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/Orbitals_02_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/characters_1/Omura_Maki_Combo_CMM_big.png",
+        "category": "art",
+        "width": 265,
+        "height": 337
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/ORB_Release_Date_Trailer_Screenshot_013_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/ORB_Release_Date_Trailer_Screenshot_015_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/ORB_Release_Date_Trailer_Screenshot_025_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/ORB_Release_Date_Trailer_Screenshot_017_image912w.jpg",
+        "category": "screenshot",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/ORB_Release_Date_Trailer_Screenshot_041_image912w.jpg",
+        "category": "screenshot",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/nswitch2_orbitals/ORB_Release_Date_Trailer_Screenshot_020_image912w.jpg",
+        "category": "screenshot",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/characters_1/ORB_StormLotus_01_300dpi_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/orbitals/characters_1/hiroto_floating_small.png",
+        "category": "art",
+        "width": 319,
+        "height": 266
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=KjZUGfIwSKQ",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/KjZUGfIwSKQ/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098973/Video/b88e35d01a1011df730eb77521abf49302b685384b2f16cd7660ccb436eb785c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098973/Video/b88e35d01a1011df730eb77521abf49302b685384b2f16cd7660ccb436eb785c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098973/Video/a3386357e3ce39803d19760c52683008979e7d9a5b6ab254a2344071b1178386.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098973/Video/a3386357e3ce39803d19760c52683008979e7d9a5b6ab254a2344071b1178386.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Orbitals-3017490.html",
+        "updatedAt": "2026-12-29T18:32:43.630Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/orbitals-switch-2/",
+        "updatedAt": "2026-12-29T18:32:43.630Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Orbitals: Deluxe Upgrade Pack"
+      }
+    ]
+  }
+}

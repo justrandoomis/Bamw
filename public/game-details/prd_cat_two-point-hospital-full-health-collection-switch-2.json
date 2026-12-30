@@ -1,0 +1,87 @@
+{
+  "id": "prd_cat_two-point-hospital-full-health-collection-switch-2",
+  "slug": "two-point-hospital-full-health-collection-switch-2",
+  "title": "Two Point Hospital: Full Health Collection",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:26:42.481Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Two Point Studios",
+    "publisher": "SEGA",
+    "genres": [
+      "Simulation",
+      "Strategy",
+      "Other"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/two-point-hospital-full-health-collection-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-09-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.6 GB",
+    "downloadSizeGb": 5.6,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/lixs1kgtwdwofuzkw30w",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/w8lhau0h0sppe866walz",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/cpy8pbxnevhzi8dd09rs",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/n2bxxaotuf61gbl90vhd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/a0wv4s903ibjcighxbzw",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/i1w1kfavskjqbhcaql1l",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/pxl16klthxeevlkszgcf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Two-Point-Hospital-Full-Health-Collection-3189080.html",
+        "updatedAt": "2026-12-29T22:39:08.523Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/two-point-hospital-full-health-collection-switch-2/",
+        "updatedAt": "2026-12-29T22:39:08.523Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/two-point-hospital-full-health-collection",
+        "updatedAt": "2026-12-29T22:39:08.523Z"
+      }
+    ],
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/dds5gshg6mvprxyykpjx"
+  }
+}

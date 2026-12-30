@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_skater-xl",
+  "slug": "skater-xl",
+  "title": "Skater XL",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:51:38.794Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Easy Day Studios",
+    "publisher": "Easy Day Studios",
+    "genres": [
+      "Simulation",
+      "Sports"
+    ],
+    "completionMain": 13.5,
+    "completionExtras": 247,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/skater-xl-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-12-12",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese",
+    "nintendoCloudSaves": true,
+    "size": "2.3 GB",
+    "downloadSizeGb": 2.3,
+    "numberOfPlayers": "Single System (1), Online (1-10)",
+    "mpOnlinePlayers": "1-10",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_SkaterXL_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_skaterxl/NSwitch_SkaterXL_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_skaterxl/NSwitch_SkaterXL_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_skaterxl/NSwitch_SkaterXL_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_skaterxl/NSwitch_SkaterXL_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_skaterxl/NSwitch_SkaterXL_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000022173/d0f38c0ec551c84863eb761b9b54f6b8f932c572ddd2b76c6f39aeb3f4c8711f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000022173/c53f9c65c05566ca08242c9483366d24b4db0c0f06bdb8cf933fe96e5e1d8aba",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/hzzshuvmr6tyovwljtbs.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000022173/Video/f4d94405536cfe4a84b05b855dd68cba51601866474e6b4f625cf7843473ad45.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000022173/Video/f4d94405536cfe4a84b05b855dd68cba51601866474e6b4f625cf7843473ad45.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Skater-XL-1621536.html",
+        "updatedAt": "2026-12-29T19:39:26.451Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/skater-xl-switch/",
+        "updatedAt": "2026-12-29T19:39:26.451Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/skater-xl",
+        "updatedAt": "2026-12-29T19:39:26.451Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_SkaterXL_image500w.jpg"
+  }
+}

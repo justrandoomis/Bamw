@@ -1,0 +1,154 @@
+{
+  "id": "prd_7801fc274ac44b37",
+  "slug": "danganronpa-2x2-switch-2",
+  "title": "Danganronpa 2x2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:55:47.030Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Gemdrops, Inc.",
+    "publisher": "Spike Chunsoft US",
+    "genres": [
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/danganronpa-2x2-switch-2/",
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw97c5eb67/products/D70010000104545/heroBanner/7cbd61aa49234dd9bdb5851e962ab3a49b7f3e83efe380d6b63647ceabc70ae2.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa0526d87/products/D70010000104545/squareHeroBanner/41a7490a0ca96ecc773f14abc17fbf05a264736acbabf68cb3a5dc02103a12cc.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104835/f31e28a93014bacac3018e5d858a5c80928ffc08d1c0ca7e45ad8de2bca67f53",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104835/9e9201e12f149535b2862060cfd51f21dc0239cbfa37c57737c9a9f1aa086f26",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104835/d349c6d3052b138b7645e03d4eb79137122041e5751befac243b93bb620ca694",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104835/4915dbe61c692a9e7a3f74c4766d4246874bf555a3b8b5af9ba6fec65b2e9b95",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104835/eb51ded2d19c8b3ad908e24b795420379352a588cfb0e99e8c47301611ecba17",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104835/42970cbdd6d97d9404e7ef9604379e6927228c92643a88e703e4390842178fa7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa8876dde/products/D70010000104545/screenShot/60e59379923e96b856a028125eaf91e0e2d95d2d27aac28237d49b14685377b7.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw61f7a308/products/D70010000104545/screenShot/979a6b4e82cd5c2fdd4088310bd60c62476d035b56eea921925d2e9b0ac7b52c.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw51f464a0/products/D70010000104545/screenShot/d90d6fae1c09abbaa08676c14407992dafe5ab280b210e4746ed28df49e5bb6c.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1ac0c59b/products/D70010000104545/screenShot/42919b94d2ab2f202d034b6d481e181911ed00d4927a7f551941e1af55c3577a.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5f8b4a01/products/D70010000104545/screenShot/97afc2448cca47a587115c1ff6653c2283057ec586416d8ae80974646fa337e6.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw53048975/products/D70010000104545/screenShot/5894254d5eefb46280e165b348f2b6a4d3189f9236f8d7a91a3ecd3974c5f2f2.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000100266/79bc970f21bec5be47a952bd1895263306df3064455c1a2eea5b352d8e12884d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000100266/9f21cd34aad04152eaa2b57bdec024e5eff77d2f8990221f213a066fd5ab44ae",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000100266/21a1a7de71490dea81371148e0fafbe16f373b6471eebca375fce731118e04c7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000100266/051778e8fb0962267990adc39674cd3b2644f34b10107eb34bea71e3dbf3ac4e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000100266/a9a4e64d102db9b8fa24918289f8115596ad492881a2c57f4ba887f024dfbb06",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104835/Video/5a48950b6816ed6fde80f89288651e841c8200d7817f6a15cec2cfa2c82c6694.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104835/Video/5a48950b6816ed6fde80f89288651e841c8200d7817f6a15cec2cfa2c82c6694.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/danganronpa-2x2-switch-2/",
+        "updatedAt": "2026-12-29T18:38:59.864Z"
+      },
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000104545",
+        "updatedAt": "2026-12-29T18:38:59.864Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/danganronpa-2x2",
+        "updatedAt": "2026-12-29T18:38:59.864Z"
+      }
+    ]
+  }
+}

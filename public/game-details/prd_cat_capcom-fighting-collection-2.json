@@ -1,0 +1,176 @@
+{
+  "id": "prd_cat_capcom-fighting-collection-2",
+  "slug": "capcom-fighting-collection-2",
+  "title": "Capcom Fighting Collection 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:47:21.066Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Fighting",
+      "Arcade"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/capcom-fighting-collection-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-05-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-8), Online (1-9)",
+    "mpLocalPlayers": "2-8",
+    "mpOnlinePlayers": "1-9",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/capcomfightingcollection2/2x1_CapcomFightingCollection2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/capcomfightingcollection2/nswitch_capcomfightingcollection2/CapcomFightingCollection2_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/capcomfightingcollection2/nswitch_capcomfightingcollection2/CapcomFightingCollection2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/capcomfightingcollection2/nswitch_capcomfightingcollection2/CapcomFightingCollection2_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/capcomfightingcollection2/nswitch_capcomfightingcollection2/CapcomFightingCollection2_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/capcomfightingcollection2/nswitch_capcomfightingcollection2/CapcomFightingCollection2_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/capcomfightingcollection2/nswitch_capcomfightingcollection2/CapcomFightingCollection2_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070540/cf0e62d0703178d56f94123b7e393dcaec869e226f3162caa6a111bb267f436e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070540/a6ed9af04734ac33cf8b22ddcb377eb1919b3e8c41b095b171cc8309e0ecfebd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070540/0b7cd4f9839c7009ba6852a7c8043094a36718d0b3c73ec20b1138cdd5675db9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070540/75c64f523ce12eaa380703c27a28042573488dd49187e493f9fa0f76a872e4cc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070540/fe861b5d154502c2432555e100498f585faa966692083f519dbc99d8b91db0b7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070540/922a96aaf40f52aa6c52f7ffb92cacefe788801f892a03e82fcdfb3fb27f1d59",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/swfe4twybjqufqcavzmp.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/swfe4twybjqufqcavzmp.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070540/Video/d9fdeb7a17a541ca8d1f51f1597e4329cee2a8c03952db6760dab95409692f2a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070540/Video/d9fdeb7a17a541ca8d1f51f1597e4329cee2a8c03952db6760dab95409692f2a.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070540/Video/2018d85f38fdb448349cd9c3c817270285183021ded6c22784917f892a980a0b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070540/Video/2018d85f38fdb448349cd9c3c817270285183021ded6c22784917f892a980a0b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Capcom-Fighting-Collection-2-2747143.html",
+        "updatedAt": "2026-12-29T18:22:51.874Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/capcom-fighting-collection-2-switch/",
+        "updatedAt": "2026-12-29T18:22:51.874Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/capcom-fighting-collection-2",
+        "updatedAt": "2026-12-29T18:22:51.874Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BEDTB.jpg",
+        "updatedAt": "2026-12-29T22:47:21.066Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/capcomfightingcollection2/1x1_CapcomFightingCollection2_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BEDTB-US-f6cf6a192677.jpg"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "prd_cat_dodonpachi-saidaioujou",
+  "slug": "dodonpachi-saidaioujou",
+  "title": "DoDonPachi SaiDaiOuJou",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:06:23.699Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Live Wire",
+    "genres": [
+      "Action",
+      "Arcade",
+      "Shooter"
+    ],
+    "completionMain": 0.5,
+    "completionExtras": 2,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dodonpachi-saidaioujou-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-01-13",
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.4 GB",
+    "downloadSizeGb": 3.4,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dodonpachisaidaioujou/2x1_DodonpachiSaidaioujou_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dodonpachisaidaioujou/nswitchds_dodonpachisaidaioujou/DodonpachiSaidaioujou_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dodonpachisaidaioujou/nswitchds_dodonpachisaidaioujou/DodonpachiSaidaioujou_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dodonpachisaidaioujou/nswitchds_dodonpachisaidaioujou/DodonpachiSaidaioujou_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dodonpachisaidaioujou/nswitchds_dodonpachisaidaioujou/DodonpachiSaidaioujou_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dodonpachisaidaioujou/nswitchds_dodonpachisaidaioujou/DodonpachiSaidaioujou_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dodonpachisaidaioujou/nswitchds_dodonpachisaidaioujou/DodonpachiSaidaioujou_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082200/74d6dd01cbc0cf4fb994092ce7cb370e39255d3e76ee24140a58c2fe2e2aab2d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082200/7934d1ca4ba516e30739e03940ae52b346b07971e9175a701d76f1b051746765",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082200/f6c758ae748df8ab493d3e52178db1eda4db77a5c77ddff9f24834402a76db35",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082200/8c5e26cb7773c4871a0d7393872f162f58b45654f6cdbc9dbfe617523eb802e9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082200/b3b59510a797aab1a4eb9b34f901ebf9c863c8d21af2cbc4858459cab70d1a3a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082200/0d9b518885a552f69e8d692f7d752d49b289cb9e0384e41a53bc7dc776603e47",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/DODONPACHI-SAIDAIOUJOU-2757185.html",
+        "updatedAt": "2026-12-29T20:06:28.018Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dodonpachi-saidaioujou-switch/",
+        "updatedAt": "2026-12-29T20:06:28.018Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dodonpachi-saidaioujou",
+        "updatedAt": "2026-12-29T20:06:28.018Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBJVAA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dodonpachisaidaioujou/1x1_DodonpachiSaidaioujou_image500w.jpg"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "prd_cat_yuukyuu-no-tierblade",
+  "slug": "yuukyuu-no-tierblade",
+  "title": "Yuukyuu no Tierblade",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:27:59.400Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa2c1352a/products/D70010000090907/heroBanner/614cdf0d253c0b352c647cec281040a31ccf3c435371ba791aad85c48071b588.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwffb34910/products/D70010000090907/squareHeroBanner/1f6a1744a42d7809930061d411c60b36fdba14ba0528621288640c5876a64617.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw94e2ac7f/products/D70010000090907/screenShot/12b567650e4f8e1e90221aca4e4010444f372b86fa7dbfb809cb64a9a60d0172.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw035bc2c4/products/D70010000090907/screenShot/bba6a8c952bc7902dcc62bfe5b61ae1cea86ace832cb7451dabf17fa42feb4c3.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe666b410/products/D70010000090907/screenShot/f10c5225443611db4c80500025635173e47cf31cecd69c536e3298aaee14e4f1.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2ad59f78/products/D70010000090907/screenShot/0b3ec05d23425782286b05a153a38056eb2ca7a3b6ba39f11bb90a0f7cf05645.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0357f14e/products/D70010000090907/screenShot/9bff1d49160034da55be2dbc019ccd2862d45e00827ec9f6ddf49dba6df773a8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1c37dba4/products/D70010000090907/screenShot/847e3dea5c05e542ea795af8d31028e9bbd2e89448a1fbb9f5166e1be4ba3ca7.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000090907",
+        "updatedAt": "2026-12-29T22:41:49.099Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/yuukyuu-no-tierblade",
+        "updatedAt": "2026-12-29T22:41:49.099Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "prd_cat_bloomtown-a-different-story",
+  "slug": "bloomtown-a-different-story",
+  "title": "Bloomtown: A Different Story",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:13:33.647Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Different Sense Games and Lazy Bear Games",
+    "publisher": "Twin Sails",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 16.5,
+    "completionExtras": 21.5,
+    "completionAll": 26,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bloomtown-a-different-story-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-09-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "831.0 MB",
+    "downloadSizeGb": 0.8115234375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_BloomtownADifferentStory_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bloomtownadifferentstory/NSwitchDS_BloomtownADifferentStory_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bloomtownadifferentstory/NSwitchDS_BloomtownADifferentStory_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bloomtownadifferentstory/NSwitchDS_BloomtownADifferentStory_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bloomtownadifferentstory/NSwitchDS_BloomtownADifferentStory_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bloomtownadifferentstory/NSwitchDS_BloomtownADifferentStory_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bloomtownadifferentstory/NSwitchDS_BloomtownADifferentStory_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000071047/fd9af7c43783b80ddcd3693015c9d67efd5a3a092fdcae513b5b6ad90f4c9f9f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000071047/06e1a0dd3e14d496d47d889b8f5467455c1866a6b921ab630e92dac4331427a1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000071047/dfede89d05a64698c4e893878f7d626d3e52e5236792154511407db685194102",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/bypxvhulpmrvynb6zizm.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/fbl9oyo21oyuchyff8qa.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000071047/Video/80abe00e86649d0a5ccd91f36137f0906e1f473fdfc6548c67323ce9f44e3fda.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000071047/Video/80abe00e86649d0a5ccd91f36137f0906e1f473fdfc6548c67323ce9f44e3fda.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000071047/Video/0d57cb95534dc0b9477d3f925a4fb045644d6512f2f0395b51365714f54bfe09.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000071047/Video/0d57cb95534dc0b9477d3f925a4fb045644d6512f2f0395b51365714f54bfe09.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Bloomtown-A-Different-Story-2639224.html",
+        "updatedAt": "2026-12-29T21:12:17.820Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bloomtown-a-different-story-switch/",
+        "updatedAt": "2026-12-29T21:12:17.820Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/bloomtown-a-different-story",
+        "updatedAt": "2026-12-29T21:12:17.820Z"
+      }
+    ]
+  }
+}

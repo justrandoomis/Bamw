@@ -1,0 +1,114 @@
+{
+  "id": "prd_cat_yet-another-zombie-defense-hd",
+  "slug": "yet-another-zombie-defense-hd",
+  "title": "Yet Another Zombie Defense HD",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:59:05.388Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Awesome Games Studio Sp. z o. o.",
+    "publisher": "Awesome Games",
+    "genres": [
+      "Action",
+      "Strategy",
+      "Shooter"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 3.5,
+    "completionAll": 6,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/yet-another-zombie-defense-hd-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-04-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "304.0 MB",
+    "downloadSizeGb": 0.296875,
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_YetAnotherZombieDefenseHD_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yetanotherzombiedefensehd/NSwitchDS_YetAnotherZombieDefenseHD_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yetanotherzombiedefensehd/NSwitchDS_YetAnotherZombieDefenseHD_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yetanotherzombiedefensehd/NSwitchDS_YetAnotherZombieDefenseHD_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017787/aeaf2cb11a15c035af822f83bf1b4b0233451b2dc9d696ca32f7f6f0b6a33805",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017787/48adf84c118f0912779321c2fc3fd4584cd33db205f17a808b663536507baa4a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017787/6e62bbc926af3cb9267448c20bdefd1ed71d9dccf4d0687ff0bd1967132bab58",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000017787/Video/c43add2bd76bded2a762ea7126d74e5a74553d4d08dc8b7bf4d39dc9c37d64cb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000017787/Video/c43add2bd76bded2a762ea7126d74e5a74553d4d08dc8b7bf4d39dc9c37d64cb.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Yet-Another-Zombie-Defense-HD-1536357.html",
+        "updatedAt": "2026-12-29T19:52:59.833Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/yet-another-zombie-defense-hd-switch/",
+        "updatedAt": "2026-12-29T19:52:59.833Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/yet-another-zombie-defense-hd",
+        "updatedAt": "2026-12-29T19:52:59.833Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAQE6A",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_YetAnotherZombieDefenseHD_image500w.jpg"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "prd_cat_b-project-ryusei-fantasia",
+  "slug": "b-project-ryusei-fantasia",
+  "title": "B-PROJECT: Ryusei Fantasia",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:53:17.623Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "PQube",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/b-project-ryusei-fantasia-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Music",
+      "Simulation"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-07-15",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoCloudSaves": true,
+    "size": "4.9 GB",
+    "downloadSizeGb": 4.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_BProjectRyuseiFantasia_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bprojectryuseifantasia/NSwitch_BProjectRyuseiFantasia_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bprojectryuseifantasia/NSwitch_BProjectRyuseiFantasia_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bprojectryuseifantasia/NSwitch_BProjectRyuseiFantasia_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bprojectryuseifantasia/NSwitch_BProjectRyuseiFantasia_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bprojectryuseifantasia/NSwitch_BProjectRyuseiFantasia_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bprojectryuseifantasia/NSwitch_BProjectRyuseiFantasia_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061629/e15290e9214dc0e5afe2728752944e72e69f9f0ab91b8ad3972a58c046cbc605",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061629/d2af99efc5cf2733cf806ee755224c5fb7b0048c5e111c1eb6b1c7a102a61162",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061629/ef1da0ebd8e856415b7206d960f091e0a985a3d5a9d8d5acde99a8272e2943f8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061629/b3e39b553fb28e317fe1141812cf1287c09e74308034d0a39a80109b68e2fdf2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/gdlot7mzzqhakmsbbnig.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/gdlot7mzzqhakmsbbnig.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061629/Video/732c143819aa934323106abf7cc2236d27bf49b0defbf5541b50b4bf2258378c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061629/Video/732c143819aa934323106abf7cc2236d27bf49b0defbf5541b50b4bf2258378c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/B-PROJECT-RYUSEI-FANTASIA-2583463.html",
+        "updatedAt": "2026-12-29T19:42:29.600Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/b-project-ryusei-fantasia-switch/",
+        "updatedAt": "2026-12-29T19:42:29.600Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A2V5B.jpg",
+        "updatedAt": "2026-12-29T23:53:17.623Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_BProjectRyuseiFantasia_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A2V5B-US-728904c0b983.jpg"
+  }
+}

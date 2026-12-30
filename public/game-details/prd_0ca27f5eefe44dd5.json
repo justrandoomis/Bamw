@@ -1,0 +1,113 @@
+{
+  "id": "prd_0ca27f5eefe44dd5",
+  "slug": "fallout-4-anniversary-edition",
+  "title": "Fallout 4: Anniversary Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:02:08.763Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bethesda Game Studios",
+    "publisher": "Bethesda",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fallout-4-anniversary-edition-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-02-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "64.2 GB",
+    "downloadSizeGb": 64.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fallout4anniversaryedition/16x9_Fallout4AnniversaryEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fallout4anniversaryedition/nswitch2_fallout4anniversaryedition/Fallout4AnniversaryEdition_01.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fallout4anniversaryedition/nswitch2_fallout4anniversaryedition/Fallout4AnniversaryEdition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fallout4anniversaryedition/nswitch2_fallout4anniversaryedition/Fallout4AnniversaryEdition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fallout4anniversaryedition/nswitch2_fallout4anniversaryedition/Fallout4AnniversaryEdition_04.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fallout4anniversaryedition/nswitch2_fallout4anniversaryedition/Fallout4AnniversaryEdition_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fallout4anniversaryedition/nswitch2_fallout4anniversaryedition/Fallout4AnniversaryEdition_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000101067/Video/afbe1f2ef52e655e8076b22eb7be05af8e89007f095c6644738e0696d6203caa.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000101067/Video/afbe1f2ef52e655e8076b22eb7be05af8e89007f095c6644738e0696d6203caa.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Fallout-4-Anniversary-Edition-3016467.html",
+        "updatedAt": "2026-12-29T18:47:22.857Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fallout-4-anniversary-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:47:22.857Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fallout-4-anniversary-edition",
+        "updatedAt": "2026-12-29T18:47:22.857Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fallout4anniversaryedition/1x1_Fallout4AnniversaryEdition_image500w.jpg"
+  }
+}

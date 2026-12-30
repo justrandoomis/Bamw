@@ -1,0 +1,143 @@
+{
+  "id": "prd_cat_super-monkey-ball-banana-mania",
+  "slug": "super-monkey-ball-banana-mania",
+  "title": "Super Monkey Ball Banana Mania",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:07:58.420Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SEGA",
+    "publisher": "SEGA",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 13.5,
+    "completionAll": 32.5,
+    "releaseDate": "2021-10-05",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "size": "3.12 GB",
+    "downloadSizeGb": 3.1162109375,
+    "product_code": "HACPAYN6B",
+    "nintendoGameCode": "HACPAYN6B",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/super-monkey-ball-banana-mania-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "French, German, Italian, Spanish, American English",
+    "languages": "French, German, Italian, Spanish, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032056/c6011fb28aaae46f72438d72462bf6c32a86473451c15233cfb8859028956b07",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032056/e561a9844d1bdf67ce41e88d3fd21da598839ab8175933939d31d8bd8c7867d2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032056/f9d60390c308f85095afa652ca28bd6d625eda734186ce13e3401222849dbee7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032056/868608fe5c2bb12157e7e72dd863528939bd8f343191a934d37a758afb8c694f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032056/a94a563a31b1062a4b3a8208d6aca72ca6ba5be2c0e2f6e02ae09e22cc7cb6d0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032056/42fa166e999e8d0c6d96d42e10d206d60a1ce66ccf0eaf8fc92787698aa77883",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032056/23084799e23ea5bfb8a3ad8975b189472d157a42bd546622978912fb2504c60f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032056/Video/960bc08c7e2f5ff40dddfb1755df54b36c6a6c2b492edbf3eab65c66a9120111.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032056/Video/960bc08c7e2f5ff40dddfb1755df54b36c6a6c2b492edbf3eab65c66a9120111.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032056/Video/6a5700bf7fe1e56ca674521400955f7f14804b4ba125d495eef3cd250087ece6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032056/Video/6a5700bf7fe1e56ca674521400955f7f14804b4ba125d495eef3cd250087ece6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/super-monkey-ball-banana-mania-switch/",
+        "updatedAt": "2026-12-29T21:06:32.447Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-monkey-ball-banana-mania",
+        "updatedAt": "2026-12-29T21:06:32.447Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AYN6B.jpg",
+        "updatedAt": "2026-12-30T13:07:58.420Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Golden Banana Mode"
+      },
+      {
+        "name": "Classic Character Pack"
+      },
+      {
+        "name": "SEGA Legends Pack"
+      },
+      {
+        "name": "Customization Pack"
+      },
+      {
+        "name": "Classic Soundtrack"
+      },
+      {
+        "name": "Bonus Cosmetic Pack"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AYN6B-US-7458664b6a12.jpg"
+  }
+}

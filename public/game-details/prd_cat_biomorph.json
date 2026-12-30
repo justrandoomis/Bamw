@@ -1,0 +1,136 @@
+{
+  "id": "prd_cat_biomorph",
+  "slug": "biomorph",
+  "title": "Biomorph",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:03:37.613Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Lucid Dreams Studio",
+    "publisher": "Lucid Dreams Studio",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "Other"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 18.5,
+    "completionAll": 18.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/biomorph-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-04-02",
+    "supportedLanguages": "Japanese, English, French, Portuguese, Chinese",
+    "languages": "Japanese, English, French, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.8 GB",
+    "downloadSizeGb": 3.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/biomorph/2x1_Biomorph_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/biomorph/nswitch_biomorph/Biomorph_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/biomorph/nswitch_biomorph/Biomorph_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/biomorph/nswitch_biomorph/Biomorph_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/biomorph/nswitch_biomorph/Biomorph_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/biomorph/nswitch_biomorph/Biomorph_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/biomorph/nswitch_biomorph/Biomorph_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000057427/3283bd5d527419a652841fcb1f97685acadc029518341197fef3419a79fe9958",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000057427/03135443cc8a6d160993307e60a1a1251370fe4dfacc1f16de285cf97af54a78",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000057427/1675e92a0536ea297f9862a6b3c2cdc69201f93fc9c5f145cf076b224dec9fef",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/BIOMORPH-2788327.html",
+        "updatedAt": "2026-12-29T20:00:54.442Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/biomorph-switch/",
+        "updatedAt": "2026-12-29T20:00:54.442Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/biomorph",
+        "updatedAt": "2026-12-29T20:00:54.442Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/biomorph/1x1_Biomorph_image500w.jpg"
+  }
+}

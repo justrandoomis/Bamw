@@ -1,0 +1,94 @@
+{
+  "id": "prd_cat_a-wild-last-boss-appeared",
+  "slug": "a-wild-last-boss-appeared",
+  "title": "A Wild Last Boss Appeared!",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:51:02.191Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SUNSOFT",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/a-wild-last-boss-appeared-black-winged-survivor-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Other",
+      "RPG",
+      "Shooter"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-10-04",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.5 GB",
+    "downloadSizeGb": 1.5,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/awildlastbossappearedblackwingedsurvivor/16x9_AWildLastBossAppearedBlackWingedSurvivor_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/awildlastbossappearedblackwingedsurvivor/nswitch_awildlastbossappearedblackwingedsurvivor/AWildLastBossAppearedBlackWingedSurvivor_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/awildlastbossappearedblackwingedsurvivor/nswitch_awildlastbossappearedblackwingedsurvivor/AWildLastBossAppearedBlackWingedSurvivor_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/awildlastbossappearedblackwingedsurvivor/nswitch_awildlastbossappearedblackwingedsurvivor/AWildLastBossAppearedBlackWingedSurvivor_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/awildlastbossappearedblackwingedsurvivor/nswitch_awildlastbossappearedblackwingedsurvivor/AWildLastBossAppearedBlackWingedSurvivor_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/awildlastbossappearedblackwingedsurvivor/nswitch_awildlastbossappearedblackwingedsurvivor/AWildLastBossAppearedBlackWingedSurvivor_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/A-Wild-Last-Boss-Appeared-Black-Winged-Survivor--2928990.html",
+        "updatedAt": "2026-12-30T13:51:02.484Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/a-wild-last-boss-appeared-black-winged-survivor-switch/",
+        "updatedAt": "2026-12-30T13:51:02.484Z"
+      }
+    ]
+  }
+}

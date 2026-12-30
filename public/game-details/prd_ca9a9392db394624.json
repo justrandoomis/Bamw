@@ -1,0 +1,144 @@
+{
+  "id": "prd_ca9a9392db394624",
+  "slug": "little-nightmares-iii-switch1-switch2",
+  "title": "Little Nightmares III",
+  "platform": "both",
+  "checkedAt": "2026-12-29T23:05:33.276Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bandai Namco Entertainment of America Inc",
+    "publisher": "BANDAI NAMCO Entertainment",
+    "genres": [
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 6,
+    "completionExtras": 6.5,
+    "completionAll": 11.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/little-nightmares-iii-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-10-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "nintendoCloudSaves": true,
+    "size": "10.7 GB",
+    "downloadSizeGb": 10.7,
+    "numberOfPlayers": "Single System (1), Online (2)",
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlenightmaresiii_1/16x9_LittleNightmaresIII_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlenightmaresiii_1/nswitch_littlenightmaresiii/LittleNightmaresIII_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlenightmaresiii_1/nswitch_littlenightmaresiii/LittleNightmaresIII_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlenightmaresiii_1/nswitch_littlenightmaresiii/LittleNightmaresIII_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlenightmaresiii_1/nswitch_littlenightmaresiii/LittleNightmaresIII_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlenightmaresiii_1/nswitch_littlenightmaresiii/LittleNightmaresIII_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlenightmaresiii_1/nswitch_littlenightmaresiii/LittleNightmaresIII_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062725/Video/1e1531a81a31b300ff538edc79f0858c67abee3f5aa0136a505c6921bef7d60b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062725/Video/1e1531a81a31b300ff538edc79f0858c67abee3f5aa0136a505c6921bef7d60b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062725/Video/cc21e062399a38270b169ed93d3a1d1138e29b053b05d46c9e5b83844bc47ac5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062725/Video/cc21e062399a38270b169ed93d3a1d1138e29b053b05d46c9e5b83844bc47ac5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Little-Nightmares-III-2898362.html",
+        "updatedAt": "2026-12-29T18:51:50.728Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/little-nightmares-iii-switch/",
+        "updatedAt": "2026-12-29T18:51:50.728Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/little-nightmares-iii",
+        "updatedAt": "2026-12-29T18:51:50.728Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Little Nightmares III - Secrets of The Spiral - Expansion Pass"
+      },
+      {
+        "name": "Little Nightmares III - The Backstage"
+      },
+      {
+        "name": "Little Nightmares III - The Shores"
+      },
+      {
+        "name": "Little Nightmares III - Dark Six Costumes Set"
+      },
+      {
+        "name": "Little Nightmares III - Residents Costumes Pack"
+      },
+      {
+        "name": "Little Nightmares III - Ferryman Costumes Set"
+      },
+      {
+        "name": "Little Nightmares III - Nomes Costumes Set"
+      },
+      {
+        "name": "Little Nightmares III - Klonoa Costumes Set"
+      }
+    ]
+  }
+}

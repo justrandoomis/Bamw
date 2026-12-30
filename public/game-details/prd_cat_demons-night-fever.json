@@ -1,0 +1,105 @@
+{
+  "id": "prd_cat_demons-night-fever",
+  "slug": "demons-night-fever",
+  "title": "DEMONS' NIGHT FEVER",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:15:14.873Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Drecom , Superniche",
+    "publisher": "ARC SYSTEM WORKS",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/demons-night-fever-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-10-22",
+    "supportedLanguages": "Japanese, English, French, Korean, Chinese",
+    "languages": "Japanese, English, French, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fskfjemw3bhgssecflp8",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000135054/299290328b88bbd1b4ff0f9b4ad69f5c22bf0e1bd2e384a896c5781676b2cea2",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/kmhwv3wa0ze7qrqycwit",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/maqwiumalmxedvkswj8z",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/c5walnbyund3kdetk7qu",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/zwnaf5rgdxlbkjropvao",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/c7lssw6b3upzpvb8xjwt",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/i8xwivfwfywm5yvjux0n",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/DEMONS-NIGHT-FEVER-3193950.html",
+        "updatedAt": "2026-12-29T21:14:47.638Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/demons-night-fever-switch/",
+        "updatedAt": "2026-12-29T21:14:47.638Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/demons-night-fever",
+        "updatedAt": "2026-12-29T21:14:47.638Z"
+      }
+    ]
+  }
+}

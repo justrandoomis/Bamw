@@ -1,0 +1,206 @@
+{
+  "id": "prd_c171d6530cf74141",
+  "slug": "xenoblade-chronicles-3-switch-2-edition",
+  "title": "Xenoblade Chronicles 3 – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:05:28.866Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/xenoblade-chronicles-3-nintendo-switch-2-edition-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-12-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "40.0 GB",
+    "downloadSizeGb": 40,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/16x9_XenobladeChronicles3_NS2Edition_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122696/c76451c966de42b096130dd926a2e4aa6120320b5061b890a9a017db7cef678f",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/nswitch2_xenobladechronicles3_ns2edition/XenobladeChronicles3_NS2Edition_01.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/nswitch2_xenobladechronicles3_ns2edition/XenobladeChronicles3_NS2Edition_02.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/nswitch2_xenobladechronicles3_ns2edition/XenobladeChronicles3_NS2Edition_03.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/nswitch2_xenobladechronicles3_ns2edition/XenobladeChronicles3_NS2Edition_04.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/nswitch2_xenobladechronicles3_ns2edition/XenobladeChronicles3_NS2Edition_05.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/XenobladeChronicles3NS2E_Shimmer_03.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/XenobladeChronicles3NS2E_Shimmer_04.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/XenobladeChronicles3NS2E_Shimmer_05.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/XenobladeChronicles3NS2E_HeroAssault_01.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/XenobladeChronicles3NS2E_HeroAssault_02.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/XenobladeChronicles3NS2E_HeroAssault_03.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "art"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122696/57b97ed3e356610ac7a1f0e3dfe5993306a7b7cb0e788ade7938eedd39fc8dc1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122696/d24e7bc8c30c7d2efd4632871a8f48d5518dbed650962f93ae100bd4b832ddcb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122696/8b022ca2e8db0b26daaae2c3165613591f200299249806c4a5395bd42ea37447",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122696/b77dbb87572dcfeeb73624c6a523e2793fe883a7ea1895deee0890a6fadaff88",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/1x1_XenobladeChronicles3_NS2Edition_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/XenobladeChronicles3NS2E_HeroAssault_02_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechroniclesdefinitiveeditionnintendoswitch2edition/1x1_XenobladeChroniclesDefinitiveEdition_NS2Edition_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles2nintendoswitch2edition/1x1_XenobladeChronicles2_NS2Edition_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechroniclesxdefnitiveeditionns2e/1x1_NSwitch2_XenobladeChroniclesXDefinitiveEdition_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=jHUE8VHXd-M",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/16x9_XenobladeChronicles3_NS2Edition_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KODB4iOt1-U",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/KODB4iOt1-U/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122696/Video/4f42e78d6d4688512dbb0c2e76662b54b5c56573c6056d6da3ed007b409b9cfc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122696/Video/4f42e78d6d4688512dbb0c2e76662b54b5c56573c6056d6da3ed007b409b9cfc.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122696/Video/fa96e6046e83762b9927f557e657c536b76798f39ee4507eddb6605fb28be90d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122696/Video/fa96e6046e83762b9927f557e657c536b76798f39ee4507eddb6605fb28be90d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122696/Video/e084ac27bf4480d13e9a99814e1360cbcf0e7f14773f5e836cf7926a2d361657.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122696/Video/e084ac27bf4480d13e9a99814e1360cbcf0e7f14773f5e836cf7926a2d361657.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Xenoblade-Chronicles-3-Nintendo-Switch-2-Edition-3116255.html",
+        "updatedAt": "2026-12-29T18:51:20.912Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/xenoblade-chronicles-3-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:51:20.912Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/xenoblade-chronicles-3-nintendo-switch-2-edition",
+        "updatedAt": "2026-12-29T18:51:20.912Z"
+      }
+    ]
+  }
+}

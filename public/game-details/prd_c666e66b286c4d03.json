@@ -1,0 +1,391 @@
+{
+  "id": "prd_c666e66b286c4d03",
+  "slug": "mario-golf-super-rush-switch-1",
+  "title": "Mario Golf: Super Rush",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:01:34.929Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAMELOT",
+    "publisher": "Nintendo",
+    "genres": [
+      "Party",
+      "Golf",
+      "Adventure"
+    ],
+    "completionMain": 8,
+    "completionExtras": 12.5,
+    "completionAll": 51.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mario-golf-super-rush-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-06-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "4.2 GB",
+    "downloadSizeGb": 4.2,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MarioGolfSuperRush_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariogolfsuperrush/NSwitch_MarioGolfSuperRush_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariogolfsuperrush/NSwitch_MarioGolfSuperRush_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariogolfsuperrush/NSwitch_MarioGolfSuperRush_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariogolfsuperrush/NSwitch_MarioGolfSuperRush_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariogolfsuperrush/NSwitch_MarioGolfSuperRush_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariogolfsuperrush/NSwitch_MarioGolfSuperRush_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariogolfsuperrush/NSwitch_MarioGolfSuperRush_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariogolfsuperrush/NSwitch_MarioGolfSuperRush_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038622/999445cd526cd1d055e44879aaa7610dd666c1390ae3237f36adf06209f8a20e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038622/6a0ff92d949c16029c35ac9ddcf47a661bcfeb158543769bf8ad166163d280ce",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038622/ec315c889d7529ac87575d6eb6bb07b3dbcd4b946241c79e285eb737c92ad4ea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038622/ff15c5d4814187fae399cf7b92b253d864da409af367119a3956a3609b2f99c4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038622/a0f7308ef01901623453e0ed7ae30a97e4389a358ed825e07ae3f9af83fa8ef1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_TeeOff_01_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_TeeOff_02_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_CallTheShots_01_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Mario_01.png",
+        "category": "art",
+        "width": 452,
+        "height": 588
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_MotionControls_Swing.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Golfclub_01.png",
+        "category": "art",
+        "width": 509,
+        "height": 401
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_CallTheShots_03_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_RookieCourse.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_BonnyGreens.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_RidgerockLake.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_BalmyDunes.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_WildweatherWoods.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_BowserHighlands.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_NewDonkCity.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_BlusteryBasin.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_SpikyPalms.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_ShelltopSanctuary.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_AllStarSummit.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_HurryToTheHole_01_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_HurryToTheHole_02_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_HurryToTheHole_03_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Luigi_01.png",
+        "category": "art",
+        "width": 430,
+        "height": 932
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_Adventure_01_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_Adventure_02_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_Adventure_03_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_Adventure_04_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_Ranked_enGB.png",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_DriveIntoBattle_01_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_TargetGolf_UK.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_DriveIntoBattle_02_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_DriveIntoBattle_03_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/CI_NSwitch_MarioGolfSR_Screen_DriveIntoBattle_04_UK.jpg",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/SQ_NSwitch_SuperMarioParty.jpg",
+        "category": "art",
+        "width": 1000,
+        "height": 1000
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/SQ_NSwitch_MarioTennisAces.jpg",
+        "category": "art",
+        "width": 1000,
+        "height": 1000
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariogolfsuperrush/SQ_NSwitch_MarioAndSonicAtTheOlympicGamesTokyo2020_enGB.jpg",
+        "category": "art",
+        "width": 1000,
+        "height": 1000
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=CvdmbJKoxqk",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MarioGolfSuperRush_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038622/Video/6e0a966724a1b3a4ee6516b35e8b2df22b3dbb0d91122b22ca39b5a46b643ca2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038622/Video/6e0a966724a1b3a4ee6516b35e8b2df22b3dbb0d91122b22ca39b5a46b643ca2.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038622/Video/5580d4959e9acb09070057f40746173b889d110750f4b279c0f32899de8bb65d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038622/Video/5580d4959e9acb09070057f40746173b889d110750f4b279c0f32899de8bb65d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038622/Video/d6293c7bcd950ee94453e506a5406fa4a794c4acf08f31209226db5e83f2ac4c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038622/Video/d6293c7bcd950ee94453e506a5406fa4a794c4acf08f31209226db5e83f2ac4c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mario-Golf-Super-Rush-1923515.html",
+        "updatedAt": "2026-12-29T18:46:45.935Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mario-golf-super-rush-switch/",
+        "updatedAt": "2026-12-29T18:46:45.935Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mario-golf-super-rush",
+        "updatedAt": "2026-12-29T18:46:45.935Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AT9HA.jpg",
+        "updatedAt": "2026-12-29T23:01:34.929Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AT9HA-US-4235a099eec6.jpg"
+  }
+}

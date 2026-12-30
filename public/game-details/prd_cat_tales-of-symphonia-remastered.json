@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_tales-of-symphonia-remastered",
+  "slug": "tales-of-symphonia-remastered",
+  "title": "Tales of Symphonia Remastered",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:13:54.431Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "BANDAI NAMCO Entertainment Romania",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tales-of-symphonia-remastered-switch/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-02-17",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Russian",
+    "languages": "English, Spanish, French, German, Italian, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "10.4 GB",
+    "downloadSizeGb": 10.4,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TalesOfSymphoniaRemastered_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_talesofsymphoniaremastered/NSwitch_TalesOfSymphoniaRemastered_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_talesofsymphoniaremastered/NSwitch_TalesOfSymphoniaRemastered_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_talesofsymphoniaremastered/NSwitch_TalesOfSymphoniaRemastered_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_talesofsymphoniaremastered/NSwitch_TalesOfSymphoniaRemastered_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_talesofsymphoniaremastered/NSwitch_TalesOfSymphoniaRemastered_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_talesofsymphoniaremastered/NSwitch_TalesOfSymphoniaRemastered_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047266/af14f9e6df9c0a3c10429d03ca8d3c540a5103019a0adff1d114545e74a6100c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047266/Video/7b1b3ff4c8b9a3e264b5186db4efc5b52cb6afa5635745e2731bd6fb9430ecf1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047266/Video/7b1b3ff4c8b9a3e264b5186db4efc5b52cb6afa5635745e2731bd6fb9430ecf1.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047266/Video/ea3f9c886487c473a8f64d1919847435cc553e0a5b79388a960176b2c6f718dd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047266/Video/ea3f9c886487c473a8f64d1919847435cc553e0a5b79388a960176b2c6f718dd.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047266/Video/877079daa63acbf4ec97cc15b5c995af1f018c9f61cd85c0d5e9573cdd2d6959.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047266/Video/877079daa63acbf4ec97cc15b5c995af1f018c9f61cd85c0d5e9573cdd2d6959.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Tales-of-Symphonia-Remastered-2303488.html",
+        "updatedAt": "2026-12-29T20:58:33.585Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tales-of-symphonia-remastered-switch/",
+        "updatedAt": "2026-12-29T20:58:33.585Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tales-of-symphonia-remastered",
+        "updatedAt": "2026-12-29T20:58:33.585Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A3LCC.jpg",
+        "updatedAt": "2026-12-30T00:13:54.431Z"
+      }
+    ],
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_TalesOfSymphoniaRemastered_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TalesOfSymphoniaRemastered_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A3LCC-US-be05cb2b70a9.jpg"
+  }
+}

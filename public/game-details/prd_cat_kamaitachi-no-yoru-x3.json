@@ -1,0 +1,75 @@
+{
+  "id": "prd_cat_kamaitachi-no-yoru-x3",
+  "slug": "kamaitachi-no-yoru-x3",
+  "title": "Kamaitachi no Yoru x3",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:22.207Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Spike Chunsoft",
+    "publisher": "株式会社スパイク・チュンソフト",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 13,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw85174722/products/D70010000074914/heroBanner/c4c8c19bfcbe3116d6fcf552d8586247e3db9ffc44807ac53d393bd04a8c962c.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5de29653/products/D70010000074914/squareHeroBanner/244a08f6bc99ad6eff4746b7bd80e47af9ff94a59ad03ff2f4747902a94bd529.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe5e4859c/products/D70010000074914/screenShot/1da175c9d7010e7338676039ab83d9f76783b3fd3e739cf9434221f0be6263d5.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8e101c98/products/D70010000074914/screenShot/e4d3da0828f7abb1128dc62cde6368d6a04f5c516e5b8a6308de59e32a6ed805.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw502beebd/products/D70010000074914/screenShot/c5179385d82bd720dcb0698574bda3899bf0be746ec1d56c37549548df5e9a5c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd4d45afa/products/D70010000074914/screenShot/c5a7af29abf821e89aaf9819bf88a958ca5c96d5c7d110dcd8e013b2f0a1bdc6.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwaa88e3a4/products/D70010000074914/screenShot/a02520ba60623b9601879ebbcccb262de989baa5c8ea2d8eb136e374e5e46d8e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6f171b87/products/D70010000074914/screenShot/bac9e29863d5047bfc67263847930bd5a5b62c78542ecb0e799eb11e687ddfcf.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000074914",
+        "updatedAt": "2026-12-29T22:21:15.369Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kamaitachi-no-yoru-x3",
+        "updatedAt": "2026-12-29T22:21:15.369Z"
+      }
+    ]
+  }
+}

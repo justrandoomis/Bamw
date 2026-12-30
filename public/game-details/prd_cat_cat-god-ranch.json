@@ -1,0 +1,138 @@
+{
+  "id": "prd_cat_cat-god-ranch",
+  "slug": "cat-god-ranch",
+  "title": "Cat God Ranch",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:15:20.387Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "CrazyPotato Studio",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cat-god-ranch-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle",
+      "Simulation",
+      "Strategy",
+      "RPG"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-10-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "398.0 MB",
+    "downloadSizeGb": 0.388671875,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catgodranch/16x9_CatGodRanch_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catgodranch/nswitch_catgodranch/CatGodRanch_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catgodranch/nswitch_catgodranch/CatGodRanch_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catgodranch/nswitch_catgodranch/CatGodRanch_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catgodranch/nswitch_catgodranch/CatGodRanch_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catgodranch/nswitch_catgodranch/CatGodRanch_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catgodranch/nswitch_catgodranch/CatGodRanch_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000103831/83a9dbeb3e366a8620f5dd0ce83a4fb9077a310214dd27994eb4f24030ece51a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000103831/aef832fabd448f5e51413babab2052e4b971466e62e0bffed04015e16916ca78",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000103831/84eb1bdb1ab444e33fa12a45b36121184f3670acbc0898dabc2c0f5b4b77d84d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000103831/d4949bf6f03108affffccdd9739f958947c5711fab29b64427050712387e6593",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000103831/847fb729021db1548557ff2e4aa51cd2014b01723fe2dc095bb8a3a5da8291e1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wp99p3pttsxxhs3epg0u.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000103831/Video/61f0b7d12ecb1fa7ebb917da339b7c5de7df6b99cb95e533cf35949275acc478.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000103831/Video/61f0b7d12ecb1fa7ebb917da339b7c5de7df6b99cb95e533cf35949275acc478.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cat-God-Ranch-2934295.html",
+        "updatedAt": "2026-12-29T21:01:08.397Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cat-god-ranch-switch/",
+        "updatedAt": "2026-12-29T21:01:08.397Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catgodranch/1x1_CatGodRanch_image500w.jpg"
+  }
+}

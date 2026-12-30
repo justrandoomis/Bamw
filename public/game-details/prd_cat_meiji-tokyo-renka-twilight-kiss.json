@@ -1,0 +1,86 @@
+{
+  "id": "prd_cat_meiji-tokyo-renka-twilight-kiss",
+  "slug": "meiji-tokyo-renka-twilight-kiss",
+  "title": "Meiji Tokyo Renka Twilight Kiss",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:11.504Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "dramatic create , HUNEX",
+    "publisher": "HuneX",
+    "genres": [
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/meiji-tokyo-renka-twilight-kiss-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-10-29",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/hhhrgdkhgma6tt8jtlou",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/mrpeges8jlx6gxfomdeb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/tckqk1cluhfp4wbd6zlw",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ck1vu0gqhkatkqdox9m5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wkmqllxip8itlwv7vfsh.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Meiji-Tokyo-Renka-Twilight-Kiss-3207066.html",
+        "updatedAt": "2026-12-29T22:24:15.288Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/meiji-tokyo-renka-twilight-kiss-switch/",
+        "updatedAt": "2026-12-29T22:24:15.288Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/meiji-tokyo-renka-twilight-kiss",
+        "updatedAt": "2026-12-29T22:24:15.288Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/eju4juihspyrnpcqhqfc"
+  }
+}

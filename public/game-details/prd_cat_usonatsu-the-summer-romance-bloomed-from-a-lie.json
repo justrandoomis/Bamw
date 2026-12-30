@@ -1,0 +1,133 @@
+{
+  "id": "prd_cat_usonatsu-the-summer-romance-bloomed-from-a-lie",
+  "slug": "usonatsu-the-summer-romance-bloomed-from-a-lie",
+  "title": "UsoNatsu ~The Summer Romance Bloomed From A Lie~",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:27:01.977Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "LYCORIS",
+    "publisher": "PROTOTYPE",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 12.5,
+    "completionAll": 13.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/usonatsu-the-summer-romance-bloomed-from-a-lie-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Simplified Chinese",
+    "languages": "Japanese, English, Simplified Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc60ecc02/products/D70010000106639/heroBanner/c948bdba9bb424ef8948e81e98a45e9778f233efce0d8f38ed53a0cd0ffc59b4.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa3154ccd/products/D70010000106639/squareHeroBanner/9a7ff20285085452f8883a826191d7ec8f2cde043c17603d7f82811404228526.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106637/14fcd90600c3310faf3a4d4d74ce5f53af10d75debb2af578b34f2197c130273",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106637/2d5693dee79daeae380251ea40a788046e64ea4dbb6aaa34b5442d96f707a801",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106637/ab7cca19de01ccf2d2fbbeea51d8a029928b9c3f72c6ff1ee8eced1377f6cb81",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106637/b536048f29e6f035f4f9530ab8a1796aa00218f72a4f00da5443a0858cb8b95a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106637/4076e4e4c88d4a4c6259a36dddb6506ce07d22b8f8ca7073a887d0705d03543e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106637/d8651466ef6f62d918a4a48ab5e7b1a0c7daa470ccdb3e4c76104736e816983c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc228eb0b/products/D70010000106639/screenShot/7bed8656a5ff4ab5f7b7810ce6713cf28c28da057aa0c203a2198748ed3f35fb.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf8e2e18d/products/D70010000106639/screenShot/76f5a4e0e3125e80245b378ea1bfdb048f46a11012382c0d16ad340848b2bb67.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa5146778/products/D70010000106639/screenShot/e55fd7062bb287e9de4b7d1a0343784cdd2d4c153e57e346ae8bed1aae59b5c7.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9bbbe6ba/products/D70010000106639/screenShot/fc464f639a032e1ddf2a0344fccebe8e99253970ef502b546765677d7bf82ed2.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5893506f/products/D70010000106639/screenShot/7d11c841791515f61ddc4dbb829280048c92c2196293e8cf5c8158ba89bae6f2.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000106637/Video/095d1cd8e062277cde969884a981a5cd1ee35d82bb190baadf1ef6dab0a04c0c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000106637/Video/095d1cd8e062277cde969884a981a5cd1ee35d82bb190baadf1ef6dab0a04c0c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/usonatsu-the-summer-romance-bloomed-from-a-lie-switch/",
+        "updatedAt": "2026-12-29T22:39:35.652Z"
+      },
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000106639",
+        "updatedAt": "2026-12-29T22:39:35.652Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/usonatsu-the-summer-romance-bloomed-from-a-lie",
+        "updatedAt": "2026-12-29T22:39:35.652Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "prd_cat_hunter-x-code-name-t",
+  "slug": "hunter-x-code-name-t",
+  "title": "Hunter X: Code Name T",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:15:27.885Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "ORANGE POPCORN",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "RPG"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-02-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.8 GB",
+    "downloadSizeGb": 2.8,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_HunterXCodeNameT_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hunterxcodenamet/NSwitchDS_HunterXCodeNameT_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hunterxcodenamet/NSwitchDS_HunterXCodeNameT_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hunterxcodenamet/NSwitchDS_HunterXCodeNameT_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hunterxcodenamet/NSwitchDS_HunterXCodeNameT_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hunterxcodenamet/NSwitchDS_HunterXCodeNameT_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hunterxcodenamet/NSwitchDS_HunterXCodeNameT_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/p4ujyhql08x52kc0baxv.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/HunterX-code-name-T-2515792.html",
+        "updatedAt": "2026-12-29T21:01:33.739Z"
+      }
+    ]
+  }
+}

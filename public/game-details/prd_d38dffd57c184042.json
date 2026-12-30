@@ -1,0 +1,131 @@
+{
+  "id": "prd_d38dffd57c184042",
+  "slug": "gunvolt-chronicles-luminous-avenger-ix-2",
+  "title": "Gunvolt Chronicles: Luminous Avenger iX 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:56:05.025Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "INTI CREATES",
+    "publisher": "Inti Creates",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 5.5,
+    "completionAll": 8.5,
+    "releaseDate": "2022-01-27",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "1.71 GB",
+    "downloadSizeGb": 1.712890625,
+    "product_code": "HACPA5P3A",
+    "nintendoGameCode": "HACPA5P3A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/gunvolt-chronicles-luminous-avenger-ix-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044146/27b9d8f545c3d994eacad5a597f1efb3952e363c5428ad206907dae443c34c7a",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044146/820cdd6716efcc6bf4d31dc17a5f1c0d4a94b801ef77dffc3c78b0dc60844efb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044146/837dbab3f50bd826ca7023538657c77b198e56633154cf20ab20b6f84c6fc045",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044146/9ae81a96e2fbb466e8c580a78e0af25278f7c816d4b387dd23d4c954b5a750e1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044146/1d931a9ff444d79a4f319996c168d5b6cd939f4f11f1cc400e555690bb5b6fb2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044146/724b52db57df59e20304ab5431b41377a185c0a606409a3432c48d10ba00aaf6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044146/155845a61a74b126d2045a4d6d4abdfb0596542d4c69f804398eb4537298b625",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000044146/Video/57ae0b45c3316d14ea0726daacdab0b969695e8a238ee08844d28dfe7a2d4494.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000044146/Video/57ae0b45c3316d14ea0726daacdab0b969695e8a238ee08844d28dfe7a2d4494.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/gunvolt-chronicles-luminous-avenger-ix-2-switch/",
+        "updatedAt": "2026-12-29T18:39:49.784Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/gunvolt-chronicles-luminous-avenger-ix-2",
+        "updatedAt": "2026-12-29T18:39:49.784Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Special DLC boss \"Kirin\" from \"Azure Striker GUNVOLT 3\""
+      },
+      {
+        "name": "Special DLC boss \"Kurona\" from \"Gal*Gun Double Peace\""
+      },
+      {
+        "name": "Special DLC boss \"Jason Frudnick\" from \"Blaster Master Zero 3\""
+      },
+      {
+        "name": "Special DLC boss \"Yang Yumo\" from \"Dusk Diver 2\""
+      },
+      {
+        "name": "Special DLC boss \"Kohaku Otori\" from \"COGEN: Sword of Rewind\""
+      }
+    ]
+  }
+}

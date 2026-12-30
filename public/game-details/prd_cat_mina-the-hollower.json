@@ -1,0 +1,69 @@
+{
+  "id": "prd_cat_mina-the-hollower",
+  "slug": "mina-the-hollower",
+  "title": "Mina the Hollower",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:51:21.449Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Yacht Club Games",
+    "publisher": "Yacht Club Games",
+    "releaseDate": "2026-05-29",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 19,
+    "completionExtras": 24.5,
+    "completionAll": 32,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127971/c77cfaf42c9c5e6ababf69f486d4138f9469079cb51ba4a3b8b4e1404e88a80a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127971/928b2c6a4cdadb257d685b644b0de68bd78abbfdc2429703c8e937953c80f071",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127971/58d61e03c25452908254feb1124efc66fe8cd1b37d8bbeff1f82d00e2299d758",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127971/31eb82dd0ae9909419d934f965cd538dc6bf46b2d0d2ffd2b60d1124f252af0f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127971/bd7a5f47e6afeea2b9b5a3f4ec9b86821eb3487a13a88696ea3527b16370873a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127971/0b973ffdaa3347c5acb1f21eb87ea2dc22188b3e128266a2deac3db548f5ff2a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mina-the-hollower",
+        "updatedAt": "2026-12-29T18:31:22.425Z"
+      }
+    ]
+  }
+}

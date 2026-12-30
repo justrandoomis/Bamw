@@ -1,0 +1,378 @@
+{
+  "id": "prd_40524f52f17144d3",
+  "slug": "mario-party-superstars-switch",
+  "title": "Mario Party Superstars",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:03:04.573Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Party"
+    ],
+    "completionMain": 9,
+    "completionExtras": 21.5,
+    "completionAll": 68,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mario-party-superstars-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-10-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MarioPartySuperStars_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariopartysuperstars/NSwitch_MarioPartySuperStars_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariopartysuperstars/NSwitch_MarioPartySuperStars_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariopartysuperstars/NSwitch_MarioPartySuperStars_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariopartysuperstars/NSwitch_MarioPartySuperStars_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariopartysuperstars/NSwitch_MarioPartySuperStars_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariopartysuperstars/NSwitch_MarioPartySuperStars_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariopartysuperstars/NSwitch_MarioPartySuperStars_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariopartysuperstars/NSwitch_MarioPartySuperStars_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariopartysuperstars/NSwitch_MarioPartySuperStars_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariopartysuperstars/NSwitch_MarioPartySuperStars_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariopartysuperstars/NSwitch_MarioPartySuperStars_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Collection_Mario.png",
+        "category": "art",
+        "width": 305,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Superstar_Peach.png",
+        "category": "art",
+        "width": 373,
+        "height": 523
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Superstar_Carousel_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Superstar_Carousel_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Superstar_Carousel_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Superstar_Scr.png",
+        "category": "screenshot",
+        "width": 1048,
+        "height": 616
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Board_Carousel_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Board_Carousel_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Board_Carousel_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Board_Carousel_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 622
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Board_Carousel_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 622
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Minigames_Daisy.png",
+        "category": "art",
+        "width": 363,
+        "height": 551
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Minigames_Scr_01.png",
+        "category": "screenshot",
+        "width": 718,
+        "height": 297
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Minigames_Scr_03.png",
+        "category": "screenshot",
+        "width": 559,
+        "height": 329
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Everyone_Toadette.png",
+        "category": "art",
+        "width": 248,
+        "height": 296
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Everyone_Scr_01.png",
+        "category": "screenshot",
+        "width": 524,
+        "height": 308
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Everyone_Scr_02.png",
+        "category": "screenshot",
+        "width": 559,
+        "height": 329
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Everyone_Scr_03.png",
+        "category": "screenshot",
+        "width": 524,
+        "height": 308
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Everyone_MontyMole.png",
+        "category": "art",
+        "width": 513,
+        "height": 295
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Possibilities_Carousel_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Possibilities_Carousel_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Possibilities_Carousel_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Possibilities_Carousel_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Possibilities_Carousel_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Possibilities_Carousel_Scr_06.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Possibilities_Carousel_Scr_07.jpg",
+        "category": "screenshot",
+        "width": 1105,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Party_Scr_01.png",
+        "category": "screenshot",
+        "width": 524,
+        "height": 308
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Party_Scr_02.png",
+        "category": "screenshot",
+        "width": 524,
+        "height": 308
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Minigames_Video_Border.png",
+        "category": "art",
+        "width": 1142,
+        "height": 658
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariopartysuperstars/Mario_Party_Superstars_Board_Koopa.png",
+        "category": "art",
+        "width": 341,
+        "height": 344
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=u9RIjyW-7yA",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MarioPartySuperStars_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=7A2gv2RM8Ew",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/7A2gv2RM8Ew/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Q9fbiWOXqwI",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/Q9fbiWOXqwI/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=iU7x8CG4Bgk",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/iU7x8CG4Bgk/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KzMxQC7c0bI",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/KzMxQC7c0bI/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YKCEDjK19QA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/YKCEDjK19QA/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=_ciAeJ0TdVo",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/_ciAeJ0TdVo/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042934/Video/d3ff40dbb335968b78627f810a07775996cc82a6bf353cfe77edb8e1879b7037.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042934/Video/d3ff40dbb335968b78627f810a07775996cc82a6bf353cfe77edb8e1879b7037.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042934/Video/7254d66725b99a2ff411e154d00399e2abe93417ec9e047501bb256ce68b5f71.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042934/Video/7254d66725b99a2ff411e154d00399e2abe93417ec9e047501bb256ce68b5f71.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042934/Video/36fb80b84683d7a66760f7a5682ddc5013d4f4b28707fd338139b67fbdd8b21a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042934/Video/36fb80b84683d7a66760f7a5682ddc5013d4f4b28707fd338139b67fbdd8b21a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mario-Party-Superstars-1987416.html",
+        "updatedAt": "2026-12-29T18:48:31.110Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mario-party-superstars-switch/",
+        "updatedAt": "2026-12-29T18:48:31.110Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mario-party-superstars",
+        "updatedAt": "2026-12-29T18:48:31.110Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AZ82A.jpg",
+        "updatedAt": "2026-12-29T23:03:04.573Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AZ82A-US-6b78571cca43.jpg"
+  }
+}

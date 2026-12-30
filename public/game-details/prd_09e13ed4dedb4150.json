@@ -1,0 +1,231 @@
+{
+  "id": "prd_09e13ed4dedb4150",
+  "slug": "monster-hunter-stories-3-twisted-reflection",
+  "title": "Monster Hunter Stories 3: Twisted Reflection",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:02:07.541Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Role playing"
+    ],
+    "completionMain": 43,
+    "completionExtras": 62,
+    "completionAll": 92.5,
+    "releaseDate": "2026-03-13",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "27.77 GB",
+    "downloadSizeGb": 27.765625,
+    "product_code": "BEEPAAWXA",
+    "nintendoGameCode": "BEEPAAWXA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/monster-hunter-stories-3-twisted-reflection-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097756/29e212a61e622133e16904cc8dcb80fe1df1f52b3beb53d5e1ba5bc0d64736a6",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097756/0ac6792d8edf7d2818913b9d372daad7b7e5e11f9f3fa6745621f7634c1bfb73",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097756/f2281afb00a5c32aecdc1cf752b3a54368d836fce7c6de31f1045ff088397915",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097756/c4b268c6dc5de561a184dae4c1913fe12bbe7c61cdc8a9467548db31f021df23",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097756/2326aad24c8911c9b0252b42d18608a422b80f1f5a2d9b998196b26db4522a69",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097756/cf4b5344614c09079e0e70b839b522b599d2c92e0b4339e14f83f435be2d6a24",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097756/03c7d68aa8d72150c90eab531400693df164da22b063dfe920fa4ddf2d5b4f63",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097756/47c64acb428b22f89531408121bd963e061be216c043ed01f8ad017c3cdee468",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/f352be06dc74f870c0c6f7b0cea45025432c7d8c800c541a0505c8804e4bba9d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/f352be06dc74f870c0c6f7b0cea45025432c7d8c800c541a0505c8804e4bba9d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/172196dd271417bbbcb449686656d76bcbbfbfa4e379355f2d76ac4a0c55f893.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/172196dd271417bbbcb449686656d76bcbbfbfa4e379355f2d76ac4a0c55f893.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/9831e156998b9ebeab21e566344e37fcbc89b2de861744e2929d90a9254028c9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/9831e156998b9ebeab21e566344e37fcbc89b2de861744e2929d90a9254028c9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/c7753bbe07f5be829f4c4508e4829670c2594293bdbf7441b1a947c84aa427c8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/c7753bbe07f5be829f4c4508e4829670c2594293bdbf7441b1a947c84aa427c8.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/4d061be932f9d33fc5ad751ea6c86ed6b9a31733918dc564ba23661462800163.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/4d061be932f9d33fc5ad751ea6c86ed6b9a31733918dc564ba23661462800163.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/effa30e57c31ff9410705025aec44019fbf6c5bd0b3c46473d734ab4c5120fe4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097756/Video/effa30e57c31ff9410705025aec44019fbf6c5bd0b3c46473d734ab4c5120fe4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/monster-hunter-stories-3-twisted-reflection-switch-2/",
+        "updatedAt": "2026-12-29T18:47:14.376Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/monster-hunter-stories-3-twisted-reflection",
+        "updatedAt": "2026-12-29T18:47:14.376Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Special Outfits Set"
+      },
+      {
+        "name": "Additional Side Story: Rudy"
+      },
+      {
+        "name": "Monster Hair: Malzeno Bob"
+      },
+      {
+        "name": "Monster Hair: Hellfire Tail"
+      },
+      {
+        "name": "Monster Hair: Espinas Spikes"
+      },
+      {
+        "name": "Monster Hair: Garangolm Nest"
+      },
+      {
+        "name": "Monster Hair: Octolocks Princess"
+      },
+      {
+        "name": "Monster Hair: Goss Hairagy"
+      },
+      {
+        "name": "Layered Armor for Eleanor: Foreign Dancer"
+      },
+      {
+        "name": "Layered Armor for Gaul: Fur-tive Five Leader"
+      },
+      {
+        "name": "Layered Armor for Kora: Attendant's Attire"
+      },
+      {
+        "name": "Layered Armor for Ogden: Summertime Ogden"
+      },
+      {
+        "name": "Layered Armor for Thea: Canyne Ward"
+      },
+      {
+        "name": "Rudy's Outfit: Rudy's Arkbelt"
+      },
+      {
+        "name": "Rudy's Outfit: Scintillating Armor"
+      },
+      {
+        "name": "Rudy's Outfit: Relaxed-acabra"
+      },
+      {
+        "name": "Rudy's Outfit: Shogun Rudy"
+      },
+      {
+        "name": "Rudy's Outfit: Rudyzeno"
+      },
+      {
+        "name": "Accessory: Elegant Earring"
+      },
+      {
+        "name": "Accessory: Crystalline Ornament"
+      },
+      {
+        "name": "Accessory: Pom-Pom Earrings"
+      },
+      {
+        "name": "Layered Armor for Simon: Wind Wyvern's Friend"
+      },
+      {
+        "name": "Accessory: Gold Circlet"
+      },
+      {
+        "name": "Deluxe Kit"
+      },
+      {
+        "name": "Monster Hair DLC Pack"
+      },
+      {
+        "name": "Ranger Outfits DLC Set"
+      },
+      {
+        "name": "Rudy's Outfits DLC Pack"
+      },
+      {
+        "name": "DLC Pack"
+      },
+      {
+        "name": "Accessory: Pearl Earrings"
+      },
+      {
+        "name": "Accessory: Square-Framed Glasses"
+      },
+      {
+        "name": "Accessory: Royal Monocle"
+      },
+      {
+        "name": "Accessory: Fang Talisman"
+      },
+      {
+        "name": "Accessory: Protective Band"
+      },
+      {
+        "name": "Accessory: Ornament of Bonds"
+      }
+    ]
+  }
+}

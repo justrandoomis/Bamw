@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_wind-story",
+  "slug": "wind-story",
+  "title": "Wind Story",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:08:35.941Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "BluSped Studio",
+    "publisher": "BluSped Studio",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/wind-story-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-04-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/windstory/2x1_WindStory_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/windstory/nswitchds_windstory/WindStory_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/windstory/nswitchds_windstory/WindStory_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/windstory/nswitchds_windstory/WindStory_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/windstory/nswitchds_windstory/WindStory_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/windstory/nswitchds_windstory/WindStory_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/windstory/nswitchds_windstory/WindStory_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091730/57689cb836cf691f51d05a9c446321746e0077b228d24dfb24be582183298a07",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Wind-Story-2755203.html",
+        "updatedAt": "2026-12-29T21:07:23.722Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/wind-story-switch/",
+        "updatedAt": "2026-12-29T21:07:23.722Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/wind-story",
+        "updatedAt": "2026-12-29T21:07:23.722Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/windstory/1x1_WindStory_image500w.jpg"
+  }
+}

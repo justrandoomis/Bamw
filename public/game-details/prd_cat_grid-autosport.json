@@ -1,0 +1,150 @@
+{
+  "id": "prd_cat_grid-autosport",
+  "slug": "grid-autosport",
+  "title": "GRID Autosport",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:24:40.246Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Feral Interactive Limited",
+    "publisher": "Codemasters",
+    "genres": [
+      "Simulation",
+      "Sports",
+      "Racing"
+    ],
+    "completionMain": 32.5,
+    "completionExtras": 61.5,
+    "completionAll": 123,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/grid-autosport-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2019-09-19",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "6.6 GB",
+    "downloadSizeGb": 6.6,
+    "numberOfPlayers": "Single System (1), Local Wireless (2-8), Online (2-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_GridAutosport_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gridautosport/NSwitchDS_GridAutosport_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gridautosport/NSwitchDS_GridAutosport_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gridautosport/NSwitchDS_GridAutosport_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gridautosport/NSwitchDS_GridAutosport_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gridautosport/NSwitchDS_GridAutosport_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gridautosport/NSwitchDS_GridAutosport_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000008783/9107b326fa43d36a3ab7f199653eb03ab7e81bf2b278009d5b612b45c7cd41fe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jq4qusnopdeqkqg7ntxh.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/u4ggqqhiyp7nowhthqnm.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000008783/Video/ffb00ba616e6930cf0e1ce3456c6989c41343ea1177910587b6d03ec67c6638e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000008783/Video/ffb00ba616e6930cf0e1ce3456c6989c41343ea1177910587b6d03ec67c6638e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/GRID-Autosport-1633061.html",
+        "updatedAt": "2026-12-29T19:04:05.168Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/grid-autosport-switch/",
+        "updatedAt": "2026-12-29T19:04:05.168Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/grid-autosport",
+        "updatedAt": "2026-12-29T19:04:05.168Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "High Res Car Textures"
+      }
+    ]
+  }
+}

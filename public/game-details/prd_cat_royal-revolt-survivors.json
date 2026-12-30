@@ -1,0 +1,102 @@
+{
+  "id": "prd_cat_royal-revolt-survivors",
+  "slug": "royal-revolt-survivors",
+  "title": "Royal Revolt: Survivors",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:39:03.097Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Headup Games",
+    "developer": "Team Warriors",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/royal-revolt-survivors-switch-2/",
+    "genres": [
+      "Action",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-03-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-4",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/royalrevoltsurvivors_1/16x9_RoyalRevoltSurvivors_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/royalrevoltsurvivors_1/nswitch2_royalrevoltsurvivors_1/RoyalRevoltSurvivors_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/royalrevoltsurvivors_1/nswitch2_royalrevoltsurvivors_1/RoyalRevoltSurvivors_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/royalrevoltsurvivors_1/nswitch2_royalrevoltsurvivors_1/RoyalRevoltSurvivors_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/royalrevoltsurvivors_1/nswitch2_royalrevoltsurvivors_1/RoyalRevoltSurvivors_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/royalrevoltsurvivors_1/nswitch2_royalrevoltsurvivors_1/RoyalRevoltSurvivors_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/royalrevoltsurvivors_1/nswitch2_royalrevoltsurvivors_1/RoyalRevoltSurvivors_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000119053/a29bb062712cb63d1db3423a9bbc03ddd32e10c13e6a4148d84b87b2d74d7cd7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119053/Video/a9b8315824fcedf0e749880d10c798933cd49da72a848c19e87fb66721b9ac71.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119053/Video/a9b8315824fcedf0e749880d10c798933cd49da72a848c19e87fb66721b9ac71.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Royal-Revolt-Survivors-3046067.html",
+        "updatedAt": "2026-12-29T19:17:07.516Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/royal-revolt-survivors-switch-2/",
+        "updatedAt": "2026-12-29T19:17:07.516Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/royalrevoltsurvivors_1/1x1_RoyalRevoltSurvivors_image500w.jpg"
+  }
+}

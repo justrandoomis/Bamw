@@ -1,0 +1,397 @@
+{
+  "id": "prd_cat_fae-farm",
+  "slug": "fae-farm",
+  "title": "Fae Farm",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:16:51.319Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Gambit Digital",
+    "developer": "Phoenix Labs",
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fae-farm-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-09-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.0 GB",
+    "downloadSizeGb": 2,
+    "numberOfPlayers": "Single System (1), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": "2-4",
+    "mpOnlinePlayers": "2-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_FaeFarm_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_14.png",
+        "width": 3834,
+        "height": 2121,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_17.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_21.png",
+        "width": 3834,
+        "height": 2121,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000054980/36db906669f1a635a7be6859ffed046c10881ec39339b669535cb074c5f7656c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000054980/d5388d92b330aa747ac5183c897683c630c3b134aa9e5f12f036c3208e09c5f4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000054980/cea3c4c80b3fa26dbd6516863ca9ab96f4be6ac23b56f2a3375e1bcd4b0e2b8c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000054980/6164b185a72764f7fa2093590ed60903a58991738aa3e2e66ab5177b001348c0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000054980/27cd5ad3feb9f3251148d672e663c41ddee1fc2befbd1962a9b928b51f82c158",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_Character_V1.png",
+        "category": "characters",
+        "width": 254,
+        "height": 386
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_13_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_02_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_03_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_03_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_12_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_05_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_06_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_07_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_08_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_09_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_10_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_11_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_14_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_15_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/NSwitch_FaeFarm_ScreenshotWithFrame_16_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_SkiesOfAzoria_01_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_SkiesOfAzoria_02_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_faefarm_1/NSwitch_FaeFarm_SkiesOfAzoria_03_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_faefarm_1/FaeFarm_Artwork_image950w.webp",
+        "category": "art",
+        "width": 950,
+        "height": 396
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/bm8qkkdp69cuo1cqk3jb.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=SHO_PYLfGZw",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_FaeFarm_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054980/Video/cd6a5359ed32337290a948371b65b70adcfe142f0b9dd328f1e1178b509c0b63.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054980/Video/cd6a5359ed32337290a948371b65b70adcfe142f0b9dd328f1e1178b509c0b63.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054980/Video/c222c39bc322a5a4658ddd191efd2a14ebb3c4802333a30b8f60dcdad518c05f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054980/Video/c222c39bc322a5a4658ddd191efd2a14ebb3c4802333a30b8f60dcdad518c05f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054980/Video/4c33d906d618e25f779199ab2d2e40d06d2ab95d87207d7a2d5c508cbef34d0d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054980/Video/4c33d906d618e25f779199ab2d2e40d06d2ab95d87207d7a2d5c508cbef34d0d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054980/Video/10fb264bd57cb78cacfd4779b9ebf6890ffde9584628712a4b8138f9ff0b56fc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054980/Video/10fb264bd57cb78cacfd4779b9ebf6890ffde9584628712a4b8138f9ff0b56fc.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Fae-Farm-2266244.html",
+        "updatedAt": "2026-12-29T21:03:33.340Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fae-farm-switch/",
+        "updatedAt": "2026-12-29T21:03:33.340Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A9BEA.jpg",
+        "updatedAt": "2026-12-30T00:16:51.319Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA9BEA",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_FaeFarm_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A9BEA-US-27040edcc9e0.jpg"
+  }
+}

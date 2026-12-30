@@ -1,0 +1,138 @@
+{
+  "id": "prd_cat_cupid-parasite",
+  "slug": "cupid-parasite",
+  "title": "Cupid Parasite",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:46:46.199Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Reef Entertainment",
+    "developer": "Otomate",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cupid-parasite-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-11-04",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "6.0 GB",
+    "downloadSizeGb": 6,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_CupidParasite_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cupidparasite/NSwitch_CupidParasite_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cupidparasite/NSwitch_CupidParasite_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cupidparasite/NSwitch_CupidParasite_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cupidparasite/NSwitch_CupidParasite_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cupidparasite/NSwitch_CupidParasite_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cupidparasite/NSwitch_CupidParasite_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041729/cbe29d6fe19b11fd09c7da2fb1293694a49c4a2b35ae82d2e07914952ab914c5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041729/1daec03d114eed496f2d6139f5f34c546390ac130dfa0624ee83217c1b2f9393",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041729/c44243006a63f8bfa7d51bf6f6cdd7de2a72973908ffceedf38c04e3b6563bfd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041729/edd86f55cfd0e872677651c12b8c1c20a8593235635c599c7a5c0d49bd1fc817",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041729/f953b757517c9c19016cc0c6a5a36b2ec042be9972cd515aeddbf8b2ec61f781",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/a65pi2natvyzfdwvzlhd.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cupid-Parasite-2046453.html",
+        "updatedAt": "2026-12-29T19:28:55.916Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cupid-parasite-switch/",
+        "updatedAt": "2026-12-29T19:28:55.916Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AXHPB.jpg",
+        "updatedAt": "2026-12-29T23:46:46.199Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAXHPC",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_CupidParasite_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_CupidParasite_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AXHPB-US-68d02c863c34.jpg"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "prd_cat_jay-and-silent-bob-chronic-blunt-punch",
+  "slug": "jay-and-silent-bob-chronic-blunt-punch",
+  "title": "Jay and Silent Bob: Chronic Blunt Punch",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:45:03.359Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Atari",
+    "developer": "Interabang Entertainment",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/jay-and-silent-bob-chronic-blunt-punch-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Fighting",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-04-20",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.1 GB",
+    "downloadSizeGb": 5.1,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/jayandsilentbobchronicbluntpunch/16x9_JayAndSilentBobChronicBluntPunch_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000112709/4d5b89d7a6190cd5d32dc067423f44560957d9cf86f46b88ff796003abfdc424",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/jayandsilentbobchronicbluntpunch/nswitch_jayandsilentbobchronicbluntpunch/JayAndSilentBobChronicBluntPunch_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/jayandsilentbobchronicbluntpunch/nswitch_jayandsilentbobchronicbluntpunch/JayAndSilentBobChronicBluntPunch_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/jayandsilentbobchronicbluntpunch/nswitch_jayandsilentbobchronicbluntpunch/JayAndSilentBobChronicBluntPunch_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/jayandsilentbobchronicbluntpunch/nswitch_jayandsilentbobchronicbluntpunch/JayAndSilentBobChronicBluntPunch_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/jayandsilentbobchronicbluntpunch/nswitch_jayandsilentbobchronicbluntpunch/JayAndSilentBobChronicBluntPunch_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/jayandsilentbobchronicbluntpunch/nswitch_jayandsilentbobchronicbluntpunch/JayAndSilentBobChronicBluntPunch_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000112709/47983c54980bf281141c86b1d6c63f9904f802ed01cda01c71b9f269aa118eb8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000112709/Video/63b9f0a18b65d6dfff7ee8567c039bf817245094a4dcd885127032c0a41ee0e2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000112709/Video/63b9f0a18b65d6dfff7ee8567c039bf817245094a4dcd885127032c0a41ee0e2.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Jay-and-Silent-Bob-Chronic-Blunt-Punch-3045560.html",
+        "updatedAt": "2026-12-29T19:26:08.620Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/jay-and-silent-bob-chronic-blunt-punch-switch/",
+        "updatedAt": "2026-12-29T19:26:08.620Z"
+      }
+    ]
+  }
+}

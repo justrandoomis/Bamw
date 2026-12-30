@@ -1,0 +1,113 @@
+{
+  "id": "prd_cat_spongebob-squarepants-the-cosmic-shake",
+  "slug": "spongebob-squarepants-the-cosmic-shake",
+  "title": "SpongeBob SquarePants: The Cosmic Shake",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:28:58.314Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "THQ Nordic",
+    "developer": "Purple Lamp",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/spongebob-squarepants-the-cosmic-shake-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-01-31",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "7.0 GB",
+    "downloadSizeGb": 7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_SpongeBobSquarePantsTheCosmicShake_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000049285/244bccb6a28d3e382cd9eca8fafb40b953a1b77a5fc4f12d55138aa3c23bf88e",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_spongebobsquarepantsthecosmicshake/NSwitch_SpongeBobSquarePantsTheCosmicShake_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_spongebobsquarepantsthecosmicshake/NSwitch_SpongeBobSquarePantsTheCosmicShake_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_spongebobsquarepantsthecosmicshake/NSwitch_SpongeBobSquarePantsTheCosmicShake_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_spongebobsquarepantsthecosmicshake/NSwitch_SpongeBobSquarePantsTheCosmicShake_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_spongebobsquarepantsthecosmicshake/NSwitch_SpongeBobSquarePantsTheCosmicShake_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_spongebobsquarepantsthecosmicshake/NSwitch_SpongeBobSquarePantsTheCosmicShake_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049285/Video/51ee704f4831410e1bfbe0818a45ac766ce96e501fdb64a22885b87099e0cb41.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049285/Video/51ee704f4831410e1bfbe0818a45ac766ce96e501fdb64a22885b87099e0cb41.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SpongeBob-SquarePants-The-Cosmic-Shake-2265446.html",
+        "updatedAt": "2026-12-29T19:07:43.601Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/spongebob-squarepants-the-cosmic-shake-switch/",
+        "updatedAt": "2026-12-29T19:07:43.601Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "SpongeBob SquarePants: The Cosmic Shake - Costume Pack DLC"
+      }
+    ],
+    "nintendoGameCode": "HACPA7G3A"
+  }
+}

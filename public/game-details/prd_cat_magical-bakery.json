@@ -1,0 +1,144 @@
+{
+  "id": "prd_cat_magical-bakery",
+  "slug": "magical-bakery",
+  "title": "Magical Bakery",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:17:12.945Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SUPERLUMEN",
+    "publisher": "Soedesco",
+    "genres": [
+      "Training",
+      "Action",
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 11.5,
+    "completionExtras": 11.5,
+    "completionAll": 14,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/magical-bakery-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-11-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.0 GB",
+    "downloadSizeGb": 2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/magicalbakery/2x1_MagicalBakery_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/magicalbakery/nswitch_magicalbakery/MagicalBakery_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/magicalbakery/nswitch_magicalbakery/MagicalBakery_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/magicalbakery/nswitch_magicalbakery/MagicalBakery_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/magicalbakery/nswitch_magicalbakery/MagicalBakery_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/magicalbakery/nswitch_magicalbakery/MagicalBakery_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/whkpnwdy73y971knjitr.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/pzemhsyaavylo2bkajeq.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wapxilmftifbjrrqieen.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075900/Video/73a4ba1211cce858991198c6b372bf239b0422b03ec70e8f14857d265fd0acdd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075900/Video/73a4ba1211cce858991198c6b372bf239b0422b03ec70e8f14857d265fd0acdd.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075900/Video/61a8f592ebf81bdcf3a304d259a5d03979bcd53b93378a85ab9ae532c276ed17.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075900/Video/61a8f592ebf81bdcf3a304d259a5d03979bcd53b93378a85ab9ae532c276ed17.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075900/Video/1925c782af21932f6b0e88d1c13de85614c0e2caaf6e3dbc39db674c5fe034af.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075900/Video/1925c782af21932f6b0e88d1c13de85614c0e2caaf6e3dbc39db674c5fe034af.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Magical-Bakery-2681303.html",
+        "updatedAt": "2026-12-29T21:04:20.973Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/magical-bakery-switch/",
+        "updatedAt": "2026-12-29T21:04:20.973Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/magical-bakery",
+        "updatedAt": "2026-12-29T21:04:20.973Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Magical Bakery Deluxe Content"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/magicalbakery/1x1_MagicalBakery_image500w.jpg"
+  }
+}

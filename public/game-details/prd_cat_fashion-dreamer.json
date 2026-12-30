@@ -1,0 +1,322 @@
+{
+  "id": "prd_cat_fashion-dreamer",
+  "slug": "fashion-dreamer",
+  "title": "Fashion Dreamer",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:49:23.308Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Marvelous Europe",
+    "genres": [
+      "Communication",
+      "Lifestyle"
+    ],
+    "completionMain": 10,
+    "completionExtras": 54,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fashion-dreamer-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-11-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "6.9 GB",
+    "downloadSizeGb": 6.9,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_FashionDreamer_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fashiondreamer/NSwitch_FashionDreamer_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fashiondreamer/NSwitch_FashionDreamer_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fashiondreamer/NSwitch_FashionDreamer_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fashiondreamer/NSwitch_FashionDreamer_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fashiondreamer/NSwitch_FashionDreamer_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fashiondreamer/NSwitch_FashionDreamer_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061357/211bed27b6293932b58aeb828b7c884f27c916358c79c6b90e9181e3a0020651",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061357/0821163bb942bc2c8d8c06ba058897c594b6ff51ff8d795a0485c3ba054f677c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061357/5987bb11b22e4bc87c3bfb7d4b395f32d16dbda8d1ae696564f7c97c2b486080",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061357/98c853e1922640f33aa5143da1c79b597d592397f60b794fe233cdda8b276225",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061357/d873a8edcfdf3372c9269804151080acb01768853274bcf3a17df0f8bf525e9d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061357/9a30e22b88fca9bb448cc52cb9a5649a12a3d0b32fe92567534f2dcc9cd65485",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/61_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/14_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/08_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/NSwitch_FashionDreamer_02_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/36_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/21_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/NSwitch_FashionDreamer_04_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/45_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/37_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/40_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/44_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/53_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/51_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/22_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/23_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/26_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/new_screenshots/27_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/freecontentupdatescreenshots/NSwitch_FashionDreamer_ContentUpdate_04_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/freecontentupdatescreenshots/NSwitch_FashionDreamer_ContentUpdate_01_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/freecontentupdatescreenshots/NSwitch_FashionDreamer_ContentUpdate_06_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fashiondreamer/freecontentupdatescreenshots/NSwitch_FashionDreamer_ContentUpdate_05_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=G9oWOzFaC7o",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/G9oWOzFaC7o/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/938655ce33b4bb7e8577f628fa8a5e2ca5c8fcd5c72a605cf6f018ade899af37.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/938655ce33b4bb7e8577f628fa8a5e2ca5c8fcd5c72a605cf6f018ade899af37.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/64f6f5974b32735fea96138d2042c7414a02097a76d466538261a3466ac3bd97.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/64f6f5974b32735fea96138d2042c7414a02097a76d466538261a3466ac3bd97.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/20b58be7ef0a835de001eeb2fbd2e16fd14a3aa59aa81143e4352448b5108928.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/20b58be7ef0a835de001eeb2fbd2e16fd14a3aa59aa81143e4352448b5108928.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/faa3c608a91f12c809957bba50b270090592ce4aabf53b4409ae0c5c149009c9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/faa3c608a91f12c809957bba50b270090592ce4aabf53b4409ae0c5c149009c9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/fd3989354fa2eea39e348420937be9b52ec358293261b841a743f9c3b7fc0109.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/fd3989354fa2eea39e348420937be9b52ec358293261b841a743f9c3b7fc0109.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/0fea35230e3882b488479bf73bf9d5fb7a65fee300de7197ea663fd22b8d9ffc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/0fea35230e3882b488479bf73bf9d5fb7a65fee300de7197ea663fd22b8d9ffc.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/301225b308c7ed0bd150af4c749d89d532d2dcb01f907d6d760ea07c39478d68.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061357/Video/301225b308c7ed0bd150af4c749d89d532d2dcb01f907d6d760ea07c39478d68.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Fashion-Dreamer-2339423.html",
+        "updatedAt": "2026-12-29T18:27:50.425Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fashion-dreamer-switch/",
+        "updatedAt": "2026-12-29T18:27:50.425Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fashion-dreamer",
+        "updatedAt": "2026-12-29T18:27:50.425Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BAU6B.jpg",
+        "updatedAt": "2026-12-29T22:49:23.308Z"
+      }
+    ],
+    "numberOfPlayers": "1",
+    "nintendoGameCode": "HACPBAU6C",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_FashionDreamer_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BAU6B-US-6fe0a28ec892.jpg"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "prd_cat_bravery-and-greed",
+  "slug": "bravery-and-greed",
+  "title": "Bravery and Greed",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:13:47.013Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Rekka Games",
+    "publisher": "Team17",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 6,
+    "completionExtras": 24,
+    "completionAll": 28,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bravery-and-greed-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-11-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "838.0 MB",
+    "downloadSizeGb": 0.818359375,
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_BraveryAndGreed_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_braveryandgreed/NSwitchDS_BraveryAndGreed_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_braveryandgreed/NSwitchDS_BraveryAndGreed_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_braveryandgreed/NSwitchDS_BraveryAndGreed_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_braveryandgreed/NSwitchDS_BraveryAndGreed_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_braveryandgreed/NSwitchDS_BraveryAndGreed_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_braveryandgreed/NSwitchDS_BraveryAndGreed_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000051637/d0abce762b593bd5c3cba89f4ddf2823f670590f184046ac06f4a61328077da0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000051637/24917b9f5e49c2e12677053a1931f8f4b86b30c030968f0c893f0197ffafd2ab",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/mcpddw9ijeekv0ir23ny.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051637/Video/6313f1a9849db7c2033115d195024a1f3ac8c9d2fb1b0d9348fa846d08d2b023.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051637/Video/6313f1a9849db7c2033115d195024a1f3ac8c9d2fb1b0d9348fa846d08d2b023.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Bravery-and-Greed-2301426.html",
+        "updatedAt": "2026-12-29T21:12:36.486Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bravery-and-greed-switch/",
+        "updatedAt": "2026-12-29T21:12:36.486Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/bravery-and-greed",
+        "updatedAt": "2026-12-29T21:12:36.486Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA78XA",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_BraveryAndGreed_image500w.jpg"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_my-little-pony-a-zephyr-heights-mystery",
+  "slug": "my-little-pony-a-zephyr-heights-mystery",
+  "title": "My Little Pony: A Zephyr Heights Mystery",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:43:46.579Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Drakhar Studio",
+    "publisher": "Outright Games",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 5,
+    "completionExtras": 8,
+    "completionAll": 10,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/my-little-pony-a-zephyr-heights-mystery-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-05-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MyLittlePonyAZephyrHeightsMystery_EN_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mylittleponyazephyrheightsmystery/NSwitch_MyLittlePonyAZephyrHeightsMystery_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mylittleponyazephyrheightsmystery/NSwitch_MyLittlePonyAZephyrHeightsMystery_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mylittleponyazephyrheightsmystery/NSwitch_MyLittlePonyAZephyrHeightsMystery_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mylittleponyazephyrheightsmystery/NSwitch_MyLittlePonyAZephyrHeightsMystery_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mylittleponyazephyrheightsmystery/NSwitch_MyLittlePonyAZephyrHeightsMystery_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mylittleponyazephyrheightsmystery/NSwitch_MyLittlePonyAZephyrHeightsMystery_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/fgzgyq8mb5pzqxcdycqt.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062452/Video/e636c1081d7b359780a13dd5fc16df1019db8f3db251952128322d089276a948.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062452/Video/e636c1081d7b359780a13dd5fc16df1019db8f3db251952128322d089276a948.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062452/Video/94200db27874bf7eb21df6a9b3feaf877824000c78a9a11f69369b04398063ec.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062452/Video/94200db27874bf7eb21df6a9b3feaf877824000c78a9a11f69369b04398063ec.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/My-Little-Pony-A-Zephyr-Heights-Mystery-2571376.html",
+        "updatedAt": "2026-12-29T19:24:03.098Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/my-little-pony-a-zephyr-heights-mystery-switch/",
+        "updatedAt": "2026-12-29T19:24:03.098Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/my-little-pony-a-zephyr-heights-mystery",
+        "updatedAt": "2026-12-29T19:24:03.098Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_MyLittlePonyAZephyrHeightsMystery_EN_image500w.jpg"
+  }
+}

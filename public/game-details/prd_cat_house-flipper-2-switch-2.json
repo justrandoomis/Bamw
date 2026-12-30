@@ -1,0 +1,108 @@
+{
+  "id": "prd_cat_house-flipper-2-switch-2",
+  "slug": "house-flipper-2-switch-2",
+  "title": "House Flipper 2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:21:15.338Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Frozen District",
+    "publisher": "Frozen District",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 14.5,
+    "completionExtras": 24.5,
+    "completionAll": 41,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/house-flipper-2-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-10-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "12.8 GB",
+    "downloadSizeGb": 12.8,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "dlc": [
+      {
+        "name": "House Flipper 2 - Scooby-Doo DLC"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/wjkpcmciun18iiy8qjvn",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000118707/bc0a9497b24a9fa7cf970761b4d867251d1fd8b58a745f435b7e89976f03bda1",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/vwjbwzpcxtfp3lmzfgtb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dfgaoxieelirbwuz9avf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/rbb4c9rwco50c4tsvrgi",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/hqlwk6cz586cyt2wpkmx",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/evxjxxroswlmev5ml427",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/efwjbwacsbvqcoedlj5k",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/sflt5w0bxvbz5bs1jkho.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118707/Video/141f694e043fc89b6cf241e31a63e6983510a6477a4f07507715980374b5ce81.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118707/Video/141f694e043fc89b6cf241e31a63e6983510a6477a4f07507715980374b5ce81.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/House-Flipper-2-3203188.html",
+        "updatedAt": "2026-12-29T22:20:23.468Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/house-flipper-2-switch-2/",
+        "updatedAt": "2026-12-29T22:20:23.468Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/house-flipper-2",
+        "updatedAt": "2026-12-29T22:20:23.468Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true
+  }
+}

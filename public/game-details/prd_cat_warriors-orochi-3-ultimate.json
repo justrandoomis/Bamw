@@ -1,0 +1,28 @@
+{
+  "id": "prd_cat_warriors-orochi-3-ultimate",
+  "slug": "warriors-orochi-3-ultimate",
+  "title": "WARRIORS OROCHI 3 Ultimate",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T18:55:21.598Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO America",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 42.5,
+    "completionExtras": 84,
+    "completionAll": 213,
+    "numberOfPlayers": "Offline (1 - 2), Online (2)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/warriors-orochi-3-ultimate",
+        "updatedAt": "2026-12-29T18:55:21.598Z"
+      }
+    ]
+  }
+}

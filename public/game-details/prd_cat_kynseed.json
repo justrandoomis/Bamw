@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_kynseed",
+  "slug": "kynseed",
+  "title": "Kynseed",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:42:10.108Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "PixelCount Studios",
+    "developer": "PixelCount Studios Limited",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kynseed-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Other",
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-08-04",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.0 GB",
+    "downloadSizeGb": 1,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kynseed/16x9_Kynseed_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000090501/bb279a7c4f415e8161598d6147d4cb0d2bbe8ee18a126a7a54d43c7368d6be96",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kynseed/nswitch_kynseed/Kynseed_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kynseed/nswitch_kynseed/Kynseed_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kynseed/nswitch_kynseed/Kynseed_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kynseed/nswitch_kynseed/Kynseed_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kynseed/nswitch_kynseed/Kynseed_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kynseed/nswitch_kynseed/Kynseed_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000090501/272c8e3b97a91704c0bdb08820b56d9582c6aeb17652c0ce7e734930443bacc4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000090501/9ed8e22b2a10803d50339d3f3104edb6592bcfc26fbe22d45f9a74488f344164",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/aumflhmhlgsrzgzflbod.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000090501/Video/ef6351b52a0e099cf55b1988b21dd17fb8230e4cb85e009e192eb0970d6aaa23.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000090501/Video/ef6351b52a0e099cf55b1988b21dd17fb8230e4cb85e009e192eb0970d6aaa23.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Kynseed-3127000.html",
+        "updatedAt": "2026-12-29T19:22:42.115Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kynseed-switch/",
+        "updatedAt": "2026-12-29T19:22:42.115Z"
+      }
+    ]
+  }
+}

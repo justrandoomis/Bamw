@@ -1,0 +1,113 @@
+{
+  "id": "prd_cat_taiko-no-tatsujin-drum-n-fun",
+  "slug": "taiko-no-tatsujin-drum-n-fun",
+  "title": "Taiko no Tatsujin: Drum 'n' Fun!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:32:03.147Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Party",
+      "Music",
+      "Arcade"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 23,
+    "completionAll": 99.5,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2018-11-02",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoCloudSaves": true,
+    "size": "5.6 GB",
+    "downloadSizeGb": 5.6,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TaikoNoTatsujinDrumnFun_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_taikonotatsujindrumnfun/TaikoNoTatsujinDrumnFun_Screenshot_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_taikonotatsujindrumnfun/TaikoNoTatsujinDrumnFun_Screenshot_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_taikonotatsujindrumnfun/TaikoNoTatsujinDrumnFun_Screenshot_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_taikonotatsujindrumnfun/TaikoNoTatsujinDrumnFun_Screenshot_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_taikonotatsujindrumnfun/TaikoNoTatsujinDrumnFun_Screenshot_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_taikonotatsujindrumnfun/TaikoNoTatsujinDrumnFun_Screenshot_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000012257/3037a60edd36ebc792d6bc0fae47cb50a3f471c77e5a8f55c652a66d51905636",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000012257/f1fd1ac1da9c9d3f04902dfdeb7ddf7e90ce58857c319d4926d3f4deff5bb4cc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000012257/be28d6442e27fcb9f22033fc0eaf59e62fbc28b0bc6e4569f0a235fa37c854db",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000012257/606665e7f4ba3f050b07cb60c9d4133dddd1c8e95c162335733ca8e7e9ee0ee7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000012257/7ff8bb585e1aa46895fc03ae6ee7313ab2cd5e2a63723c18af32e40119321639",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Taiko-no-Tatsujin-Drum-n-Fun--1455739.html",
+        "updatedAt": "2026-12-29T19:09:31.801Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/taiko-no-tatsujin-drum-n-fun",
+        "updatedAt": "2026-12-29T19:09:31.801Z"
+      }
+    ]
+  }
+}

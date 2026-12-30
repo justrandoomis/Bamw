@@ -1,0 +1,217 @@
+{
+  "id": "prd_cat_big-brain-academy-brain-vs-brain",
+  "slug": "big-brain-academy-brain-vs-brain",
+  "title": "Big Brain Academy: Brain vs. Brain",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:47:04.281Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Puzzle",
+      "Education"
+    ],
+    "completionMain": 1,
+    "completionExtras": 5.5,
+    "completionAll": 6,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/big-brain-academy-brain-vs-brain-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-12-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "size": "720.0 MB",
+    "downloadSizeGb": 0.703125,
+    "numberOfPlayers": "Single System (1-4), Online (1)",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_BigBrainAcademyBrainVsBrain_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bigbrainacademybrainvsbrain/NSwitch_BigBrainAcademyBrainVsBrain_01.jpg",
+        "width": 1440,
+        "height": 811,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bigbrainacademybrainvsbrain/NSwitch_BigBrainAcademyBrainVsBrain_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bigbrainacademybrainvsbrain/NSwitch_BigBrainAcademyBrainVsBrain_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bigbrainacademybrainvsbrain/NSwitch_BigBrainAcademyBrainVsBrain_04.jpg",
+        "width": 1440,
+        "height": 811,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bigbrainacademybrainvsbrain/NSwitch_BigBrainAcademyBrainVsBrain_05.jpg",
+        "width": 1440,
+        "height": 811,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bigbrainacademybrainvsbrain/NSwitch_BigBrainAcademyBrainVsBrain_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bigbrainacademybrainvsbrain/NSwitch_BigBrainAcademyBrainVsBrain_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bigbrainacademybrainvsbrain/NSwitch_BigBrainAcademyBrainVsBrain_08.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bigbrainacademybrainvsbrain/NSwitch_BigBrainAcademyBrainVsBrain_09.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bigbrainacademybrainvsbrain/NSwitch_BigBrainAcademyBrainVsBrain_10.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044951/445f5d5dbe35a5257ffc3df5491d3c90f0a39c5b336d5b644e09adf4178e4654",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044951/6e9dc58f50b88e9876a97203334ebf99126567299d488b44ecc92a66a3caa050",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044951/718b5db528c9d7b32a9e6e5377e0b290f6148373c563016afdc63b20b83746c8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044951/c9e8bcbbe7bee408c957d63b5df647a2a4913d19a67dd0e60ff91d91aac1face",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bigbrainacademybrainvsbrain/CI_NSwitch_BigBrainAcademy_Character_intro.png",
+        "category": "characters",
+        "width": 253,
+        "height": 511
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bigbrainacademybrainvsbrain/CI_NSwitch_BigBrainAcademy_AW_Battle_01.png",
+        "category": "art",
+        "width": 452,
+        "height": 452
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bigbrainacademybrainvsbrain/CI_NSwitch_BigBrainAcademy_Screen_Outfits_01_UK.png",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bigbrainacademybrainvsbrain/CI_NSwitch_BigBrainAcademy_Screen_Battle_01_UK.png",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bigbrainacademybrainvsbrain/CI_NSwitch_BigBrainAcademy_Screen_Battle_02_UK.png",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bigbrainacademybrainvsbrain/CI_NSwitch_BigBrainAcademy_Screen_GhostClash_01_UK.png",
+        "category": "screenshot",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bigbrainacademybrainvsbrain/CI_NSwitch_BigBrainAcademy_AW_VS_Characters_01.png",
+        "category": "characters",
+        "width": 952,
+        "height": 408
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000044951/Video/5be1af4da4fd6be0396fa39bf86b3c8d0f14401a75bc71e6e73f0860476364aa.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000044951/Video/5be1af4da4fd6be0396fa39bf86b3c8d0f14401a75bc71e6e73f0860476364aa.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Big-Brain-Academy-Brain-vs-Brain-2034538.html",
+        "updatedAt": "2026-12-29T18:22:36.756Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/big-brain-academy-brain-vs-brain-switch/",
+        "updatedAt": "2026-12-29T18:22:36.756Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/big-brain-academy-brain-vs-brain",
+        "updatedAt": "2026-12-29T18:22:36.756Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AZLSA.jpg",
+        "updatedAt": "2026-12-29T22:47:04.281Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAZLSA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_BigBrainAcademyBrainVsBrain_enGB_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AZLSA-US-b1ff9d009c68.jpg"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "prd_cat_everybody-s-golf-hot-shots",
+  "slug": "everybody-s-golf-hot-shots",
+  "title": "EVERYBODY'S GOLF HOT SHOTS",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:18:00.346Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "HYDE, Inc.",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Sports"
+    ],
+    "completionMain": 21,
+    "completionExtras": 122,
+    "completionAll": 134,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/everybodys-golf-hot-shots-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-09-05",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.3 GB",
+    "downloadSizeGb": 6.3,
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/everybodysgolfhotshots/2x1_EverybodysGolfHotshots_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/everybodysgolfhotshots/nswitch_everybodysgolfhotshots/EverybodysGolfHotshots_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/everybodysgolfhotshots/nswitch_everybodysgolfhotshots/EverybodysGolfHotshots_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/everybodysgolfhotshots/nswitch_everybodysgolfhotshots/EverybodysGolfHotshots_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/everybodysgolfhotshots/nswitch_everybodysgolfhotshots/EverybodysGolfHotshots_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/everybodysgolfhotshots/nswitch_everybodysgolfhotshots/EverybodysGolfHotshots_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/everybodysgolfhotshots/nswitch_everybodysgolfhotshots/EverybodysGolfHotshots_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087862/Video/0a1a31e762be00989bbe30a52eb339b4ebb64f79abf8392290b0a72e44bda41e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087862/Video/0a1a31e762be00989bbe30a52eb339b4ebb64f79abf8392290b0a72e44bda41e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/EVERYBODY-S-GOLF-HOT-SHOTS-2864416.html",
+        "updatedAt": "2026-12-29T21:47:20.483Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/everybodys-golf-hot-shots-switch/",
+        "updatedAt": "2026-12-29T21:47:20.483Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/everybodys-golf-hot-shots",
+        "updatedAt": "2026-12-29T21:47:20.483Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/everybodysgolfhotshots/1x1_EverybodysGolfHotshots_image500w.jpg"
+  }
+}

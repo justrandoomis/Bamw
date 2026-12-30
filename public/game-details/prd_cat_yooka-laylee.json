@@ -1,0 +1,121 @@
+{
+  "id": "prd_cat_yooka-laylee",
+  "slug": "yooka-laylee",
+  "title": "Yooka-Laylee",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:33:37.476Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Playtonic Friends",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/yooka-laylee-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Platformer",
+      "Adventure"
+    ],
+    "developer": "Playtonic Games",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2017-12-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "8.1 GB",
+    "downloadSizeGb": 8.1,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_YookaLaylee_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_yookalaylee/NSwitchDS_YookaLaylee_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_yookalaylee/NSwitchDS_YookaLaylee_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_yookalaylee/NSwitchDS_YookaLaylee_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_yookalaylee/NSwitchDS_YookaLaylee_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_yookalaylee/NSwitchDS_YookaLaylee_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_yookalaylee/NSwitchDS_YookaLaylee_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003267/d6afb79494dc0f02d9c9b052f2e27bd2abefc67d8cab4fbb004bdd3e82a9527c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ay2ujbh3mz4uuvy6wuy6.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000003267/Video/934a0e01f3419f45b05d568de4446bfbf7e8a914e42fe5a2374cd0cc6740dbc3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000003267/Video/934a0e01f3419f45b05d568de4446bfbf7e8a914e42fe5a2374cd0cc6740dbc3.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Yooka-Laylee-1205456.html",
+        "updatedAt": "2026-12-29T19:12:22.821Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/yooka-laylee-switch/",
+        "updatedAt": "2026-12-29T19:12:22.821Z"
+      }
+    ],
+    "nintendoGameCode": "HACPACKBA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_YookaLaylee_image500w.jpg"
+  }
+}

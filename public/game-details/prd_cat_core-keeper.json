@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_core-keeper",
+  "slug": "core-keeper",
+  "title": "Core Keeper",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:56:52.440Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Pugstorm",
+    "publisher": "Fireshine Games",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 39,
+    "completionExtras": 51.5,
+    "completionAll": 124,
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-10-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "859.0 MB",
+    "downloadSizeGb": 0.8388671875,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_CoreKeeper_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_corekeeper/NSwitchDS_CoreKeeper_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_corekeeper/NSwitchDS_CoreKeeper_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_corekeeper/NSwitchDS_CoreKeeper_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_corekeeper/NSwitchDS_CoreKeeper_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_corekeeper/NSwitchDS_CoreKeeper_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_corekeeper/NSwitchDS_CoreKeeper_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115435/c3fc71d2fde01009cdad6bccdd10044a9e13de2796de8424cfdc1114756c0636",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115435/1b57d93aee1d07b57a837ef282642d247f2ced1d0c118de85883f7d1d7bdf4aa",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115435/cf485684e0e0ce17b9c01fb6d218a9d8fe66d98e2959d1179977c1c9ca3b56e2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115435/bbaf1e8201193c61635164cde118c7a1f463752f9fafbec0d155fbcb52e7af15",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115435/15b4ee0a72fd9793c7a010addd22f611b39d15287152c8753bf85fe29b37d3d0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115435/20c79911a4ba7f23cdfb7c32823f22e3de4c5ea732d8a3264d815b70ff1a0470",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Core-Keeper-2480263.html",
+        "updatedAt": "2026-12-29T19:48:07.577Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/core-keeper",
+        "updatedAt": "2026-12-29T19:48:07.577Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_CoreKeeper_image500w.jpg"
+  }
+}

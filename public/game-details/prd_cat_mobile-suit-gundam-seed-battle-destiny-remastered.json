@@ -1,0 +1,132 @@
+{
+  "id": "prd_cat_mobile-suit-gundam-seed-battle-destiny-remastered",
+  "slug": "mobile-suit-gundam-seed-battle-destiny-remastered",
+  "title": "Mobile Suit Gundam SEED Battle Destiny Remastered",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:44:54.466Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "B.B. STUDIO CO., LTD.",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 11,
+    "completionExtras": 11,
+    "completionAll": 17,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mobile-suit-gundam-seed-battle-destiny-remastered-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-05-21",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.5 GB",
+    "downloadSizeGb": 5.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mobilesuitgundamseedbattledestinyremastered/2x1_MobileSuitGundamSeedBattleDestinyRemastered_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mobilesuitgundamseedbattledestinyremastered/nswitchds_mobilesuitgundamseedbattledestinyremastered/MobileSuitGundamSeedBattleDestinyRemastered_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mobilesuitgundamseedbattledestinyremastered/nswitchds_mobilesuitgundamseedbattledestinyremastered/MobileSuitGundamSeedBattleDestinyRemastered_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mobilesuitgundamseedbattledestinyremastered/nswitchds_mobilesuitgundamseedbattledestinyremastered/MobileSuitGundamSeedBattleDestinyRemastered_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mobilesuitgundamseedbattledestinyremastered/nswitchds_mobilesuitgundamseedbattledestinyremastered/MobileSuitGundamSeedBattleDestinyRemastered_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mobilesuitgundamseedbattledestinyremastered/nswitchds_mobilesuitgundamseedbattledestinyremastered/MobileSuitGundamSeedBattleDestinyRemastered_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mobilesuitgundamseedbattledestinyremastered/nswitchds_mobilesuitgundamseedbattledestinyremastered/MobileSuitGundamSeedBattleDestinyRemastered_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095441/be2a32ea8a5e4b1d1a4ec7b48f0062cc7ba5f6819d24f21cbfc854a86e073234",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095441/c5272f3ed340890d29d04d7584950ceba29ef82dc14c126aa23910acbfb412bd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095441/3a6d9e350c6af6cd09fd9552311f96ed89294b719da560b3a12c94db062bb29a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095441/67201be139134a7e89780c43e126277e75736b752039913b5f8a4216c106311b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/MOBILE-SUIT-GUNDAM-SEED-BATTLE-DESTINY-REMASTERED-2804179.html",
+        "updatedAt": "2026-12-29T19:25:52.341Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mobile-suit-gundam-seed-battle-destiny-remastered-switch/",
+        "updatedAt": "2026-12-29T19:25:52.341Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mobile-suit-gundam-seed-battle-destiny-remastered",
+        "updatedAt": "2026-12-29T19:25:52.341Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mobilesuitgundamseedbattledestinyremastered/1x1_MobileSuitGundamSeedBattleDestinyRemastered_image500w.jpg"
+  }
+}

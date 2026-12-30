@@ -1,0 +1,76 @@
+{
+  "id": "prd_cat_momotaro-dentetsu-world-chikyuu-wa-kibou-de-mawatteru",
+  "slug": "momotaro-dentetsu-world-chikyuu-wa-kibou-de-mawatteru",
+  "title": "Momotaro Dentetsu World: Chikyuu wa Kibou de Mawatteru!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:36.079Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "genres": [
+      "Table",
+      "Party"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6853ee51/products/D70010000052738/heroBanner/fc92c1c72f672fbbb81708d207d6cbafa827d847c1e654aab40c548731b945b9.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw11b4424b/products/D70010000052738/squareHeroBanner/7c57cd088c2e12393348965360742b3a60a5afe1578333dcfd8afd01f946fa6e.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfae3ccb6/products/D70010000052738/screenShot/9fcffc16aba56c8f0084260207308eafaa2b993e895c5ce1b01789193e07f23b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6f09a5f1/products/D70010000052738/screenShot/42e9fb6d013b4cb3da0f5d9d5dec7a306803581f297059574679cab63e5bda04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwac73305e/products/D70010000052738/screenShot/059c51e52b046377c2f4d35a662137a9200d2b23f681223d5fdaffe2172df6c8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3fe04b2a/products/D70010000052738/screenShot/23c8bc64e43388fd0bfb1350227f1a0f67705c03e5f56d79d3f0e8e81a04393a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9f91fc20/products/D70010000052738/screenShot/e156365b48414afacbcfc1e29ef5232bd44274f41a4135eb925f2a55dfe7ed35.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbfc5adb2/products/D70010000052738/screenShot/1aa009c7dba7c5837f226f0d64d411d6984f6d47d96c71a9c09d3655218e435e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000052738",
+        "updatedAt": "2026-12-29T22:25:37.060Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/momotaro-dentetsu-world-chikyuu-wa-kibou-de-mawatteru",
+        "updatedAt": "2026-12-29T22:25:37.060Z"
+      }
+    ]
+  }
+}

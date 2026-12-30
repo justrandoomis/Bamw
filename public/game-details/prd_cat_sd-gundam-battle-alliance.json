@@ -1,0 +1,197 @@
+{
+  "id": "prd_cat_sd-gundam-battle-alliance",
+  "slug": "sd-gundam-battle-alliance",
+  "title": "SD GUNDAM BATTLE ALLIANCE",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:32:16.877Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ARTDINK",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action",
+      "Fighting",
+      "RPG",
+      "Shooter"
+    ],
+    "completionMain": 20,
+    "completionExtras": 38.5,
+    "completionAll": 70,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sd-gundam-battle-alliance-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-08-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "18.3 GB",
+    "downloadSizeGb": 18.3,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-3), Online (1-3)",
+    "mpLocalPlayers": "1-3",
+    "mpOnlinePlayers": "1-3",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_SdGundamBattleAlliance_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sdgundambattlealliance/NSwitchDS_SdGundamBattleAlliance_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sdgundambattlealliance/NSwitchDS_SdGundamBattleAlliance_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sdgundambattlealliance/NSwitchDS_SdGundamBattleAlliance_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050879/5b5d85643c603ca6a2032e3d13ea1ffb924776c46acb846ce65b810ecadbb3ff",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050879/31543459d438eeaeb623a46fcd91a92a8560758e8356bc288d8bb8fdae1526f6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050879/b2360d90a4f5a06618454eb403ca7bcfd94a17283af9de5dcc21dbea4bc2c41b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050879/3e03a9f57f4a8863e246e1b07468adbeef9dd5035d224cca7dde78bbcffc3a21",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050879/d1ae03a49138011e869412c92a6dd5bcbdb3b2f75cd12086697a52792621f23d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050879/bde254d86312c9c19314ea654582c155fc95b5963044c1079f42cfe4e6effbf9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050879/Video/4d0cd606d5ac6dd94c927110f82675eaa59e083e8da9a393a451adf455b873b9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050879/Video/4d0cd606d5ac6dd94c927110f82675eaa59e083e8da9a393a451adf455b873b9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050879/Video/9ce641370630646af6e630577d1548d1ec80f2b9e87e4333f93d182c22cd43d5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050879/Video/9ce641370630646af6e630577d1548d1ec80f2b9e87e4333f93d182c22cd43d5.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050879/Video/e5fe57c6b1efbb8df37e8d494edca843c72dfb7de19d2ec3c7a9cfa2cb83e17b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050879/Video/e5fe57c6b1efbb8df37e8d494edca843c72dfb7de19d2ec3c7a9cfa2cb83e17b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/SD-Gundam-Battle-Alliance-2171240.html",
+        "updatedAt": "2026-12-29T19:09:49.441Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sd-gundam-battle-alliance-switch/",
+        "updatedAt": "2026-12-29T19:09:49.441Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sd-gundam-battle-alliance",
+        "updatedAt": "2026-12-29T19:09:49.441Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "SD GUNDAM BATTLE ALLIANCE - Mobile Suit Gundam: The Witch from Mercury Pack"
+      },
+      {
+        "name": "SD GUNDAM BATTLE ALLIANCE Bonus Pack"
+      },
+      {
+        "name": "SD GUNDAM BATTLE ALLIANCE Season Pass"
+      },
+      {
+        "name": "SD GUNDAM BATTLE ALLIANCE Early Unlock: Command Gundam"
+      },
+      {
+        "name": "SD GUNDAM BATTLE ALLIANCE Unit and Scenario Pack 1"
+      },
+      {
+        "name": "SD GUNDAM BATTLE ALLIANCE Unit and Scenario Pack 2"
+      },
+      {
+        "name": "SD GUNDAM BATTLE ALLIANCE Unit and Scenario Pack 3"
+      },
+      {
+        "name": "SD GUNDAM BATTLE ALLIANCE Unit Limit Break Materials Pack 1"
+      },
+      {
+        "name": "SD GUNDAM BATTLE ALLIANCE MS Development - Super Pack Lv1"
+      },
+      {
+        "name": "SD GUNDAM BATTLE ALLIANCE MS Development - Super Pack Lv2"
+      },
+      {
+        "name": "SD GUNDAM BATTLE ALLIANCE MS Development - Super Pack Lv3"
+      }
+    ],
+    "nintendoGameCode": "HACPA549A",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SdGundamBattleAlliance_image500w.jpg"
+  }
+}

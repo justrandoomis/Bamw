@@ -1,0 +1,100 @@
+{
+  "id": "prd_cat_paw-patrol-dino-world",
+  "slug": "paw-patrol-dino-world",
+  "title": "PAW Patrol: Dino World",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:47:13.983Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "3DClouds",
+    "publisher": "Outright Games",
+    "genres": [
+      "Action"
+    ],
+    "releaseDate": "2026-10-02",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "size": "3.43 GB",
+    "downloadSizeGb": 3.4267578125,
+    "product_code": "BEEPAB94A",
+    "nintendoGameCode": "BEEPAB94A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/paw-patrol-dino-world-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode, 3003",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123945/241f73a2c8ea7b1ef3df9709aacaf7f5c322fd143602213a1d620de94022c769",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123945/1735352f7362eeda625ddbbfd06b555123eca87085ebfb322eb609e34eac17b7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123945/f1df553259ace5987a926c83414675714f04dabc273898a6e3a54f6dbcb02baf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123945/ad1d4a8dffa350344d077b95a4f933d9512f16346f37117173a2fd22927b5b9b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123945/fabb2a664fee8261753f8b1ead53a7091b406b64f464030d06858fdd561db99e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123945/277f8953c3082c444e29e42ddf1755916ff94330466ee6e52a35f4ab897a7be7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123945/1292487c752431678b02fd8a697c09d81fe1f06583f0ddbcf6907edbc93e1c02",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123945/Video/7932da30591749e8375dd75f29911c67b9885a6701e464b7bcc0da412ce3dfb1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123945/Video/7932da30591749e8375dd75f29911c67b9885a6701e464b7bcc0da412ce3dfb1.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123945/Video/1df0ded76c1adb1f7ed7c3ffb0c1dfee9298a24ee75fc55a3b145520fc7c3a5b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123945/Video/1df0ded76c1adb1f7ed7c3ffb0c1dfee9298a24ee75fc55a3b145520fc7c3a5b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/paw-patrol-dino-world-switch-2/",
+        "updatedAt": "2026-12-29T19:29:47.693Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/paw-patrol-dino-world",
+        "updatedAt": "2026-12-29T19:29:47.693Z"
+      }
+    ]
+  }
+}

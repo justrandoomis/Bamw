@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_hitman-absolution",
+  "slug": "hitman-absolution",
+  "title": "HITMAN: Absolution",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:50:07.079Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Feral Interactive",
+    "publisher": "Feral Interactive",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 20,
+    "completionAll": 37,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Polish",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000140584/f3c438ac785981afd7d3d548bdbfbb72ad741afe06a62d037c5142332a0bd36f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000140584/dcb57653362633eeca4ef9c5319810a5d9ec03139e16ea34e20e69ac65d72c32",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000140584/e0745e3f1ada9e38b82eb168b73083085b3b15d8d960d8bc2c700c8651fc6ac8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000140584/116c64a9022c20190cd899f02fb4e1a8da4b29b163d87c18cf4478724e9a4485",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000140584/e9af1dcc5bc58fcd4a2a4eeb88ac55b0faa08d6d5058adf153af0d67da8a3867",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000140584/777301b689d5dd1495ae31bb6277ca5ab4cc94e73e082907713dfd208f0b014b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hitman-absolution",
+        "updatedAt": "2026-12-29T18:29:30.384Z"
+      }
+    ]
+  }
+}

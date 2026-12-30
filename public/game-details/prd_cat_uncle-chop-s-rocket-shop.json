@@ -1,0 +1,143 @@
+{
+  "id": "prd_cat_uncle-chop-s-rocket-shop",
+  "slug": "uncle-chop-s-rocket-shop",
+  "title": "Uncle Chop's Rocket Shop",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:11:11.030Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Beard Envy",
+    "publisher": "Kasedo Games",
+    "genres": [
+      "Puzzle",
+      "Simulation"
+    ],
+    "completionMain": 22.5,
+    "completionExtras": 34.5,
+    "completionAll": 54,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/uncle-chops-rocket-shop-switch/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-12-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.8 GB",
+    "downloadSizeGb": 1.8,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/unclechopsrocketshop/2x1_UncleChopsRocketShop_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/unclechopsrocketshop/nswitchds_unclechopsrocketshop/UncleChopsRocketShop_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/unclechopsrocketshop/nswitchds_unclechopsrocketshop/UncleChopsRocketShop_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/unclechopsrocketshop/nswitchds_unclechopsrocketshop/UncleChopsRocketShop_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/unclechopsrocketshop/nswitchds_unclechopsrocketshop/UncleChopsRocketShop_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/unclechopsrocketshop/nswitchds_unclechopsrocketshop/UncleChopsRocketShop_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068731/67b814d32bde26fe9140e03ce105844d5ddcdf010b2d8888b06c951c83d6011c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068731/28cbbda5d8de115ee1ea342a8dcbd38efca4bb75461cfb4d68acd24e74296dc6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068731/020dcf258de15a6d51dd360a49a2ee879b146867fa33abb2ffc773976a3c3613",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068731/a680cc2e2edb3418eac9274fdb4e60a845d9d575edecbd72fafeaced75179de7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068731/c54832692194c2556c377653a85521c4650bdfb38310f73243851f04bc8b63d5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068731/022900885f02019faaf52f4f562d988773bc91786c38bf9d130741b67d76077b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jrs5h2vf0nnt5xakre9v.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068731/Video/8a2ef4b2b65bd8abec8ec1cf5b962e7281050337ad331d83fe3fbd2471dac149.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068731/Video/8a2ef4b2b65bd8abec8ec1cf5b962e7281050337ad331d83fe3fbd2471dac149.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068731/Video/7b5f38960e9ce5bab8cc60edf6550f4de83a38fcbfff1a6f5453680554049231.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068731/Video/7b5f38960e9ce5bab8cc60edf6550f4de83a38fcbfff1a6f5453680554049231.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Uncle-Chop-s-Rocket-Shop-2703610.html",
+        "updatedAt": "2026-12-29T20:16:47.994Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/uncle-chops-rocket-shop-switch/",
+        "updatedAt": "2026-12-29T20:16:47.994Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/uncle-chops-rocket-shop",
+        "updatedAt": "2026-12-29T20:16:47.994Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/unclechopsrocketshop/1x1_UncleChopsRocketShop_image500w.jpg"
+  }
+}

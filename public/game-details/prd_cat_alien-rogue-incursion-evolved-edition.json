@@ -1,0 +1,101 @@
+{
+  "id": "prd_cat_alien-rogue-incursion-evolved-edition",
+  "slug": "alien-rogue-incursion-evolved-edition",
+  "title": "Alien: Rogue Incursion – Evolved Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:42.691Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Survios, Inc.",
+    "publisher": "Survios",
+    "genres": [
+      "Action",
+      "First-Person Shooter",
+      "Shooter"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/alien-rogue-incursion-evolved-edition-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-04-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "25.1 GB",
+    "downloadSizeGb": 25.1,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/alienrogueincursionevolvededition/16x9_AlienRogueIncursionEvolvedEdition_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000119573/a9225d281916e8756bab961f6fab7c2c782574111907abbe6bd4915a9c2e9a29",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/alienrogueincursionevolvededition/nswitch_alienrogueincursionevolvededition/AlienRogueIncursionEvolvedEdition_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/alienrogueincursionevolvededition/nswitch_alienrogueincursionevolvededition/AlienRogueIncursionEvolvedEdition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/alienrogueincursionevolvededition/nswitch_alienrogueincursionevolvededition/AlienRogueIncursionEvolvedEdition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/alienrogueincursionevolvededition/nswitch_alienrogueincursionevolvededition/AlienRogueIncursionEvolvedEdition_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/alienrogueincursionevolvededition/nswitch_alienrogueincursionevolvededition/AlienRogueIncursionEvolvedEdition_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000119573/10ef68964aee9c2593c3bf5225c2e7553d9244952864ca3f00fdcfc034140133",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Alien-Rogue-Incursion-Evolved-Edition-3077148.html",
+        "updatedAt": "2026-12-29T18:21:45.193Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/alien-rogue-incursion-evolved-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:21:45.193Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/alien-rogue-incursion-evolved-edition",
+        "updatedAt": "2026-12-29T18:21:45.193Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Alien: Rogue Incursion Evolved Edition Deluxe Upgrade"
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "prd_bb3ce91b87764684",
+  "slug": "spongebob-squarepants-titans-of-the-tide-switch-2",
+  "title": "SpongeBob SquarePants: Titans of the Tide switch 2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:55:58.654Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "THQ Nordic",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-11-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "8.3 GB",
+    "downloadSizeGb": 8.3,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spongebobsquarepantstitansofthetide/16x9_SpongebobSquarepantsTitansOfTheTide_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spongebobsquarepantstitansofthetide/nswitch2_spongebobsquarepantstitansofthetide/SpongebobSquarepantsTitansOfTheTide_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spongebobsquarepantstitansofthetide/nswitch2_spongebobsquarepantstitansofthetide/SpongebobSquarepantsTitansOfTheTide_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spongebobsquarepantstitansofthetide/nswitch2_spongebobsquarepantstitansofthetide/SpongebobSquarepantsTitansOfTheTide_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spongebobsquarepantstitansofthetide/nswitch2_spongebobsquarepantstitansofthetide/SpongebobSquarepantsTitansOfTheTide_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spongebobsquarepantstitansofthetide/nswitch2_spongebobsquarepantstitansofthetide/SpongebobSquarepantsTitansOfTheTide_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spongebobsquarepantstitansofthetide/nswitch2_spongebobsquarepantstitansofthetide/SpongebobSquarepantsTitansOfTheTide_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/SpongeBob-SquarePants-Titans-of-the-Tide-2949435.html",
+        "updatedAt": "2026-12-29T18:39:36.449Z"
+      }
+    ]
+  }
+}

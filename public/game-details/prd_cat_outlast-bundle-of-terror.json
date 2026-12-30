@@ -1,0 +1,124 @@
+{
+  "id": "prd_cat_outlast-bundle-of-terror",
+  "slug": "outlast-bundle-of-terror",
+  "title": "Outlast: Bundle of Terror",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:23:31.760Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Red Barrels",
+    "publisher": "Red Barrels",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 5,
+    "completionExtras": 7.5,
+    "completionAll": 11.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/outlast-bundle-of-terror-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2018-02-27",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoCloudSaves": true,
+    "size": "5.8 GB",
+    "downloadSizeGb": 5.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_OutlastBundleOfTerror_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_outlastbundleofterror/NSwitchDS_OutlastBundleOfTerror_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_outlastbundleofterror/NSwitchDS_OutlastBundleOfTerror_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003642/974b85773f38f6b23b89e923ef4d4992cc8e7c25131220e74e8e1fcb1b482e43",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003642/4ce066e672333cf54094798f1fbf36be43792dff1f03aa816ef2d9404964f9f5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003642/f857ccff15865c80712de23b50038adb1726b6b6c9ab46b61cf6f54551388201",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003642/c0d01453d079a10265f3973a4a41a50ece4813b7e96010073b8da75f6b2183e9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Outlast-Bundle-of-Terror-1343538.html",
+        "updatedAt": "2026-12-29T22:29:16.446Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/outlast-bundle-of-terror-switch/",
+        "updatedAt": "2026-12-29T22:29:16.446Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/outlast-bundle-of-terror",
+        "updatedAt": "2026-12-29T22:29:16.446Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AK67A.jpg",
+        "updatedAt": "2026-12-30T13:23:31.760Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAK67A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_OutlastBundleOfTerror_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AK67A-US-744fc78ed69f.jpg"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "id": "prd_cat_stitch",
+  "slug": "stitch",
+  "title": "Stitch.",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:32:50.773Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Lykke Studios",
+    "developer": "Lykke Studios",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/stitch-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-04-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "616.0 MB",
+    "downloadSizeGb": 0.6015625,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_stitch_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stitch/NSwitchDS_stitch_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stitch/NSwitchDS_stitch_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stitch/NSwitchDS_stitch_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stitch/NSwitchDS_stitch_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stitch/NSwitchDS_stitch_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stitch/NSwitchDS_stitch_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/ozj1hdbmoy7pb7jwfxst.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ozj1hdbmoy7pb7jwfxst.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072200/Video/1ac7ffc606daa89141ee23ab4a662dc6fb227692dc7f8846ae35ba199597a3f5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072200/Video/1ac7ffc606daa89141ee23ab4a662dc6fb227692dc7f8846ae35ba199597a3f5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/stitch-2556627.html",
+        "updatedAt": "2026-12-29T19:10:40.731Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/stitch-switch/",
+        "updatedAt": "2026-12-29T19:10:40.731Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Hoop Pack 1"
+      },
+      {
+        "name": "Hoop Pack 2"
+      },
+      {
+        "name": "Hoop Pack 3"
+      },
+      {
+        "name": "Weekly Hoops Pack 1"
+      },
+      {
+        "name": "Hoop Pack 4"
+      },
+      {
+        "name": "Weekly Hoops Pack 2"
+      },
+      {
+        "name": "Hoop Pack 5"
+      },
+      {
+        "name": "Hoop Pack 6"
+      },
+      {
+        "name": "Hoop Pack 7"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_stitch_image500w.jpg"
+  }
+}

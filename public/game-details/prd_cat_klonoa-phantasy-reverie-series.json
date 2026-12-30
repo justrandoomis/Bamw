@@ -1,0 +1,133 @@
+{
+  "id": "prd_cat_klonoa-phantasy-reverie-series",
+  "slug": "klonoa-phantasy-reverie-series",
+  "title": "Klonoa Phantasy Reverie Series",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:17:19.610Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Monkey Craft",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/klonoa-phantasy-reverie-series-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-07-08",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "7.2 GB",
+    "downloadSizeGb": 7.2,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_KlonoaPhantasyReverieSeries_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_klonoaphantasyreverieseries/NSwitch_KlonoaPhantasyReverieSeries_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_klonoaphantasyreverieseries/NSwitch_KlonoaPhantasyReverieSeries_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_klonoaphantasyreverieseries/NSwitch_KlonoaPhantasyReverieSeries_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_klonoaphantasyreverieseries/NSwitch_KlonoaPhantasyReverieSeries_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_klonoaphantasyreverieseries/NSwitch_KlonoaPhantasyReverieSeries_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_klonoaphantasyreverieseries/NSwitch_KlonoaPhantasyReverieSeries_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044648/8628f2a6c37010f48dc93d1a851716d4f456e796cf961f7ccb246a6e19674b55",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Klonoa-Phantasy-Reverie-Series-2236862.html",
+        "updatedAt": "2026-12-29T21:04:37.745Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/klonoa-phantasy-reverie-series-switch/",
+        "updatedAt": "2026-12-29T21:04:37.745Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/klonoa-phantasy-reverie-series",
+        "updatedAt": "2026-12-29T21:04:37.745Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/A5W2C.jpg",
+        "updatedAt": "2026-12-30T00:17:19.610Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "KLONOA Phantasy Reverie Series: Joka & Tat Mask Set"
+      },
+      {
+        "name": "KLONOA Phantasy Reverie Series: Bandai Namco Collaboration Outfit Set"
+      }
+    ],
+    "nintendoGameCode": "HACPA5W2C",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_KlonoaPhantasyReverieSeries_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A5W2C-EN-11b6812b65f2.jpg"
+  }
+}

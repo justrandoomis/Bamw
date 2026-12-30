@@ -1,0 +1,144 @@
+{
+  "id": "prd_cat_dokapon-sword-of-fury",
+  "slug": "dokapon-sword-of-fury",
+  "title": "DOKAPON! Sword of Fury",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:09:17.216Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Sting",
+    "publisher": "Sting",
+    "completionMain": 32,
+    "completionExtras": 37.5,
+    "completionAll": 64,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dokapon-sword-of-fury-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Party",
+      "Board Game",
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-04-15",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "780.0 MB",
+    "downloadSizeGb": 0.76171875,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": "2-4",
+    "mpOnlinePlayers": "2-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dokaponswordoffury/2x1_DokaponSwordOfFury_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dokaponswordoffury/nswitch_dokaponswordoffury/DokaponSwordOfFury_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dokaponswordoffury/nswitch_dokaponswordoffury/DokaponSwordOfFury_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dokaponswordoffury/nswitch_dokaponswordoffury/DokaponSwordOfFury_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dokaponswordoffury/nswitch_dokaponswordoffury/DokaponSwordOfFury_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dokaponswordoffury/nswitch_dokaponswordoffury/DokaponSwordOfFury_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dokaponswordoffury/nswitch_dokaponswordoffury/DokaponSwordOfFury_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095695/f477c1e01505125b1402ca3a025d4a96841e0e22aad2930c947cf594af7c3a9d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095695/533f9e4c5f3d0aead8e75686fb218c0da0e58c56714fbcb4932b76fa63940932",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095695/35bfd00fc944a46a71d506b43e4cdc4cf19e3a78d953fabf4fec34ce20b5eb16",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/a1po2qdtvbjlkvtjfeq6.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000095695/Video/8c9be4a81e6939eb18219710eb52a713bcc8e5c71b1eb2ec7d15772a229254fd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000095695/Video/8c9be4a81e6939eb18219710eb52a713bcc8e5c71b1eb2ec7d15772a229254fd.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/DOKAPON-Sword-of-Fury-2804363.html",
+        "updatedAt": "2026-12-29T20:13:05.462Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dokapon-sword-of-fury-switch/",
+        "updatedAt": "2026-12-29T20:13:05.462Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dokapon-sword-of-fury",
+        "updatedAt": "2026-12-29T20:13:05.462Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dokaponswordoffury/1x1_DokaponSwordOfFury_image500w.jpg"
+  }
+}

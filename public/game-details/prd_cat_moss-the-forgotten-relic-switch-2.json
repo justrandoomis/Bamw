@@ -1,0 +1,124 @@
+{
+  "id": "prd_cat_moss-the-forgotten-relic-switch-2",
+  "slug": "moss-the-forgotten-relic-switch-2",
+  "title": "Moss: The Forgotten Relic [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:31.628Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Polyarc",
+    "publisher": "Polyarc",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 8,
+    "completionExtras": 10,
+    "completionAll": 14,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/moss-the-forgotten-relic-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-07-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "10.3 GB",
+    "downloadSizeGb": 10.3,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mosstheforgottenrelic/16x9_MossTheForgottenRelic_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120811/654e5f1f0e75816442ca9212b846e79d79ddad56c4af99cfe0152290e7de3196",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mosstheforgottenrelic/nswitch2_mosstheforgottenrelic/MossTheForgottenRelic_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mosstheforgottenrelic/nswitch2_mosstheforgottenrelic/MossTheForgottenRelic_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mosstheforgottenrelic/nswitch2_mosstheforgottenrelic/MossTheForgottenRelic_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mosstheforgottenrelic/nswitch2_mosstheforgottenrelic/MossTheForgottenRelic_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mosstheforgottenrelic/nswitch2_mosstheforgottenrelic/MossTheForgottenRelic_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mosstheforgottenrelic/nswitch2_mosstheforgottenrelic/MossTheForgottenRelic_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tiob1j1xpoc3eepznkas.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000120811/Video/f52e9b7be730d0568f9282a20acd3bdf365324dc5f0177c83910986e0a3fa1d9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000120811/Video/f52e9b7be730d0568f9282a20acd3bdf365324dc5f0177c83910986e0a3fa1d9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000120811/Video/4c5ba22500255f2e5211fef404a1f5889fce98b91994abfc43edd2d1babd9981.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000120811/Video/4c5ba22500255f2e5211fef404a1f5889fce98b91994abfc43edd2d1babd9981.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000120811/Video/683b0152b17ca6782b68f8e62db51f3d7a9cfab3414dd495783bdf6ecb567c39.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000120811/Video/683b0152b17ca6782b68f8e62db51f3d7a9cfab3414dd495783bdf6ecb567c39.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Moss-The-Forgotten-Relic-3131570.html",
+        "updatedAt": "2026-12-29T22:43:01.416Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/moss-the-forgotten-relic-switch-2/",
+        "updatedAt": "2026-12-29T22:43:01.416Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/moss-the-forgotten-relic",
+        "updatedAt": "2026-12-29T22:43:01.416Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

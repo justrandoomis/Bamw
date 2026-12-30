@@ -1,0 +1,161 @@
+{
+  "id": "prd_cat_my-friend-peppa-pig",
+  "slug": "my-friend-peppa-pig",
+  "title": "My Friend Peppa Pig",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:51:37.688Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Petoons Studio Ltd",
+    "publisher": "Outright Games",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 1,
+    "completionExtras": 1.5,
+    "completionAll": 1.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/my-friend-peppa-pig-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-10-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.8 GB",
+    "downloadSizeGb": 2.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MyFriendPeppaPig_EN_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_myfriendpeppapig/NSwitch_MyFriendPeppaPig_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_myfriendpeppapig/NSwitch_MyFriendPeppaPig_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_myfriendpeppapig/NSwitch_MyFriendPeppaPig_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_myfriendpeppapig/NSwitch_MyFriendPeppaPig_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_myfriendpeppapig/NSwitch_MyFriendPeppaPig_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039167/11403a98726e86922d792aa3fe273f1d765c832812b71f0757fc4147501e6db3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039167/95de1d2d22032c2c49680d9331bd02be0caf2503b6696a07a78423dc99525042",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/gibtkg9umd67hsbwrlcn.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/dji5hf1ybwrcctxk8s2k.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/av3qdvocb49szaffdnih.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039167/Video/759bdf8de800f501a3d267e563745d1098d71ce86d5aef81580da634d539c064.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039167/Video/759bdf8de800f501a3d267e563745d1098d71ce86d5aef81580da634d539c064.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039167/Video/726cc1c76f5ad2389bcc688028e150633ca2638ee1f2b73316de8ba41107aa2d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039167/Video/726cc1c76f5ad2389bcc688028e150633ca2638ee1f2b73316de8ba41107aa2d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039167/Video/6eaa9bf1827822c68bdc491db8c5a812f04bb7c88fe0541749dae9a286cde38c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039167/Video/6eaa9bf1827822c68bdc491db8c5a812f04bb7c88fe0541749dae9a286cde38c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039167/Video/8af3bc6b293177df16f8fae40a2bdaa226f2b5e79aca8e90986693f018111d19.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039167/Video/8af3bc6b293177df16f8fae40a2bdaa226f2b5e79aca8e90986693f018111d19.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/My-Friend-Peppa-Pig-2042869.html",
+        "updatedAt": "2026-12-29T18:31:56.783Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/my-friend-peppa-pig-switch/",
+        "updatedAt": "2026-12-29T18:31:56.783Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/my-friend-peppa-pig",
+        "updatedAt": "2026-12-29T18:31:56.783Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A3SHA.jpg",
+        "updatedAt": "2026-12-29T22:51:37.688Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "My Friend Peppa Pig: Pirate Adventures"
+      }
+    ],
+    "nintendoGameCode": "HACPA3SHA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_MyFriendPeppaPig_PEGI_EN_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MyFriendPeppaPig_EN_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A3SHA-US-b91746b703b4.jpg"
+  }
+}

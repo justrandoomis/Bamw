@@ -1,0 +1,151 @@
+{
+  "id": "prd_cat_farming-simulator-26-nintendo-switch-edition",
+  "slug": "farming-simulator-26-nintendo-switch-edition",
+  "title": "Farming Simulator 26: Nintendo Switch Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:18:11.069Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "GIANTS Software",
+    "publisher": "GIANTS Software",
+    "genres": [
+      "Simulation"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/farming-simulator-26-nintendo-switch-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-05-19",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "3.0 GB",
+    "downloadSizeGb": 3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/farmingsimulator26nintendoswitchedition/16x9_FarmingSimulator26NintendoSwitchEdition_EN_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000115163/bc47203106a3d5fe852263b331ef3540b68b850f90390dc84537331965451c2a",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/farmingsimulator26nintendoswitchedition/nswitch_farmingsimulator26nintendoswitchedition/FarmingSimulator26NintendoSwitchEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/farmingsimulator26nintendoswitchedition/nswitch_farmingsimulator26nintendoswitchedition/FarmingSimulator26NintendoSwitchEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/farmingsimulator26nintendoswitchedition/nswitch_farmingsimulator26nintendoswitchedition/FarmingSimulator26NintendoSwitchEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/farmingsimulator26nintendoswitchedition/nswitch_farmingsimulator26nintendoswitchedition/FarmingSimulator26NintendoSwitchEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/farmingsimulator26nintendoswitchedition/nswitch_farmingsimulator26nintendoswitchedition/FarmingSimulator26NintendoSwitchEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/farmingsimulator26nintendoswitchedition/nswitch_farmingsimulator26nintendoswitchedition/FarmingSimulator26NintendoSwitchEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000115163/6e852c112352cc065902d8271160d1046b73aaf15a6fe92149c1fbbb30146594",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000115163/1b0289bfa8d02aa577633e3c72dd7886cfd3d3798d291e032ee5a4c8e59ef005",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000115163/b58e27a336d82be5af37ba010043957e0313fedf68778502186856ccd58a913a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000115163/2953431c894bb18f1a57ce5b5ff7d0a10ce67d5650df20dad8015bbab27f4e93",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000115163/98df22044d0e90107a13562a711ad40d376b33f3a48508a1bf5fad75ca53b3d7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000115163/6f96c989d400755935ce730a9f107d124a5f0223e925f59bf76efbd83595b065",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000115163/Video/9449f3b3f00481bf1b74f36d0916d57e750bcd04ce0ccd8cd4e5a5753a8b67bd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000115163/Video/9449f3b3f00481bf1b74f36d0916d57e750bcd04ce0ccd8cd4e5a5753a8b67bd.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000115163/Video/94d296fb51113d4c7a9208177b8a9c79dffe2cd2f8993f8a8191a5729427e91c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000115163/Video/94d296fb51113d4c7a9208177b8a9c79dffe2cd2f8993f8a8191a5729427e91c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Farming-Simulator-26-Nintendo-Switch-Edition-3060635.html",
+        "updatedAt": "2026-12-29T21:49:26.091Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/farming-simulator-26-nintendo-switch-edition-switch/",
+        "updatedAt": "2026-12-29T21:49:26.091Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/farming-simulator-26-nintendo-switch-edition",
+        "updatedAt": "2026-12-29T21:49:26.091Z"
+      }
+    ]
+  }
+}

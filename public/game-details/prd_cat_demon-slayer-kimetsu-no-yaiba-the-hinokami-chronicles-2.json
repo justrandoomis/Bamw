@@ -1,0 +1,57 @@
+{
+  "id": "prd_cat_demon-slayer-kimetsu-no-yaiba-the-hinokami-chronicles-2",
+  "slug": "demon-slayer-kimetsu-no-yaiba-the-hinokami-chronicles-2",
+  "title": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles 2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:48:25.752Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SEGA",
+    "publisher": "SEGA",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fighting"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 10.5,
+    "completionAll": 17.5,
+    "numberOfPlayers": "Offline (1 - 2), Online (2)",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134431/e5a17912588d5c8fcf6062643640d89d6f8af5b010550d633a0b990ba71cd1da",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134431/52aa83e11ba7cf0bb06347491563cb434a772adcdaab566588f956aaf7f5c987",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134431/1c9c69aec8a92e1a20eec591e9c287e71bd47d3fee960dc85f72bd58ab3eb55c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134431/e7c46cd982391d9ff5485e2bf950166eeb4d75b98f7efa25867e08fe66cbf352",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/demon-slayer-kimetsu-no-yaiba-the-hinokami-chronicles-2",
+        "updatedAt": "2026-12-29T18:26:10.746Z"
+      }
+    ]
+  }
+}

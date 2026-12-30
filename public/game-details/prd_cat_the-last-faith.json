@@ -1,0 +1,137 @@
+{
+  "id": "prd_cat_the-last-faith",
+  "slug": "the-last-faith",
+  "title": "The Last Faith",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:54:12.632Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Kumi Souls Games",
+    "publisher": "Playstack",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 16.5,
+    "completionExtras": 19.5,
+    "completionAll": 24.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-last-faith-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2023-11-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_TheLastFaith_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thelastfaith/NSwitchDS_TheLastFaith_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thelastfaith/NSwitchDS_TheLastFaith_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thelastfaith/NSwitchDS_TheLastFaith_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thelastfaith/NSwitchDS_TheLastFaith_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thelastfaith/NSwitchDS_TheLastFaith_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thelastfaith/NSwitchDS_TheLastFaith_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056206/Video/b1638b0a9d852afcf9f6e83bf31d8c2118724679dfd19ef21d8fc5164002fe00.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056206/Video/b1638b0a9d852afcf9f6e83bf31d8c2118724679dfd19ef21d8fc5164002fe00.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Last-Faith-2479907.html",
+        "updatedAt": "2026-12-29T18:36:40.400Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-last-faith-switch/",
+        "updatedAt": "2026-12-29T18:36:40.400Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-last-faith",
+        "updatedAt": "2026-12-29T18:36:40.400Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A9NZA.jpg",
+        "updatedAt": "2026-12-29T22:54:12.632Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "The Last Faith: Awakened Ancients"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TheLastFaith_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A9NZA-US-051e4ec1dbbe.jpg"
+  }
+}

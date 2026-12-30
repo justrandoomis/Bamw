@@ -1,0 +1,128 @@
+{
+  "id": "prd_cat_heian-city-story",
+  "slug": "heian-city-story",
+  "title": "Heian City Story",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:20:55.470Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Kairosoft",
+    "publisher": "Kairosoft",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Strategy",
+      "Other"
+    ],
+    "completionMain": 9,
+    "completionExtras": 30.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/heian-city-story-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-12-18",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "80.0 MB",
+    "downloadSizeGb": 0.078125,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/heiancitystory/2x1_HeianCityStory_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/heiancitystory/nswitchds_heiancitystory/HeianCityStory_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/heiancitystory/nswitchds_heiancitystory/HeianCityStory_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/heiancitystory/nswitchds_heiancitystory/HeianCityStory_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/heiancitystory/nswitchds_heiancitystory/HeianCityStory_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/heiancitystory/nswitchds_heiancitystory/HeianCityStory_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087449/8a79ef531eaa2fb92103f59fa3a5d546694d215c719d419a1ae65445264af7aa",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087449/90d0752b0e014254668adff81741205ff3cba079c29601d62031a2b547901c01",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087449/bbffd258b5476c6751d8787d96657b3fdb38df990abf50807aa8c73382427e1b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/nicyj9bwdzatl2d65h5n.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Heian-City-Story-2705951.html",
+        "updatedAt": "2026-12-29T22:19:34.269Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/heian-city-story-switch/",
+        "updatedAt": "2026-12-29T22:19:34.269Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/heian-city-story",
+        "updatedAt": "2026-12-29T22:19:34.269Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBLPGA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/heiancitystory/1x1_HeianCityStory_image500w.jpg"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_tales-of-xillia-remastered",
+  "slug": "tales-of-xillia-remastered",
+  "title": "Tales of Xillia Remastered",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:02:30.758Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Bandai Namco Entertainment",
+    "developer": "DOKIDOKI GROOVEWORKS, Inc.",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tales-of-xillia-remastered-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-10-31",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Russian",
+    "languages": "English, Spanish, French, German, Italian, Russian",
+    "nintendoCloudSaves": true,
+    "size": "10.3 GB",
+    "downloadSizeGb": 10.3,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/talesofxilliaremastered/16x9_TalesOfXilliaRemastered_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/talesofxilliaremastered/nswitch_talesofxilliaremastered/TalesOfXilliaRemastered_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/talesofxilliaremastered/nswitch_talesofxilliaremastered/TalesOfXilliaRemastered_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/talesofxilliaremastered/nswitch_talesofxilliaremastered/TalesOfXilliaRemastered_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/talesofxilliaremastered/nswitch_talesofxilliaremastered/TalesOfXilliaRemastered_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/talesofxilliaremastered/nswitch_talesofxilliaremastered/TalesOfXilliaRemastered_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/talesofxilliaremastered/nswitch_talesofxilliaremastered/TalesOfXilliaRemastered_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068547/Video/15e564a75e5436dedcbc59819856f6eee11012dd06218dd7040d8bc10f670be1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068547/Video/15e564a75e5436dedcbc59819856f6eee11012dd06218dd7040d8bc10f670be1.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Tales-of-Xillia-Remastered-2909955.html",
+        "updatedAt": "2026-12-29T19:59:22.304Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tales-of-xillia-remastered-switch/",
+        "updatedAt": "2026-12-29T19:59:22.304Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Tales of Xillia Remastered - Super Growth Support Herb Set"
+      },
+      {
+        "name": "Tales of Xillia Remastered - Battle BGM Pack"
+      },
+      {
+        "name": "Tales of Xillia Remastered - Deluxe Upgrade Pack"
+      },
+      {
+        "name": "Tales of Xillia Remastered - Lv. Up+5 (1)"
+      },
+      {
+        "name": "Tales of Xillia Remastered - Lv. Up+5 (2)"
+      },
+      {
+        "name": "Tales of Xillia Remastered - Lv. Up+5 (3)"
+      },
+      {
+        "name": "Tales of Xillia Remastered - Lv. Up+5 (4)"
+      },
+      {
+        "name": "Tales of Xillia Remastered - Lv. Up+10 (1)"
+      },
+      {
+        "name": "Tales of Xillia Remastered - Lv. Up+10 (2)"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/talesofxilliaremastered/1x1_TalesOfXilliaRemastered_image500w.jpg"
+  }
+}

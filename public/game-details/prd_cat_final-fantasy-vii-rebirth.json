@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_final-fantasy-vii-rebirth",
+  "slug": "final-fantasy-vii-rebirth",
+  "title": "FINAL FANTASY VII REBIRTH",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:49:29.840Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SQUARE ENIX",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 48.5,
+    "completionExtras": 91.5,
+    "completionAll": 160.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/final-fantasy-vii-rebirth-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-06-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese",
+    "nintendoCloudSaves": true,
+    "size": "91.5 GB",
+    "downloadSizeGb": 91.5,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/finalfantasyviirebirth/16x9_FinalFantasyVIIRebirth_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/finalfantasyviirebirth/nswitch2_finalfantasyviirebirth/FinalFantasyVIIRebirth_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/finalfantasyviirebirth/nswitch2_finalfantasyviirebirth/FinalFantasyVIIRebirth_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/finalfantasyviirebirth/nswitch2_finalfantasyviirebirth/FinalFantasyVIIRebirth_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/finalfantasyviirebirth/nswitch2_finalfantasyviirebirth/FinalFantasyVIIRebirth_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/finalfantasyviirebirth/nswitch2_finalfantasyviirebirth/FinalFantasyVIIRebirth_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/finalfantasyviirebirth/nswitch2_finalfantasyviirebirth/FinalFantasyVIIRebirth_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/FINAL-FANTASY-VII-REBIRTH-3016562.html",
+        "updatedAt": "2026-12-29T18:28:10.540Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/final-fantasy-vii-rebirth-switch-2/",
+        "updatedAt": "2026-12-29T18:28:10.540Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/final-fantasy-vii-rebirth",
+        "updatedAt": "2026-12-29T18:28:10.540Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Digital Deluxe Edition DLC Pack"
+      },
+      {
+        "name": "FINAL FANTASY VII REBIRTH Digital Deluxe Edition Upgrade"
+      }
+    ]
+  }
+}

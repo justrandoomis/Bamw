@@ -1,0 +1,25 @@
+{
+  "id": "prd_cat_winning-post-10-2026",
+  "slug": "winning-post-10-2026",
+  "title": "Winning Post 10 2026",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T19:13:57.919Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "(株)コーエーテクモゲームス",
+    "releaseDate": "2026-03-25",
+    "genres": [
+      "Simulation"
+    ],
+    "numberOfPlayers": "Offline (1), Online (1)",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/winning-post-10-2026",
+        "updatedAt": "2026-12-29T19:13:57.919Z"
+      }
+    ]
+  }
+}

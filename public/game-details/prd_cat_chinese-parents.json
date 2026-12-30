@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_chinese-parents",
+  "slug": "chinese-parents",
+  "title": "Chinese Parents",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:54:51.677Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "墨鱼玩游戏",
+    "publisher": "Coconut Island Games",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "RPG",
+      "Lifestyle"
+    ],
+    "completionMain": 4,
+    "completionExtras": 10.5,
+    "completionAll": 40.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/chinese-parents-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2020-08-20",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "954.0 MB",
+    "downloadSizeGb": 0.931640625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_ChineseParents_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_chineseparents/NSwitchDS_ChineseParents_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_chineseparents/NSwitchDS_ChineseParents_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_chineseparents/NSwitchDS_ChineseParents_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_chineseparents/NSwitchDS_ChineseParents_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_chineseparents/NSwitchDS_ChineseParents_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_chineseparents/NSwitchDS_ChineseParents_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000033217/e19f6cb020c99a92fb4432ef9231d96574710932de02985ded5af7d68ab2515d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000033217/06d3cf851403efca9d9936d75081f2682f12c7b33c5c1bd68c0d1ba445ef0901",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000033217/5de0cdd32c3ece699719017e218b9776416708ebaa95ed7d2b9551e8a3893f8e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000033217/b09b88de90958c8167805e1781d99d438b75b347da6dbc03b57b5a83842ee232",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000033217/9d0f6ab63c3f9374d9942b8a70764ea6a81982136f12afc0c7c3855da9bb403d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000033217/ade6682de9a4babcfc668d31794c29c19e2e9fd2a11114229228c5b5082b1c8c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Chinese-Parents-1822758.html",
+        "updatedAt": "2026-12-29T19:44:59.346Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/chinese-parents-switch/",
+        "updatedAt": "2026-12-29T19:44:59.346Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/chinese-parents",
+        "updatedAt": "2026-12-29T19:44:59.346Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAZAKA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_ChineseParents_image500w.jpg"
+  }
+}

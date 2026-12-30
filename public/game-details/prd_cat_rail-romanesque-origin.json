@@ -1,0 +1,74 @@
+{
+  "id": "prd_cat_rail-romanesque-origin",
+  "slug": "rail-romanesque-origin",
+  "title": "Rail Romanesque Origin",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:06.271Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "RaRo",
+    "publisher": "株式会社ヴューズ",
+    "genres": [
+      "Adventure"
+    ],
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa1f9ca90/products/D70010000048604/heroBanner/231b3b7dfb6f6794da332b9bca7d1ea8429461db7790bf699b8c6033486883d8.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa297e0db/products/D70010000048604/squareHeroBanner/561f98d0ea63e56e60d995b369690c2c3627697f2a3e500719edddf036685154.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4f6db157/products/D70010000048604/screenShot/e61230cb2ffa235ddde3f69acda587d2a2660fd077710de4f4daf5b064551d98.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw479b8bd8/products/D70010000048604/screenShot/1b3148d389c7cf4787da4d47a89b86d412ebe8895af0211e706e0a5e811cc9ac.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbde4e3c4/products/D70010000048604/screenShot/d1aeff12e9c3e23d0b169116649550c4f0311a5720597d58309f5acf6992112a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw161beef7/products/D70010000048604/screenShot/e93e9df835ea928478e628167a24f206375adb8c3ce466732d7d7076f188f0c1.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw742c825e/products/D70010000048604/screenShot/a32aca33448e8450872eef0115ffc5e6cf7be6fbd3ebf38f988642cfa64e3448.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa761e4c2/products/D70010000048604/screenShot/bfd0ba7ff06deafa20d1c376ba58ded75ec93964a4d3310723d852d020b144de.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000048604",
+        "updatedAt": "2026-12-29T22:30:57.208Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rail-romanesque-origin",
+        "updatedAt": "2026-12-29T22:30:57.208Z"
+      }
+    ]
+  }
+}

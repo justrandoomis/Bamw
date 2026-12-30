@@ -1,0 +1,178 @@
+{
+  "id": "prd_cat_disaster-report-4-summer-memories",
+  "slug": "disaster-report-4-summer-memories",
+  "title": "Disaster Report 4: Summer Memories",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:37:30.457Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Granzella",
+    "publisher": "NIS America",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 10,
+    "completionExtras": 14,
+    "completionAll": 15,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/disaster-report-4-summer-memories-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2020-04-07",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "14.7 GB",
+    "downloadSizeGb": 14.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DisasterReport4SummerMemories_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disasterreport4summermemories/NSwitch_DisasterReport4SummerMemories_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disasterreport4summermemories/NSwitch_DisasterReport4SummerMemories_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disasterreport4summermemories/NSwitch_DisasterReport4SummerMemories_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disasterreport4summermemories/NSwitch_DisasterReport4SummerMemories_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disasterreport4summermemories/NSwitch_DisasterReport4SummerMemories_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disasterreport4summermemories/NSwitch_DisasterReport4SummerMemories_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019745/4c0db3240d48a6481244e14e13fee100bbed8a31cdde32064189e6633e978ba6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Disaster-Report-4-Summer-Memories-1740421.html",
+        "updatedAt": "2026-12-29T19:15:36.335Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/disaster-report-4-summer-memories-switch/",
+        "updatedAt": "2026-12-29T19:15:36.335Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/disaster-report-4-summer-memories",
+        "updatedAt": "2026-12-29T19:15:36.335Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Disaster Report 4 - Police Uniform"
+      },
+      {
+        "name": "Disaster Report 4 - Ninja Costume"
+      },
+      {
+        "name": "Disaster Report 4 - Video Rental Shop Staff Uniform"
+      },
+      {
+        "name": "Disaster Report 4 - School Uniform"
+      },
+      {
+        "name": "Disaster Report 4 - Disaster Curry T-shirt and Cap"
+      },
+      {
+        "name": "Disaster Report 4 - Hero Costume"
+      },
+      {
+        "name": "Disaster Report 4 - Samurai & Town Maiden Costume"
+      },
+      {
+        "name": "Disaster Report 4 - Cowboy Costume"
+      },
+      {
+        "name": "Disaster Report 4 - Swimsuit Outfit"
+      },
+      {
+        "name": "Disaster Report 4 - Baseball Uniform"
+      },
+      {
+        "name": "Disaster Report 4 - Maid Costume"
+      },
+      {
+        "name": "Disaster Report 4 - Disaster Report 4 T-shirt"
+      },
+      {
+        "name": "Disaster Report 4 - Leotard Outfit"
+      },
+      {
+        "name": "Disaster Report 4 - Santa Costume"
+      },
+      {
+        "name": "Disaster Report 4 - Judo Black Belt Outfit"
+      },
+      {
+        "name": "Disaster Report 4 - Competitive Swimsuit"
+      },
+      {
+        "name": "Disaster Report 4 - Embroidered Dragon Satin Jacket"
+      },
+      {
+        "name": "Disaster Report 4 - Space Fighter Pilot Suit"
+      },
+      {
+        "name": "Disaster Report 4 - Fishmonger Costume"
+      },
+      {
+        "name": "Disaster Report 4 - Hunting Cap and Jacket"
+      }
+    ],
+    "nintendoGameCode": "HACPAT9GB",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_DisasterReport4SummerMemories_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DisasterReport4SummerMemories_image500w.jpg"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "prd_cat_the-survivalists",
+  "slug": "the-survivalists",
+  "title": "The Survivalists",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:15:14.736Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Team17 Digital Ltd.",
+    "publisher": "Team17",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 22,
+    "completionExtras": 39.5,
+    "completionAll": 48,
+    "releaseDate": "2020-10-09",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "1.08 GB",
+    "downloadSizeGb": 1.076171875,
+    "product_code": "HACPATLVA",
+    "nintendoGameCode": "HACPATLVA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-survivalists-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018413/4ced0c45a0cd015eb904b4c7982a8d16c0d4f932011e680f59f553dc7c6f314f",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018413/4e016a5f65b04c8132cb4d961df8e6f95ebe60669fc515195eb90b83fa9d08fb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018413/d3cff5d27a747cdc95205b8d9c3a11f090a14f33ab679aea4768ecfc3ceae7b9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018413/1d73833f011cf5016e8fd889ff338f3f9148a0687896d55428625e3d12508527",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018413/ee647d892b899b6f834cf34c485e92e9278c1636ef6c783597f459f4f6f5f2dd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018413/9ceec0d883f4f4cfee40c3ebc88c715dee0dfb6d3cbcdc93bb856a3a34404ff2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018413/5dba5de8e48f938ec2968d5aebb49f1875440c7c5bcc4043f9259121eb5a9d17",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000018413/Video/32e324d4f20b1e725ba148279ab470fcad907fdb84a5b19642b4a4e2a958f99e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000018413/Video/32e324d4f20b1e725ba148279ab470fcad907fdb84a5b19642b4a4e2a958f99e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-survivalists-switch/",
+        "updatedAt": "2026-12-29T21:00:55.634Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-survivalists",
+        "updatedAt": "2026-12-29T21:00:55.634Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Survivalists--1695265.html",
+        "updatedAt": "2026-12-30T00:15:14.736Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ATLVA.jpg",
+        "updatedAt": "2026-12-30T00:15:14.736Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "The Survivalists - Frostbite Fortress"
+      },
+      {
+        "name": "The Survivalists - Monkey Business Pack"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheSurvivalists_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ATLVA-US-f8aca61f124d.jpg"
+  }
+}

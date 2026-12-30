@@ -1,0 +1,131 @@
+{
+  "id": "prd_cat_girls-of-the-tower",
+  "slug": "girls-of-the-tower",
+  "title": "Girls of The Tower",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:19:55.352Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Happy Player",
+    "publisher": "OKJOY",
+    "genres": [
+      "Adventure",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 5.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/girls-of-the-tower-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-02-06",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.5 GB",
+    "downloadSizeGb": 1.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Journey To Chaos"
+      },
+      {
+        "name": "Decotine"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/girlsofthetower/2x1_GirlsOfTheTower_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/girlsofthetower/nswitchds_girlsofthetower/GirlsOfTheTower_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/girlsofthetower/nswitchds_girlsofthetower/GirlsOfTheTower_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/girlsofthetower/nswitchds_girlsofthetower/GirlsOfTheTower_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/girlsofthetower/nswitchds_girlsofthetower/GirlsOfTheTower_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/girlsofthetower/nswitchds_girlsofthetower/GirlsOfTheTower_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086070/323dc044256af582c39b5367464ffeb11f9db0223a18017fb178726087f8384a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086070/d8f4bc000f660cf38b218662b5e8ebc5ac746ac52efd857cecef9b180df78ddc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086070/c06ee0542528b7550125f3f30c69ef008424d966a18a17d25d29f6c4fcf4bc7c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086070/c5ce5d5f791a129ba96fc2e1d4b2f421da609b4928fbe54051627915d21f287c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Girls-of-The-Tower-2751685.html",
+        "updatedAt": "2026-12-29T22:09:54.246Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/girls-of-the-tower-switch/",
+        "updatedAt": "2026-12-30T13:19:55.446Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/girls-of-the-tower",
+        "updatedAt": "2026-12-29T22:09:54.246Z"
+      }
+    ]
+  }
+}

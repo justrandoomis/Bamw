@@ -1,0 +1,165 @@
+{
+  "id": "prd_cat_gun-gun-pixies",
+  "slug": "gun-gun-pixies",
+  "title": "Gun Gun Pixies",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:55:31.843Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "IDEA FACTORY / COMPILE HEART / SHADE Inc.",
+    "publisher": "PQube",
+    "genres": [
+      "Action",
+      "First-Person Shooter",
+      "Adventure"
+    ],
+    "completionMain": 11,
+    "completionExtras": 13,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/gun-gun-pixies-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-09-06",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_GunGunPixies_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_gungunpixies/NSwitch_GunGunPixies_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_gungunpixies/NSwitch_GunGunPixies_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_gungunpixies/NSwitch_GunGunPixies_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_gungunpixies/NSwitch_GunGunPixies_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018885/b5967e484feba952b970ec94c62cf9b46f03dc9e7bce1fc866808cafb167c655",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018885/6301d7cffc988237f3164af1efd2830b50de9b90e7cdfd4b9e812b8b23909a8c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018885/eb93f658182cf29c2db0666887aff5fd385be6c2b836baed713761cc1c0d7b5a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018885/1667f2a6e80689f4c8a774869ee7d450974aa0ef59eef59349c5602bf1ead807",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000018885/Video/ed3e1cb082d35e5fe5f13dd37bdd0b65d092be580651086b41599ff00f3bb19e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000018885/Video/ed3e1cb082d35e5fe5f13dd37bdd0b65d092be580651086b41599ff00f3bb19e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Gun-Gun-Pixies-1615699.html",
+        "updatedAt": "2026-12-29T19:45:51.419Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/gun-gun-pixies-switch/",
+        "updatedAt": "2026-12-29T19:45:51.419Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/gun-gun-pixies",
+        "updatedAt": "2026-12-29T19:45:51.419Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ATR8B.jpg",
+        "updatedAt": "2026-12-29T23:55:31.843Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Gun Gun Pixies - Battle Costume of White Soul K"
+      },
+      {
+        "name": "Gun Gun Pixies - Battle Costume of White Soul U"
+      },
+      {
+        "name": "Gun Gun Pixies - Night Black"
+      },
+      {
+        "name": "Gun Gun Pixies - CPU Pass of Early Release"
+      },
+      {
+        "name": "Gun Gun Pixies - Eri Helmet"
+      },
+      {
+        "name": "Gun Gun Pixies - Misa Helmet"
+      },
+      {
+        "name": "Gun Gun Pixies - Kira Helmet"
+      },
+      {
+        "name": "Gun Gun Pixies - Minami Helmet"
+      },
+      {
+        "name": "Gun Gun Pixies - Amayo Helmet"
+      }
+    ],
+    "nintendoGameCode": "HACPATR8B",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_GunGunPixies_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_GunGunPixies_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ATR8B-US-246149855286.jpg"
+  }
+}

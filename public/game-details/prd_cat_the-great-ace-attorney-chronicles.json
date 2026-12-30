@@ -1,0 +1,170 @@
+{
+  "id": "prd_cat_the-great-ace-attorney-chronicles",
+  "slug": "the-great-ace-attorney-chronicles",
+  "title": "The Great Ace Attorney Chronicles",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:39:03.770Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM CO., LTD.",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-great-ace-attorney-chronicles-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-07-27",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "3.5 GB",
+    "downloadSizeGb": 3.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_TheGreatAceAttorneyChronicles_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegreataceattorneychronicles/NSwitchDS_TheGreatAceAttorneyChronicles_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegreataceattorneychronicles/NSwitchDS_TheGreatAceAttorneyChronicles_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegreataceattorneychronicles/NSwitchDS_TheGreatAceAttorneyChronicles_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegreataceattorneychronicles/NSwitchDS_TheGreatAceAttorneyChronicles_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegreataceattorneychronicles/NSwitchDS_TheGreatAceAttorneyChronicles_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegreataceattorneychronicles/NSwitchDS_TheGreatAceAttorneyChronicles_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000024294/b86e39765836d619a20a031735dca4e73810a4ed9e918f32e49c8e7b1e10b35c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000024294/8fba59eea0cc1aa3967d9700207c21828884899cfb6d89726c137107cfa490e0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000024294/a3085f0efe248b902eb318d4d08df28447955887f3978e0658a2a31150108ef6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/tlnbdj3azqkmk519ylu6.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tlnbdj3azqkmk519ylu6.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/st1vpxhcueiitec9xkl0.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/id2dcjxrmiqg21j9lblz.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000024294/Video/0fb58da56561a7f32787a52bbeadd2f3d4d0a71e2f6390bdf91c21ff80cfbe5b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000024294/Video/0fb58da56561a7f32787a52bbeadd2f3d4d0a71e2f6390bdf91c21ff80cfbe5b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000024294/Video/979bd727988cac799c73cd5d9406e8c43299e2a5d98c110f06cf1757b6182236.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000024294/Video/979bd727988cac799c73cd5d9406e8c43299e2a5d98c110f06cf1757b6182236.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000024294/Video/eaaaccb42a3e2fdec62de2e082914c0812c0843d95dea84dddd8a7c0fa673d32.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000024294/Video/eaaaccb42a3e2fdec62de2e082914c0812c0843d95dea84dddd8a7c0fa673d32.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Great-Ace-Attorney-Chronicles-1971036.html",
+        "updatedAt": "2026-12-29T19:17:12.395Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-great-ace-attorney-chronicles-switch/",
+        "updatedAt": "2026-12-29T19:17:12.395Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-great-ace-attorney-chronicles",
+        "updatedAt": "2026-12-29T19:17:12.395Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AV3JB.jpg",
+        "updatedAt": "2026-12-29T23:39:03.770Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Additional Art & Music from the Vaults"
+      }
+    ],
+    "nintendoGameCode": "HACPAV3JB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_TheGreatAceAttorneyChronicles_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AV3JB-US-0859dd660c9a.jpg"
+  }
+}

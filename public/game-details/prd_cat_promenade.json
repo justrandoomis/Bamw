@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_promenade",
+  "slug": "promenade",
+  "title": "Promenade",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:46:40.443Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "RED ART GAMES",
+    "developer": "Holy Cap Studio",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/promenade-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Platformer"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-02-23",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_Promenade_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_promenade/NSwitch_Promenade_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_promenade/NSwitch_Promenade_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_promenade/NSwitch_Promenade_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_promenade/NSwitch_Promenade_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_promenade/NSwitch_Promenade_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_promenade/NSwitch_Promenade_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061953/82ac82e6466aa68739745ae8b426dafe4fec941770aa73afc4db779462adf0f9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tj7aepa8ai4s3ebdoopk.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061953/Video/87573e5b196c32375b63e0a458c94e65639a95c742f21977f0926d08475d069e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061953/Video/87573e5b196c32375b63e0a458c94e65639a95c742f21977f0926d08475d069e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Promenade-2507376.html",
+        "updatedAt": "2026-12-29T19:28:49.215Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/promenade-switch/",
+        "updatedAt": "2026-12-29T19:28:49.215Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/BBDBA.jpg",
+        "updatedAt": "2026-12-29T23:46:40.443Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_Promenade_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BBDBA-EN-1d57dce87677.jpg"
+  }
+}

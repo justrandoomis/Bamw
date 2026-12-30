@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_go-vacation",
+  "slug": "go-vacation",
+  "title": "Go Vacation",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:59:11.278Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "BANDAI NAMCO Studios",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Party",
+      "Sports"
+    ],
+    "completionMain": 21,
+    "completionExtras": 53.5,
+    "completionAll": 108,
+    "releaseDate": "2018-07-27",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (1)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "size": "8.84 GB",
+    "downloadSizeGb": 8.8369140625,
+    "product_code": "HACPAF2GB",
+    "nintendoGameCode": "HACPAF2GB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/go-vacation-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Latin American Spanish, Canadian French, American English",
+    "languages": "Latin American Spanish, Canadian French, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000009230/3c4fdfffeae5451dbbce8c116882da2bae7acf50d1ff57824fb19d30f7357688",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000009230/e6050f081bc8550f55ea5f52476a6eaa2c8442585134d78b2c29dd495ce21539",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000009230/603520e6d060cb2bd8874b4495d9dd35ba8c0ee3ae9c9ddb0593455db7b5743c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000009230/a59b0843ffc2f44df055a2d441a7dfb077ff34423738ea5052104fc78d07ed51",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000009230/e8799cf848df5b8dffe2c81316a2a3ec3ceac2abcb7cd31e207084a3d0433d14",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000009230/493e9e24abc1ae53850c0246e5f7dba55b8ce376374fcff23f3ab4c1ae3d9c25",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000009230/9a65b13530c0e1dec80105c970204890e4dfa1b88a1412ad235d16b028663896",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/go-vacation-switch/",
+        "updatedAt": "2026-12-29T19:53:20.835Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/go-vacation",
+        "updatedAt": "2026-12-29T19:53:20.835Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/GO-VACATION-1381935.html",
+        "updatedAt": "2026-12-29T23:59:11.278Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AF2GB.jpg",
+        "updatedAt": "2026-12-29T23:59:11.278Z"
+      }
+    ],
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_GoVacation_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_GoVacation_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AF2GB-US-bb07664e3556.jpg"
+  }
+}

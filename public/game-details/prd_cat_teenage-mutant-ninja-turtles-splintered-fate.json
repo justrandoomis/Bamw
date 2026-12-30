@@ -1,0 +1,87 @@
+{
+  "id": "prd_cat_teenage-mutant-ninja-turtles-splintered-fate",
+  "slug": "teenage-mutant-ninja-turtles-splintered-fate",
+  "title": "Teenage Mutant Ninja Turtles: Splintered Fate",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:20:35.514Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Super Evil Mega",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fighting"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-07-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "Single System (1), Online (2-4)",
+    "mpOnlinePlayers": "2-4",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_TeenageMutantNinjaTurtlesSplinteredFate_new_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_teenagemutantninjaturtlessplinteredfate/NSwitchDS_TeenageMutantNinjaTurtlesSplinteredFate_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_teenagemutantninjaturtlessplinteredfate/NSwitchDS_TeenageMutantNinjaTurtlesSplinteredFate_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_teenagemutantninjaturtlessplinteredfate/NSwitchDS_TeenageMutantNinjaTurtlesSplinteredFate_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_teenagemutantninjaturtlessplinteredfate/NSwitchDS_TeenageMutantNinjaTurtlesSplinteredFate_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_teenagemutantninjaturtlessplinteredfate/NSwitchDS_TeenageMutantNinjaTurtlesSplinteredFate_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_teenagemutantninjaturtlessplinteredfate/NSwitchDS_TeenageMutantNinjaTurtlesSplinteredFate_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tdr6xitqkcvylfk68cze.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Teenage-Mutant-Ninja-Turtles-Splintered-Fate-2557953.html",
+        "updatedAt": "2026-12-29T18:59:54.403Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TeenageMutantNinjaTurtlesSplinteredFate_new_image500w.jpg"
+  }
+}

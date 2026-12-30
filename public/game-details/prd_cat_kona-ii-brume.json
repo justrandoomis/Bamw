@@ -1,0 +1,114 @@
+{
+  "id": "prd_cat_kona-ii-brume",
+  "slug": "kona-ii-brume",
+  "title": "Kona II: Brume",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:04:18.777Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Parabole",
+    "publisher": "PLAION",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 8,
+    "completionExtras": 10.5,
+    "completionAll": 12,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kona-ii-brume-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2023-10-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "8.4 GB",
+    "downloadSizeGb": 8.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_KonaIIBrume_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053978/4f2b94efb5b6bce3b91f5d8399cdcc1dfd911ac6d45a21e71fd6eaf0e2386264",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053978/6d5ea935b3b54c36791645bb8512f7c34cb336e5bc45de4685b046b7078cec54",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053978/5d05df8d9a7f7c8f0a20213b4430470fa9e035c85fe0d5d7325fc09352082f45",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053978/83bed17dac0f1afb129453c5ef2a677198d086cdf9dd3f306b37cfa0da4e8f63",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053978/1fecc460cb8cc4237c5d6b9c675797484f2385d75a633e8b99af8b1c14357e54",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053978/32726294bffe8a3c1b8263233e051a77f8dc67c1ce42eab55255f18d8cc12314",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Kona-II-Brume-2463825.html",
+        "updatedAt": "2026-12-29T20:02:03.306Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kona-ii-brume-switch/",
+        "updatedAt": "2026-12-29T20:02:03.306Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kona-ii-brume",
+        "updatedAt": "2026-12-29T20:02:03.306Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_KonaIIBrume_image500w.jpg"
+  }
+}

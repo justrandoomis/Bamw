@@ -1,0 +1,134 @@
+{
+  "id": "prd_cat_him-the-smile-bloom",
+  "slug": "him-the-smile-bloom",
+  "title": "Him, the Smile & bloom",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:05.570Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "EDIA / TEAM Entertainment MintLip.",
+    "publisher": "PQube",
+    "genres": [
+      "Other",
+      "RPG"
+    ],
+    "completionMain": 6.5,
+    "completionAll": 23,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/him-the-smile-and-bloom-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-02-27",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Him, the Smile & bloom - Additional scenario - Flower Halloween Night"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/himthesmileandbloom/2x1_HimTheSmileAndBloom_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/himthesmileandbloom/nswitch_himthesmileandbloom/HimTheSmileAndBloom_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/himthesmileandbloom/nswitch_himthesmileandbloom/HimTheSmileAndBloom_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/himthesmileandbloom/nswitch_himthesmileandbloom/HimTheSmileAndBloom_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/himthesmileandbloom/nswitch_himthesmileandbloom/HimTheSmileAndBloom_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/himthesmileandbloom/nswitch_himthesmileandbloom/HimTheSmileAndBloom_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/himthesmileandbloom/nswitch_himthesmileandbloom/HimTheSmileAndBloom_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087265/e05054f771641c5b2589e1775755993e330e92ceeff1c0b14f0af6831926a28d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/pidulzc4zikkzpdcdjsa.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/pidulzc4zikkzpdcdjsa.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087265/Video/d3f3a8d380fdf1f5202bd44f96a67d798b55fbf303be0ed2102af6c1f164580a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087265/Video/d3f3a8d380fdf1f5202bd44f96a67d798b55fbf303be0ed2102af6c1f164580a.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087265/Video/728255e5cb2c5fb3ac67f74b10f0dc4630816503092911e03437bf4cf396cdf1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087265/Video/728255e5cb2c5fb3ac67f74b10f0dc4630816503092911e03437bf4cf396cdf1.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Him-the-Smile-bloom-2772192.html",
+        "updatedAt": "2026-12-30T13:21:05.672Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/him-the-smile-and-bloom-switch/",
+        "updatedAt": "2026-12-30T13:21:05.672Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hanaemu-kare-to-and-bloom",
+        "updatedAt": "2026-12-30T13:21:05.672Z"
+      }
+    ]
+  }
+}

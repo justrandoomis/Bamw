@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_fatal-frame-mask-of-the-lunar-eclipse",
+  "slug": "fatal-frame-mask-of-the-lunar-eclipse",
+  "title": "FATAL FRAME: Mask of the Lunar Eclipse",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:49:25.373Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KOEI TECMO AMERICA",
+    "releaseDate": "2023-03-09",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "6.81 GB",
+    "downloadSizeGb": 6.80859375,
+    "product_code": "HACPA9WRB",
+    "nintendoGameCode": "HACPA9WRB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fatal-frame-mask-of-the-lunar-eclipse-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "supportedLanguages": "French, German, American English",
+    "languages": "French, German, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "FATAL FRAME: Mask of the Lunar Eclipse Digital Deluxe Upgrade Pack"
+      },
+      {
+        "name": "Rogetsu Isle Dinner Party Costume Set"
+      },
+      {
+        "name": "FATAL FRAME: Mask of the Lunar Eclipse Digital Artbook"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056956/522184644c9d804e3f6c8574e73e1f41ed30bd3cac8edb9e2a6d96920eb220b8",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056956/bce741d9c62d40d3848968642a3431023327b0f54bae117c4c1e26013687034f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056956/2b91321e21045f2407396a01d389abdf3bfc3c6293d70f21c9a6a8213b383fe9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056956/3c83f0cb50e6551dbd8fe9871b9b02964878e533425a9d7a4874996bb581025a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056956/8276f02f85603880ebf1aed38700fbb546267cd25270bd9d08bdd33b7ba8bff5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056956/d09a4dc466d51ceab1b419fa53b88b4bb99f78f4ff8b1eb5c5c08f393ca1d38e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056956/2b45bc3d220b36c81869882318195a0b9e18d2e48c0facb2035c6e13b3f9e4b1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056956/Video/944dd1aee15102e75590b8f69ecda9fcb1a21bb6a71acba0e5179cad88ac1a1e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056956/Video/944dd1aee15102e75590b8f69ecda9fcb1a21bb6a71acba0e5179cad88ac1a1e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fatal-frame-mask-of-the-lunar-eclipse-switch/",
+        "updatedAt": "2026-12-29T22:49:25.475Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "prd_cat_brain-training-for-nintendo-switch",
+  "slug": "brain-training-for-nintendo-switch",
+  "title": "Brain Training for Nintendo Switch",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:46:46.693Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Health & Fitness",
+      "Lifestyle"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2020-01-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch",
+    "nintendoCloudSaves": true,
+    "size": "368.0 MB",
+    "downloadSizeGb": 0.359375,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_Gamepage_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_drkawashimasbraintrainingfornintendoswitch_engb/NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_01_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_drkawashimasbraintrainingfornintendoswitch_engb/NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_02_enGB.jpg",
+        "width": 1234,
+        "height": 1029,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_drkawashimasbraintrainingfornintendoswitch_engb/NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_03_enGB.jpg",
+        "width": 1920,
+        "height": 1920,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_drkawashimasbraintrainingfornintendoswitch_engb/NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_04_enGB.jpg",
+        "width": 720,
+        "height": 1280,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_drkawashimasbraintrainingfornintendoswitch_engb/NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_05_enGB.jpg",
+        "width": 540,
+        "height": 960,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_drkawashimasbraintrainingfornintendoswitch_engb/NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_06_enGB.jpg",
+        "width": 540,
+        "height": 960,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_drkawashimasbraintrainingfornintendoswitch_engb/NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_07_enGB.jpg",
+        "width": 540,
+        "height": 960,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_drkawashimasbraintrainingfornintendoswitch_engb/NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_08_enGB.jpg",
+        "width": 1234,
+        "height": 1029,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_drkawashimasbraintrainingfornintendoswitch_engb/NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_09_enGB.jpg",
+        "width": 540,
+        "height": 960,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_drkawashimasbraintrainingfornintendoswitch_engb/NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_10_enGB.jpg",
+        "width": 540,
+        "height": 960,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_drkawashimasbraintrainingfornintendoswitch/NSwitch_DrKawashima_Overview_Warmed_Scr.jpg",
+        "category": "screenshot",
+        "width": 364,
+        "height": 371
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_drkawashimasbraintrainingfornintendoswitch/NSwitch_DrKawashima_Overview_Classic_Scr.jpg",
+        "category": "screenshot",
+        "width": 364,
+        "height": 301
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_drkawashimasbraintrainingfornintendoswitch/NSwitch_DrKawashima_Overview_Challenge_Scr.jpg",
+        "category": "screenshot",
+        "width": 364,
+        "height": 270
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_drkawashimasbraintrainingfornintendoswitch/NSwitch_DrKawashima_Overview_Thinking_Scr_Mobile.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_drkawashimasbraintrainingfornintendoswitch/NSwitch_DrKawashima_Overview_Thinking_Scr.png",
+        "category": "screenshot",
+        "width": 799,
+        "height": 362
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=l5QusYYL9fs",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DrKawashimasBrainTrainingForNintendoSwitch_Gamepage_enGB_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=9PZazcFJEvk",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/9PZazcFJEvk/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Dr-Kawashima-s-Brain-Training-for-Nintendo-Switch-1656777.html",
+        "updatedAt": "2026-12-30T13:46:55.025Z"
+      }
+    ]
+  }
+}

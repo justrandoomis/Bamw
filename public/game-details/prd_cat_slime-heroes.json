@@ -1,0 +1,98 @@
+{
+  "id": "prd_cat_slime-heroes",
+  "slug": "slime-heroes",
+  "title": "Slime Heroes",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:06:33.728Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Whitethorn Games",
+    "developer": "Pancake Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/slime-heroes-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-07-31",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "Single System (1-2), Online (1-2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-2",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slimeheroes/16x9_SlimeHeroes_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slimeheroes/nswitch_slimeheroes/SlimeHeroes_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slimeheroes/nswitch_slimeheroes/SlimeHeroes_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slimeheroes/nswitch_slimeheroes/SlimeHeroes_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ozrizavupxilefmbpjsq.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086843/Video/0b3ec5a771160764ec398c01572aea918d95b1c340b6394d599312ef17602a48.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086843/Video/0b3ec5a771160764ec398c01572aea918d95b1c340b6394d599312ef17602a48.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Slime-Heroes-2886524.html",
+        "updatedAt": "2026-12-29T20:06:46.503Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/slime-heroes-switch/",
+        "updatedAt": "2026-12-29T20:06:46.503Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slimeheroes/1x1_SlimeHeroes_image500w.jpg"
+  }
+}

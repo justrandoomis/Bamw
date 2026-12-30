@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_terra-nil",
+  "slug": "terra-nil",
+  "title": "Terra Nil",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:16:45.689Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Free Lives",
+    "publisher": "Devolver Digital",
+    "genres": [
+      "Puzzle",
+      "Simulation",
+      "Strategy",
+      "Other"
+    ],
+    "completionMain": 5.5,
+    "completionExtras": 10.5,
+    "completionAll": 13.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/terra-nil-switch/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-12-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_TerraNil_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_terranil/NSwitchDS_TerraNil_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_terranil/NSwitchDS_TerraNil_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_terranil/NSwitchDS_TerraNil_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_terranil/NSwitchDS_TerraNil_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_terranil/NSwitchDS_TerraNil_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_terranil/NSwitchDS_TerraNil_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072943/fbae50166f4d4d8c48f02ed81b0c1ca934cb90facea2f60903d42f377d355206",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/h4r8ebbfiyf06lw8v7j4.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072943/Video/d169150aa33486783fca331de51386f548022d4636729153fe89893097f77a6f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072943/Video/d169150aa33486783fca331de51386f548022d4636729153fe89893097f77a6f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072943/Video/cb56b4177b9e4c0d2686786b054c461065a1dd97bcb2e8bfbc140c88a4c359d5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072943/Video/cb56b4177b9e4c0d2686786b054c461065a1dd97bcb2e8bfbc140c88a4c359d5.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072943/Video/25af4f34e146de617bafa90e20060749e1515a446a368b2480d68e1631175066.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072943/Video/25af4f34e146de617bafa90e20060749e1515a446a368b2480d68e1631175066.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Terra-Nil-2495001.html",
+        "updatedAt": "2026-12-29T21:03:26.298Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/terra-nil-switch/",
+        "updatedAt": "2026-12-29T21:03:26.298Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/terra-nil",
+        "updatedAt": "2026-12-29T21:03:26.298Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBE9YA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TerraNil_image500w.jpg"
+  }
+}

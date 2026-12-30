@@ -1,0 +1,84 @@
+{
+  "id": "prd_cat_bluey-s-quest-for-the-gold-pen",
+  "slug": "bluey-s-quest-for-the-gold-pen",
+  "title": "Bluey's Quest for the Gold Pen",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:03:48.144Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Halfbrick Studios",
+    "publisher": "PM Studios",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 3,
+    "completionAll": 8,
+    "releaseDate": "2026-05-28",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1",
+    "size": "962.0 MB",
+    "downloadSizeGb": 0.939453125,
+    "product_code": "BEEPABURA",
+    "nintendoGameCode": "BEEPABURA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/blueys-quest-for-the-gold-pen-switch-2/",
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116182/5885e13b61a42caaa402f0b2a6d58335471576023ef959d45887bf1dae4b8e95",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116182/1aed008270a9ef0a012293b968eb59220141c6dbf110dc5ba5254abcd49cc90b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116182/ff2def5ace9cfe982c666aaa39bbf84d1c7aaec779275a629feb55dd689cab4c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116182/a9a445ef2c06c59266ebf6d44643323c077d9d1634f6d4d974dfca612a8cfbbe",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116182/7682a9ccd6b64fcc6c8cd141b996a8dad9c29119505b8c42f482b39883fa060e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116182/fbd8925c9cc3a03053232bf07bc37f8bbcbab347f7b0dd09dfd2382997c3e921",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116182/7661baf173bb6d90d45691c9c8071db2947a3142d8d6f50ef9e7d4857d7c1e98",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/blueys-quest-for-the-gold-pen-switch-2/",
+        "updatedAt": "2026-12-29T20:01:09.961Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/blueys-quest-for-the-gold-pen",
+        "updatedAt": "2026-12-29T20:01:09.961Z"
+      }
+    ]
+  }
+}

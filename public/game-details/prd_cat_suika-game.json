@@ -1,0 +1,208 @@
+{
+  "id": "prd_cat_suika-game",
+  "slug": "suika-game",
+  "title": "Suika Game",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:28:21.686Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Aladdin X",
+    "publisher": "Aladdin X",
+    "genres": [
+      "Party",
+      "Puzzle"
+    ],
+    "completionMain": 3,
+    "completionExtras": 12,
+    "completionAll": 48.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/suika-game-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-10-20",
+    "supportedLanguages": "Japanese, English, Spanish, French, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "numberOfPlayers": "Single System (1), Online (1-2)",
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_SuikaGame_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_suikagame/NSwitchDS_SuikaGame_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_suikagame/NSwitchDS_SuikaGame_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_suikagame/NSwitchDS_SuikaGame_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_suikagame/NSwitchDS_SuikaGame_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_suikagame/NSwitchDS_SuikaGame_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_suikagame/NSwitchDS_SuikaGame_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Suika-Game-2468543.html",
+        "updatedAt": "2026-12-29T19:07:31.092Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/suika-game-switch/",
+        "updatedAt": "2026-12-29T19:07:31.092Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/suika-game",
+        "updatedAt": "2026-12-29T19:07:31.092Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Suika Game Multi-Player Mode Expansion Pack-Offline"
+      },
+      {
+        "name": "Suika Game Multi-Player Mode Expansion Pack-Online"
+      },
+      {
+        "name": "Suika Game Multi-Player Mode Expansion Pack"
+      },
+      {
+        "name": "Sunset beach"
+      },
+      {
+        "name": "Summer holiday"
+      },
+      {
+        "name": "Sunflower farm"
+      },
+      {
+        "name": "Fireworks display"
+      },
+      {
+        "name": "Moonlight and Lanterns"
+      },
+      {
+        "name": "Wagashi Whispers"
+      },
+      {
+        "name": "Melodies of Fall"
+      },
+      {
+        "name": "Crimson Walk"
+      },
+      {
+        "name": "Halloween Party"
+      },
+      {
+        "name": "[Autumn Version] Special Skins Expansion Pack"
+      },
+      {
+        "name": "[Summer Version] Special Skins Expansion Pack"
+      },
+      {
+        "name": "Christmas night"
+      },
+      {
+        "name": "New Year's Sunrise"
+      },
+      {
+        "name": "Letter from Nemophila"
+      },
+      {
+        "name": "Lovely Berry"
+      },
+      {
+        "name": "Dreamy Cherry Blossoms"
+      },
+      {
+        "name": "Happy Easter"
+      },
+      {
+        "name": "[Spring Version] Special Skins Expansion Pack"
+      },
+      {
+        "name": "Neon City"
+      },
+      {
+        "name": "Fruit Parlor"
+      },
+      {
+        "name": "Summer Cream Soda"
+      },
+      {
+        "name": "Aurora Pool"
+      },
+      {
+        "name": "Neo-Retro Summer Set"
+      },
+      {
+        "name": "Starry Night"
+      },
+      {
+        "name": "Secret Church"
+      },
+      {
+        "name": "Mysterious Underwater Land"
+      },
+      {
+        "name": "Wizard's Room"
+      },
+      {
+        "name": "Fantasy Set"
+      },
+      {
+        "name": "Wacky Halloween Set"
+      },
+      {
+        "name": "Waterside"
+      },
+      {
+        "name": "Night Chill"
+      },
+      {
+        "name": "Miracle Circus"
+      }
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "prd_008374b0a7324d22",
+  "slug": "stray-switch-1",
+  "title": "Stray",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:56:16.085Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "BlueTwelve Studio",
+    "publisher": "Annapurna Interactive",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 5,
+    "completionExtras": 6.5,
+    "completionAll": 10.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/stray-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-11-19",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.7 GB",
+    "downloadSizeGb": 5.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/stray/2x1_Stray_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/stray/nswitch_stray/Stray_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/stray/nswitch_stray/Stray_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/stray/nswitch_stray/Stray_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/stray/nswitch_stray/Stray_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/stray/nswitch_stray/Stray_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/stray/nswitch_stray/Stray_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000080625/Video/b37cb87c0c9106bd5c4fe34ec30dcaa03b61a65128db8c87ed34170c1a2e01df.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000080625/Video/b37cb87c0c9106bd5c4fe34ec30dcaa03b61a65128db8c87ed34170c1a2e01df.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000080625/Video/1c4232782c5de24ffa186f2f00cfc4ec54e354952e75fa90868bcaa6fa35212c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000080625/Video/1c4232782c5de24ffa186f2f00cfc4ec54e354952e75fa90868bcaa6fa35212c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Stray-2695008.html",
+        "updatedAt": "2026-12-29T18:40:23.160Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/stray-switch/",
+        "updatedAt": "2026-12-29T18:40:23.160Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/stray",
+        "updatedAt": "2026-12-29T18:40:23.160Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BH5NA.jpg",
+        "updatedAt": "2026-12-29T22:56:16.085Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/stray/1x1_Stray_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BH5NA-US-e02a5d970a0a.jpg"
+  }
+}

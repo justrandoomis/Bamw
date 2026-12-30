@@ -1,0 +1,190 @@
+{
+  "id": "prd_cat_minecraft-dungeons-ii",
+  "slug": "minecraft-dungeons-ii",
+  "title": "Minecraft Dungeons II",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:27.617Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Mojang Studios",
+    "publisher": "Mojang",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 9,
+    "completionExtras": 13.5,
+    "completionAll": 21.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/minecraft-dungeons-ii-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-09-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "size": "5.4 GB",
+    "downloadSizeGb": 5.4,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (1-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Minecraft Dungeons II Soul Pack"
+      },
+      {
+        "name": "Minecraft Dungeons II: The Humblers Awaken"
+      },
+      {
+        "name": "DLC 2"
+      },
+      {
+        "name": "Minecraft Dungeons II Deluxe Upgrade"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/minecraftdungeonsii/16x9_MinecraftDungeonsII_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000067526/20a536f4ecb1c181833d8b5c2883658699248da7754bb0565610697f81389f20",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/minecraftdungeonsii_1/nswitch2_minecraftdungeonsii/MinecraftDungeonsII_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/minecraftdungeonsii_1/nswitch2_minecraftdungeonsii/MinecraftDungeonsII_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/minecraftdungeonsii_1/nswitch2_minecraftdungeonsii/MinecraftDungeonsII_05.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/minecraftdungeonsii_1/nswitch2_minecraftdungeonsii/MinecraftDungeonsII_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/minecraftdungeonsii_1/nswitch2_minecraftdungeonsii/MinecraftDungeonsII_06.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "art"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067526/cff7f2f2bf73d8fae776208aef6ec94087fcfad50bc20dc32db57bacc7220d93",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067526/f816f41e8f311715f1448c46265a289eef1ad9fe810f1892ac199e3a188b6dba",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067526/92b5fdbe98a128942c979a200016f9e689c9235553a1ba8f4cb5a99c7b07927e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067526/e8b899b5c22fb2790d6dd1aa94bdb0bc8e13eea9e436de99e8e058bd6c882b1a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067526/4388f87184286c815b35394d2c2d4a7bd4027ea114a5db14e8ee24df6d67cdea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/minecraftdungeonsii_1/mincraftdungeonsii_pagecontent/MinecraftDungeons2_DeluxeEdition_Art_image500w.png",
+        "category": "art",
+        "width": 500,
+        "height": 332
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/minecraftdungeonsii_1/mincraftdungeonsii_pagecontent/CI_MinecraftDungeons2_FourMobs_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 412
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/kywmqxcie7ykvnlle6of.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/minecraftdungeonsii_1/mincraftdungeonsii_pagecontent/CI_MinecraftDungeons2_VideoThumbnail_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/no1g60fyl5654fogkum4.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067526/Video/2a903d1598ca7d146cc9af0d51726550623b5acd354c657ad05999f20dac2fc3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067526/Video/2a903d1598ca7d146cc9af0d51726550623b5acd354c657ad05999f20dac2fc3.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067526/Video/364e3b8f2f6b62142b73a026acc3c00cdd096f770c80045c38cbbb627f36f846.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067526/Video/364e3b8f2f6b62142b73a026acc3c00cdd096f770c80045c38cbbb627f36f846.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Minecraft-Dungeons-II-3056368.html",
+        "updatedAt": "2026-12-29T22:25:08.063Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/minecraft-dungeons-ii-switch/",
+        "updatedAt": "2026-12-29T22:25:08.063Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/minecraft-dungeons-ii",
+        "updatedAt": "2026-12-29T22:25:08.063Z"
+      }
+    ]
+  }
+}

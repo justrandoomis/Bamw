@@ -1,0 +1,105 @@
+{
+  "id": "prd_cat_the-great-villainess-strategy-of-lily-switch-2",
+  "slug": "the-great-villainess-strategy-of-lily-switch-2",
+  "title": "The Great Villainess: Strategy of Lily",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:36.862Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Alliance Arts",
+    "publisher": "Alliance Arts",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Strategy"
+    ],
+    "completionMain": 14.5,
+    "completionExtras": 21.5,
+    "completionAll": 29.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-great-villainess-strategy-of-lily-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-12-02",
+    "supportedLanguages": "Japanese, English, French, German, Korean, Chinese",
+    "languages": "Japanese, English, French, German, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.5 GB",
+    "downloadSizeGb": 4.5,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/xpztwyjjjbuhnfuqkykn",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000118758/41744c4ad2655ee57fc7cfa6b6c1febf682c26fe7550f04e7a117661d5358bcd",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ezjott1yagrges1zdo9r",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/r6jxxloxtkchirafv6sg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/gx9vnaprtmmscid0wyqm",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/nxvvfmfnbdyalkyfoe3p",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/z3qwq5xxjqln5tf8yamb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/yqeexfwi9nldkkqfsms5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/The-Great-Villainess-Strategy-of-Lily-3251065.html",
+        "updatedAt": "2026-12-29T18:21:09.461Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-great-villainess-strategy-of-lily-switch-2/",
+        "updatedAt": "2026-12-29T18:21:09.461Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-great-villainess-strategy-of-lily",
+        "updatedAt": "2026-12-29T18:21:09.461Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "The Great Villainess: Strategy of Lily DIGITAL ARTWORKS & MUSIC PLAYER"
+      }
+    ]
+  }
+}

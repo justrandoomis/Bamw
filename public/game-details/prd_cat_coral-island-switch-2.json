@@ -1,0 +1,105 @@
+{
+  "id": "prd_cat_coral-island-switch-2",
+  "slug": "coral-island-switch-2",
+  "title": "Coral Island",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:08.368Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Stairway Games",
+    "publisher": "Balor Games",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 56.5,
+    "completionExtras": 120.5,
+    "completionAll": 186,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/coral-island-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-12-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese, Thai",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "16.7 GB",
+    "downloadSizeGb": 16.7,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/zago1mp6xvbeyxa3ojlu",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000128615/1f5b35ae7652ef1039c35174a4ed0744a08db64fe9b99488e63caeac5803f3ad",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/qavyejpreiu8svmr9hnr",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/jmtgns5zdwfqqokjowun",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/l7xbktmhgpeykn3jirlf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/pg9783pgkexurmmwyezc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/kqhrel8l3ugu1selxxe1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/nggridairijmmnkpxxeb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000128615/Video/32eed8fff9122d6c735e7e74f3a56ae8566974968491b522ec05bd1ef09088e7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000128615/Video/32eed8fff9122d6c735e7e74f3a56ae8566974968491b522ec05bd1ef09088e7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Coral-Island-3246461.html",
+        "updatedAt": "2026-12-29T18:19:24.614Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/coral-island-switch-2/",
+        "updatedAt": "2026-12-29T18:19:24.614Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/coral-island",
+        "updatedAt": "2026-12-29T18:19:24.614Z"
+      }
+    ],
+    "nintendoOnlineRequired": true
+  }
+}

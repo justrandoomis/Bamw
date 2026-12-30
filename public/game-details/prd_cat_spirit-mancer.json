@@ -1,0 +1,137 @@
+{
+  "id": "prd_cat_spirit-mancer",
+  "slug": "spirit-mancer",
+  "title": "Spirit Mancer",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:09:04.843Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Sunny Syrup Studio",
+    "publisher": "Plug In Digital",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Board Game"
+    ],
+    "completionMain": 0.5,
+    "completionAll": 8.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/spirit-mancer-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-11-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/spiritmancer/2x1_SpiritMancer_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/spiritmancer/nswitch_spiritmancer/SpiritMancer_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/spiritmancer/nswitch_spiritmancer/SpiritMancer_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/spiritmancer/nswitch_spiritmancer/SpiritMancer_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/spiritmancer/nswitch_spiritmancer/SpiritMancer_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/spiritmancer/nswitch_spiritmancer/SpiritMancer_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/spiritmancer/nswitch_spiritmancer/SpiritMancer_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073731/11470b9ae1edb00fde992a66336032dc3ff7cfb5e72b636159d13840cf5122f9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000073731/Video/a84579217d74a3532c64af9169462b3a1f5efa90d0a96969bdd0496d8b4c4fa9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000073731/Video/a84579217d74a3532c64af9169462b3a1f5efa90d0a96969bdd0496d8b4c4fa9.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Spirit-Mancer-2693059.html",
+        "updatedAt": "2026-12-29T20:12:31.541Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/spirit-mancer-switch/",
+        "updatedAt": "2026-12-29T20:12:31.541Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/spirit-mancer",
+        "updatedAt": "2026-12-29T20:12:31.541Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Ancient Dragon spirit card set"
+      },
+      {
+        "name": "Tarot spirit card set"
+      },
+      {
+        "name": "IFN66 idols card set"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/spiritmancer/1x1_SpiritMancer_image500w.jpg"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_fairy-tail-dungeons",
+  "slug": "fairy-tail-dungeons",
+  "title": "FAIRY TAIL DUNGEONS",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:39:58.304Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KODANSHA",
+    "developer": "ginolabo",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fairy-tail-dungeons-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Strategy",
+      "RPG"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-01-07",
+    "supportedLanguages": "Japanese, English, French, Korean, Chinese, Thai",
+    "languages": "Japanese, English, French, Korean, Chinese, Thai",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "358.0 MB",
+    "downloadSizeGb": 0.349609375,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytaildungeons/16x9_FairyTailDungeons_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytaildungeons/nswitch_fairytaildungeons_en/FairyTailDungeons_GBen_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytaildungeons/nswitch_fairytaildungeons_en/FairyTailDungeons_GBen_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytaildungeons/nswitch_fairytaildungeons_en/FairyTailDungeons_GBen_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytaildungeons/nswitch_fairytaildungeons_en/FairyTailDungeons_GBen_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytaildungeons/nswitch_fairytaildungeons_en/FairyTailDungeons_GBen_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytaildungeons/nswitch_fairytaildungeons_en/FairyTailDungeons_GBen_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095935/d255b087769d435975057737d32b3bdc3e8602154bd124fbafa4579ec6addf4a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/FAIRY-TAIL-DUNGEONS-2990064.html",
+        "updatedAt": "2026-12-29T19:19:10.980Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fairy-tail-dungeons-switch/",
+        "updatedAt": "2026-12-29T19:19:10.980Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytaildungeons/1x1_FairyTailDungeons_image500w.jpg"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_the-disney-afternoon-collection",
+  "slug": "the-disney-afternoon-collection",
+  "title": "The Disney Afternoon Collection",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:49:31.841Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Digital Eclipse",
+    "publisher": "Atari",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "Arcade"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-disney-afternoon-collection-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-02-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "601.0 MB",
+    "downloadSizeGb": 0.5869140625,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thedisneyafternooncollection/16x9_TheDisneyAfternoonCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thedisneyafternooncollection_1/nswitch2_thedisneyafternooncollection/TheDisneyAfternoonCollection_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thedisneyafternooncollection_1/nswitch2_thedisneyafternooncollection/TheDisneyAfternoonCollection_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thedisneyafternooncollection_1/nswitch2_thedisneyafternooncollection/TheDisneyAfternoonCollection_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thedisneyafternooncollection_1/nswitch2_thedisneyafternooncollection/TheDisneyAfternoonCollection_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thedisneyafternooncollection_1/nswitch2_thedisneyafternooncollection/TheDisneyAfternoonCollection_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thedisneyafternooncollection_1/nswitch2_thedisneyafternooncollection/TheDisneyAfternoonCollection_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000107127/0e050937dfe180a3a659f7dccc777147db2255c0b0af63813d7c4fd563505bf5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000107127/7ddfb4aac80e73284b124b5d14a0c4388182d1b34de6e144ca4de57246ea4c1e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107122/Video/4308cfa149544a1e193a3e77fe0849b4f47522f97924a54f763fb37dfe324225.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107122/Video/4308cfa149544a1e193a3e77fe0849b4f47522f97924a54f763fb37dfe324225.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/The-Disney-Afternoon-Collection-3017177.html",
+        "updatedAt": "2026-12-29T19:34:54.807Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-disney-afternoon-collection-switch-2/",
+        "updatedAt": "2026-12-29T19:34:54.807Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-disney-afternoon-collection",
+        "updatedAt": "2026-12-29T19:34:54.807Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thedisneyafternooncollection/1x1_TheDisneyAfternoonCollection_image500w.jpg"
+  }
+}

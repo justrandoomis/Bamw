@@ -1,0 +1,131 @@
+{
+  "id": "prd_cat_the-town-of-nie-ifm71",
+  "slug": "the-town-of-nie-ifm71",
+  "title": "The Town of Nie",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:03:29.986Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "dramatic create",
+    "publisher": "HuneX",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 8.5,
+    "completionAll": 29.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-town-of-nie-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2024-09-18",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.4 GB",
+    "downloadSizeGb": 3.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_TheTownOfNie_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thetownofnie/NSwitchDS_TheTownOfNie_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thetownofnie/NSwitchDS_TheTownOfNie_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thetownofnie/NSwitchDS_TheTownOfNie_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thetownofnie/NSwitchDS_TheTownOfNie_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thetownofnie/NSwitchDS_TheTownOfNie_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thetownofnie/NSwitchDS_TheTownOfNie_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077056/8edd4289b493bfb32bd929ddb7fdc1df5b85ce0edacc84f576da1dea2d6ad455",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077056/c8d86a78ddb314a1f64f1dd8ed5929eeca538e5928ee2dad95e5bd33887da3f4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077056/e5205c97e30c8e1f7d34b664716fdeae8d3c1b63821e2c78ec980902dd4faf96",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/bvipcgj2oef5v3ysyaqi.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077056/Video/4b9105c82817b51d2fa70274accef2d7fe4dd35618334c017e9d57f0dc523a6b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077056/Video/4b9105c82817b51d2fa70274accef2d7fe4dd35618334c017e9d57f0dc523a6b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Town-of-Nie-2643284.html",
+        "updatedAt": "2026-12-29T20:00:39.438Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-town-of-nie-switch/",
+        "updatedAt": "2026-12-29T20:00:39.438Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-town-of-nie",
+        "updatedAt": "2026-12-29T20:00:39.438Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TheTownOfNie_image500w.jpg"
+  }
+}

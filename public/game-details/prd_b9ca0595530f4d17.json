@@ -1,0 +1,77 @@
+{
+  "id": "prd_b9ca0595530f4d17",
+  "slug": "it-takes-two",
+  "title": "It Takes Two",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:13:14.877Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Hazelight Studios",
+    "publisher": "Electronic Arts",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 13,
+    "completionExtras": 14,
+    "completionAll": 16.5,
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-11-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "Single System (2), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_ItTakesTwo_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ittakestwo/NSwitch_ItTakesTwo_01.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ittakestwo/NSwitch_ItTakesTwo_02.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ittakestwo/NSwitch_ItTakesTwo_03.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ittakestwo/NSwitch_ItTakesTwo_04.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ittakestwo/NSwitch_ItTakesTwo_05.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/It-Takes-Two-2265759.html",
+        "updatedAt": "2026-12-29T18:53:57.703Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/it-takes-two",
+        "updatedAt": "2026-12-29T18:53:57.703Z"
+      }
+    ]
+  }
+}

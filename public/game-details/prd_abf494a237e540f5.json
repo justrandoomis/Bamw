@@ -1,0 +1,122 @@
+{
+  "id": "prd_abf494a237e540f5",
+  "slug": "shovel-knight-treasure-trove",
+  "title": "Shovel Knight: Treasure Trove",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:55.714Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Yacht Club Games",
+    "publisher": "Yacht Club Games",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 9.5,
+    "completionAll": 19,
+    "releaseDate": "2017-03-03",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "size": "309.0 MB",
+    "downloadSizeGb": 0.3017578125,
+    "product_code": "HACPAB7PA",
+    "nintendoGameCode": "HACPAB7PA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/shovel-knight-treasure-trove-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Portuguese, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Portuguese, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000121/2a52dd0769e5d8dba0d9d8d1aaf23803068b6350d2cbfb680df2fa113c23ec8f",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000121/7545e04d250409be521deb2eeb1fd637e1ddbb546dfa699a0125f2be88c6b877",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000121/40bcbd07f9fc5f6bedf730c00bfcee9f2f09acdbae5458ddcc4ffc9913b4ba02",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000121/0a2b43e2531973bc2b050b34950792d54282b22b5f6f094110fce578fe34285e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000121/69c35665ca2398812910f833eb8b591fc47118028b1a10dbbbc653a4a1e3e5cb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000121/12cf0001281896669b7ce72375810ce798f5af30e73a994ba8df6519966a7b5b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000121/d844b04f7d8393be03144c18cd2c712db3209210745efc2808669e739d9e240d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000121/Video/6ef643102eb2122469c1fb875e511646260d469e634d9aaed96fa42525be1525.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000121/Video/6ef643102eb2122469c1fb875e511646260d469e634d9aaed96fa42525be1525.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/shovel-knight-treasure-trove-switch/",
+        "updatedAt": "2026-12-29T18:39:31.366Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/shovel-knight-treasure-trove",
+        "updatedAt": "2026-12-29T18:39:31.366Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AB7PA.jpg",
+        "updatedAt": "2026-12-29T22:55:55.714Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AB7PA-EN-c45dcbe93c37.jpg"
+  }
+}

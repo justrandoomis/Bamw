@@ -1,0 +1,124 @@
+{
+  "id": "prd_cat_iron-meat",
+  "slug": "iron-meat",
+  "title": "Iron Meat",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:08:24.066Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Retroware, Ivan Valeryevich Suvorov",
+    "publisher": "Retroware",
+    "genres": [
+      "Action",
+      "Arcade",
+      "Shooter"
+    ],
+    "completionMain": 1.5,
+    "completionExtras": 3.5,
+    "completionAll": 8,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/iron-meat-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-09-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "785.0 MB",
+    "downloadSizeGb": 0.7666015625,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_IronMeat_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ironmeat/NSwitch_IronMeat_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ironmeat/NSwitch_IronMeat_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ironmeat/NSwitch_IronMeat_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ironmeat/NSwitch_IronMeat_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ironmeat/NSwitch_IronMeat_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ironmeat/NSwitch_IronMeat_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082039/Video/a8586ed41e239cb9b82b5e5367d9273723eca713772f825a3d81e282471a56f5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082039/Video/a8586ed41e239cb9b82b5e5367d9273723eca713772f825a3d81e282471a56f5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Iron-Meat-2643788.html",
+        "updatedAt": "2026-12-29T20:11:07.490Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/iron-meat-switch/",
+        "updatedAt": "2026-12-29T20:11:07.490Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/iron-meat",
+        "updatedAt": "2026-12-29T20:11:07.490Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AZB3A.jpg",
+        "updatedAt": "2026-12-30T00:08:24.066Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_IronMeat_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AZB3A-EN-ef17e0b73028.jpg"
+  }
+}

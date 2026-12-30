@@ -1,0 +1,284 @@
+{
+  "id": "prd_cat_kirby-and-the-forgotten-land-star-crossed-world-nintendo-switch-2-edition",
+  "slug": "kirby-and-the-forgotten-land-star-crossed-world-nintendo-switch-2-edition",
+  "title": "Kirby and the Forgotten Land + Star-Crossed World – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:29:38.381Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-08-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "16.6 GB",
+    "downloadSizeGb": 16.6,
+    "numberOfPlayers": "Single System (1-2), Online (1)",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/2x1_NSwitch2_KirbyForgottenLandNS2EdSCW_GB_en_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/1x1_NSwitch2_KirbyForgottenLandNS2EdSCW_S2Bar_GB_en_image600w.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/1x1_NSwitch2_KirbyForgottenLandNS2EdSCW_S2Bar_GB_en_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/NSwitch2_KirbyandtheforgottenLand_Base_Screenshot_01_updated_image950w.png",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/NSwitch2_KirbyandtheforgottenLand_Base_Screenshot_02_updated_image950w.png",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/NSwitch2_KirbyandtheforgottenLand_Base_Screenshot_03_updated_image950w.png",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/NSwitch2_KirbyandtheforgottenLandSCWS2E_Starry_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_01.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_03.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_04.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_06.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_07.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_08.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_09.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_10.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_11.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_12.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_13.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_14.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_15.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_16.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/nswitch_kirbyatflnswitch2editionstarcrossedworld_scroller_image/KirbyATFLNSwitch2EditionStarCrossedWorld_Scroller_Image_17.jpg",
+        "category": "art",
+        "width": 498,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/NSwitch2_KirbyandtheforgottenLandSCWS2E_Mouthfulmode_Gear_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/NSwitch2_KirbyandtheforgottenLandSCWS2E_AstronomerWaddleDee_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_25_image950w.bmp",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_26_image950w.bmp",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_27_image950w.bmp",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_30_image950w.bmp",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_28_image950w.bmp",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/KirbyATFLNSwitch2EditionStarCrossedWorld_scrn_29_image950w.bmp",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=sYtu69lxTjE",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_and_the_forgotten_land_nintendo_switch_2_edition_star_crossed_world/2x1_NSwitch2_KirbyForgottenLandNS2EdSCW_GB_en_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=MSXn5yN5aCU",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/MSXn5yN5aCU/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=rPOb7m5buaw",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/rPOb7m5buaw/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=mHFMpqGdFBg",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/mHFMpqGdFBg/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=9FUcXvGon-k",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/9FUcXvGon-k/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Kirby-and-the-Forgotten-Land-Nintendo-Switch-2-Edition-Star-Crossed-World-2787773.html",
+        "updatedAt": "2026-12-30T13:29:38.862Z"
+      }
+    ]
+  }
+}

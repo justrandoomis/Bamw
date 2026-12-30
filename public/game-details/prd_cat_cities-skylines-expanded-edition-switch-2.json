@@ -1,0 +1,103 @@
+{
+  "id": "prd_cat_cities-skylines-expanded-edition-switch-2",
+  "slug": "cities-skylines-expanded-edition-switch-2",
+  "title": "Cities: Skylines - Expanded Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:14:19.171Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Paradox Interactive",
+    "genres": [
+      "Simulation"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cities-skylines-expanded-edition-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-10-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "6.0 GB",
+    "downloadSizeGb": 6,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/rpz1jo3wentrnnmnfqag",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000119229/38d613abe4b49e8b2496eebb652fbfc579fbdd907709f6ee3d61a10e36ed1f95",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fa1ilsi1kygm8gvfavlx",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/emp6plyozyio84cwpfwv",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/en4cj1zvnl5zgrhxctm0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/lgy3icpcj3fhf9vfkolb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/othjteegdwsus0oxpe1b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/gejgtqjs01uxn8aqixa2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/kv06uzm8uejjlgnu6ptv.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119229/Video/0835c908812d3f11aefcca66d7d9f95f09399e90766599afbe94a4173004c8a0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119229/Video/0835c908812d3f11aefcca66d7d9f95f09399e90766599afbe94a4173004c8a0.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Cities-Skylines-Expanded-Edition-3216764.html",
+        "updatedAt": "2026-12-29T21:13:22.498Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cities-skylines-expanded-edition-switch-2/",
+        "updatedAt": "2026-12-29T21:13:22.498Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cities-skylines-expanded-edition",
+        "updatedAt": "2026-12-29T21:13:22.498Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ]
+  }
+}

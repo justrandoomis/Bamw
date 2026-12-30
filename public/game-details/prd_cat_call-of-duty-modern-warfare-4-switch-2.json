@@ -1,0 +1,83 @@
+{
+  "id": "prd_cat_call-of-duty-modern-warfare-4-switch-2",
+  "slug": "call-of-duty-modern-warfare-4-switch-2",
+  "title": "Call of Duty: Modern Warfare 4",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:13:54.660Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Infinity Ward , Beenox , Digital Legends , Activision Shanghai , Raven Software , Treyarch , Sledgehammer Games , High Moon Studios",
+    "publisher": "Activision",
+    "genres": [
+      "Shooter"
+    ],
+    "completionMain": 8,
+    "completionExtras": 10,
+    "completionAll": 15.5,
+    "ageRating": "PEGI 18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "Single System (1), Online (1-12)",
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/callofdutymodernwarfare4/16x9_CallOfDutyModernWarfare4_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/callofdutymodernwarfare4/callofdutymodernwarfare4_standardedition/CallOfDutyModernWarfare4_StandardEdition_01_V2.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/callofdutymodernwarfare4/callofdutymodernwarfare4_standardedition/CallOfDutyModernWarfare4_StandardEdition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/callofdutymodernwarfare4/callofdutymodernwarfare4_standardedition/CallOfDutyModernWarfare4_StandardEdition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70070000038823/33fd1ea3f673714dc18221d4339632369063e8dcb8414b2fce6259f0342f893c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70070000038823/0162b4b3ab1fcc4437be27fba4a0b4f618a769ac186ae873b91d902617ad37c7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70070000038823/5760d3d1ef82fdbdef9157c5cc2b9c3d6d1c2d0d025a3fb4f714ffb133011dd5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70070000038823/8b851f14b536b842110ab1cae7d199742294652a07c8586091ca0ee71eeec66c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Call-of-Duty-Modern-Warfare-4-3108128.html",
+        "updatedAt": "2026-12-29T21:12:58.441Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/call-of-duty-modern-warfare-4",
+        "updatedAt": "2026-12-29T21:12:58.441Z"
+      }
+    ]
+  }
+}

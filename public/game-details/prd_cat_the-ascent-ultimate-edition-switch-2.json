@@ -1,0 +1,142 @@
+{
+  "id": "prd_cat_the-ascent-ultimate-edition-switch-2",
+  "slug": "the-ascent-ultimate-edition-switch-2",
+  "title": "The Ascent Ultimate Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:25:53.679Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KRAFTON",
+    "genres": [
+      "Action",
+      "Shooting"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-ascent-ultimate-edition-switch-2/",
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "supportedLanguages": "Japanese, French, German, Spanish, Korean, Russian, Simplified Chinese, Portuguese, English, Polish",
+    "languages": "Japanese, French, German, Spanish, Korean, Russian, Simplified Chinese, Portuguese, English, Polish",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb1089220/products/D70010000123182/heroBanner/c549bd4db2a4abb6dd7dc8c7460e6dae07c349d245c53a0211d480e9fb597400.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8947eaea/products/D70010000123182/squareHeroBanner/9316d5ac806f8f8902eb32b26b6f6e06a296f7ea8eee6a93593908552a67d41e.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123180/381544ed86ac99e7ffb4578236d340d97c2ff83a6b1e264b170a322049ac9106",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123180/e2e23c4e489219bf6009b973dff2b16b6152544c44f93bde4130f0baae7461a2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123180/bd6580aad8540729187d929edba6f73bcaad2e55a12480795dfd56a674d536f2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123180/c72630dd7c7f3d3ca93dc73dc2743ec4161292e02d2828321e99081bb9ec036b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123180/2d094e3af538eeadd0ac1266bcf8247b0c7ac02292a0510a8560e9a416ca6da7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123180/7e60bd83beb21afb20d1b9ab3e6d4e5ee175705d225e2a034032e46d76522ec6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0ae7aabb/products/D70010000123182/screenShot/69164be5bc12760b2930c1f6959905bc65fdd28aeed0fd246d6e4d1c81dd99c6.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3490a649/products/D70010000123182/screenShot/cc73906915baac1d08753b8e0e698d10743a9ea696fecb012474e6ac8bcf19a8.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw932647ed/products/D70010000123182/screenShot/436aa941b7a3c59dfcee6d742ca5986c2a6bbf3157125ebe4d23900e38538530.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9c7f605d/products/D70010000123182/screenShot/09dccaca52c691996bce185b18a0a5acc8ec05ef2be3a42b7858d65b5e92635c.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6fcc882b/products/D70010000123182/screenShot/953c0dbd69427757e00904d5c09ea1816cc03590d076b6c9ffc1107a0e36c25e.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw7679b241/products/D70010000123182/screenShot/137b8ea6c6bde9cb2277da88d2f2fbdeadf2ac33341b33d165dc2ce934ccd442.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123180/Video/65691eb8687d229a48df88478d1d19ddce8f333c6412fa2426f7dc7a5a8cd454.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123180/Video/65691eb8687d229a48df88478d1d19ddce8f333c6412fa2426f7dc7a5a8cd454.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-ascent-ultimate-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:36:46.191Z"
+      },
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000123182",
+        "updatedAt": "2026-12-29T22:36:46.191Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-ascent-ultimate-edition",
+        "updatedAt": "2026-12-29T22:36:46.191Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_the-touryst-deluxe",
+  "slug": "the-touryst-deluxe",
+  "title": "The Touryst Deluxe",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:02:09.970Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Shin'en Multimedia",
+    "publisher": "Shin’en Multimedia",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-touryst-deluxe-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-09-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German",
+    "languages": "Japanese, English, Spanish, French, German",
+    "nintendoCloudSaves": true,
+    "size": "474.0 MB",
+    "downloadSizeGb": 0.462890625,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thetourystdeluxe/16x9_TheTourystDeluxe_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thetourystdeluxe/nswitch2_thetourystdeluxe/TheTourystDeluxe_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thetourystdeluxe/nswitch2_thetourystdeluxe/TheTourystDeluxe_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thetourystdeluxe/nswitch2_thetourystdeluxe/TheTourystDeluxe_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thetourystdeluxe/nswitch2_thetourystdeluxe/TheTourystDeluxe_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thetourystdeluxe/nswitch2_thetourystdeluxe/TheTourystDeluxe_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thetourystdeluxe/nswitch2_thetourystdeluxe/TheTourystDeluxe_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104768/01e04d8fc7c3be7de6793a150f4b4fcdf9ecf12a13841f26824e13eb7626aadb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104768/5a5746bbfaa920bbb969d179ee6a921704a80710e90ae5d6ec59ff2c0080bd0a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/z7kdyvc7enkksbweizii.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104768/Video/3c248ab3073d12841a4215d814719751071235db0f08214f93d7c2af79e370a9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104768/Video/3c248ab3073d12841a4215d814719751071235db0f08214f93d7c2af79e370a9.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/The-Touryst-Deluxe-2920940.html",
+        "updatedAt": "2026-12-29T19:58:48.230Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-touryst-deluxe-switch-2/",
+        "updatedAt": "2026-12-29T19:58:48.230Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-touryst-deluxe",
+        "updatedAt": "2026-12-29T19:58:48.230Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thetourystdeluxe/1x1_TheTourystDeluxe_image500w.jpg"
+  }
+}

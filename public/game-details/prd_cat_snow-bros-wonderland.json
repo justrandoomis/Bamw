@@ -1,0 +1,124 @@
+{
+  "id": "prd_cat_snow-bros-wonderland",
+  "slug": "snow-bros-wonderland",
+  "title": "Snow Bros. Wonderland",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:10:07.687Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Tatsujin , Bitwave Games , Toaplan",
+    "publisher": "Clear River Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Arcade"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 8,
+    "completionAll": 10.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/snow-bros-wonderland-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-11-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.5 GB",
+    "downloadSizeGb": 6.5,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/snowbroswonderland/2x1_SnowBrosWonderland_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/snowbroswonderland/nswitch_snowbroswonderland/SnowBrosWonderland_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/snowbroswonderland/nswitch_snowbroswonderland/SnowBrosWonderland_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/snowbroswonderland/nswitch_snowbroswonderland/SnowBrosWonderland_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/snowbroswonderland/nswitch_snowbroswonderland/SnowBrosWonderland_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/snowbroswonderland/nswitch_snowbroswonderland/SnowBrosWonderland_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/snowbroswonderland/nswitch_snowbroswonderland/SnowBrosWonderland_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086254/Video/de5f73c1c3b44fea3d51237fe4d8a9cd6429c633316bfefe8282af45dcefdba2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086254/Video/de5f73c1c3b44fea3d51237fe4d8a9cd6429c633316bfefe8282af45dcefdba2.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Snow-Bros-Wonderland-2699463.html",
+        "updatedAt": "2026-12-29T20:14:53.510Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/snow-bros-wonderland-switch/",
+        "updatedAt": "2026-12-29T20:14:53.510Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/snow-bros-wonderland",
+        "updatedAt": "2026-12-29T20:14:53.510Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BFPDB.jpg",
+        "updatedAt": "2026-12-30T00:10:07.687Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/snowbroswonderland/1x1_SnowBrosWonderland_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BFPDB-US-b0e1939af8ee.jpg"
+  }
+}

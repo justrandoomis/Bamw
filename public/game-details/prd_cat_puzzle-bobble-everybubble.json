@@ -1,0 +1,149 @@
+{
+  "id": "prd_cat_puzzle-bobble-everybubble",
+  "slug": "puzzle-bobble-everybubble",
+  "title": "Puzzle Bobble Everybubble!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:15:25.742Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "TAITO , ArcSystemWorks",
+    "publisher": "ININ Games",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Arcade"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 14,
+    "completionAll": 48,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/puzzle-bobble-everybubble-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-05-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "Single System (1-4), Online (1-2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-2",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_PuzzleBobbleEverybubble_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_puzzlebobbleeverybubble/NSwitch_PuzzleBobbleEverybubble_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_puzzlebobbleeverybubble/NSwitch_PuzzleBobbleEverybubble_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_puzzlebobbleeverybubble/NSwitch_PuzzleBobbleEverybubble_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_puzzlebobbleeverybubble/NSwitch_PuzzleBobbleEverybubble_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_puzzlebobbleeverybubble/NSwitch_PuzzleBobbleEverybubble_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_puzzlebobbleeverybubble/NSwitch_PuzzleBobbleEverybubble_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061723/53e3cf8019d9e334dc5d3f2529dba34a7585d6c3cd2507f8eda094b7aea3a135",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061723/937c3974a8334c54fa20c132ebbd36618ad712bee0a4c23ecb3254863febe28c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/knbem4t3l6kvkfn7lo8n.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tjivcxavcdl0mb1hl63z.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061723/Video/e1fa2944078ef4a809c680bdeb323dd7fde961d61fb92574bedc5747040992ef.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061723/Video/e1fa2944078ef4a809c680bdeb323dd7fde961d61fb92574bedc5747040992ef.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061723/Video/7ad6a7743f3dc486e58ce989634aa376ff39a4d84c7654d2f8873428848032e6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061723/Video/7ad6a7743f3dc486e58ce989634aa376ff39a4d84c7654d2f8873428848032e6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Puzzle-Bobble-Everybubble--2345140.html",
+        "updatedAt": "2026-12-29T21:01:27.772Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/puzzle-bobble-everybubble-switch/",
+        "updatedAt": "2026-12-29T21:01:27.772Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/puzzle-bobble-everybubble",
+        "updatedAt": "2026-12-29T21:01:27.772Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A6JSB.jpg",
+        "updatedAt": "2026-12-30T00:15:25.742Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PuzzleBobbleEverybubble_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A6JSB-US-da41478dc626.jpg"
+  }
+}

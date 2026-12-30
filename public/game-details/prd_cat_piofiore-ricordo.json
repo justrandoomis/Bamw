@@ -1,0 +1,60 @@
+{
+  "id": "prd_cat_piofiore-ricordo",
+  "slug": "piofiore-ricordo",
+  "title": "Piofiore: Ricordo",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:23:45.549Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4c096737/products/D70010000018870/heroBanner/bf00fecd1b760dbb21b00b9fac41fe6f3c83b3b33deabe8d67c96883953b2355.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2e01f2cb/products/D70010000018870/squareHeroBanner/05cbed6183ce2dcabe214e73473b984f3c418c5c626fee526c9205bc74583c5d.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw227dc1dd/products/D70010000018870/screenShot/53fa865aea27ece73433f944d059fbc37c31e714da4bfd8e57edb539fdd31042.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5cdfcbe2/products/D70010000018870/screenShot/1d02d3175e0ac9ebf8ab1a92cff01b3b871119af26ddd6a5d73bf9a2572ed716.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw79f58336/products/D70010000018870/screenShot/0b38da249ffc3345ca3d5da64e82e00b890eb7782680b193f2af75e39e816cab.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe49f00ed/products/D70010000018870/screenShot/bc9450ffc678e2d19a89608f50e3a40427f8c758052dad7fce55567fd2ac11b8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw54cf533f/products/D70010000018870/screenShot/94f155c11fb8c9f9df201c10e826d0db1093b5359bcf2fa51680f46f9266ab94.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000018870",
+        "updatedAt": "2026-12-29T22:29:45.095Z"
+      }
+    ]
+  }
+}

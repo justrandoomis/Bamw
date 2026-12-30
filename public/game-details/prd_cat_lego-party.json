@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_lego-party",
+  "slug": "lego-party",
+  "title": "LEGO Party!",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:26:21.336Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SMG Studio",
+    "publisher": "Fictions",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 3.5,
+    "completionAll": 66,
+    "numberOfPlayers": "Offline (1 - 4), Online (1 - 4)",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese (Simplified), Chinese (Traditional), Portuguese, Polish",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133862/c01f08a4a6b5e7f66f7c59171e0040797966dc737ef6f38f8fa93eb6e89b69cd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133862/08204de6a06890fe707f6bd84a7754c74faee670de8201ed4d01a5bc269bb17d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133862/da8fe05bdf7dcdebfe089c8658a675f2b1a39840e2ad83711132cb1d450d051f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133862/2a456f872caac9fe64870c27b71a7cf02dad702c0f2d47da9cb17e3569e0fc1f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133862/580f80365ff6f9e9e4217eb54554a53d3b9f33670a3911ee2f6ec1ac6df3c2a1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133862/11972c63766dcb02c2b9350c8bcfa5a14800937d5eaa2a84acb3ae630645b3c9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lego-party",
+        "updatedAt": "2026-12-29T19:06:04.699Z"
+      }
+    ]
+  }
+}

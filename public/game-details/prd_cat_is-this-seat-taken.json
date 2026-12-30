@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_is-this-seat-taken",
+  "slug": "is-this-seat-taken",
+  "title": "Is This Seat Taken?",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:11:12.030Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Poti Poti Studio",
+    "publisher": "Poti Poti Studio",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Simulation",
+      "Lifestyle"
+    ],
+    "completionMain": 5,
+    "completionExtras": 6,
+    "completionAll": 6,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/is-this-seat-taken-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-08-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "450.0 MB",
+    "downloadSizeGb": 0.439453125,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/isthisseattaken/16x9_IsThisSeatTaken_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/isthisseattaken/nswitch_isthisseattaken/nswitch_isthisseattaken_en/IsThisSeatTaken_EN_01.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/isthisseattaken/nswitch_isthisseattaken/nswitch_isthisseattaken_en/IsThisSeatTaken_EN_02.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/isthisseattaken/nswitch_isthisseattaken/nswitch_isthisseattaken_en/IsThisSeatTaken_EN_03.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/isthisseattaken/nswitch_isthisseattaken/nswitch_isthisseattaken_en/IsThisSeatTaken_EN_04.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/isthisseattaken/nswitch_isthisseattaken/nswitch_isthisseattaken_en/IsThisSeatTaken_EN_05.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/isthisseattaken/nswitch_isthisseattaken/nswitch_isthisseattaken_en/IsThisSeatTaken_EN_06.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100805/4e126c6c5af01dbbfaed914abcfe096483b5f3202aad11fde94d8c7de6b25723",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/k4ztwcndiqomsic2x2ih.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000100805/Video/fb2ee631f0fa7f89fb1edf5f04ce6f426395f40d21fdc102205e564eef20b90c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000100805/Video/fb2ee631f0fa7f89fb1edf5f04ce6f426395f40d21fdc102205e564eef20b90c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Is-This-Seat-Taken-2887930.html",
+        "updatedAt": "2026-12-29T20:16:52.645Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/is-this-seat-taken-switch/",
+        "updatedAt": "2026-12-29T20:16:52.645Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/is-this-seat-taken",
+        "updatedAt": "2026-12-29T20:16:52.645Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/isthisseattaken/1x1_IsThisSeatTaken_image500w.jpg"
+  }
+}

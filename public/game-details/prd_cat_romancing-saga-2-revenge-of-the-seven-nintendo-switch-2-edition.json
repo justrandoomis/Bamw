@@ -1,0 +1,94 @@
+{
+  "id": "prd_cat_romancing-saga-2-revenge-of-the-seven-nintendo-switch-2-edition",
+  "slug": "romancing-saga-2-revenge-of-the-seven-nintendo-switch-2-edition",
+  "title": "Romancing SaGa 2: Revenge of the Seven – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:33:20.031Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SQUARE ENIX",
+    "releaseDate": "2025-07-31",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "25.53 GB",
+    "downloadSizeGb": 25.5302734375,
+    "product_code": "HACPBC9DA",
+    "nintendoGameCode": "HACPBC9DA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/romancing-saga-2-revenge-of-the-seven-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Role playing"
+    ],
+    "supportedLanguages": "Japanese, French, German, Spanish, American English",
+    "languages": "Japanese, French, German, Spanish, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098265/ed95a1007322827315a4da52becbb2b97bf564483be4fa033eb3528b28e7e09a",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000098265/d9e8f4b4f88e2f7ff6ef1df2b8d304288cc7bd210e578caf7b033599becd83e1",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098265/95c660e95e9a1c9a3c67ffa2aaf523853fc2ae9a84b980bbdc566272219c4a25",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098265/0c992147c79c9ecf8d68d293515734e57b032dc4c49066d8fd8dc2b06a28632d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098265/59e4ab6962322b8b1b87b30a7fcd6f1150a39509eff1065540668f622093abf8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098265/16137b233888727110b6595e1b516c1a6dee6f1afd3e4e40581cb047453a23ed",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098265/bbe52159b97d5e30f12bf164ad038294d64b2974161d395fd3eef834f4b134cd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098265/830a0ca8ae7f742661be1591b74dee3aaadb12d21d850089585284ca94e365b5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098265/Video/02b2f7c404bebb5eea5040ccbee9d16635ed3e0ac546802adeb6269155e04aa2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098265/Video/02b2f7c404bebb5eea5040ccbee9d16635ed3e0ac546802adeb6269155e04aa2.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/romancing-saga-2-revenge-of-the-seven-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T19:11:54.087Z"
+      }
+    ]
+  }
+}

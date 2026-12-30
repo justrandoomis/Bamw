@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_crown-wars-the-black-prince",
+  "slug": "crown-wars-the-black-prince",
+  "title": "Crown Wars: The Black Prince",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:53:51.588Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Artefacts Studio",
+    "publisher": "Nacon",
+    "genres": [
+      "Strategy",
+      "Other"
+    ],
+    "completionMain": 17,
+    "completionExtras": 35.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/crown-wars-the-black-prince-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-11-28",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.1 GB",
+    "downloadSizeGb": 6.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crownwarstheblackprince/2x1_CrownWarsTheBlackPrince_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crownwarstheblackprince/nswitch_crownwarstheblackprince/CrownWarsTheBlackPrince_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crownwarstheblackprince/nswitch_crownwarstheblackprince/CrownWarsTheBlackPrince_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crownwarstheblackprince/nswitch_crownwarstheblackprince/CrownWarsTheBlackPrince_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crownwarstheblackprince/nswitch_crownwarstheblackprince/CrownWarsTheBlackPrince_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crownwarstheblackprince/nswitch_crownwarstheblackprince/CrownWarsTheBlackPrince_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Crown-Wars-The-Black-Prince-2699977.html",
+        "updatedAt": "2026-12-29T19:43:15.817Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/crown-wars-the-black-prince-switch/",
+        "updatedAt": "2026-12-29T19:43:15.817Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/crown-wars-the-black-prince",
+        "updatedAt": "2026-12-29T19:43:15.817Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Crown Wars - Blood Pact Weapon Skins"
+      },
+      {
+        "name": "Crown Wars - Brotherhood of Light Cosmetic Pack"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crownwarstheblackprince/1x1_CrownWarsTheBlackPrince_image500w.jpg"
+  }
+}

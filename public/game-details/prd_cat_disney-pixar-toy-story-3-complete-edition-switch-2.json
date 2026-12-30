@@ -1,0 +1,83 @@
+{
+  "id": "prd_cat_disney-pixar-toy-story-3-complete-edition-switch-2",
+  "slug": "disney-pixar-toy-story-3-complete-edition-switch-2",
+  "title": "Disney/Pixar Toy Story 3 Complete Edition [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:00.767Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Digital Eclipse",
+    "publisher": "Atari",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 11,
+    "completionAll": 31,
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-10-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "7.6 GB",
+    "downloadSizeGb": 7.6,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/pxwwmfty7ixba4oiv960",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/q2z9ylfv7rpk45qkluuj",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/hpqpb2g7fdrmu7l1aham",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/nergyogt6rlgtfwlm1bg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/jjfnbsbpls6w4stclxgk",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dnqfxhcrfuydm7xzhaqm",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/eovdqx3xgnhzekkclmis",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Disney-Pixar-Toy-Story-3-Complete-Edition-3157626.html",
+        "updatedAt": "2026-12-29T22:42:08.417Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/disney-pixar-toy-story-3-complete-edition",
+        "updatedAt": "2026-12-29T22:42:08.417Z"
+      }
+    ]
+  }
+}

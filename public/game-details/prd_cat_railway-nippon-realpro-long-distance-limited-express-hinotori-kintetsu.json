@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_railway-nippon-realpro-long-distance-limited-express-hinotori-kintetsu",
+  "slug": "railway-nippon-realpro-long-distance-limited-express-hinotori-kintetsu",
+  "title": "Railway Nippon! RealPro Long-distance! Limited Express Hinotori Kintetsu",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:07.295Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa2b505a3/products/D70010000104220/heroBanner/1050e23743c38506936268238ef08bf8bd69204703a4908ab0cc51aad6aaaa9c.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw7983840f/products/D70010000104220/squareHeroBanner/20b698b4b19c547982b7d81d58671ff37ab0047477e4ee326dfdfa9ebf4ee6d0.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa5d6b408/products/D70010000104220/screenShot/d5afec9cd14e1911f0b7b794d8b5080c9010ff98fd6e8193e5ff707263604902.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe702acb7/products/D70010000104220/screenShot/ac7379b6a19be789d6914eb01d3a536e73a5a74e0fdac1172c317a31425e2c3f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwff274bc8/products/D70010000104220/screenShot/dafac875481b87a6b3b1ff3fa481145f50c50cd2ec21d00e11aa763792f3038c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0a630128/products/D70010000104220/screenShot/4b8a45649b6c1804d78ab17c247bf3fcca9f2497b28e831ccc8c3e740990a57a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd5c39bcf/products/D70010000104220/screenShot/0c802c403d7c33d26477666548488748b64b726a471df9301948cf5d80b992dc.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3d4028d1/products/D70010000104220/screenShot/ee39dbcefa2fa5f0cc9d9302b764fddf245c4fd0dac9258d65675fc7d5944d18.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000104220",
+        "updatedAt": "2026-12-29T22:31:14.324Z"
+      }
+    ]
+  }
+}

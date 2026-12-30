@@ -1,0 +1,693 @@
+{
+  "id": "prd_cat_fire-emblem-fortune-s-weave",
+  "slug": "fire-emblem-fortune-s-weave",
+  "title": "Fire Emblem: Fortune's Weave",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:49:34.630Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Simulation",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fire-emblem-fortunes-weave-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-09-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "27.7 GB",
+    "downloadSizeGb": 27.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/16x9_NSwitch2_FireEmblemFortunesWeave_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126929/37057736254d84396dd8140240fd6ec07713d11fd6ac72c8ff9780a12b4e1be8",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_01.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_02.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_03.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_04.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_07.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_08.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_11.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_12.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_15.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_16.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_19.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_20.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_21.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_22.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_23.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_scrn_25.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_26.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblem_FortunesWeave_27.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_01.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_02.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_03.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_04.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_05.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_06.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_07.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_08.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_09.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_10.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_11.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/NSwitch2_FireEmblemFortunesWeave_12.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblemFortunesWeave_20260804_13.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblemFortunesWeave_20260804_26.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblemFortunesWeave_20260804_28.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblemFortunesWeave_20260804_31.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/nswitch2_fireemblemfortunesweave/FireEmblemFortunesWeave_20260804_38.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000126929/ff416413a2538f8e4076a8b60b0f831c75a1eb3892150ff6678f3ddedfe6ad0e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000126929/54ac2302ff25e1c6d9a88a4695550d5a2cd7aed60ecee11dfb5d2fa54ff50527",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000126929/9546ca8ff6c40fa24e79b84b58d3022d512b83d67551567f8864a6976fcc11a3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000126929/6a7885cc42711ba753e4f1bf3af67cc3ca77a69c19973435978b4afaad441f91",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000126929/b7d900c35fae06f8d397eff9713db844710dd39dbbd734564509996d8a7f5bc9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000126929/b4755c9c15ce2c6a8b03d173f5532359a292df1d8f485afb8068a29c1393bb8d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_underworld_char_m.webp",
+        "category": "characters",
+        "width": 1176,
+        "height": 1722
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_underworld_char_f.webp",
+        "category": "characters",
+        "width": 1467,
+        "height": 1722
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_underworld_splatter.webp",
+        "category": "art",
+        "width": 945,
+        "height": 538
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_Stadium.webp",
+        "category": "art",
+        "width": 2712,
+        "height": 1202
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_games_screenshot.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 824
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_Cai.webp",
+        "category": "art",
+        "width": 2042,
+        "height": 1154
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_Dietrich.webp",
+        "category": "art",
+        "width": 2588,
+        "height": 1574
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_Theodora.webp",
+        "category": "art",
+        "width": 1540,
+        "height": 1522
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_Leda.webp",
+        "category": "art",
+        "width": 1338,
+        "height": 1234
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeaveHeroicGames_char1.webp",
+        "category": "characters",
+        "width": 298,
+        "height": 354
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeaveHeroicGames_char1on.webp",
+        "category": "characters",
+        "width": 364,
+        "height": 492
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/css_1/FireEmblem_FortunesWeaveHeroicGames_char2.webp",
+        "category": "characters",
+        "width": 298,
+        "height": 354
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeaveHeroicGames_char2on.webp",
+        "category": "characters",
+        "width": 364,
+        "height": 492
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeaveHeroicGames_char3.webp",
+        "category": "characters",
+        "width": 298,
+        "height": 354
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeaveHeroicGames_char3on.webp",
+        "category": "characters",
+        "width": 364,
+        "height": 492
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeaveHeroicGames_char4.webp",
+        "category": "characters",
+        "width": 298,
+        "height": 354
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeaveHeroicGames_char4on.webp",
+        "category": "characters",
+        "width": 364,
+        "height": 492
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeaveOnTheOffensive_hero.webp",
+        "category": "characters",
+        "width": 1310,
+        "height": 761
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_poster.webp",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/captures/FEFW_Screenshots_CaiCrits_UK.jpg",
+        "category": "art",
+        "width": 3840,
+        "height": 2160
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/additional_screens/FireEmblemFortunesWeave_scrn_Aug_21_To_jpg.jpg",
+        "category": "art",
+        "width": 3840,
+        "height": 2160
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/additional_screens/FireEmblemFortunesWeave_scrn_Aug_08_To_jpg.jpg",
+        "category": "art",
+        "width": 3840,
+        "height": 2160
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/additional_screens/FireEmblemFortunesWeave_scrn_Aug_19.jpg",
+        "category": "art",
+        "width": 3840,
+        "height": 2160
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/additional_screens/FireEmblemFortunesWeave_scrn_Aug_20.jpg",
+        "category": "art",
+        "width": 3840,
+        "height": 2160
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_PlayBtn.png",
+        "category": "art",
+        "width": 272,
+        "height": 272
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_PlayBtnOn.png",
+        "category": "art",
+        "width": 272,
+        "height": 272
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/additional_screens/FireEmblem_FortunesWeave_TheodoraStrike.webp",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_scr_grow.webp",
+        "category": "screenshot",
+        "width": 1019,
+        "height": 817
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/captures/FireEmblem_FortunesWeave_scr_person_en.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 686
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_scr_walls.webp",
+        "category": "screenshot",
+        "width": 1416,
+        "height": 1338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeaveMouseControls.webp",
+        "category": "art",
+        "width": 1050,
+        "height": 866
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_introbg.jpg",
+        "category": "art",
+        "width": 2034,
+        "height": 1179
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_underworld_mask.png",
+        "category": "art",
+        "width": 1352,
+        "height": 1029
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_tile_dark.webp",
+        "category": "art",
+        "width": 1280,
+        "height": 432
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_scr_mask.png",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 824
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_splatter_dark.webp",
+        "category": "art",
+        "width": 2740,
+        "height": 1334
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_mainbg.webp",
+        "category": "art",
+        "width": 1063,
+        "height": 730
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_shield1.webp",
+        "category": "art",
+        "width": 294,
+        "height": 346
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_shield2.webp",
+        "category": "art",
+        "width": 412,
+        "height": 458
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_shield3.webp",
+        "category": "art",
+        "width": 332,
+        "height": 408
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_shield4.webp",
+        "category": "art",
+        "width": 400,
+        "height": 406
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_splatter1.webp",
+        "category": "art",
+        "width": 945,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_splatter2.webp",
+        "category": "art",
+        "width": 945,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_splatter3.webp",
+        "category": "art",
+        "width": 945,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_GamesCRSL_splatter4.webp",
+        "category": "art",
+        "width": 946,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_splatter_medium.webp",
+        "category": "art",
+        "width": 1260,
+        "height": 717
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_OffensiveTopBg.webp",
+        "category": "art",
+        "width": 1367,
+        "height": 668
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_OffensiveBottomBG.webp",
+        "category": "art",
+        "width": 1371,
+        "height": 1502
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_darkbg.jpg",
+        "category": "art",
+        "width": 676,
+        "height": 1349
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_CardsBattleBg.webp",
+        "category": "art",
+        "width": 670,
+        "height": 226
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_CardsGrowBg.webp",
+        "category": "art",
+        "width": 670,
+        "height": 226
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_CardsPersonBg.webp",
+        "category": "art",
+        "width": 676,
+        "height": 1349
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_CardsWallsBg.webp",
+        "category": "art",
+        "width": 670,
+        "height": 226
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_scr_grow_mask.png",
+        "category": "screenshot",
+        "width": 885,
+        "height": 816
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_scr_person_mask.png",
+        "category": "screenshot",
+        "width": 676,
+        "height": 587
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/FireEmblem_FortunesWeave_mouse_splatter.webp",
+        "category": "art",
+        "width": 1491,
+        "height": 790
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/fireemblemfortunesweave_pagecontent_/additional_screens/FireEmblem_FortunesWeaveDLCtile_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 321
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=eHrpF1it-ug",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/eHrpF1it-ug/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=SjNhmprtGO0",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fireemblemfortunesweave/16x9_NSwitch2_FireEmblemFortunesWeave_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/s--UNSIliuD--/f_auto,q_auto/kndiei5ggxwrf80jzerd.mp4",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000126929/Video/237bb7ac5eeb3e72853b773ef7f74e3b28bddc7eeb9158acbcb1e8862434a70b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000126929/Video/237bb7ac5eeb3e72853b773ef7f74e3b28bddc7eeb9158acbcb1e8862434a70b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000126929/Video/e04eca99e84505b3299969466d4c68deefaca638a9341101b9fb4c59789d9a32.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000126929/Video/e04eca99e84505b3299969466d4c68deefaca638a9341101b9fb4c59789d9a32.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000126929/Video/8b820b9ced01edeb4b1af4870a315dbea459fe9c75f871389ce0e346236bf64b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000126929/Video/8b820b9ced01edeb4b1af4870a315dbea459fe9c75f871389ce0e346236bf64b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Fire-Emblem-Fortune-s-Weave-2915498.html",
+        "updatedAt": "2026-12-29T18:28:25.335Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fire-emblem-fortunes-weave-switch-2/",
+        "updatedAt": "2026-12-29T18:28:25.335Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fire-emblem-fortunes-weave",
+        "updatedAt": "2026-12-29T18:28:25.335Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Fire Emblem™: Fortune’s Weave Expansion Pass"
+      },
+      {
+        "name": "Wave 1"
+      },
+      {
+        "name": "Wave 2"
+      },
+      {
+        "name": "Wave 3"
+      }
+    ]
+  }
+}

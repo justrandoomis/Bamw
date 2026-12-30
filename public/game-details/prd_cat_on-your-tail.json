@@ -1,0 +1,167 @@
+{
+  "id": "prd_cat_on-your-tail",
+  "slug": "on-your-tail",
+  "title": "On Your Tail",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:13:23.996Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Memorable Games",
+    "publisher": "Humble Games",
+    "genres": [
+      "Puzzle",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 18,
+    "completionExtras": 23.5,
+    "completionAll": 27,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/on-your-tail-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-03-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.4 GB",
+    "downloadSizeGb": 6.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "On Your Tail Soundtrack and Artbook"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_OnYourTail_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_onyourtail/NSwitchDS_OnYourTail_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_onyourtail/NSwitchDS_OnYourTail_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_onyourtail/NSwitchDS_OnYourTail_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_onyourtail/NSwitchDS_OnYourTail_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_onyourtail/NSwitchDS_OnYourTail_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_onyourtail/NSwitchDS_OnYourTail_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072760/15988478dc54d648b52a321e5e569b55bc354f2609e8c9d354094afa06db757a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072760/e0ca148a019190a6917534a3f7c4e5bae73dbeab426a4fa4568507d1d07f2c13",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072760/130dd5bcd70daa440831e2033cb988fb23100e8609c2d4cd289fca0bfaa5c953",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072760/ab562843af852abe7597d689f5eee7bda9844329a436184f1653f05ed7a63d01",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072760/4a21a5a1c34d5c6957087eb65bc9d4a70855530fb73d5dfa70ef7106fd9c17bb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072760/6114f19e3ce275525f7ca734be94a8bf3ba33adc6472b1cd4504c3c3dad55561",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/dm7lclfos96j7wfnglzp.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072760/Video/f38feeaf0771554bd7702040b198b49b5803f12216b30e4679cc101a5f8fbcbe.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072760/Video/f38feeaf0771554bd7702040b198b49b5803f12216b30e4679cc101a5f8fbcbe.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072760/Video/0abd39aca7056427d733ab562e6ec64bf61f41bb7667701daeed1b650a826007.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072760/Video/0abd39aca7056427d733ab562e6ec64bf61f41bb7667701daeed1b650a826007.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072760/Video/9f38ad34f7440b2330d531037675e3677743fe08a3b01057c9bc408654cbe7bc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072760/Video/9f38ad34f7440b2330d531037675e3677743fe08a3b01057c9bc408654cbe7bc.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/On-Your-Tail-2478464.html",
+        "updatedAt": "2026-12-29T20:54:43.995Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/on-your-tail-switch/",
+        "updatedAt": "2026-12-29T20:54:43.995Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/on-your-tail",
+        "updatedAt": "2026-12-29T20:54:43.995Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_OnYourTail_image500w.jpg"
+  }
+}

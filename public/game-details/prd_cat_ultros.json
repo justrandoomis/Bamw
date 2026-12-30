@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_ultros",
+  "slug": "ultros",
+  "title": "Ultros",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:26:48.379Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Hadoque",
+    "publisher": "Kepler Interactive",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 11,
+    "completionExtras": 19,
+    "completionAll": 28,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ultros-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-02-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.1 GB",
+    "downloadSizeGb": 4.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ultros/2x1_Ultros_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ultros/nswitch_ultros/Ultros_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ultros/nswitch_ultros/Ultros_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ultros/nswitch_ultros/Ultros_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ultros/nswitch_ultros/Ultros_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ultros/nswitch_ultros/Ultros_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082228/f2f9e4f39a78d8c4f0d060b29c16c64322ff7d94d88cd238e240eef5cb384a00",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082228/Video/c2f58f9700bd57a4c1bdac5fe76e8fd510d0bf2a6b3137f780a546da2461ee72.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082228/Video/c2f58f9700bd57a4c1bdac5fe76e8fd510d0bf2a6b3137f780a546da2461ee72.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ultros-2745461.html",
+        "updatedAt": "2026-12-29T22:39:24.054Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ultros-switch/",
+        "updatedAt": "2026-12-29T22:39:24.054Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ultros",
+        "updatedAt": "2026-12-29T22:39:24.054Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ultros/1x1_Ultros_image500w.jpg"
+  }
+}

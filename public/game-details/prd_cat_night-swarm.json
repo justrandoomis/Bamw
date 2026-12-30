@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_night-swarm",
+  "slug": "night-swarm",
+  "title": "Night Swarm",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:33:00.402Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "NAISU",
+    "developer": "Fubu Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/night-swarm-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Arcade",
+      "RPG",
+      "Shooter"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-05-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nightswarm/16x9_NightSwarm_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000112995/88404eb3c3362bf27c38c510d9e977b605e58e64db7ce87c94efaa57fa691f1d",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nightswarm/nswitch_nightswarm/NightSwarm_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nightswarm/nswitch_nightswarm/NightSwarm_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nightswarm/nswitch_nightswarm/NightSwarm_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nightswarm/nswitch_nightswarm/NightSwarm_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nightswarm/nswitch_nightswarm/NightSwarm_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nightswarm/nswitch_nightswarm/NightSwarm_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ffuoujqclxnufbiz3gik.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000112995/Video/5fecc110c54aedb90ccfe9611f4259b49f4bfef9b3fdd086fd085ceb396bee54.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000112995/Video/5fecc110c54aedb90ccfe9611f4259b49f4bfef9b3fdd086fd085ceb396bee54.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Night-Swarm-3100816.html",
+        "updatedAt": "2026-12-29T19:11:11.647Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/night-swarm-switch/",
+        "updatedAt": "2026-12-29T19:11:11.647Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

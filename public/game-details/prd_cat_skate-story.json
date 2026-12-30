@@ -1,0 +1,104 @@
+{
+  "id": "prd_cat_skate-story",
+  "slug": "skate-story",
+  "title": "Skate Story",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:25:00.549Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "by Sam Eng",
+    "publisher": "Devolver Digital",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Sports",
+      "Arcade"
+    ],
+    "completionMain": 6,
+    "completionExtras": 7,
+    "completionAll": 12,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/skate-story-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-12-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "8.7 GB",
+    "downloadSizeGb": 8.7,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/skatestory/16x9_SkateStory_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/skatestory/nswitch2_skatestory/SkateStory_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/skatestory/nswitch2_skatestory/SkateStory_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/skatestory/nswitch2_skatestory/SkateStory_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/skatestory/nswitch2_skatestory/SkateStory_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/skatestory/nswitch2_skatestory/SkateStory_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/skatestory/nswitch2_skatestory/SkateStory_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/dhiczxnbd08wptpdeooc.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000102475/Video/802d6a79f700b6ef68282e697ad2fa293f146860b601f149b19f9ea0f5f2b820.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000102475/Video/802d6a79f700b6ef68282e697ad2fa293f146860b601f149b19f9ea0f5f2b820.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Skate-Story-2958015.html",
+        "updatedAt": "2026-12-29T19:04:41.555Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/skate-story-switch-2/",
+        "updatedAt": "2026-12-29T19:04:41.555Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/skate-story",
+        "updatedAt": "2026-12-29T19:04:41.555Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/skatestory/1x1_SkateStory_image500w.jpg"
+  }
+}

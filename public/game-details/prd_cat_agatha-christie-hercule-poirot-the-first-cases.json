@@ -1,0 +1,124 @@
+{
+  "id": "prd_cat_agatha-christie-hercule-poirot-the-first-cases",
+  "slug": "agatha-christie-hercule-poirot-the-first-cases",
+  "title": "Agatha Christie: Hercule Poirot – The First Cases",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:51:05.477Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Blazing Griffin",
+    "publisher": "Microids",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 11,
+    "completionAll": 11,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/agatha-christie-hercule-poirot-the-first-cases-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2021-09-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_AgathaChristieHerculePoirotTheFirstCases_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_agathachristieherculepoirotthefirstcases_1/NSwitch_AgathaChristieHerculePoirotTheFirstCases_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_agathachristieherculepoirotthefirstcases_1/NSwitch_AgathaChristieHerculePoirotTheFirstCases_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_agathachristieherculepoirotthefirstcases_1/NSwitch_AgathaChristieHerculePoirotTheFirstCases_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_agathachristieherculepoirotthefirstcases_1/NSwitch_AgathaChristieHerculePoirotTheFirstCases_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_agathachristieherculepoirotthefirstcases_1/NSwitch_AgathaChristieHerculePoirotTheFirstCases_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_agathachristieherculepoirotthefirstcases_1/NSwitch_AgathaChristieHerculePoirotTheFirstCases_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032751/1d4b589086180e47f930dca9e4d71eca3ac2a1b2f15c8f57ded51035e05b0def",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032751/Video/c2897ca799e11bf748a46abadc4e12c138b537959b7c0f94e5bf3337a326a5cf.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032751/Video/c2897ca799e11bf748a46abadc4e12c138b537959b7c0f94e5bf3337a326a5cf.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Agatha-Christie-Hercule-Poirot-The-First-Cases-2028976.html",
+        "updatedAt": "2026-12-29T19:38:27.842Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/agatha-christie-hercule-poirot-the-first-cases-switch/",
+        "updatedAt": "2026-12-29T19:38:27.842Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/agatha-christie-hercule-poirot-the-first-cases",
+        "updatedAt": "2026-12-29T19:38:27.842Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AY2LA.jpg",
+        "updatedAt": "2026-12-29T23:51:05.477Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAY2LA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_AgathaChristieHerculePoirotTheFirstCases_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AgathaChristieHerculePoirotTheFirstCases_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AY2LA-US-5b33fcc737c2.jpg"
+  }
+}

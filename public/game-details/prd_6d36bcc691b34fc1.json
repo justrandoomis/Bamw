@@ -1,0 +1,432 @@
+{
+  "id": "prd_6d36bcc691b34fc1",
+  "slug": "splatoon-3-expansion-pass",
+  "title": "Splatoon 3",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:57:55.282Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Shooter"
+    ],
+    "completionMain": 8.5,
+    "completionExtras": 15,
+    "completionAll": 18.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/splatoon-3-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-09-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "9.9 GB",
+    "downloadSizeGb": 9.9,
+    "numberOfPlayers": "Single System (1), Local Wireless (2-8), Online (2-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_nswitch_splatoon3/2x1_NSwitch_Splatoon3_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_splatoon3/NSwitch_Splatoon3_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_splatoon3/NSwitch_Splatoon3_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_splatoon3/NSwitch_Splatoon3_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_splatoon3/NSwitch_Splatoon3_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_splatoon3/NSwitch_Splatoon3_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_splatoon3/NSwitch_Splatoon3_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_splatoon3/NSwitch_Splatoon3_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_splatoon3/NSwitch_Splatoon3_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_splatoon3/NSwitch_Splatoon3_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_splatoon3/NSwitch_Splatoon3_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046395/395397c1ae4980cdebaf8fd748d3cf0db8147c0ed6a2a832ab029ac1a5966e84",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046395/b8d8226480e45296474b7d9a3398e67ddc403b1b847d93f31b9f0a16429cc74a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046395/96ae284791f3caa1a4ab34594eb1d1c0ac1dd09261b0a5244bf5786a98cfd4bc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046395/2650c371b49c40df36a940ff1e334baf51f49507d4d773aa9316a14ffc4c759c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_SquadUp_Ink_Blue_02.png",
+        "category": "art",
+        "width": 344,
+        "height": 357
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Turf_Inkling.png",
+        "category": "art",
+        "width": 448,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Colours_Ink_Yellow_01.png",
+        "category": "art",
+        "width": 442,
+        "height": 380
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Colours_Octopus.png",
+        "category": "art",
+        "width": 519,
+        "height": 498
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Colours_Deco_01.png",
+        "category": "art",
+        "width": 349,
+        "height": 160
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Colours_Ink_Yellow_02.png",
+        "category": "art",
+        "width": 335,
+        "height": 437
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Colours_Deco_02.png",
+        "category": "art",
+        "width": 505,
+        "height": 549
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Colours_Ink_Blue_02.png",
+        "category": "art",
+        "width": 313,
+        "height": 415
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Colours_Deco_04.png",
+        "category": "art",
+        "width": 488,
+        "height": 217
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Colours_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 1268,
+        "height": 712
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Colours_Locker_Artwork.png",
+        "category": "art",
+        "width": 460,
+        "height": 396
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Colours_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 1268,
+        "height": 712
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Armed_Inkling.png",
+        "category": "art",
+        "width": 528,
+        "height": 445
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Territory_Ink_Purple.png",
+        "category": "art",
+        "width": 313,
+        "height": 415
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Territory_Inkling.png",
+        "category": "art",
+        "width": 512,
+        "height": 368
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Splatted_Squid.png",
+        "category": "art",
+        "width": 410,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Splatted_Carousel_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 1278,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Splatted_Carousel_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 1278,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Splatted_Carousel_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 1278,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Splatted_Carousel_Scr_06.jpg",
+        "category": "screenshot",
+        "width": 1278,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Splatted_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 1268,
+        "height": 712
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_Splatted_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 1268,
+        "height": 712
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_MoreWays_Ink_Blue_01.png",
+        "category": "art",
+        "width": 360,
+        "height": 354
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_MoreWays_Octoling.png",
+        "category": "art",
+        "width": 598,
+        "height": 343
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_MoreWays_Story_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 1268,
+        "height": 712
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_MoreWays_Story_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 1268,
+        "height": 712
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_MoreWays_Salmon_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 1268,
+        "height": 712
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_MoreWays_Salmon_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 1268,
+        "height": 712
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_MoreWays_Salmon_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 1268,
+        "height": 712
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_MoreWays_Tableturf_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 1268,
+        "height": 712
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_MoreWays_Tableturf_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 1268,
+        "height": 712
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_NSO_Squid.png",
+        "category": "art",
+        "width": 945,
+        "height": 311
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_splatoon3/Splatoon3_Overview_News_Octoling.png",
+        "category": "art",
+        "width": 538,
+        "height": 363
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=qTXcXBjIem0",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/qTXcXBjIem0/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=K8hCjXhOQJM",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/K8hCjXhOQJM/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=iyZsELwDuFA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/iyZsELwDuFA/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=mjjsG_Nrub8",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/mjjsG_Nrub8/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046395/Video/f6132bebc2a1138a81372968dd42ba05110d8085c54b2fdf4addce708d402c92.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046395/Video/f6132bebc2a1138a81372968dd42ba05110d8085c54b2fdf4addce708d402c92.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046395/Video/368ff6a6c4b103d73a93195e435cf9155eda9caaf211560fbe2dbc707ccc6cc3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046395/Video/368ff6a6c4b103d73a93195e435cf9155eda9caaf211560fbe2dbc707ccc6cc3.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046395/Video/b251b7d4b34f7a94fccb3f845a101380202470fc0fc4b2ad18cf9c5ab2c4240e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046395/Video/b251b7d4b34f7a94fccb3f845a101380202470fc0fc4b2ad18cf9c5ab2c4240e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046395/Video/6fc002d4c0f54420427269bfd3d8dea2e89d4159f712642184c431485d127141.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046395/Video/6fc002d4c0f54420427269bfd3d8dea2e89d4159f712642184c431485d127141.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Splatoon-3-1924751.html",
+        "updatedAt": "2026-12-29T18:43:38.668Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/splatoon-3-switch/",
+        "updatedAt": "2026-12-29T18:43:38.668Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/splatoon-3",
+        "updatedAt": "2026-12-29T18:43:38.668Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AV5JA.jpg",
+        "updatedAt": "2026-12-29T22:57:55.282Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Splatoon™ 3: Expansion Pass"
+      },
+      {
+        "name": "Battle-boosting bonuses"
+      },
+      {
+        "name": "Wave 1 - Inkopolis"
+      },
+      {
+        "name": "Wave 2 - Side Order"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AV5JA-US-e3f4515b3fad.jpg"
+  }
+}

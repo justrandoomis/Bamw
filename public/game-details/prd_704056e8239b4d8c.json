@@ -1,0 +1,469 @@
+{
+  "id": "prd_704056e8239b4d8c",
+  "slug": "yoshi-and-the-mysterious-book",
+  "title": "Yoshi and the Mysterious Book",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:04:10.313Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 9,
+    "completionExtras": 17,
+    "completionAll": 48,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/yoshi-and-the-mysterious-book-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-05-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "19.8 GB",
+    "downloadSizeGb": 19.8,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/16x9_NSwitch2_YoshiATMB_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000119859/9e324a77ca7fd45cc5f96ab8ae9131b7b09e0984cb744adbbdea6af850eb3baa",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_01.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_02a.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_02b.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_02c.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_03a.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_03b.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_03c.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_04a.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_04b.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_05.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_06.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_07.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_08.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_09.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_10.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_11.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_12.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_13.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_14.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_15.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_16.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_17.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/yoshiandthemysteriousbook_1/YoshiAndTheMysteriousBook_18.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000119859/b85301d5f8074b6db36ba928328807c7467ddde8badc7ed51aa311a430d567ee",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000119859/7f0de9f8889db511aa981af5d4178ff45f699b9300d25da9bc159c75d02e1ac2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000119859/2311b4f5d1677216b43119f5a93401106bb7bb54f79a410d49bd19db26e04a91",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000119859/3cd2c76cb77f84961ed3b06715cdf146699567bfbdd70e2642c6d3a6067fca3c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000119859/333f60ea97cad95f4b10315037e35bb0ad92202f34117fe965857cc55f07083f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000119859/832b9b2dc9a5fda1252d9247c9aa7b3db28ba7712dd2f4b3a226bc9eba54e717",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Adventure_yoshi.png",
+        "category": "art",
+        "width": 423,
+        "height": 406
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Demo_Sideimg.png",
+        "category": "art",
+        "width": 267,
+        "height": 306
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Book_scr_01.png",
+        "category": "screenshot",
+        "width": 587,
+        "height": 328
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_scr_mask_animation.png",
+        "category": "screenshot",
+        "width": 1165,
+        "height": 803
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Book_sideimg_bowserjrkamek.png",
+        "category": "art",
+        "width": 814,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Book_scr_02.png",
+        "category": "screenshot",
+        "width": 587,
+        "height": 328
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Book_sideimg_mre.png",
+        "category": "art",
+        "width": 534,
+        "height": 581
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Curious_carousel_scr_01.jpg",
+        "category": "screenshot",
+        "width": 679,
+        "height": 428
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Curious_carousel_scr_02.jpg",
+        "category": "screenshot",
+        "width": 679,
+        "height": 428
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Curious_carousel_scr_03.jpg",
+        "category": "screenshot",
+        "width": 679,
+        "height": 428
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Curious_carousel_scr_04.jpg",
+        "category": "screenshot",
+        "width": 679,
+        "height": 428
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Curious_carousel_scr_05.jpg",
+        "category": "screenshot",
+        "width": 679,
+        "height": 428
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Curious_carousel_scr_06.jpg",
+        "category": "screenshot",
+        "width": 679,
+        "height": 428
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Curious_carousel_scr_07.jpg",
+        "category": "screenshot",
+        "width": 679,
+        "height": 428
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Actions_sideimg_yoshi.png",
+        "category": "art",
+        "width": 453,
+        "height": 526
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_scr_01.jpg",
+        "category": "screenshot",
+        "width": 1013,
+        "height": 563
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_scr_02.jpg",
+        "category": "screenshot",
+        "width": 1013,
+        "height": 563
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_scr_03.jpg",
+        "category": "screenshot",
+        "width": 1013,
+        "height": 563
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_scr_04.jpg",
+        "category": "screenshot",
+        "width": 1013,
+        "height": 563
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_scr_05.jpg",
+        "category": "screenshot",
+        "width": 1013,
+        "height": 563
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_scr_06.jpg",
+        "category": "screenshot",
+        "width": 1013,
+        "height": 563
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_scr_07.jpg",
+        "category": "screenshot",
+        "width": 1013,
+        "height": 563
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_scr_08.jpg",
+        "category": "screenshot",
+        "width": 1013,
+        "height": 563
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_scr_09.jpg",
+        "category": "screenshot",
+        "width": 1013,
+        "height": 563
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_chara_01.png",
+        "category": "art",
+        "width": 335,
+        "height": 367
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_chara_02.png",
+        "category": "art",
+        "width": 561,
+        "height": 299
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_chara_03.png",
+        "category": "art",
+        "width": 569,
+        "height": 604
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_chara_04.png",
+        "category": "art",
+        "width": 744,
+        "height": 288
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_chara_05.png",
+        "category": "art",
+        "width": 353,
+        "height": 624
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_chara_06.png",
+        "category": "art",
+        "width": 724,
+        "height": 524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_chara_07.png",
+        "category": "art",
+        "width": 768,
+        "height": 433
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_chara_08.png",
+        "category": "art",
+        "width": 496,
+        "height": 493
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Traverse_carousel_chara_09.png",
+        "category": "art",
+        "width": 394,
+        "height": 439
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Contentbox_mid.png",
+        "category": "art",
+        "width": 718,
+        "height": 213
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Contentbox_top.png",
+        "category": "art",
+        "width": 718,
+        "height": 200
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/YoshiandtheMysteriousBook_Curious_Carousel_dots_spritesheet.png",
+        "category": "art",
+        "width": 1344,
+        "height": 448
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=GJKeApK6vOs",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yoshiandthemysteriousbook/16x9_NSwitch2_YoshiATMB_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119859/Video/2c89e1c115e8b5dc459e065f73503431b6e845a8c6014cc672614c9c98503b48.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119859/Video/2c89e1c115e8b5dc459e065f73503431b6e845a8c6014cc672614c9c98503b48.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119859/Video/de1657c6e35fdc48d067fca48c7b04916dc01e1d1286f531f8e59df719e46636.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119859/Video/de1657c6e35fdc48d067fca48c7b04916dc01e1d1286f531f8e59df719e46636.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119859/Video/0a7398af6d52e76b819a6abda654814eede7c94082556bb7ed72af1edfd96ec4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119859/Video/0a7398af6d52e76b819a6abda654814eede7c94082556bb7ed72af1edfd96ec4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Yoshi-and-the-Mysterious-Book-2915259.html",
+        "updatedAt": "2026-12-29T18:49:48.659Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/yoshi-and-the-mysterious-book-switch-2/",
+        "updatedAt": "2026-12-29T18:49:48.659Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/yoshi-and-the-mysterious-book",
+        "updatedAt": "2026-12-29T18:49:48.659Z"
+      }
+    ]
+  }
+}

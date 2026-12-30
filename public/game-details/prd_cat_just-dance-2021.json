@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_just-dance-2021",
+  "slug": "just-dance-2021",
+  "title": "Just Dance 2021",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:58:48.009Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft Paris",
+    "publisher": "Ubisoft",
+    "releaseDate": "2020-11-12",
+    "genres": [
+      "Music"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 29.5,
+    "completionAll": 30,
+    "numberOfPlayers": "1 - 6",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/en_US/games/switch/j/just-dance-2021-switch/screenshot-gallery/screenshot01",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/en_US/games/switch/j/just-dance-2021-switch/screenshot-gallery/screenshot02",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/en_US/games/switch/j/just-dance-2021-switch/screenshot-gallery/screenshot03",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/en_US/games/switch/j/just-dance-2021-switch/screenshot-gallery/screenshot04",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/en_US/games/switch/j/just-dance-2021-switch/screenshot-gallery/screenshot05",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/en_US/games/switch/j/just-dance-2021-switch/screenshot-gallery/screenshot06",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/just-dance-2021",
+        "updatedAt": "2026-12-29T19:52:01.352Z"
+      }
+    ]
+  }
+}

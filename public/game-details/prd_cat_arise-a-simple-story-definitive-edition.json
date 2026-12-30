@@ -1,0 +1,130 @@
+{
+  "id": "prd_cat_arise-a-simple-story-definitive-edition",
+  "slug": "arise-a-simple-story-definitive-edition",
+  "title": "Arise: A Simple Story – Definitive Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:02:02.847Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Untold Tales",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/arise-a-simple-story-definitive-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-04-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.0 GB",
+    "downloadSizeGb": 4,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_AriseASimpleStoryDefinitiveEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ariseasimplestorydefinitiveedition/NSwitchDS_AriseASimpleStoryDefinitiveEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ariseasimplestorydefinitiveedition/NSwitchDS_AriseASimpleStoryDefinitiveEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ariseasimplestorydefinitiveedition/NSwitchDS_AriseASimpleStoryDefinitiveEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ariseasimplestorydefinitiveedition/NSwitchDS_AriseASimpleStoryDefinitiveEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ariseasimplestorydefinitiveedition/NSwitchDS_AriseASimpleStoryDefinitiveEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ariseasimplestorydefinitiveedition/NSwitchDS_AriseASimpleStoryDefinitiveEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000051299/a52f96a1dce692a071991e5e61972dca12dc9c39b39492bc0a0eb894273dcde7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/zrm0del2rpcvajy3srud.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051299/Video/cca567fed175067f6c020a575f1da86091a9b99f79d8624b593653d80fb96a4a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051299/Video/cca567fed175067f6c020a575f1da86091a9b99f79d8624b593653d80fb96a4a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Arise-A-Simple-Story-Definitive-Edition-2197987.html",
+        "updatedAt": "2026-12-29T19:58:31.069Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/arise-a-simple-story-definitive-edition-switch/",
+        "updatedAt": "2026-12-29T19:58:31.069Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/A6NGA.jpg",
+        "updatedAt": "2026-12-30T00:02:02.847Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA6NGA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_AriseASimpleStoryDefinitiveEdition_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A6NGA-EN-e6b1c4834629.jpg"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "prd_cat_little-kitty-big-city",
+  "slug": "little-kitty-big-city",
+  "title": "Little Kitty, Big City",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:25:01.258Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Double Dagger Studio LLC",
+    "publisher": "Double Dagger Studio",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 2.5,
+    "completionExtras": 4,
+    "completionAll": 7,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/little-kitty-big-city-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-05-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.2 GB",
+    "downloadSizeGb": 2.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_LittleKittyBigCity_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_littlekittybigcity/NSwitchDS_LittleKittyBigCity_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_littlekittybigcity/NSwitchDS_LittleKittyBigCity_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_littlekittybigcity/NSwitchDS_LittleKittyBigCity_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_littlekittybigcity/NSwitchDS_LittleKittyBigCity_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061050/2f34b031ef43b83121db522b8fde509299dd09f0430f14dd476db9c286597199",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061050/81b9d0ea53ce600ca24699c88923f65b0dbff3113d731878f006129d35d8a810",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061050/ec6591cc94f33588d1e0cc1641b7785fc3206f3753a388d79078c501ab7edbd5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061050/1e4767a2fece8f15cd818ce1b100fb2ad70c7c7b92c81f2eaf06352589b8fc74",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061050/8520856239a87cfa981f446de305d4b28b48175b14675f0688697b5400f167ff",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061050/1b0528d52399401a467ea1799a0372b11eea27c70a266b1230f36fe3eab0edd2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061050/Video/691758d9ae39e8d0a36b571ba1950e41721737009829ee571ddf25fe1a216938.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061050/Video/691758d9ae39e8d0a36b571ba1950e41721737009829ee571ddf25fe1a216938.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Little-Kitty-Big-City-2372180.html",
+        "updatedAt": "2026-12-29T19:04:46.396Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/little-kitty-big-city-switch/",
+        "updatedAt": "2026-12-29T19:04:46.396Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/little-kitty-big-city",
+        "updatedAt": "2026-12-29T19:04:46.396Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BA7BA.jpg",
+        "updatedAt": "2026-12-29T23:25:01.258Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BA7BA-US-e9c47c3095c0.jpg"
+  }
+}

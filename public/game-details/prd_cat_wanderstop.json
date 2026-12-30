@@ -1,0 +1,93 @@
+{
+  "id": "prd_cat_wanderstop",
+  "slug": "wanderstop",
+  "title": "Wanderstop",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:09:22.523Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ivy Road",
+    "publisher": "Annapurna Interactive",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 12,
+    "completionAll": 13,
+    "releaseDate": "2026-06-23",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "5.45 GB",
+    "downloadSizeGb": 5.4501953125,
+    "product_code": "BEEPABQWA",
+    "nintendoGameCode": "BEEPABQWA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/wanderstop-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000114424/9d3aa8ece6525a54246e8e3d266bff7a214eb418888f8c90d1a760e206280b9b",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000114424/3ed88b02c19da4d1ba6d927f10399790ab9376ffeb385ce9d2dc8ce7eed36052",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000114424/ab5743425b4d0338f3fbb0d2c0e7d90c074f186a6ed763a919fa3b6afc17f5fc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000114424/92c0b217af852df79d816e5ab6bfdc6cd43e6957bfa7c17ecb992776a78d96a0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000114424/ba6139c7f71ad99af8b9d4830859f3d39f11893b5321bf61264b6917a5ff9042",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000114424/a8608b86d9e7abe4bc240882cf222f8e5e877ca13c000b3b4495f2cb7c0163ae",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000114424/54c263c1d5edd8fd95fa8b97c4597088a6e7239510464c45f1b2c7329c135e28",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000114424/9aedab3d758a88b3ae119d21932589d7068e8ef2b275abe711a41faa0cd7feec",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000114424/Video/3de40544355cdaf67240e34655616b0c5a6df07ebc5324a73a58b8019faca904.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000114424/Video/3de40544355cdaf67240e34655616b0c5a6df07ebc5324a73a58b8019faca904.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/wanderstop-switch-2/",
+        "updatedAt": "2026-12-29T20:13:20.613Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/wanderstop",
+        "updatedAt": "2026-12-29T20:13:20.613Z"
+      }
+    ]
+  }
+}

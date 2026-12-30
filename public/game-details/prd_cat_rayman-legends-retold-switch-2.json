@@ -1,0 +1,164 @@
+{
+  "id": "prd_cat_rayman-legends-retold-switch-2",
+  "slug": "rayman-legends-retold-switch-2",
+  "title": "Rayman Legends Retold",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:24:08.318Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft",
+    "publisher": "Ubisoft",
+    "genres": [
+      "Platformer",
+      "Multiplayer",
+      "Adventure"
+    ],
+    "completionMain": 8,
+    "completionExtras": 12,
+    "completionAll": 15,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/rayman-legends-retold-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-12-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese, Polish",
+    "size": "21.2 GB",
+    "downloadSizeGb": 21.2,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Rayman Legends Retold - Classic Rayman Outfit"
+      },
+      {
+        "name": "Rayman Legends Retold - Betilla The Fairy Outfit"
+      },
+      {
+        "name": "Rayman Legends Retold - Retro Hunter Outfit"
+      },
+      {
+        "name": "Rayman Legends Retold - Electoon Teensie Outfit"
+      },
+      {
+        "name": "Rayman Legends Retold - In-Game Art Gallery"
+      },
+      {
+        "name": "Rayman Legends Retold - Deluxe Upgrade"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/raymanlegendsretold/16x9_RaymanLegendsRetold_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/raymanlegendsretold/nswitch2_raymanlegendsretold/RaymanLegendsRetold_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/raymanlegendsretold/nswitch2_raymanlegendsretold/RaymanLegendsRetold_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/raymanlegendsretold/nswitch2_raymanlegendsretold/RaymanLegendsRetold_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/raymanlegendsretold/nswitch2_raymanlegendsretold/RaymanLegendsRetold_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/raymanlegendsretold/nswitch2_raymanlegendsretold/RaymanLegendsRetold_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/raymanlegendsretold/nswitch2_raymanlegendsretold/RaymanLegendsRetold_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111542/67252d712ed6cda9dd7b4471e13b0a17c11a78bb676609d19968ee3292c11ad6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111542/f85cff793e793eb824234d1fa3abedf336eaab5055ed2bbe12577ffe10ef6786",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111542/24af3e632daf48676981860f0f270c5d33538238034a196fa4d518821d527053",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111542/a977219003ffa85b3de688131f57afca73f2f1426a92148e27dcc5427cd71c31",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111542/772d48d74aed69e23075b358c69591af5bf375f9aa5ff7542292ac99cd2eb3ff",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111542/bebad3045e749d306e04fd46ebdbf80753a8e370793b9b8be08af0057cfacc5a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Rayman-Legends-Retold-3110638.html",
+        "updatedAt": "2026-12-29T22:31:29.817Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/rayman-legends-retold-switch-2/",
+        "updatedAt": "2026-12-29T22:31:29.817Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rayman-legends-retold",
+        "updatedAt": "2026-12-29T22:31:29.817Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/raymanlegendsretold/1x1_RaymanLegendsRetold_image500w.jpg"
+  }
+}

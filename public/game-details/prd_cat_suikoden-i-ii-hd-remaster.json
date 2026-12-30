@@ -1,0 +1,64 @@
+{
+  "id": "prd_cat_suikoden-i-ii-hd-remaster",
+  "slug": "suikoden-i-ii-hd-remaster",
+  "title": "Suikoden I & II HD Remaster",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:43:03.199Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KONAMI",
+    "publisher": "KONAMI",
+    "genres": [
+      "Role-Playing"
+    ],
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000095288/7e74ef7a83065d872ec0a6d78152eeaafbe773a5c0717cfd622b2286f8472b11",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000095288/f3ecb95e2a1f6605196212ca18b6087cf4ea1b6fa8f3c6118da5d69d2b258bf8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000095288/875b4dc482a348643c9cf2898cd03ab4034fdeb55568772cb3a38b122fd47e64",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000095288/677a4c3d45e20ee616c4099d5215b2accb80519ddc1df0a06d368cb00bf31b72",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000095288/69421de96466aa2bbd2c59cb6647e9d4eb5df7c668bff5854813b8dc0637f0a1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000095288/d0cc55e09e62957498278ad48940701d3dd0d9605c7092500f120055f7a92a8a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/suikoden-i-and-ii-hd-remaster-gate-rune-and-dunan-unification-wars",
+        "updatedAt": "2026-12-30T13:43:03.431Z"
+      }
+    ]
+  }
+}

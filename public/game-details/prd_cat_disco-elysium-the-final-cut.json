@@ -1,0 +1,136 @@
+{
+  "id": "prd_cat_disco-elysium-the-final-cut",
+  "slug": "disco-elysium-the-final-cut",
+  "title": "Disco Elysium: The Final Cut",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:19:42.838Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ZA/UM",
+    "publisher": "ZA/UM",
+    "genres": [
+      "Party",
+      "Adventure",
+      "RPG",
+      "Lifestyle"
+    ],
+    "completionMain": 23.5,
+    "completionExtras": 33.5,
+    "completionAll": 48.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/disco-elysium-the-final-cut-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2021-10-12",
+    "supportedLanguages": "English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "7.8 GB",
+    "downloadSizeGb": 7.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DiscoElysiumTheFinalCut_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_discoelysiumthefinalcut/NSwitch_DiscoElysiumTheFinalCut_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_discoelysiumthefinalcut/NSwitch_DiscoElysiumTheFinalCut_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_discoelysiumthefinalcut/NSwitch_DiscoElysiumTheFinalCut_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_discoelysiumthefinalcut/NSwitch_DiscoElysiumTheFinalCut_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_discoelysiumthefinalcut/NSwitch_DiscoElysiumTheFinalCut_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_discoelysiumthefinalcut/NSwitch_DiscoElysiumTheFinalCut_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044922/999f92c629fafbd2d8530eafde9e12b9ba24c833007019bce9ce4c6275c7f469",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044922/fb12ac12886045fa725f9f1a22d21d70ff60e05dcd2d3a6fcdb9f5e9a3717b96",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044922/9d8bfbf5606d56ca5bd84226621a196223864b3487b20f07daff799eee538f16",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000044922/8178dc78a5f84a784d0892f3af0d51ee6777a70253740076a10a32e422717430",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Disco-Elysium-The-Final-Cut-2045652.html",
+        "updatedAt": "2026-12-29T18:58:25.813Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/disco-elysium-the-final-cut-switch/",
+        "updatedAt": "2026-12-29T18:58:25.813Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/disco-elysium-the-final-cut",
+        "updatedAt": "2026-12-29T18:58:25.813Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A5WYA.jpg",
+        "updatedAt": "2026-12-29T23:19:42.838Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA5WYA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DiscoElysiumTheFinalCut_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A5WYA-US-1974f2a4c783.jpg"
+  }
+}

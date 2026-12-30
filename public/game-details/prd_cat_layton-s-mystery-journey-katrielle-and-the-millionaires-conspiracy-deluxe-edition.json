@@ -1,0 +1,259 @@
+{
+  "id": "prd_cat_layton-s-mystery-journey-katrielle-and-the-millionaires-conspiracy-deluxe-edition",
+  "slug": "layton-s-mystery-journey-katrielle-and-the-millionaires-conspiracy-deluxe-edition",
+  "title": "Layton's Mystery Journey: Katrielle and the Millionaires' Conspiracy – Deluxe Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:13:36.524Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "LEVEL-5",
+    "publisher": "LEVEL5",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 19,
+    "completionExtras": 26.5,
+    "completionAll": 36,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/laytons-mystery-journey-katrielle-and-the-millionaires-conspiracy-deluxe-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2019-11-08",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch",
+    "languages": "English, Spanish, French, German, Italian, Dutch",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.3 GB",
+    "downloadSizeGb": 3.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_LaytonsMysteryJourneyKatrielleAndTheMillionairesConspiracyDeluxeEdition_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_01_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_02_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_03_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_04_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_05_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_06_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_07_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_08_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_09_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_10.jpg",
+        "width": 960,
+        "height": 540,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_11.jpg",
+        "width": 960,
+        "height": 540,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_12.jpg",
+        "width": 960,
+        "height": 540,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_13_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_14_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_15_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_16_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016480/04e126f484b1881581237e3a19a45c0707dab28a42eec3c02588082d36cf4d2b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016480/23db8f7a9358ffc82346dbb2dec27d4e94dac19638be5f1e42de5a0cad597617",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016480/6cffb91c84159631c35cb7a568587710a0ba78b182214484627fdc868a62b665",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016480/461a0bb989cd3c78f00090044bffca9d503e2eb528b733715b0317352246ecfd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016480/876567e84f071ecd4573a255efee2e550c4fe47dc0de0797bd38437ee4e61be9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016480/2b2f72bc3f0c72812d37600edb12cf7e4d46764b2a37206c9230ddd0fc45a71b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_3ds_12/3ds_laytonsmysteryjourneykatrielleandthemillionairesconspiracy/CI_3DS_LaytonsMysteryJourneyKatrielleAndTheMillionairesConspiracy_Locations_Characters.jpg",
+        "category": "characters",
+        "width": 840,
+        "height": 560
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_laytonsmysteryjourneydeluxeedition/CI_NSwitch_LaytonsMysteryJourneyDeluxeEdition_ErnestKatrielleSherl_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 876
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_03_EN_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_04_EN_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_08_EN_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_09_EN_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_13_EN_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_laytonsmysteryjourney_en/NSwitch_LaytonsMysteryJourney_14_EN_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=REmyK_BflVw",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_LaytonsMysteryJourneyKatrielleAndTheMillionairesConspiracyDeluxeEdition_enGB_image1280w.jpg",
+        "kind": "trailer"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/LAYTON-S-MYSTERY-JOURNEY-Katrielle-and-the-Millionaires-Conspiracy-Deluxe-Edition-1589842.html",
+        "updatedAt": "2026-12-29T20:58:17.135Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/laytons-mystery-journey-katrielle-and-the-millionaires-conspiracy-deluxe-edition-switch/",
+        "updatedAt": "2026-12-29T20:58:17.135Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/laytons-mystery-journey-katrielle-and-the-millionaires-conspiracy-deluxe-edition",
+        "updatedAt": "2026-12-29T20:58:17.135Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/APPAB.jpg",
+        "updatedAt": "2026-12-30T00:13:36.524Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/APPAB-US-ac48b7bbb08c.jpg"
+  }
+}

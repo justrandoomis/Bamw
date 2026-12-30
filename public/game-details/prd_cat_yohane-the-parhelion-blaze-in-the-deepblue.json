@@ -1,0 +1,156 @@
+{
+  "id": "prd_cat_yohane-the-parhelion-blaze-in-the-deepblue",
+  "slug": "yohane-the-parhelion-blaze-in-the-deepblue",
+  "title": "Yohane the Parhelion: BLAZE in the DEEPBLUE",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:15:02.584Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "INTI CREATES",
+    "publisher": "Inti Creates",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 7,
+    "completionExtras": 7.5,
+    "completionAll": 9,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/yohane-the-parhelion-blaze-in-the-deepblue-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-11-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "731.0 MB",
+    "downloadSizeGb": 0.7138671875,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_YohaneTheParhelionBlazeInTheDeepblue_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionblazeinthedeepblue/NSwitchDS_YohaneTheParhelionBlazeInTheDeepblue_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionblazeinthedeepblue/NSwitchDS_YohaneTheParhelionBlazeInTheDeepblue_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionblazeinthedeepblue/NSwitchDS_YohaneTheParhelionBlazeInTheDeepblue_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionblazeinthedeepblue/NSwitchDS_YohaneTheParhelionBlazeInTheDeepblue_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionblazeinthedeepblue/NSwitchDS_YohaneTheParhelionBlazeInTheDeepblue_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionblazeinthedeepblue/NSwitchDS_YohaneTheParhelionBlazeInTheDeepblue_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068807/0313a881f29f8688fb309858c47bbe7e9198347a0f37242e2dd3375813cbbd3d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068807/572db4e8f3c77d28bff71346e4cc7d61c68d135e828453dfaff2c61ab3ed755d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068807/d87fc789c628630698a1b8bd6eb1e1464a743f1d2b94291304e98c75d80ac227",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068807/dbd0cd6b235570fd743af7adfd96d2c5fdce1d6fde14a8aa1e6f1fe6ad222200",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068807/be63e24f02e2ce511bbf39bd155f7dce4a485c4c51dae3edd3950887c3bf1a72",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/ig2n3gmwhfbgvlffgdtq.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ig2n3gmwhfbgvlffgdtq.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068807/Video/660429aebdae4b32767ac3a05357fedee299e920eca499ed529d8c285e2f6fd6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068807/Video/660429aebdae4b32767ac3a05357fedee299e920eca499ed529d8c285e2f6fd6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/YOHANE-THE-PARHELION-BLAZE-in-the-DEEPBLUE-2475611.html",
+        "updatedAt": "2026-12-29T21:00:33.111Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/yohane-the-parhelion-blaze-in-the-deepblue-switch/",
+        "updatedAt": "2026-12-29T21:00:33.111Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/yohane-the-parhelion-blaze-in-the-deepblue",
+        "updatedAt": "2026-12-29T21:00:33.111Z"
+      }
+    ]
+  }
+}

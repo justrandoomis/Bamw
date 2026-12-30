@@ -1,0 +1,125 @@
+{
+  "id": "prd_87602394e47c4698",
+  "slug": "katana-zero",
+  "title": "Katana ZERO",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:50.594Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Askiisoft",
+    "publisher": "Devolver Digital",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 5,
+    "completionExtras": 6.5,
+    "completionAll": 14.5,
+    "releaseDate": "2019-04-18",
+    "ageRating": "ESRB Mature",
+    "numberOfPlayers": "1",
+    "size": "358.0 MB",
+    "downloadSizeGb": 0.349609375,
+    "product_code": "HACPAS7YA",
+    "nintendoGameCode": "HACPAS7YA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/katana-zero-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017136/58ff94c4934232a14fd6f3ee93730cd04c32dc248bae5514b582f2bc635a0d65",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017136/c4383ef71642ef1511bc61a8d28e1a4b9d2e2536b66ededa47087ac31e129e3d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017136/2c23ea896c9212a966850870d0997ac066ae788c16b22cb3b949807f9bc478c8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017136/53ce2731de528bdcfb82d318dc20eec376f05b7c82719f249cf08f9598c0d03f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017136/4bc2ddd8e184b058ef69539165f670297b862e1686b6bb813892117ca020b53b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017136/60c86e1e97a38503de0268d68bf7366767492452986058aa5af118aaf132d1d6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017136/90705df6f07f773dc504d0d3c6cb45a946d3949d18e135cccfbe6de5fb8ce2bb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000017136/Video/5fef14e94aac60e55c27c7d4a9effb70bb919ddad2b6523ef52f5184a797e312.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000017136/Video/5fef14e94aac60e55c27c7d4a9effb70bb919ddad2b6523ef52f5184a797e312.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000017136/Video/e292227c701941f2c0c6b990039a891fecebd3bd0ff162b220b67a9d705f675c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000017136/Video/e292227c701941f2c0c6b990039a891fecebd3bd0ff162b220b67a9d705f675c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000017136/Video/8c0680d16113219d06a824bd6ba0bb9b14c85963d4b5eab1ac8414d542d784e7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000017136/Video/8c0680d16113219d06a824bd6ba0bb9b14c85963d4b5eab1ac8414d542d784e7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/katana-zero-switch/",
+        "updatedAt": "2026-12-29T18:39:18.123Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/katana-zero",
+        "updatedAt": "2026-12-29T18:39:18.123Z"
+      }
+    ]
+  }
+}

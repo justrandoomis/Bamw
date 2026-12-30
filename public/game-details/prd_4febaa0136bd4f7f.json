@@ -1,0 +1,591 @@
+{
+  "id": "prd_4febaa0136bd4f7f",
+  "slug": "xenoblade-chronicles-3-switch",
+  "title": "Xenoblade Chronicles 3",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:03:44.929Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MONOLITHSOFT",
+    "publisher": "Nintendo",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 62,
+    "completionExtras": 102.5,
+    "completionAll": 174,
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-07-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "14.4 GB",
+    "downloadSizeGb": 14.4,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_XenobladeChronicles3_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_17.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_25.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_26.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_27.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/screenshots_19042022/CI_NSwitch_XenobladeChronicles3_Screenshot_28.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_07.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_08.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_09.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_10.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_11.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_12.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_13.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_14.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_15.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_16.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_17.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_18.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xenobladechronicles3/NSwitch_XenobladeChronicles3_19.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000053336/77031386667ecef0fe5ac94fd3b65157133c3c337113311380c867dbcc7e6ac9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000053336/447d950a2ef4e7ea250e7cb7536f9a98fc13eeb3ae7d2d9b7382ed2b45f7c109",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000053336/fbb93ab667a53ba1b6e73ad1975b344da84b147ddda0206aeacff502cd9a8ed2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/xenobladechronicles3nintendoswitch2edition/XenobladeChronicles3_Update_SQImg.png",
+        "category": "art",
+        "width": 354,
+        "height": 351
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Overview_ExpansionPass_Img_ENG.png",
+        "category": "art",
+        "width": 488,
+        "height": 485
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Intro_SideImg_Noah.png",
+        "category": "art",
+        "width": 413,
+        "height": 700
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Intro_SideImg_Mio.png",
+        "category": "art",
+        "width": 463,
+        "height": 710
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_FightLive_ScrBanner.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 382
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_FightLive_Agnus_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 563,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_FightLive_Agnus_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 563,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_FightLive_Agnus_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 563,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Char_Carousel_Noah.png",
+        "category": "characters",
+        "width": 1081,
+        "height": 589
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Char_Carousel_Lanz.png",
+        "category": "characters",
+        "width": 1081,
+        "height": 589
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Char_Carousel_Eunie.png",
+        "category": "characters",
+        "width": 1081,
+        "height": 589
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Char_Carousel_Mio.png",
+        "category": "characters",
+        "width": 1081,
+        "height": 589
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Char_Carousel_Sena.png",
+        "category": "characters",
+        "width": 1081,
+        "height": 589
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Char_Carousel_Taion.png",
+        "category": "characters",
+        "width": 1081,
+        "height": 589
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Wanderlust_Carousel_Img_01.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 628
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Wanderlust_Carousel_Img_02.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 628
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Wanderlust_Carousel_Img_03.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 628
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Wanderlust_Carousel_Img_04.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 628
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Wanderlust_Carousel_Img_05.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 628
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Wanderlust_Carousel_Img_06.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 628
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Wanderlust_Carousel_Img_07.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 628
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Wanderlust_Colony_Scr.jpg",
+        "category": "screenshot",
+        "width": 563,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Wanderlust_Affinity_Scr.jpg",
+        "category": "screenshot",
+        "width": 563,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Mettle_Img.png",
+        "category": "art",
+        "width": 1349,
+        "height": 682
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_MoreMerrier_Chars.png",
+        "category": "characters",
+        "width": 412,
+        "height": 321
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Fusions_Carousel_Img_01.png",
+        "category": "art",
+        "width": 636,
+        "height": 669
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Fusions_Carousel_Img_02.png",
+        "category": "art",
+        "width": 636,
+        "height": 669
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Fusions_Carousel_Img_03.png",
+        "category": "art",
+        "width": 636,
+        "height": 669
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_amiibo_Mythra_Scr.jpg",
+        "category": "screenshot",
+        "width": 563,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_amiibo_Pyra_Scr.jpg",
+        "category": "screenshot",
+        "width": 563,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Saga_SQ_DefinitiveEdition.jpg",
+        "category": "art",
+        "width": 244,
+        "height": 244
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Saga_SQ_XenobladeChronicles2.jpg",
+        "category": "art",
+        "width": 244,
+        "height": 244
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Border_Scr.png",
+        "category": "screenshot",
+        "width": 1194,
+        "height": 696
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_xenobladechronicles3_1/XenobladeChronicles3_Char_Carousel_Thumbs.png",
+        "category": "characters",
+        "width": 456,
+        "height": 228
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=Sdke2yIItCU",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_XenobladeChronicles3_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=82FqDQg8hGc",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/82FqDQg8hGc/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=9ZlRkDIeMi4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/9ZlRkDIeMi4/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=DTc5ZLcv5UA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/DTc5ZLcv5UA/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=FFvbwRma3fA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/FFvbwRma3fA/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=MJ6gO82XXhk",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/MJ6gO82XXhk/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=K3-My9MCd1s",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/K3-My9MCd1s/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=R_AbrKT_eSE",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/R_AbrKT_eSE/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Xenoblade-Chronicles-3-2168340.html",
+        "updatedAt": "2026-12-29T18:48:54.074Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/xenoblade-chronicles-3",
+        "updatedAt": "2026-12-29T18:48:54.074Z"
+      }
+    ]
+  }
+}

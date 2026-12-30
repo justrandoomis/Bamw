@@ -1,0 +1,166 @@
+{
+  "id": "prd_cat_ark-survival-evolved",
+  "slug": "ark-survival-evolved",
+  "title": "ARK: Survival Evolved",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:48:05.017Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Studio Wildcard",
+    "publisher": "Snail Games USA",
+    "genres": [
+      "First-Person Shooter",
+      "Adventure",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ark-survival-evolved-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2018-11-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "7.5 GB",
+    "downloadSizeGb": 7.5,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-8), Online (1-64)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_ARKSurvivalEvolved_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_arksurvivalevolved/NSwitch_ArkSurvivalEvolved_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_arksurvivalevolved/NSwitch_ArkSurvivalEvolved_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_arksurvivalevolved/NSwitch_ArkSurvivalEvolved_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_arksurvivalevolved/NSwitch_ArkSurvivalEvolved_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_arksurvivalevolved/NSwitch_ArkSurvivalEvolved_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_arksurvivalevolved/NSwitch_ArkSurvivalEvolved_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000010940/Video/1ee7d879735540109236de32cebb5b359381877f4e729c24033b0f2c8a2bf2c3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000010940/Video/1ee7d879735540109236de32cebb5b359381877f4e729c24033b0f2c8a2bf2c3.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/ARK-Survival-Evolved-1480530.html",
+        "updatedAt": "2026-12-29T19:31:42.695Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ark-survival-evolved-switch/",
+        "updatedAt": "2026-12-29T19:31:42.695Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ark-survival-evolved",
+        "updatedAt": "2026-12-29T19:31:42.695Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AQDWA.jpg",
+        "updatedAt": "2026-12-29T23:48:05.017Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "ARK: Ultimate Survivor Upgrade"
+      },
+      {
+        "name": "ARK: Season Pass"
+      },
+      {
+        "name": "ARK: Genesis Pass"
+      },
+      {
+        "name": "ARK: Scorched Earth"
+      },
+      {
+        "name": "ARK: Survival Evolved HLN-A Cosmetic Pet"
+      },
+      {
+        "name": "ARK: Aberration"
+      },
+      {
+        "name": "ARK: Ragnarok"
+      },
+      {
+        "name": "ARK: Survival Evolved Aberrant Skins Pack"
+      },
+      {
+        "name": "ARK: Extinction"
+      },
+      {
+        "name": "ARK: Genesis Part 1"
+      },
+      {
+        "name": "ARK: Genesis Part 2"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AQDWA-US-d2244e6087f6.jpg"
+  }
+}

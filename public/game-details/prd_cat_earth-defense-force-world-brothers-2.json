@@ -1,0 +1,201 @@
+{
+  "id": "prd_cat_earth-defense-force-world-brothers-2",
+  "slug": "earth-defense-force-world-brothers-2",
+  "title": "EARTH DEFENSE FORCE: WORLD BROTHERS 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:45:49.140Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "YUKE'S",
+    "publisher": "D3PUBLISHER",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Shooting"
+    ],
+    "completionMain": 21,
+    "completionExtras": 29.5,
+    "completionAll": 140,
+    "releaseDate": "2024-09-26",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "Single System (1), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "6.46 GB",
+    "downloadSizeGb": 6.4580078125,
+    "product_code": "HACPBCB7C",
+    "nintendoGameCode": "HACPBCB7C",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/earth-defense-force-world-brothers-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "المهمات",
+        "titleEn": "Missions",
+        "description": "تضم اللعبة أكثر من 100 مهمة.",
+        "descriptionEn": "The game includes more than 100 missions."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "\"Additional Character\" BRB, Freebike Ranger (EDF5) Joins the Fight"
+      },
+      {
+        "name": "\"Additional character\" Humanity's Security Officer, Ranger (EDF5) Civilian Outfit: Reskin"
+      },
+      {
+        "name": "\"Additional character\" Sky Dancer, Wing Diver (EDF5) Civilian Outfit: Reskin"
+      },
+      {
+        "name": "\"Additional character\" World's Greatest Engineer, Air Raider (EDF5) Civilian Outfit: Reskin"
+      },
+      {
+        "name": "\"Additional character\" Incredible Cargo Loader, Fencer (EDF5) Civilian Outfit: Reskin"
+      },
+      {
+        "name": "\"Additional character\" Colonist β, Heart of Brocade: Reskin"
+      },
+      {
+        "name": "\"Additional character\" Cosmonaut β, Wearing a Helmet: Reskin"
+      },
+      {
+        "name": "Extra Mission Pack: Robo Saurous vs The Mecharmy"
+      },
+      {
+        "name": "\"Additional Character\" I've Been Waiting: Special Appearance by The Professor from EDF6"
+      },
+      {
+        "name": "\"Additional Character\" Don't Bring Civilians Into This: Special Appearance by The Captain from EDF6"
+      },
+      {
+        "name": "\"Additional Character\" Just This Once: Special Appearance by The Lieutenant from EDF6"
+      },
+      {
+        "name": "\"Additional Character\" Humanity Dominates!? Wing Diver (EDF6) Up & Coming: Reskin"
+      },
+      {
+        "name": "\"Additional Character\" Humanity Dominates!? Air Raider (EDF6) Up & Coming: Reskin"
+      },
+      {
+        "name": "\"Additional Character\" Humanity Dominates!? Fencer (EDF6) Up & Coming: Reskin"
+      },
+      {
+        "name": "\"Additional Character\" Believe in Your Dream: Riho Futaba, Age 14 (Summer) Joins the Fight"
+      },
+      {
+        "name": "\"Additional Character\" Choco Parfait Race: Riho Futaba, Age 19 (Winter) Joins the Fight"
+      },
+      {
+        "name": "\"Additional Weapon\" Military-Use Insecticide: Recruit Bug Spray (Rapid-firing)"
+      },
+      {
+        "name": "\"Additional Weapon\" Heavy Load Scatter Gun w/Shield: Recruit Dexter (Spread-Firing)"
+      },
+      {
+        "name": "\"Additional Weapon\" Penetrating Electric Cannon: Recruit Sonic Pile (Long Range)"
+      },
+      {
+        "name": "\"Additional Weapon\" Hi-Damage Direct Hit Rocket Launcher: Recruit Stingray (Explosive)"
+      },
+      {
+        "name": "\"Additional Weapon\" Short Range, but Strong: Recruit Laser Chainsaw (Heavy Hitter)"
+      },
+      {
+        "name": "\"Additional Weapon\" Self-Guided Homing Bomb: Recruit Roller Bomb (Homing)"
+      },
+      {
+        "name": "\"Additional Weapon\" Charge-Slash & Slash Waves: Recruit Dynamo Blade (Close-Range)"
+      },
+      {
+        "name": "\"Additional Weapon\" Heal Your Friends: Recruit Reverser (Special Weapon)"
+      },
+      {
+        "name": "EARTH DEFENSE FORCE: WORLD BROTHERS 2 Season Pass"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076002/70326142b4ea4cc176aea0dfeac0a857b53cff931f53caa5b245abe1ba9b7661",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076002/6eb0314e28d2afd1e7ee51cd882fd7b2814fedeac7cfef4a6ee48f493c5fcd65",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076002/aca78228cd40f0ea39f1fb2337acc4bc53bb75c5577ba97d77601f9a005985f3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076002/e8116ba7d4881cdab5b5e708b060e09136940eea7e3c005f52e4d90a991c77e0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076002/c1d97196361c1a16d19f71b0c7a4054dab482c68954dc7535fbd56c792c793ea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076002/b96fdcd597d6a1878f09e18c72e899676631a7a41a75a64dc7fe4d915c3e6950",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/earth-defense-force-world-brothers-2-switch/",
+        "updatedAt": "2026-12-29T23:45:49.256Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/earth-defense-force-world-brothers-2",
+        "updatedAt": "2026-12-29T23:45:49.256Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_while-waiting",
+  "slug": "while-waiting",
+  "title": "While Waiting",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:27:35.724Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Optillusion Games",
+    "publisher": "Optillusion Games",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 7.5,
+    "completionAll": 13.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/while-waiting-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-02-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/whilewaiting/2x1_WhileWaiting_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/whilewaiting/nswitch_whilewaiting/WhileWaiting_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/whilewaiting/nswitch_whilewaiting/WhileWaiting_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/whilewaiting/nswitch_whilewaiting/WhileWaiting_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/whilewaiting/nswitch_whilewaiting/WhileWaiting_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/whilewaiting/nswitch_whilewaiting/WhileWaiting_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/whilewaiting/nswitch_whilewaiting/WhileWaiting_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092017/85c5b2f2bdee7c3ebae43bfc8b05db718600189ceb4148ee0fb52ae6d65d2352",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092017/20ce093ece8930a6293c0594a93db03ad33876abcafbeb51d329ece57f7c496c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092017/50ffbfbe96d3a92a74ca1bb1f2057b223d009f8e4aa0c6b42ac5935d292b4d72",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092017/2ceb562815b3c82d2560e1ff62a0bcc33deda998018627511e664a3154fc26e3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/While-Waiting-2733806.html",
+        "updatedAt": "2026-12-29T22:40:44.956Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/while-waiting-switch/",
+        "updatedAt": "2026-12-29T22:40:44.956Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/while-waiting",
+        "updatedAt": "2026-12-29T22:40:44.956Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/whilewaiting/1x1_WhileWaiting_image500w.jpg"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "prd_cat_pico-park",
+  "slug": "pico-park",
+  "title": "PICO PARK",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:57:40.762Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "TECOPARK",
+    "publisher": "TECOPARK",
+    "genres": [
+      "Action",
+      "Puzzle"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pico-park-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2019-06-08",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoCloudSaves": true,
+    "size": "112.0 MB",
+    "downloadSizeGb": 0.109375,
+    "numberOfPlayers": "Single System (2-8), Online (2-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-8",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_PicoPark_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_picopark/NSwitchDS_PicoPark_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_picopark/NSwitchDS_PicoPark_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_picopark/NSwitchDS_PicoPark_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_picopark/NSwitchDS_PicoPark_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_picopark/NSwitchDS_PicoPark_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_picopark/NSwitchDS_PicoPark_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/PICO-PARK-1571671.html",
+        "updatedAt": "2026-12-29T19:49:40.874Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pico-park-switch/",
+        "updatedAt": "2026-12-29T19:49:40.874Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pico-park",
+        "updatedAt": "2026-12-29T19:49:40.874Z"
+      }
+    ],
+    "nintendoGameCode": "HACPATY8A",
+    "nintendoPlayModes": "TV mode, Tabletop mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_PicoPark_image500w.jpg"
+  }
+}

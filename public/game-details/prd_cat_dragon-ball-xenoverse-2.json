@@ -1,0 +1,69 @@
+{
+  "id": "prd_cat_dragon-ball-xenoverse-2",
+  "slug": "dragon-ball-xenoverse-2",
+  "title": "DRAGON BALL XENOVERSE 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:21:00.177Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Dimps",
+    "publisher": "Bandai Namco Entertainment",
+    "releaseDate": "2017-09-22",
+    "genres": [
+      "Action",
+      "Fighting"
+    ],
+    "completionMain": 19.5,
+    "completionExtras": 41.5,
+    "completionAll": 106.5,
+    "numberOfPlayers": "Offline (1 - 2), Online (2 - 6)",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000001144/2d355d5e5cec21070ce0dfd9b983faa9425863f010919aadce23062bf2815cbc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000001144/ae7a2a43b24308d2511d01a7279fe2d2238bb2fe0415914434ffc88d18918d02",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000001144/2c63e778d8f7265596b07489305eb5f6c9cfed22aa2405e7701dc173d900246f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000001144/08a321c997cf64a67a36f24f4dfc4b127131c317d566d984235da75c83c46e79",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000001144/da271f82fb837b589c328f567031a8712f18501348ce5fc36e3038586dbf54fa",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000001144/1586819fd4552baeca30b65f9609f353921ca3ad88c8a5e059d11299b4cb0e46",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dragon-ball-xenoverse-2",
+        "updatedAt": "2026-12-29T23:21:00.384Z"
+      }
+    ]
+  }
+}

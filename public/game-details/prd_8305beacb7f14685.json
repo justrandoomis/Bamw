@@ -1,0 +1,792 @@
+{
+  "id": "prd_8305beacb7f14685",
+  "slug": "super-mario-odyssey",
+  "title": "Super Mario Odyssey",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:13:29.539Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 27,
+    "completionAll": 62,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/super-mario-odyssey-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2017-10-27",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian",
+    "nintendoCloudSaves": true,
+    "size": "5.6 GB",
+    "downloadSizeGb": 5.6,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_SuperMarioOdyssey_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_26.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_25.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_21.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_20.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_19.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_18.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_17.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_16.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_15.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_14.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_13.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_12.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_07.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_08.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_09.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermarioodyssey/NSwitch_SuperMarioOdyssey_10.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001130/c497547957d9dd3668e891aa97ff4899a3f40bd1bd430020f8cbdf673f02bdeb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001130/1839d571921e3fb19ef48da64c145cb8ce573b07d7390c6350f15291b3905048",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001130/d0510e4804381287c64dc3ab374ae9273419e263e9a732e72af3b39cd70f2b5f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001130/ab713d841b0f0d9bbce38b589d75dd3bba2aef005418e59d3f0fd95389ae7016",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001130/abcf9708cc28ef5b7ab412aa17fafe4ad181f0b957456ffd9b83de2561d9f62a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001130/7db70ecd883f94d935f65b9f4454b8151b6f8be7c4be95543e87488e48e5a6b9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_book.png",
+        "category": "art",
+        "width": 554,
+        "height": 627
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_intro.jpg",
+        "category": "art",
+        "width": 621,
+        "height": 343
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_card_invitation.jpg",
+        "category": "art",
+        "width": 1084,
+        "height": 614
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_card_bowser.jpg",
+        "category": "art",
+        "width": 646,
+        "height": 354
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_broodals_image.png",
+        "category": "art",
+        "width": 418,
+        "height": 263
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_mario_image.jpg",
+        "category": "art",
+        "width": 456,
+        "height": 277
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_mario_cappy.png",
+        "category": "art",
+        "width": 919,
+        "height": 800
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_team_up_frog.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 532
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_team_up_city.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_crazy_cappy.png",
+        "category": "art",
+        "width": 300,
+        "height": 171
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_journey_book.png",
+        "category": "art",
+        "width": 752,
+        "height": 997
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_journey_sticker.png",
+        "category": "art",
+        "width": 297,
+        "height": 263
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_odyssey_card.png",
+        "category": "art",
+        "width": 730,
+        "height": 441
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_asset_garden.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 608
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_asset_city.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 608
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_journey_coaster.png",
+        "category": "art",
+        "width": 396,
+        "height": 361
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/adventure_blackboard_01.jpg",
+        "category": "art",
+        "width": 610,
+        "height": 332
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/adventure_blackboard_02.jpg",
+        "category": "art",
+        "width": 576,
+        "height": 315
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/adventure_blackboard_02_1.jpg",
+        "category": "art",
+        "width": 576,
+        "height": 315
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/adventure_blackboard_02_2.jpg",
+        "category": "art",
+        "width": 576,
+        "height": 315
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/adventure_blackboard_06.jpg",
+        "category": "art",
+        "width": 574,
+        "height": 311
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/adventure_blackboard_06_2.jpg",
+        "category": "art",
+        "width": 574,
+        "height": 311
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/adventure_blackboard_06_3.jpg",
+        "category": "art",
+        "width": 574,
+        "height": 311
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/adventure_wish_list.png",
+        "category": "art",
+        "width": 647,
+        "height": 293
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/adventure_asset_mario_cappy.png",
+        "category": "art",
+        "width": 567,
+        "height": 444
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/numb_02.png",
+        "category": "art",
+        "width": 237,
+        "height": 185
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/adventure_blackboard_04.jpg",
+        "category": "art",
+        "width": 794,
+        "height": 442
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/adventure_blackboard_05.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/numb_03.png",
+        "category": "art",
+        "width": 243,
+        "height": 187
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/minigame_screen_01.jpg",
+        "category": "screenshot",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/minigame_screen_02.jpg",
+        "category": "screenshot",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/paper_screen_01.jpg",
+        "category": "screenshot",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/paper_screen_02.jpg",
+        "category": "screenshot",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/combo_screen_01.jpg",
+        "category": "screenshot",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/combo_screen_02.jpg",
+        "category": "screenshot",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/combo_screen_03.jpg",
+        "category": "screenshot",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/combo_screen_04.jpg",
+        "category": "screenshot",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/combo_screen_05.jpg",
+        "category": "screenshot",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/amiibo_mario.png",
+        "category": "art",
+        "width": 278,
+        "height": 293
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/amiibo_peach.png",
+        "category": "art",
+        "width": 278,
+        "height": 293
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/amiibo_bowser.png",
+        "category": "art",
+        "width": 278,
+        "height": 293
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/amiibo_teaser_peach.jpg",
+        "category": "art",
+        "width": 1000,
+        "height": 691
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/amiibo_ojisan.png",
+        "category": "art",
+        "width": 237,
+        "height": 237
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/red_texture.jpg",
+        "category": "art",
+        "width": 1400,
+        "height": 360
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/capture_list_body.png",
+        "category": "art",
+        "width": 707,
+        "height": 319
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/overview_switch_screen.png",
+        "category": "screenshot",
+        "width": 1102,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/wood.jpg",
+        "category": "art",
+        "width": 1440,
+        "height": 1674
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_index.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_2_index.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_1_metro.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_2_metro.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_1_metro.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_2_metro.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_1_sand.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_2_sand.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_1_sand.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_2_sand.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_1_luncheon.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_2_luncheon.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_1_luncheon.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_2_luncheon.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_1_wooded.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_2_wooded.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_1_wooded.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_2_wooded.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_1_cascade.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_2_cascade.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_1_cascade.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_2_cascade.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_1_cap.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_2_cap.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_1_cap.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_2_cap.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_1_snow.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_2_snow.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_1_snow.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_2_snow.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_1_seaside.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page1_2_seaside.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_1_seaside.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/page2_2_seaside.png",
+        "category": "art",
+        "width": 640,
+        "height": 1054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/guide_map_texture.jpg",
+        "category": "art",
+        "width": 1133,
+        "height": 380
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/guide_crazycappy_image.jpg",
+        "category": "art",
+        "width": 430,
+        "height": 380
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/guide_crazycappy_texture.jpg",
+        "category": "art",
+        "width": 1133,
+        "height": 380
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=VcXvnb7dHZk",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/VcXvnb7dHZk/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Ns1xBFGRm0c",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/Ns1xBFGRm0c/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=P0na3vsS0QM",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/P0na3vsS0QM/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioodyssey_1/Jump_Up_Super_Star_Short_version.mp4"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Super-Mario-Odyssey-1173332.html",
+        "updatedAt": "2026-12-29T18:54:42.528Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/super-mario-odyssey-switch/",
+        "updatedAt": "2026-12-29T18:54:42.528Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-mario-odyssey",
+        "updatedAt": "2026-12-29T18:54:42.528Z"
+      }
+    ]
+  }
+}

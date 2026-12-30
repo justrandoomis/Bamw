@@ -1,0 +1,91 @@
+{
+  "id": "prd_cat_tamagotchi-plaza-nintendo-switch-2-edition",
+  "slug": "tamagotchi-plaza-nintendo-switch-2-edition",
+  "title": "Tamagotchi Plaza Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:25:35.413Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Bandai Namco Entertainment",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tamagotchi-plaza-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Simulation"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-06-27",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.0 GB",
+    "downloadSizeGb": 3,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tamagotchiplazanintendoswitch2edition/16x9_TamagotchiPlazaNintendoSwitch2Edition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097142/e5f84b1a25a63286258b96e6ff9497b9ecee398685c7a8902203cce515987e15",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097142/e4f7018e3d7d45620d7b8daabcf88f395fc9210562bea83b3fce988c4e7c6e18",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tamagotchiplazanintendoswitch2edition/nswitch2_tamagotchiplazanintendoswitch2edition/TamagotchiPlazaNintendoSwitch2Edition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097142/398682a53b98cecbd4dcd34e0f93bc0c3f278f212c0f424e5342f53137368833",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097142/bd177272c55703f640726676c4a872aa4a18f7570ae2a33609ef9d520496c7c6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097142/d01ee75f55d1e97ac57428984c3146cb561021afcf1fd937983ee0e9e1101758",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097142/52f4ac9826942c44675e23615df4fd6754adef452c6575a3cc55788e13d0ef27",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097142/Video/85a899276332641e96ab8b375ddb1c5126bf7611308b4c36d1a2a34d7b4ca15c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097142/Video/85a899276332641e96ab8b375ddb1c5126bf7611308b4c36d1a2a34d7b4ca15c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Tamagotchi-Plaza-Nintendo-Switch-2-Edition-2859097.html",
+        "updatedAt": "2026-12-29T22:36:05.020Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tamagotchi-plaza-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:36:05.020Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "id": "prd_2355716be2864bc7",
+  "slug": "pikmin-3-deluxe-switch",
+  "title": "Pikmin 3 Deluxe",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:56:27.648Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Adventure",
+      "Strategy"
+    ],
+    "completionMain": 10,
+    "completionExtras": 14,
+    "completionAll": 25.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pikmin-3-deluxe-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2020-10-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.5 GB",
+    "downloadSizeGb": 6.5,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "لعب تعاوني",
+        "valueEn": "Cooperative play"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_Pikmin3Deluxe_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_12.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin3deluxe_1/NSwitch_Pikmin3Deluxe_13.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000005302/8e26b2b5fbaa785806044caf66f77a61e6cb991a641fc8a820bab5fa4759448d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_ScreenSlider_01.jpg",
+        "category": "art",
+        "width": 695,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_ScreenSlider_02.jpg",
+        "category": "art",
+        "width": 695,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_ScreenSlider_03.jpg",
+        "category": "art",
+        "width": 695,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_ScreenSlider_04.jpg",
+        "category": "art",
+        "width": 695,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_ScreenSlider_05.jpg",
+        "category": "art",
+        "width": 695,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_ScreenSlider_06.jpg",
+        "category": "art",
+        "width": 695,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_KnowPikmin_Screen_Blue_Mobile.jpg",
+        "category": "screenshot",
+        "width": 768,
+        "height": 2054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_KnowPikmin_Screen_Red_Mobile.jpg",
+        "category": "screenshot",
+        "width": 768,
+        "height": 2054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_KnowPikmin_Screen_Rock_Mobile.jpg",
+        "category": "screenshot",
+        "width": 768,
+        "height": 2054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_KnowPikmin_Screen_Winged_Mobile.jpg",
+        "category": "screenshot",
+        "width": 768,
+        "height": 2054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_KnowPikmin_Screen_Yellow_Mobile.jpg",
+        "category": "screenshot",
+        "width": 768,
+        "height": 2054
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_WhatsNew_MoreToEplore_KeyArtwork.jpg",
+        "category": "art",
+        "width": 1350,
+        "height": 800
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_WhatsNew_MoreToEplore_KeyArtwork_Mobile.jpg",
+        "category": "art",
+        "width": 768,
+        "height": 1250
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Character_WingPikmin_Left.png",
+        "category": "characters",
+        "width": 253,
+        "height": 206
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Character_WingPikmin_Right.png",
+        "category": "characters",
+        "width": 253,
+        "height": 206
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_Intro_Characters_Bottom.png",
+        "category": "characters",
+        "width": 401,
+        "height": 261
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_TakeCharge_Screen_01.jpg",
+        "category": "screenshot",
+        "width": 695,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_TakeCharge_Screen_02.jpg",
+        "category": "screenshot",
+        "width": 695,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_KnowPikmin_Screen_Red.jpg",
+        "category": "screenshot",
+        "width": 1350,
+        "height": 1410
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_KnowPikmin_Screen_Blue.jpg",
+        "category": "screenshot",
+        "width": 1350,
+        "height": 1410
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_KnowPikmin_Screen_Yellow.jpg",
+        "category": "screenshot",
+        "width": 1350,
+        "height": 1410
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_KnowPikmin_Screen_Rock.jpg",
+        "category": "screenshot",
+        "width": 1350,
+        "height": 1410
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_KnowPikmin_Screen_Winged.jpg",
+        "category": "screenshot",
+        "width": 1350,
+        "height": 1410
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_WhatsNew_Screen_01.jpg",
+        "category": "screenshot",
+        "width": 695,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_WhatsNew_Character_01.png",
+        "category": "characters",
+        "width": 607,
+        "height": 749
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_Mission_Screen_UK.jpg",
+        "category": "screenshot",
+        "width": 695,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_Bingo_Screen_UK.jpg",
+        "category": "screenshot",
+        "width": 695,
+        "height": 391
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin3deluxe/CI_NSwitch_Pikmin3Deluxe_Overview_SquadUp_Characters_Bottom.png",
+        "category": "characters",
+        "width": 295,
+        "height": 372
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=ZuLcGMbDbGY",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_Pikmin3Deluxe_image1280w.jpg",
+        "kind": "trailer"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Pikmin-3-Deluxe-1821101.html",
+        "updatedAt": "2026-12-29T18:40:53.355Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pikmin-3-deluxe-switch/",
+        "updatedAt": "2026-12-29T18:40:53.355Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pikmin-3-deluxe",
+        "updatedAt": "2026-12-29T18:40:53.355Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AMPNA.jpg",
+        "updatedAt": "2026-12-29T22:56:27.648Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAMPNA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_Pikmin3Deluxe_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AMPNA-EN-bf536338131f.jpg"
+  }
+}

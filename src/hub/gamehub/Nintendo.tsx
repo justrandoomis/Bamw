@@ -1,63 +1,107 @@
-import { useMemo, useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
-  ArrowRight,
-  Cast,
-  CircleSlash,
+  Check,
+  ExternalLink,
   Gauge,
+  Globe,
   HardDrive,
-  Hand,
   KeyRound,
   Monitor,
-  Package,
   Smartphone,
   Sparkles,
   Tablet,
-  Users,
   Wifi,
-  Globe,
 } from "lucide-react";
+import {
+  hasNintendoDetails,
+  hasSwitch2Details,
+  hasStorageDetails,
+  hasMultiplayerDetails,
+} from "./nintendoVisibility";
 import { useHub } from "./hubContext";
-import { Section, Seam } from "@/hub/ui/Section";
+import { Section } from "@/hub/ui/Section";
 import { Panel } from "@/hub/ui/Panel";
-import { Chip, Reveal, Segmented } from "@/hub/ui/Bits";
-import { BooleanFact, FactValue, NotAvailable } from "@/hub/ui/Fact";
-import { SwitchLogo, Switch2Logo } from "@/hub/ui/Icons";
+import { Reveal } from "@/hub/ui/Bits";
+import { BooleanFact } from "@/hub/ui/Fact";
+import { PLATFORM_META } from "@/hub/ui/Icons";
 import { useI18n } from "@/hub/i18n";
 import { useCurrency } from "@/hub/context/CurrencyContext";
-import { formatBytes, formatRange } from "@/hub/utils/format";
+import { formatBytes, formatDate, formatMonthYear, formatRange } from "@/hub/utils/format";
+import { catalogueLanguage } from "@/hub/utils/catalogueLabels";
 import { cn } from "@/hub/utils/cn";
-import type { LanguageChannel, PlayMode, Game } from "@/hub/types";
+import type { Fact, Game, LanguageChannel, PerformanceProfile, PlayMode } from "@/hub/types";
 
-// Helper to safely access nested fields in components (erased - using existing Row at bottom)
+const MODE_ICON = { tv: Monitor, tabletop: Tablet, handheld: Smartphone };
+const PLAY_MODES: PlayMode[] = ["tv", "tabletop", "handheld"];
+const CHANNELS: LanguageChannel[] = ["interface", "audio", "subtitles"];
 
-const MODE_META: Record<
-  PlayMode,
-  { icon: typeof Monitor | typeof Tablet | typeof Smartphone; key: "tv" | "tabletop" | "handheld" }
-> = {
-  tv: { icon: Monitor, key: "tv" },
-  tabletop: { icon: Tablet, key: "tabletop" },
-  handheld: { icon: Smartphone, key: "handheld" },
-};
+type Field = [string, ReactNode];
 
-/**
- * "Built for Nintendo Switch".
- *
- * This is the storefront's priority platform, so it gets the lead weight and
- * sits directly under the price section. Every value here comes from a `Fact`,
- * which means an unpublished figure renders as "not officially confirmed"
- * rather than as a plausible-looking number.
- */
+/** Aligned labels and values, with a dedicated full line for long or mixed-direction text. */
+function Facts({ rows, columns = false }: { rows: Field[]; columns?: boolean }) {
+  const visible = rows.filter(([, value]) => value != null && value !== "");
+  if (!visible.length) return null;
+  return (
+    <dl
+      className={cn(
+        "grid min-w-0 gap-x-7 text-sm",
+        columns && visible.length > 1 && "grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))]",
+      )}
+    >
+      {visible.map(([label, value], index) => (
+        <div
+          key={`${label}-${index}`}
+          className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border/60 py-2.5 [overflow-wrap:anywhere]"
+        >
+          <dt className="text-[13px] font-semibold text-muted-foreground">{label}</dt>
+          <dd className="min-w-0 max-w-full font-bold tabular-nums">
+            <bdi>{value}</bdi>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function useFactLabels() {
+  const { t } = useI18n();
+  const yesNo = (value?: boolean) =>
+    value === undefined ? null : t(value ? "common.yes" : "common.no");
+  function text<T>(fact?: Fact<T>, format?: (value: T) => string | null) {
+    if (!fact) return null;
+    if (fact.status === "unconfirmed") return t("common.notConfirmed");
+    return format ? format(fact.value) : String(fact.value);
+  }
+  return { yesNo, text };
+}
+
+function DetailsBlock({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="grid min-w-0 items-start gap-2 py-4 first:pt-0 last:pb-0 sm:grid-cols-[minmax(8rem,24%)_1fr] sm:gap-5">
+      <h3 className="text-sm font-bold text-muted-foreground">{title}</h3>
+      <div className="min-w-0 text-sm leading-relaxed [overflow-wrap:anywhere]">{children}</div>
+    </div>
+  );
+}
+
 export function NintendoSection() {
   const { t } = useI18n();
+  const { yesNo } = useFactLabels();
   const { formatConverted } = useCurrency();
   const { game } = useHub();
+  if (!hasNintendoDetails(game)) return null;
+
   const nin = game.nintendo;
-
-  // We show the section if nintendo data exists OR if our new metadata fields are present
-  const hasMeta = game.gameIsOffline || game.gameIsOnline || game.gameLanguageLocked;
-  if (!nin && !hasMeta) return null;
-
-  const featureLabels: Record<string, string> = {
+  const edition = nin?.switch2Edition;
+  const upgrade = edition?.upgradePack;
+  const online = nin?.switchOnline;
+  const requirement = online?.requiredForOnlinePlay;
+  const flags: Field[] = [
+    [t("nintendo.offlineSupport"), yesNo(game.gameIsOffline ?? nin?.gameIsOffline)],
+    [t("nintendo.onlineSupport"), yesNo(game.gameIsOnline ?? nin?.gameIsOnline)],
+    [t("nintendo.regionLocked"), yesNo(game.gameLanguageLocked ?? nin?.gameLanguageLocked)],
+  ];
+  const labels = {
     motion: t("nintendo.motion"),
     "hd-rumble": t("nintendo.hdRumble"),
     touchscreen: t("nintendo.touchscreen"),
@@ -67,788 +111,135 @@ export function NintendoSection() {
     mouse: t("nintendo.mouse"),
     gamechat: t("nintendo.gamechat"),
   };
-
-  const formatLabels: Record<string, string> = {
+  const formats = {
     cartridge: t("nintendo.cartridge"),
     "game-key-card": t("nintendo.gameKeyCard"),
     digital: t("nintendo.digital"),
   };
 
   return (
-    <Section
-      id="nintendo"
-      eyebrow="Nintendo"
-      title={t("nintendo.builtFor")}
-      subtitle={t("nintendo.subtitle")}
-      weight="lead"
-    >
-      {nin?.switch2Only && (
-        <Reveal>
-          <Panel tone="accent" className="mb-4 flex items-start gap-3 p-5">
-            <Switch2Logo className="mt-0.5 h-5 shrink-0 text-nin-soft" />
-            <div>
-              <h3 className="text-base font-extrabold">{t("nintendo.switch2Only")}</h3>
-              <p className="mt-1 text-sm muted">{t("nintendo.switch2OnlyNote")}</p>
-            </div>
-          </Panel>
-        </Reveal>
-      )}
-
-      <div className="grid gap-4 lg:grid-cols-3">
-        {/* Runs on + SKUs */}
-        {nin && (
-          <Reveal className="lg:col-span-2">
-            <Panel className="h-full p-5 sm:p-6">
-              <p className="eyebrow mb-4">{t("nintendo.runsOn")}</p>
-              <div className="flex flex-wrap gap-2">
-                {nin.runsOn.includes("switch") && (
-                  <span className="inline-flex items-center gap-2 rounded-xl bg-nin px-3 py-2 text-sm font-bold text-primary-foreground">
-                    <SwitchLogo className="h-4 w-4" />
-                    Nintendo Switch
-                  </span>
-                )}
-                {nin.runsOn.includes("switch2") && (
-                  <span className="inline-flex items-center gap-2 rounded-xl bg-nin px-3 py-2 text-sm font-bold text-primary-foreground">
-                    <Switch2Logo className="h-4" />
-                    Nintendo Switch 2
-                  </span>
-                )}
-              </div>
-
-              {(nin.switch2Edition?.available || nin.switch2Enhanced?.available) && (
-                <>
-                  <Seam className="my-5" />
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {nin.switch2Edition?.available && (
-                      <div className="inset p-4">
-                        <p className="text-xs font-extrabold text-nin-soft">
-                          {t("nintendo.switch2Edition")}
-                        </p>
-                        <p className="mt-1 text-sm font-bold">{nin.switch2Edition.name}</p>
-                        {nin.switch2Edition.upgradePack?.available && (
-                          <p className="mt-2 text-xs muted">
-                            {t("nintendo.switch2Upgrade")}
-                            {nin.switch2Edition.upgradePack.price && (
-                              <span className="num ms-1.5 font-bold text-good">
-                                {formatConverted(nin.switch2Edition.upgradePack.price)}
-                              </span>
-                            )}
-                          </p>
-                        )}
-                      </div>
-                    )}
-                    {nin.switch2Enhanced?.available && (
-                      <div className="inset flex items-center gap-3 p-4">
-                        <Sparkles className="h-5 w-5 shrink-0 text-warn" />
-                        <div>
-                          <p className="text-xs font-extrabold text-warn">
-                            {t("nintendo.switch2Enhanced")}
-                          </p>
-                          <p className="mt-0.5 text-xs muted">
-                            {t("nintendo.improvementCount", {
-                              count: nin.switch2Enhanced.enhancements?.length ?? 0,
-                            })}
-                          </p>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                  {nin.switch2Enhanced?.available && (
-                    <p className="mt-3 flex items-start gap-2 rounded-xl bg-muted/50 p-3 text-xs leading-relaxed muted">
-                      <Sparkles className="h-3.5 w-3.5 shrink-0 text-warn" />
-                      <span>{t("nintendo.switch2Enhanced")}</span>
-                    </p>
-                  )}
-                </>
-              )}
-
-              {/* Formats */}
-              {nin.formats && nin.formats.length > 0 && (
-                <>
-                  <Seam className="my-5" />
-                  <p className="eyebrow mb-3">{t("nintendo.formats")}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {nin.formats.map((format, formatIdx) => (
-                      <Chip
-                        key={`${format}-${formatIdx}`}
-                        icon={format === "game-key-card" ? KeyRound : Package}
-                        tone={format === "game-key-card" ? "warn" : "default"}
-                      >
-                        {formatLabels[format] ?? format}
-                      </Chip>
-                    ))}
-                  </div>
-                  {nin.gameKeyCard?.value && (
-                    <p className="mt-3 flex items-start gap-2 rounded-xl bg-warn/[0.07] p-3 text-xs leading-relaxed text-warn">
-                      <KeyRound className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                      <span>{t("nintendo.gameKeyCardNote")}</span>
-                    </p>
-                  )}
-                </>
-              )}
-            </Panel>
-          </Reveal>
-        )}
-
-        {/* Play modes + NSO — drawn only when there is something to say. */}
-        {nin?.playModes?.length || nin?.switchOnline ? (
-          <Reveal delay={80}>
-            <Panel className="flex h-full flex-col p-5 sm:p-6">
-              {nin && nin.playModes && nin.playModes.length > 0 ? (
-                <>
-                  <p className="eyebrow mb-4">{t("nintendo.playModes")}</p>
-                  <ul className="space-y-2">
-                    {(["tv", "tabletop", "handheld"] as PlayMode[]).map((mode) => {
-                      const supported = nin.playModes!.includes(mode);
-                      const { icon: Icon, key } = MODE_META[mode];
-                      return (
-                        <li
-                          key={mode}
-                          className={cn(
-                            "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm",
-                            supported ? "bg-muted/50 font-semibold" : "muted",
-                          )}
-                        >
-                          <Icon
-                            className={cn("h-4 w-4 shrink-0", supported ? "text-nin-soft" : "")}
-                          />
-                          <span className="flex-1">{t(`nintendo.${key}`)}</span>
-                          {supported ? (
-                            <span className="text-xs font-bold text-good">{t("common.yes")}</span>
-                          ) : (
-                            <CircleSlash className="h-3.5 w-3.5" />
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </>
-              ) : null}
-
-              {nin?.switchOnline && (
-                <div className="mt-5 rounded-xl border border-border/70 bg-muted/50 p-4">
-                  <p className="flex items-center gap-2 text-xs font-extrabold">
-                    <Wifi className="h-3.5 w-3.5 text-nin-soft" />
-                    {t("nintendo.nso")}
-                  </p>
-                  <div className="mt-2 space-y-1.5 text-xs">
-                    <Row label={t("multiplayer.online")}>
-                      <BooleanFact fact={nin.switchOnline.requiredForOnlinePlay} />
-                    </Row>
-                    {nin.switchOnline.note && (
-                      <p className="pt-1 leading-relaxed muted">{nin.switchOnline.note}</p>
-                    )}
-                  </div>
-                </div>
-              )}
-            </Panel>
-          </Reveal>
-        ) : null}
-      </div>
-
-      {/* Hardware features */}
-      {nin?.features && nin.features.length > 0 && (
-        <Reveal delay={120}>
-          <Panel className="mt-4 p-5 sm:p-6">
-            <p className="eyebrow mb-4">{t("nintendo.features")}</p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-              {nin.features.map((feature, featureIdx) => (
-                <div
-                  key={`${feature.id}-${featureIdx}`}
-                  className={cn(
-                    "rounded-xl px-3 py-2.5 text-xs",
-                    feature.supported ? "bg-muted/50" : "bg-muted/50",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "block font-bold",
-                      feature.supported ? "" : "muted line-through decoration-white/25",
-                    )}
-                  >
-                    {featureLabels[feature.id] ?? feature.id}
-                  </span>
-                  {feature.note && (
-                    <span className="mt-0.5 block text-[11px] muted">{feature.note}</span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </Panel>
-        </Reveal>
-      )}
-      {/* Benana Store Specific Meta */}
-      {(game.gameIsOffline || game.gameIsOnline || game.gameLanguageLocked) && (
-        <Reveal delay={140}>
-          <Panel className="mt-4 p-5 sm:p-6">
-            <p className="eyebrow mb-4">{t("nintendo.availabilityDetails")}</p>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div
-                className={cn(
-                  "flex items-center gap-3 rounded-xl px-4 py-3 text-sm",
-                  game.gameIsOffline ? "bg-muted/50 font-semibold" : "muted",
-                )}
-              >
-                <Monitor
-                  className={cn("h-4 w-4 shrink-0", game.gameIsOffline ? "text-nin-soft" : "")}
-                />
-                <span className="flex-1">{t("nintendo.offlineSupport")}</span>
-                {game.gameIsOffline ? (
-                  <span className="text-xs font-bold text-good">{t("common.yes")}</span>
-                ) : (
-                  <CircleSlash className="h-3.5 w-3.5" />
-                )}
-              </div>
-
-              <div
-                className={cn(
-                  "flex items-center gap-3 rounded-xl px-4 py-3 text-sm",
-                  game.gameIsOnline ? "bg-muted/50 font-semibold" : "muted",
-                )}
-              >
-                <Wifi
-                  className={cn("h-4 w-4 shrink-0", game.gameIsOnline ? "text-nin-soft" : "")}
-                />
-                <span className="flex-1">{t("nintendo.onlineSupport")}</span>
-                {game.gameIsOnline ? (
-                  <span className="text-xs font-bold text-good">{t("common.yes")}</span>
-                ) : (
-                  <CircleSlash className="h-3.5 w-3.5" />
-                )}
-              </div>
-
-              <div
-                className={cn(
-                  "flex items-center gap-3 rounded-xl px-4 py-3 text-sm",
-                  game.gameLanguageLocked ? "bg-warn/[0.07] text-warn font-semibold" : "muted",
-                )}
-              >
-                <Globe
-                  className={cn("h-4 w-4 shrink-0", game.gameLanguageLocked ? "text-warn" : "")}
-                />
-                <span className="flex-1">{t("nintendo.regionLocked")}</span>
-                {game.gameLanguageLocked ? (
-                  <span className="text-xs font-bold">{t("common.yes")}</span>
-                ) : (
-                  <span className="text-xs font-bold text-good">{t("nintendo.none")}</span>
-                )}
-              </div>
-            </div>
-          </Panel>
-        </Reveal>
-      )}
-    </Section>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Switch 2 enhancements + generation comparison                              */
-/* -------------------------------------------------------------------------- */
-
-export function Switch2Section() {
-  const { t } = useI18n();
-  const { game } = useHub();
-
-  const enhanced = game.nintendo?.switch2Enhanced;
-  const switchPerf = game.performance?.find((p) => p.platform === "switch");
-  const switch2Perf = game.performance?.find((p) => p.platform === "switch2");
-
-  if (!enhanced?.available) return null;
-
-  return (
-    <Section
-      id="switch2"
-      eyebrow="Nintendo Switch 2"
-      title={t("nintendo.switch2Enhanced")}
-      subtitle={t("nintendo.enhancedNote")}
-      weight="primary"
-    >
-      {enhanced.enhancements && enhanced.enhancements.length > 0 && (
-        <Reveal>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {enhanced.enhancements.map((item) => (
-              <Panel key={item.id} interactive className="p-4">
-                <p className="flex items-center gap-2 text-sm font-extrabold">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-warn" />
-                  {item.label}
-                </p>
-                {item.detail && (
-                  <p className="mt-1 ps-5 text-xs leading-relaxed muted">{item.detail}</p>
-                )}
-              </Panel>
-            ))}
-          </div>
-        </Reveal>
-      )}
-
-      {switchPerf && switch2Perf && (
-        <Reveal delay={100}>
-          <Panel className="mt-4 overflow-hidden">
-            <div className="border-b border-border/70 px-5 py-3.5">
-              <p className="text-sm font-extrabold">{t("nintendo.comparison")}</p>
-            </div>
-            <div className="grid sm:grid-cols-2">
-              <GenerationColumn
-                title="Nintendo Switch"
-                logo={<SwitchLogo className="h-4 w-4" />}
-                profile={switchPerf}
-              />
-              <div className="relative border-t border-border/70 sm:border-s sm:border-t-0">
-                <span className="absolute -top-3 start-1/2 hidden -translate-x-1/2 rounded-full bg-nin px-2 py-0.5 text-[10px] font-extrabold text-primary-foreground sm:block">
-                  <ArrowRight className="inline h-3 w-3" />
-                </span>
-                <GenerationColumn
-                  title="Nintendo Switch 2"
-                  logo={<Switch2Logo className="h-4" />}
-                  profile={switch2Perf}
-                  highlight
-                />
-              </div>
-            </div>
-          </Panel>
-        </Reveal>
-      )}
-    </Section>
-  );
-}
-
-function GenerationColumn({
-  title,
-  logo,
-  profile,
-  highlight,
-}: {
-  title: string;
-  logo: React.ReactNode;
-  profile: NonNullable<ReturnType<typeof useHub>["game"]["performance"]>[number];
-  highlight?: boolean;
-}) {
-  const { t } = useI18n();
-  return (
-    <div className={cn("p-5", highlight && "bg-nin/[0.06]")}>
-      <p
-        className={cn(
-          "mb-4 flex items-center gap-2 text-xs font-extrabold",
-          highlight ? "text-nin-soft" : "muted",
-        )}
-      >
-        {logo}
-        {title}
-      </p>
-      <div className="space-y-2.5 text-xs">
-        {profile.modes?.map((mode, index) => (
-          <div key={`${mode.mode}-${index}`} className="space-y-1.5">
-            <p className="text-[10px] font-bold uppercase tracking-wider muted">
-              {mode.label ?? t(`nintendo.${mode.mode === "pc-preset" ? "tv" : mode.mode}`)}
-            </p>
-            <Row label={t("performance.resolution")}>
-              <FactValue fact={mode.resolution} showBadge={false} />
-            </Row>
-            <Row label={t("performance.frameRate")}>
-              <FactValue fact={mode.frameRate} showBadge={false} />
-            </Row>
-          </div>
-        ))}
-        {profile.loadingTime && (
-          <Row label={t("performance.loading")}>
-            <FactValue fact={profile.loadingTime} showBadge={false} />
-          </Row>
-        )}
-        {profile.hdr && (
-          <Row label={t("performance.hdr")}>
-            <BooleanFact fact={profile.hdr} />
-          </Row>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Performance                                                                */
-/* -------------------------------------------------------------------------- */
-
-export function PerformanceSection() {
-  const { t } = useI18n();
-  const { game } = useHub();
-  const profiles = game.performance ?? [];
-
-  // No measured profile, no section: a heading over «not published yet» is a
-  // label for nothing.
-  if (profiles.length === 0) return null;
-
-  return (
-    <Section
-      id="performance"
-      title={t("performance.title")}
-      subtitle={t("performance.subtitle")}
-      weight="support"
-    >
+    <Section id="nintendo" title={t("nintendo.title")} weight="primary">
       <Reveal>
-        <div className="grid gap-3 lg:grid-cols-3">
-          {profiles.map((profile) => (
-            <Panel
-              key={profile.hardwareId || profile.deviceSlug || profile.platform}
-              className="lg:col-span-3 p-5"
-            >
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <p className="flex items-center gap-2 text-sm font-extrabold">
-                  <Gauge className="h-4 w-4 text-nin-soft" />
-                  {t("performance.testedOn")}
-                  {profile.deviceSlug ? (
-                    <a
-                      href={`/hardware/${profile.deviceSlug}`}
-                      className="text-nin-soft hover:underline"
+        <Panel className="min-w-0 divide-y divide-border/70 p-4 sm:p-6">
+          {nin && (nin.runsOn.length > 0 || nin.switch2Only) && (
+            <DetailsBlock title={t("nintendo.runsOn")}>
+              <div className="flex flex-wrap gap-3">
+                {nin.runsOn.map((platform) => {
+                  const { Icon, label } = PLATFORM_META[platform];
+                  return (
+                    <span
+                      key={platform}
+                      dir="ltr"
+                      className="inline-flex items-center gap-2 font-extrabold"
                     >
-                      {profile.deviceName ||
-                        (profile.platform === "switch2" ? "Nintendo Switch 2" : "Nintendo Switch")}
-                    </a>
-                  ) : (
-                    <span>
-                      {profile.deviceName ||
-                        (profile.platform === "switch2" ? "Nintendo Switch 2" : "Nintendo Switch")}
+                      <Icon className="size-5 text-nin" /> {label}
                     </span>
-                  )}
-                </p>
-                {profile.verifiedAt ? (
-                  <span className="rounded-full bg-muted/50 px-3 py-1 text-[10px] font-bold muted">
-                    {t("performance.lastVerified")} {profile.verifiedAt.slice(0, 7)}
-                  </span>
-                ) : null}
+                  );
+                })}
               </div>
-
-              {profile.informationStatus === "not_published" ||
-              profile.informationStatus === "not_tested" ? (
-                <div className="inset p-4 text-sm muted">
-                  {t("performance.notPublished")}
-                  {profile.unavailableReason ? (
-                    <p className="mt-2 text-xs leading-relaxed">{profile.unavailableReason}</p>
-                  ) : null}
-                </div>
-              ) : null}
-
-              {profile.modes?.length ? (
-                <div className="grid gap-3.5 text-xs md:grid-cols-2">
-                  {profile.modes.map((mode, index) => (
-                    <div key={index} className="inset p-3">
-                      <p className="mb-3 text-[10px] font-bold uppercase tracking-wider muted">
-                        {mode.label ??
-                          t(`nintendo.${mode.mode === "pc-preset" ? "tv" : mode.mode}`)}
-                      </p>
-                      {mode.supported === false ? (
-                        <span className="inline-flex rounded-full bg-muted/70 px-3 py-1.5 text-xs font-bold muted">
-                          Not Supported
-                        </span>
-                      ) : (
-                        <>
-                          <div className="mb-3 flex flex-wrap gap-2">
-                            {mode.resolution?.value ? (
-                              <span className="rounded-full bg-nin/15 px-3 py-1.5 font-extrabold text-nin-soft">
-                                {mode.resolution.value}
-                              </span>
-                            ) : null}
-                            {mode.frameRate?.value ? (
-                              <span className="rounded-full bg-good/10 px-3 py-1.5 font-extrabold text-good">
-                                {mode.frameRate.value}
-                                {/fps/i.test(String(mode.frameRate.value)) ? "" : " FPS"}
-                              </span>
-                            ) : null}
-                            {mode.hdr?.value === true ? (
-                              <span className="rounded-full bg-warn/10 px-3 py-1.5 font-extrabold text-warn">
-                                HDR
-                              </span>
-                            ) : null}
-                            {mode.vrr?.value === true ? (
-                              <span className="rounded-full bg-muted/70 px-3 py-1.5 font-extrabold">
-                                VRR
-                              </span>
-                            ) : null}
-                          </div>
-                          {mode.renderingResolution ? (
-                            <Row label="Rendering Resolution">
-                              <FactValue fact={mode.renderingResolution} showBadge={false} />
-                            </Row>
-                          ) : null}
-                          {mode.outputResolution ? (
-                            <Row label="Output Resolution">
-                              <FactValue fact={mode.outputResolution} showBadge={false} />
-                            </Row>
-                          ) : null}
-                          {mode.refreshRate ? (
-                            <Row label="Refresh Rate">
-                              <FactValue fact={mode.refreshRate} showBadge={false} />
-                            </Row>
-                          ) : null}
-                        </>
-                      )}
-                      {mode.notes && <p className="mt-1.5 leading-relaxed muted">{mode.notes}</p>}
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-xs muted">{t("performance.noData")}</p>
+              {nin.switch2Only && (
+                <p className="mt-2 border-s-2 border-nin ps-3 text-sm font-semibold">
+                  {t("nintendo.switch2OnlyNote")}
+                </p>
               )}
-
-              {(profile.loadingTime || profile.notes) && (
-                <div className="mt-3 space-y-1.5 text-xs">
-                  {profile.loadingTime && (
-                    <Row label={t("performance.loading")}>
-                      <FactValue fact={profile.loadingTime} showBadge={false} />
-                    </Row>
-                  )}
-                  {profile.notes && <p className="leading-relaxed muted">{profile.notes}</p>}
-                </div>
-              )}
-
-              {profile.performanceModes?.length ? (
-                <div className="mt-4">
-                  <p className="eyebrow mb-3">Performance Modes</p>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {profile.performanceModes.map((mode, index) => (
-                      <div key={`${mode.name}-${index}`} className="inset p-4">
-                        <p className="font-extrabold">{mode.name}</p>
-                        <div className="mt-2 flex flex-wrap gap-2 text-[11px] font-bold">
-                          {mode.handheldResolution ? (
-                            <span className="rounded-full bg-muted/70 px-2.5 py-1">
-                              Handheld {mode.handheldResolution}
-                            </span>
-                          ) : null}
-                          {mode.handheldFps ? (
-                            <span className="rounded-full bg-muted/70 px-2.5 py-1">
-                              {mode.handheldFps} FPS
-                            </span>
-                          ) : null}
-                          {mode.tvResolution ? (
-                            <span className="rounded-full bg-muted/70 px-2.5 py-1">
-                              TV {mode.tvResolution}
-                            </span>
-                          ) : null}
-                          {mode.tvFps ? (
-                            <span className="rounded-full bg-muted/70 px-2.5 py-1">
-                              {mode.tvFps} FPS
-                            </span>
-                          ) : null}
-                          {mode.hdr ? (
-                            <span className="rounded-full bg-warn/10 px-2.5 py-1 text-warn">
-                              HDR
-                            </span>
-                          ) : null}
-                          {mode.vrr ? (
-                            <span className="rounded-full bg-muted/70 px-2.5 py-1">VRR</span>
-                          ) : null}
-                        </div>
-                        {mode.notes ? (
-                          <p className="mt-2 text-xs leading-relaxed muted">{mode.notes}</p>
-                        ) : null}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-
-              {profile.upscaling ||
-              profile.rayTracing !== undefined ||
-              profile.gameVersion ||
-              profile.patchVersion ? (
-                <div className="mt-4 grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-4">
-                  {profile.upscaling ? (
-                    <div className="inset p-3">
-                      <span className="block text-[10px] muted">Upscaling</span>
-                      <strong>{profile.upscaling}</strong>
-                    </div>
-                  ) : null}
-                  {profile.rayTracing !== undefined ? (
-                    <div className="inset p-3">
-                      <span className="block text-[10px] muted">Ray Tracing</span>
-                      <strong>
-                        {profile.rayTracing
-                          ? profile.rayTracingMode || "Supported"
-                          : "Not Supported"}
-                      </strong>
-                    </div>
-                  ) : null}
-                  {profile.gameVersion ? (
-                    <div className="inset p-3">
-                      <span className="block text-[10px] muted">Game Version</span>
-                      <strong>{profile.gameVersion}</strong>
-                    </div>
-                  ) : null}
-                  {profile.patchVersion ? (
-                    <div className="inset p-3">
-                      <span className="block text-[10px] muted">Patch</span>
-                      <strong>{profile.patchVersion}</strong>
-                    </div>
-                  ) : null}
-                </div>
-              ) : null}
-
-              {profile.sourceName || profile.sourceUrl ? (
-                <p className="mt-4 text-xs muted">
-                  Source:{" "}
-                  {profile.sourceUrl ? (
-                    <a
-                      href={profile.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="font-bold text-nin-soft hover:underline"
-                    >
-                      {profile.sourceName || profile.sourceUrl}
-                    </a>
-                  ) : (
-                    <strong>{profile.sourceName}</strong>
+            </DetailsBlock>
+          )}
+          {nin?.playModes?.length ? (
+            <DetailsBlock title={t("nintendo.playModes")}>
+              <ul className="flex flex-wrap gap-x-5 gap-y-3">
+                {PLAY_MODES.filter((mode) => nin.playModes!.includes(mode)).map((mode) => {
+                  const Icon = MODE_ICON[mode];
+                  return (
+                    <li key={mode} className="flex items-center gap-2 font-semibold">
+                      <Icon className="size-4 text-muted-foreground" aria-hidden />
+                      {t(`nintendo.${mode}`)}
+                    </li>
+                  );
+                })}
+              </ul>
+            </DetailsBlock>
+          ) : null}
+          {nin?.formats?.length ? (
+            <DetailsBlock title={t("nintendo.formats")}>
+              <p className="font-bold">
+                {nin.formats.map((format) => formats[format] ?? format).join(" · ")}
+              </p>
+            </DetailsBlock>
+          ) : null}
+          {edition?.available && (
+            <DetailsBlock title={t("nintendo.switch2Edition")}>
+              <p dir="auto" className="font-bold">
+                {edition.name || t("common.yes")}
+              </p>
+              {upgrade?.available && (
+                <p className="mt-1 flex flex-wrap items-baseline gap-2">
+                  <bdi>{upgrade.name || t("nintendo.switch2Upgrade")}</bdi>
+                  {upgrade.price && (
+                    <strong className="num">{formatConverted(upgrade.price)}</strong>
                   )}
                 </p>
-              ) : null}
-            </Panel>
-          ))}
-        </div>
-      </Reveal>
-    </Section>
-  );
-}
-
-export function MultiplayerSection() {
-  const { t } = useI18n();
-  const { game } = useHub();
-  const mp = game.multiplayer;
-
-  if (!mp) return null;
-
-  return (
-    <Section id="multiplayer" title={t("multiplayer.title")} weight="support">
-      <Reveal>
-        <Panel className="p-5 sm:p-6">
-          <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-            {/* A player count when one is recorded, otherwise the support flag. */}
-            {/* A row only for what is known: a count, else the support flag. */}
-            {formatRange(mp.localPlayers) || mp.localMultiplayer !== undefined ? (
-              <Row label={t("multiplayer.localPlayers")} large>
-                {formatRange(mp.localPlayers) ??
-                  t(mp.localMultiplayer ? "common.yes" : "common.no")}
-              </Row>
-            ) : null}
-            {formatRange(mp.onlinePlayers) || mp.onlineMultiplayer !== undefined ? (
-              <Row label={t("multiplayer.onlinePlayers")} large>
-                {formatRange(mp.onlinePlayers) ??
-                  t(mp.onlineMultiplayer ? "common.yes" : "common.no")}
-              </Row>
-            ) : null}
-            {mp.coop && (
-              <Row label={t("multiplayer.coop")} large>
-                {t("common.yes")}
-              </Row>
-            )}
-            {mp.competitive && (
-              <Row label={t("multiplayer.competitive")} large>
-                {t("common.yes")}
-              </Row>
-            )}
-            {mp.splitScreen && (
-              <Row label={t("multiplayer.splitScreen")} large>
-                {t("common.yes")}
-              </Row>
-            )}
-            {mp.localWireless && (
-              <Row label={t("multiplayer.localWireless")} large>
-                {t("common.yes")}
-              </Row>
-            )}
-          </div>
-        </Panel>
-      </Reveal>
-    </Section>
-  );
-}
-
-export function SourcesSection() {
-  const { t } = useI18n();
-  const { game } = useHub();
-  const sources = game.dataSources ?? [];
-
-  if (sources.length === 0) return null;
-
-  return (
-    <Section id="sources" title={t("sources.title")} weight="support">
-      <Reveal>
-        <Panel className="p-5 sm:p-6">
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {sources.map((source, i) => (
-              <li
-                key={`${source.url || source.label}-${i}`}
-                className="flex items-center gap-3 rounded-xl bg-muted/50 px-3 py-2.5"
-              >
-                <Globe className="h-4 w-4 text-nin-soft" />
-                {source.url ? (
-                  <a
-                    href={source.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-bold hover:text-foreground hover:underline"
-                  >
-                    {source.label}
-                  </a>
-                ) : (
-                  <span className="text-sm font-bold">{source.label}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      </Reveal>
-    </Section>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Storage                                                                    */
-/* -------------------------------------------------------------------------- */
-
-export function StorageSection() {
-  const { t, intlLocale } = useI18n();
-  const { game } = useHub();
-  const storage = game.storage;
-  const nin = game.nintendo;
-
-  if (!storage) return null;
-
-  const rows = [
-    { label: t("storage.downloadSize"), fact: storage.downloadSizeBytes },
-    { label: t("storage.requiredSpace"), fact: storage.requiredSpaceBytes },
-    { label: t("storage.updateSize"), fact: storage.latestUpdateSizeBytes },
-    { label: t("storage.additionalDownload"), fact: storage.additionalDownloadBytes },
-  ].filter((row) => row.fact);
-
-  if (rows.length === 0) return null;
-
-  return (
-    <Section id="storage" title={t("storage.title")} weight="support">
-      <Reveal>
-        <Panel className="p-5 sm:p-6">
-          <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-            {rows.map((row) => (
-              <Row key={row.label} label={row.label} large>
-                <FactValue
-                  fact={row.fact}
-                  format={(bytes) => formatBytes(bytes as number, intlLocale)}
-                  showBadge={false}
+              )}
+            </DetailsBlock>
+          )}
+          {nin?.switch2Enhanced?.available && !hasSwitch2Details(game) && (
+            <DetailsBlock title={t("nintendo.switch2Enhanced")}>
+              <strong>{t("common.yes")}</strong>
+            </DetailsBlock>
+          )}
+          {online && (requirement || online.requiredForCoreGame || online.note) && (
+            <DetailsBlock title={t("nintendo.nso")}>
+              {requirement && (
+                <p className="flex items-center gap-2 font-semibold">
+                  <Wifi className="size-4 shrink-0" aria-hidden />
+                  {requirement.status === "unconfirmed"
+                    ? t("common.notConfirmed")
+                    : t(requirement.value ? "nintendo.nsoRequired" : "nintendo.nsoNotRequired")}
+                </p>
+              )}
+              {online.requiredForCoreGame && (
+                <Facts
+                  rows={[
+                    [t("nintendo.coreGame"), <BooleanFact fact={online.requiredForCoreGame} />],
+                  ]}
                 />
-              </Row>
-            ))}
-            {nin?.gameKeyCard && (
-              <Row label={t("nintendo.gameKeyCard")} large>
-                <BooleanFact fact={nin.gameKeyCard} />
-              </Row>
-            )}
-            {nin?.physicalRequiresDownload && (
-              <Row label={t("storage.physicalNeedsDownload")} large>
-                <BooleanFact fact={nin.physicalRequiresDownload} />
-              </Row>
-            )}
-          </div>
-          {storage.microSdRecommended && (
-            <p className="mt-4 flex items-center gap-2 rounded-xl bg-muted/50 p-3 text-xs muted">
-              <HardDrive className="h-3.5 w-3.5 shrink-0" />
-              {t("storage.microSd")}
+              )}
+              {online.note && (
+                <p dir="auto" className="mt-1 text-muted-foreground">
+                  {online.note}
+                </p>
+              )}
+            </DetailsBlock>
+          )}
+          {nin?.features?.length ? (
+            <DetailsBlock title={t("nintendo.features")}>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
+                {nin.features.map(({ id, supported, note }, index) => (
+                  <li key={`${id}-${index}`}>
+                    <span className="font-semibold">{labels[id] ?? id}</span>
+                    <span className={cn("ms-2 font-bold", supported && "text-good")}>
+                      {yesNo(supported)}
+                    </span>
+                    {note && (
+                      <p dir="auto" className="text-xs text-muted-foreground">
+                        {note}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </DetailsBlock>
+          ) : null}
+          {flags.some(([, value]) => value != null) && (
+            <DetailsBlock title={t("nintendo.availabilityDetails")}>
+              <Facts rows={flags} columns />
+            </DetailsBlock>
+          )}
+          {nin?.notes && (
+            <p
+              dir="auto"
+              className="pt-4 text-sm leading-relaxed whitespace-pre-line [overflow-wrap:anywhere] first:pt-0"
+            >
+              {nin.notes}
             </p>
           )}
         </Panel>
@@ -857,163 +248,579 @@ export function StorageSection() {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* Languages                                                                  */
-/* -------------------------------------------------------------------------- */
-
-/**
- * Language support, filterable by channel.
- *
- * Interface / audio / subtitles are tracked separately and never merged — "12
- * languages supported" is the single most misleading line on a store page.
- */
-export function LanguagesSection() {
+export function Switch2Section() {
   const { t } = useI18n();
   const { game } = useHub();
-  const [channel, setChannel] = useState<LanguageChannel | "all">("all");
-
-  const languages = game.languages ?? [];
-  if (languages.length === 0) return null;
-
-  const counts = {
-    interface: languages.filter((l) => l.channels.includes("interface")).length,
-    audio: languages.filter((l) => l.channels.includes("audio")).length,
-    subtitles: languages.filter((l) => l.channels.includes("subtitles")).length,
-  };
-
-  const visible =
-    channel === "all" ? languages : languages.filter((l) => l.channels.includes(channel));
-
+  if (!hasSwitch2Details(game)) return null;
   return (
-    <Section
-      id="languages"
-      title={t("languages.title")}
-      subtitle={t("languages.subtitle")}
-      weight="support"
-      action={
-        <Segmented<LanguageChannel | "all">
-          size="sm"
-          ariaLabel={t("languages.filterBy")}
-          value={channel}
-          onChange={setChannel}
-          options={[
-            { id: "all", label: t("common.all"), count: languages.length },
-            { id: "interface", label: t("languages.interface"), count: counts.interface },
-            { id: "audio", label: t("languages.audio"), count: counts.audio },
-            { id: "subtitles", label: t("languages.subtitles"), count: counts.subtitles },
-          ]}
-        />
-      }
-    >
+    <Section id="switch2" title={t("nintendo.switch2Enhanced")} weight="support">
       <Reveal>
-        <Panel className="p-5 sm:p-6">
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((language, langIdx) => (
-              <div
-                key={`${language.code || language.name}-${langIdx}`}
-                className="flex min-w-0 items-center justify-between gap-3 rounded-xl bg-muted/50 px-3 py-2.5"
-              >
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-bold">{language.name}</span>
-                  {language.nativeName && language.nativeName !== language.name && (
-                    <span className="block truncate text-[11px] muted">{language.nativeName}</span>
-                  )}
-                </span>
-                <span className="flex shrink-0 gap-1">
-                  {(["interface", "audio", "subtitles"] as LanguageChannel[]).map((ch) => (
-                    <span
-                      key={ch}
-                      title={t(`languages.${ch === "subtitles" ? "subtitles" : ch}`)}
-                      className={cn(
-                        "flex h-5 w-5 items-center justify-center rounded text-[9px] font-extrabold uppercase",
-                        language.channels.includes(ch)
-                          ? "bg-good/15 text-good"
-                          : "bg-muted/50 text-foreground/15",
-                      )}
-                    >
-                      {ch[0]}
-                    </span>
-                  ))}
-                </span>
+        <Panel as="ul" className="divide-y divide-border/70 px-4 sm:px-6">
+          {game.nintendo?.switch2Enhanced?.enhancements?.map((item, index) => (
+            <li key={`${item.id}-${index}`} className="flex items-start gap-3 py-4">
+              <Sparkles className="mt-1 size-4 shrink-0 text-nin" aria-hidden />
+              <div className="min-w-0 text-sm leading-relaxed [overflow-wrap:anywhere]">
+                <p dir="auto" className="font-bold">
+                  {item.label}
+                </p>
+                {item.detail && (
+                  <p dir="auto" className="mt-1 text-muted-foreground">
+                    {item.detail}
+                  </p>
+                )}
               </div>
-            ))}
-          </div>
-          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] muted">
-            <span>
-              <b className="text-good">I</b> — {t("languages.interface")}
-            </span>
-            <span>
-              <b className="text-good">A</b> — {t("languages.audio")}
-            </span>
-            <span>
-              <b className="text-good">S</b> — {t("languages.subtitles")}
-            </span>
-          </p>
+            </li>
+          ))}
         </Panel>
       </Reveal>
     </Section>
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* Multiplayer                                                                */
-/* -------------------------------------------------------------------------- */
+type Source = NonNullable<Game["dataSources"]>[number];
 
-function CountBlock({
-  icon: Icon,
-  label,
-  value,
-}: {
-  icon: typeof Users;
-  label: string;
-  value: string | null;
-}) {
-  return (
-    <div className="inset p-4">
-      <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider muted">
-        <Icon className="h-3.5 w-3.5" />
-        {label}
-      </p>
-      <p dir="auto" className="mt-1 text-xl font-extrabold">
-        {value ?? <NotAvailable />}
-      </p>
-    </div>
-  );
+function sourceUrl(raw?: string) {
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password
+      ? url
+      : null;
+  } catch {
+    return null;
+  }
 }
 
-function Row({
-  label,
-  children,
-  large,
-}: {
-  label: string;
-  children: React.ReactNode;
-  large?: boolean;
-}) {
-  return (
-    <div
+// Partial dates retain their recorded precision. A checked month is not a specific day.
+function sourceDate(value: string | undefined, locale: string) {
+  if (!value) return null;
+  if (/^\d{4}$/.test(value)) return value;
+  if (/^\d{4}-\d{2}$/.test(value)) return formatMonthYear(value, locale);
+  const date = value.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))) return null;
+  return new Date(date).toISOString().slice(0, 10) === date ? formatDate(value, locale) : null;
+}
+
+function SourceItem({ source }: { source: Source }) {
+  const { t, intlLocale } = useI18n();
+  const url = sourceUrl(source.url);
+  const domain = url?.hostname.replace(/^www\./, "");
+  const label =
+    !source.label || source.label === source.url ? (domain ?? source.label) : source.label;
+  const updated = sourceDate(source.updatedAt, intlLocale);
+  const body = (
+    <>
+      <Globe className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+        <bdi className="font-bold">{label}</bdi>
+        {(updated || (domain && domain !== label)) && (
+          <span className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
+            {domain && domain !== label && <bdi>{domain}</bdi>}
+            {updated && (
+              <time dateTime={source.updatedAt}>
+                {t("common.updated")} {updated}
+              </time>
+            )}
+          </span>
+        )}
+      </span>
+    </>
+  );
+  const layout = "flex min-h-12 min-w-0 items-center gap-3 py-3 text-sm";
+  return url ? (
+    <a
+      href={url.href}
+      target="_blank"
+      rel="noopener noreferrer"
       className={cn(
-        "flex items-baseline justify-between gap-3",
-        large && "border-b border-border/70 pb-2",
+        layout,
+        "rounded-lg hover:text-nin focus-visible:outline-2 focus-visible:outline-nin",
       )}
     >
-      <span className={cn("muted", large ? "text-xs" : "text-[11px]")}>{label}</span>
-      <span dir="auto" className={cn("text-end", large ? "text-sm" : "text-xs")}>
-        {children}
-      </span>
+      {body}
+      <ExternalLink className="size-4 shrink-0 text-nin" aria-hidden />
+    </a>
+  ) : (
+    <div className={layout}>{body}</div>
+  );
+}
+
+export function SourcesSection() {
+  const { t } = useI18n();
+  const { game } = useHub();
+  const sources = game.dataSources ?? [];
+  if (!sources.length) return null;
+  return (
+    <Section id="sources" title={t("sources.title")} weight="support">
+      <Reveal>
+        <Panel
+          as="ul"
+          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))] gap-x-6 px-4 sm:px-6"
+        >
+          {sources.map((source, i) => (
+            <li
+              key={`${source.url ?? source.label}-${i}`}
+              className="min-w-0 border-b border-border/60"
+            >
+              <SourceItem source={source} />
+            </li>
+          ))}
+        </Panel>
+      </Reveal>
+    </Section>
+  );
+}
+
+function fps(value: string) {
+  return /^\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?$/.test(String(value).trim())
+    ? `${value} FPS`
+    : value;
+}
+
+type Mode = NonNullable<PerformanceProfile["modes"]>[number];
+
+function ModeReadings({ mode }: { mode: Mode }) {
+  const { t } = useI18n();
+  const { text } = useFactLabels();
+  const label = mode.label || (mode.mode === "pc-preset" ? "PC" : t(`nintendo.${mode.mode}`));
+  const Icon = mode.mode === "pc-preset" ? Monitor : MODE_ICON[mode.mode];
+  // The import format can also alias the output resolution to resolution.
+  const resolution =
+    mode.outputResolution?.value === mode.resolution?.value ? undefined : mode.resolution;
+  const readings: Field[] = [
+    [t("performance.resolution"), text(resolution)],
+    [t("performance.renderingResolution"), text(mode.renderingResolution)],
+    [t("performance.outputResolution"), text(mode.outputResolution)],
+    [t("performance.frameRate"), text(mode.frameRate, fps)],
+    [t("performance.minimum"), text(mode.frameRateMin, fps)],
+    [t("performance.maximum"), text(mode.frameRateMax, fps)],
+    [t("performance.refreshRate"), text(mode.refreshRate)],
+    [t("performance.hdr"), mode.hdr && <BooleanFact fact={mode.hdr} />],
+    ["VRR", mode.vrr && <BooleanFact fact={mode.vrr} />],
+  ];
+  if (!mode.notes && mode.supported == null && !readings.some(([, value]) => value != null))
+    return null;
+  return (
+    <div className="min-w-0">
+      <h4 className="flex items-center gap-2 text-sm font-extrabold">
+        <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+        <bdi>{label}</bdi>
+        {mode.supported !== undefined && (
+          <span className="ms-auto text-xs font-semibold text-muted-foreground">
+            {t(mode.supported ? "common.yes" : "common.no")}
+          </span>
+        )}
+      </h4>
+      {mode.supported !== false && <Facts rows={readings} />}
+      {mode.notes && (
+        <p dir="auto" className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {mode.notes}
+        </p>
+      )}
     </div>
   );
 }
 
-function platformTitle(platform: string): string {
-  const map: Record<string, string> = {
-    switch: "Nintendo Switch",
-    switch2: "Nintendo Switch 2",
-    ps5: "PlayStation 5",
-    ps4: "PlayStation 4",
-    "xbox-series": "Xbox Series X|S",
-    "xbox-one": "Xbox One",
-    pc: "PC",
-  };
-  return map[platform] ?? platform;
+function PerformanceCard({ profile }: { profile: PerformanceProfile }) {
+  const { t, intlLocale } = useI18n();
+  const { text, yesNo } = useFactLabels();
+  const name = profile.deviceName || PLATFORM_META[profile.platform]?.label || profile.platform;
+  const tested = sourceDate(profile.testedDate, intlLocale);
+  const verified =
+    profile.verificationStatus !== "unverified" ? sourceDate(profile.verifiedAt, intlLocale) : null;
+  const notice =
+    profile.informationStatus === "not_tested"
+      ? t("performance.notTested")
+      : profile.informationStatus === "not_published"
+        ? t("performance.notPublished")
+        : profile.verificationStatus === "unverified"
+          ? t("common.notConfirmed")
+          : undefined;
+  const general: Field[] = [
+    [t("performance.loading"), text(profile.loadingTime)],
+    [
+      t("performance.hdr"),
+      profile.hdr && !profile.modes?.some((m) => m.hdr) ? <BooleanFact fact={profile.hdr} /> : null,
+    ],
+    [t("performance.upscaling"), profile.upscaling],
+    [
+      t("performance.rayTracing"),
+      profile.rayTracing ? profile.rayTracingMode || t("common.yes") : yesNo(profile.rayTracing),
+    ],
+    [t("performance.gameVersion"), profile.gameVersion],
+    [t("performance.patch"), profile.patchVersion],
+    [t("performance.testedDate"), tested],
+  ];
+  const hasReadings =
+    profile.modes?.length || profile.performanceModes?.length || general.some(([, v]) => v != null);
+
+  return (
+    <Panel className="flex min-w-0 flex-col gap-4 p-4 [overflow-wrap:anywhere] sm:p-5">
+      <h3 className="flex items-center gap-2 text-base font-extrabold">
+        <Gauge className="size-5 shrink-0 text-nin" aria-hidden />
+        {profile.deviceSlug ? (
+          <a
+            href={`/hardware/${encodeURIComponent(profile.deviceSlug)}`}
+            className="underline decoration-border underline-offset-4 hover:text-nin"
+          >
+            <bdi>{name}</bdi>
+          </a>
+        ) : (
+          <bdi>{name}</bdi>
+        )}
+        {profile.deviceModel && profile.deviceModel !== name && (
+          <bdi className="text-xs font-medium text-muted-foreground">{profile.deviceModel}</bdi>
+        )}
+      </h3>
+      {notice || profile.unavailableReason ? (
+        <div className="border-s-2 border-border ps-3 text-sm leading-relaxed text-muted-foreground">
+          {notice && <p className="font-semibold">{notice}</p>}
+          {profile.unavailableReason && profile.unavailableReason !== notice && (
+            <p dir="auto">{profile.unavailableReason}</p>
+          )}
+        </div>
+      ) : !hasReadings && !profile.notes ? (
+        <p className="text-sm text-muted-foreground">{t("performance.noData")}</p>
+      ) : null}
+      {!notice && (
+        <>
+          {profile.modes?.length ? (
+            <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-5">
+              {profile.modes.map((mode, index) => (
+                <ModeReadings key={`${mode.mode}-${index}`} mode={mode} />
+              ))}
+            </div>
+          ) : null}
+          {profile.performanceModes?.length ? (
+            <div className="space-y-3">
+              <h4 className="text-sm font-bold">{t("performance.modes")}</h4>
+              {profile.performanceModes.map((mode, index) => (
+                <div key={`${mode.name}-${index}`} className="border-s-2 border-border ps-3">
+                  <p dir="auto" className="text-sm font-bold">
+                    {mode.name}
+                  </p>
+                  <Facts
+                    rows={[
+                      [
+                        t("nintendo.handheld"),
+                        [mode.handheldResolution, mode.handheldFps && fps(mode.handheldFps)]
+                          .filter(Boolean)
+                          .join(" · "),
+                      ],
+                      [
+                        t("nintendo.tv"),
+                        [mode.tvResolution, mode.tvFps && fps(mode.tvFps)]
+                          .filter(Boolean)
+                          .join(" · "),
+                      ],
+                      [t("performance.hdr"), yesNo(mode.hdr)],
+                      ["VRR", yesNo(mode.vrr)],
+                    ]}
+                  />
+                  {mode.notes && (
+                    <p dir="auto" className="mt-2 text-sm text-muted-foreground">
+                      {mode.notes}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : null}
+          <Facts rows={general} columns />
+        </>
+      )}
+      {profile.notes && profile.notes !== profile.unavailableReason && (
+        <p dir="auto" className="text-sm leading-relaxed text-muted-foreground">
+          {profile.notes}
+        </p>
+      )}
+      {(profile.sourceName || profile.sourceUrl || verified) && (
+        <footer className="mt-auto text-xs text-muted-foreground">
+          {verified && (
+            <time dateTime={profile.verifiedAt}>
+              {t("performance.lastVerified")} {verified}
+            </time>
+          )}
+          {(profile.sourceName || profile.sourceUrl) && (
+            <SourceItem
+              source={{
+                label: profile.sourceName || profile.sourceUrl || "",
+                url: profile.sourceUrl,
+              }}
+            />
+          )}
+        </footer>
+      )}
+    </Panel>
+  );
+}
+
+export function PerformanceSection() {
+  const { t } = useI18n();
+  const { game } = useHub();
+  const profiles = game.performance ?? [];
+  if (!profiles.length) return null;
+  const comparison =
+    profiles.length === 2 &&
+    profiles.some((p) => p.platform === "switch") &&
+    profiles.some((p) => p.platform === "switch2");
+  return (
+    <Section
+      id="performance"
+      title={t("performance.title")}
+      subtitle={comparison ? t("nintendo.comparison") : undefined}
+      weight="support"
+    >
+      <Reveal className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,23rem),1fr))] gap-4">
+        {profiles.map((profile, index) => (
+          <PerformanceCard
+            key={`${profile.hardwareId || profile.deviceSlug || profile.platform}-${index}`}
+            profile={profile}
+          />
+        ))}
+      </Reveal>
+    </Section>
+  );
+}
+
+export function StorageSection() {
+  const { t, intlLocale } = useI18n();
+  const { game } = useHub();
+  const { text } = useFactLabels();
+  if (!hasStorageDetails(game)) return null;
+  const storage = game.storage;
+  const key = game.nintendo?.gameKeyCard;
+  const physical = game.nintendo?.physicalRequiresDownload;
+  const bytes = (value: number) => formatBytes(value, intlLocale);
+  const sizes = [
+    [t("storage.downloadSize"), text(storage?.downloadSizeBytes, bytes)],
+    [t("storage.requiredSpace"), text(storage?.requiredSpaceBytes, bytes)],
+    [t("storage.updateSize"), text(storage?.latestUpdateSizeBytes, bytes)],
+    [t("storage.additionalDownload"), text(storage?.additionalDownloadBytes, bytes)],
+  ].filter(([, size]) => size != null);
+
+  return (
+    <Section id="storage" title={t("storage.title")} weight="support">
+      <Reveal>
+        <Panel className="space-y-4 p-4 sm:p-6">
+          {sizes.length > 0 && (
+            <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-4">
+              {sizes.map(([label, size]) => (
+                <div key={label} className="min-w-0 [overflow-wrap:anywhere]">
+                  <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
+                  <dd className="mt-1 text-lg font-extrabold tabular-nums">
+                    <bdi>{size}</bdi>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <Facts
+            rows={[
+              [t("nintendo.gameKeyCard"), key && <BooleanFact fact={key} />],
+              [t("storage.physicalNeedsDownload"), physical && <BooleanFact fact={physical} />],
+            ]}
+            columns
+          />
+          {key?.value && key.status !== "unconfirmed" && (
+            <p className="flex items-start gap-2 text-sm leading-relaxed">
+              <KeyRound className="mt-1 size-4 shrink-0 text-nin" aria-hidden />
+              {t("nintendo.gameKeyCardNote")}
+            </p>
+          )}
+          {storage?.microSdRecommended && (
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <HardDrive className="size-4 shrink-0" aria-hidden />
+              {t("storage.microSd")}
+            </p>
+          )}
+          {storage?.notes && (
+            <p
+              dir="auto"
+              className="text-sm leading-relaxed whitespace-pre-line [overflow-wrap:anywhere]"
+            >
+              {storage.notes}
+            </p>
+          )}
+        </Panel>
+      </Reveal>
+    </Section>
+  );
+}
+
+export function MultiplayerSection() {
+  const { t } = useI18n();
+  const { yesNo } = useFactLabels();
+  const { game } = useHub();
+  const mp = game.multiplayer;
+  if (!mp || !hasMultiplayerDetails(game)) return null;
+
+  return (
+    <Section id="multiplayer" title={t("multiplayer.title")} weight="support">
+      <Reveal>
+        <Panel className="space-y-3 p-4 sm:p-6">
+          <Facts
+            rows={[
+              [t("multiplayer.players"), formatRange(mp.players)],
+              [
+                t("multiplayer.localPlayers"),
+                formatRange(mp.localPlayers) ?? yesNo(mp.localMultiplayer),
+              ],
+              [
+                t("multiplayer.onlinePlayers"),
+                formatRange(mp.onlinePlayers) ?? yesNo(mp.onlineMultiplayer),
+              ],
+              [t("multiplayer.coop"), yesNo(mp.coop)],
+              [t("multiplayer.competitive"), yesNo(mp.competitive)],
+              [t("multiplayer.splitScreen"), yesNo(mp.splitScreen)],
+              [t("multiplayer.sharedScreen"), yesNo(mp.sharedScreen)],
+              [t("multiplayer.localWireless"), yesNo(mp.localWireless)],
+            ]}
+            columns
+          />
+          {mp.notes && (
+            <p dir="auto" className="text-sm leading-relaxed [overflow-wrap:anywhere]">
+              {mp.notes}
+            </p>
+          )}
+        </Panel>
+      </Reveal>
+    </Section>
+  );
+}
+
+export function LanguagesSection() {
+  const { t, intlLocale } = useI18n();
+  const { game } = useHub();
+  const [filter, setFilter] = useState<LanguageChannel | "all">("all");
+  const languages = game.languages ?? [];
+  if (!languages.length) return null;
+
+  function languageName(name: string, nativeName?: string) {
+    const label = catalogueLanguage(name, intlLocale);
+    return (
+      <>
+        <bdi>{label}</bdi>
+        {nativeName && nativeName !== label && (
+          <bdi className="ms-2 inline-block text-xs font-medium text-muted-foreground">
+            {nativeName}
+          </bdi>
+        )}
+      </>
+    );
+  }
+
+  // Only show channels actually documented by the release's language list.
+  const channels = CHANNELS.filter((id) => languages.some((lang) => lang.channels.includes(id)));
+  if (!channels.length) {
+    return (
+      <Section id="languages" title={t("languages.title")} weight="support">
+        <Reveal>
+          <Panel
+            as="ul"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-x-4 gap-y-3 p-4 sm:p-6"
+          >
+            {languages.map(({ code, name, nativeName }, index) => (
+              <li
+                key={`${code || name}-${index}`}
+                className="text-sm font-semibold [overflow-wrap:anywhere]"
+              >
+                {languageName(name, nativeName)}
+              </li>
+            ))}
+          </Panel>
+        </Reveal>
+      </Section>
+    );
+  }
+  const active = filter !== "all" && channels.includes(filter) ? filter : "all";
+  const visible =
+    active === "all" ? languages : languages.filter((lang) => lang.channels.includes(active));
+  const options = [
+    { id: "all" as const, label: t("common.all"), count: languages.length },
+    ...channels.map((id) => ({
+      id,
+      label: t(`languages.${id}`),
+      count: languages.filter((lang) => lang.channels.includes(id)).length,
+    })),
+  ];
+
+  return (
+    <Section
+      id="languages"
+      title={t("languages.title")}
+      weight="support"
+      action={
+        channels.length > 1 && (
+          <div role="group" aria-label={t("languages.filterBy")} className="flex flex-wrap gap-1">
+            {options.map(({ id, label, count }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={id === active}
+                onClick={() => setFilter(id)}
+                className={cn(
+                  "min-h-10 rounded-xl px-2 text-xs font-bold focus-visible:outline-2 focus-visible:outline-nin sm:px-3",
+                  active === id
+                    ? "bg-card shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {label}
+                <span className="ms-1.5 tabular-nums">{count}</span>
+              </button>
+            ))}
+          </div>
+        )
+      }
+    >
+      <Reveal>
+        <Panel className="px-3 py-1 sm:px-6">
+          <table
+            className="w-full table-fixed text-sm [overflow-wrap:anywhere]"
+            aria-label={t("languages.title")}
+          >
+            <thead className="text-xs font-bold text-muted-foreground">
+              <tr>
+                <th scope="col" className="w-[38%] py-3 text-start">
+                  {t("common.language")}
+                </th>
+                {channels.map((id) => (
+                  <th key={id} scope="col" className="px-1 py-3 text-center">
+                    {t(`languages.${id}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map(({ code, name, nativeName, channels: supported }, index) => (
+                <tr key={`${code || name}-${index}`} className="border-t border-border/60">
+                  <th scope="row" className="py-2.5 pe-2 text-start font-semibold">
+                    {languageName(name, nativeName)}
+                  </th>
+                  {channels.map((id) => (
+                    <td key={id} className="py-2 text-center">
+                      {supported.includes(id) ? (
+                        <>
+                          <Check className="mx-auto size-4 text-good" strokeWidth={3} aria-hidden />
+                          <span className="sr-only">{t("common.yes")}</span>
+                        </>
+                      ) : (
+                        <>
+                          <span aria-hidden className="text-muted-foreground">
+                            —
+                          </span>
+                          <span className="sr-only">{t("common.notAvailable")}</span>
+                        </>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Panel>
+      </Reveal>
+    </Section>
+  );
 }

@@ -1,0 +1,136 @@
+{
+  "id": "prd_cat_f1-manager-24",
+  "slug": "f1-manager-24",
+  "title": "F1 Manager 24",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:34:28.420Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Frontier Developments",
+    "publisher": "FRONTIER",
+    "genres": [
+      "Simulation",
+      "Sports",
+      "Strategy"
+    ],
+    "completionMain": 23,
+    "completionExtras": 53.5,
+    "completionAll": 117.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/f1-manager-2024-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-07-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "9.0 GB",
+    "downloadSizeGb": 9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "F1® Manager 2024 Deluxe Upgrade Pack"
+      },
+      {
+        "name": "F1® Manager 2024: Historical Livery Pack"
+      },
+      {
+        "name": "F1® Manager 2024: Abstract Livery Pack"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_F1Manager2024_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_f1manager2024/NSwitchDS_F1Manager2024_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_f1manager2024/NSwitchDS_F1Manager2024_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_f1manager2024/NSwitchDS_F1Manager2024_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_f1manager2024/NSwitchDS_F1Manager2024_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_f1manager2024/NSwitchDS_F1Manager2024_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_f1manager2024/NSwitchDS_F1Manager2024_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072749/53b1ac9b28b76ddb121f818c7dc7289bca3720f493870b1a0c074b303ad54ca6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072749/7411b32470b28a09f14951293d44d1a22f0177c2de9d7c03e3c7bf1eef9a6d7b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000072749/2ae81d00763d47c026f60d3f7133b1df085431ceb19ffc92f308ceaf00dce29b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/F1-Manager-2024-2618856.html",
+        "updatedAt": "2026-12-30T13:34:29.100Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/f1-manager-2024-switch/",
+        "updatedAt": "2026-12-30T13:34:29.100Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/f1-manager-2024",
+        "updatedAt": "2026-12-30T13:34:29.100Z"
+      }
+    ]
+  }
+}

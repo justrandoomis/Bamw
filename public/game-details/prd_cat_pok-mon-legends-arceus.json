@@ -1,0 +1,151 @@
+{
+  "id": "prd_cat_pok-mon-legends-arceus",
+  "slug": "pok-mon-legends-arceus",
+  "title": "Pokémon Legends: Arceus",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:52:25.294Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "GAME FREAK",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "completionMain": 26,
+    "completionExtras": 45.5,
+    "completionAll": 80.5,
+    "releaseDate": "2022-01-28",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "Single System (1), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "6.12 GB",
+    "downloadSizeGb": 6.1162109375,
+    "product_code": "HACPAW7KA",
+    "nintendoGameCode": "HACPAW7KA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pokemon-legends-arceus-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039945/dcb496d7cf954c7eb51ab2e5d0c27918fb7f055e50f4e902135bd4a70a44b491",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039945/745cb0a8097d1b3465dd31147bbe05fc5ce39ed37807c2b0c3961e909dc0bf1d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039945/310bf3c0e943beec2347da726a2a006c84072753206ef856e4c514a14f207af4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039945/320ffb4e290966aca9416e78008ff1798cc47c8fccae54443becae37c43ecb30",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039945/292f0449942197213b5186b18e23145ce984974e9cac2c4fdc8c4cbc8ead6186",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039945/a7f9a73b5deaa0ecefe467296111673788a97db9e32642b4cd556c6573965f0d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039945/e9970635c91c429286ad0361b3431bb05f662b7c88569bf11fde9891fc9ded0f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039945/Video/693d40d154fa2557fa0bc6fbeee125d90b43187b9e54077d8bdfe623ea86d05b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039945/Video/693d40d154fa2557fa0bc6fbeee125d90b43187b9e54077d8bdfe623ea86d05b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039945/Video/e7c98360c688ddb3c4f24147f5b4c6125aa4d1a84c914c05f22dc883cd3c0f17.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039945/Video/e7c98360c688ddb3c4f24147f5b4c6125aa4d1a84c914c05f22dc883cd3c0f17.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039945/Video/6f9cfb86c1f1eb20c95e61795c79859fc51c9e998333c66bad5ba70fc4d21f81.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039945/Video/6f9cfb86c1f1eb20c95e61795c79859fc51c9e998333c66bad5ba70fc4d21f81.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039945/Video/a24136d8508e54f6261a642dd122d6d7f15635361b4854df062832d29b5ce9e5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039945/Video/a24136d8508e54f6261a642dd122d6d7f15635361b4854df062832d29b5ce9e5.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039945/Video/d761d97718930d4d168b9989c153b7cde2c0acbb2b0f4cdd25ee3144ce34fbb5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039945/Video/d761d97718930d4d168b9989c153b7cde2c0acbb2b0f4cdd25ee3144ce34fbb5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pokemon-legends-arceus-switch/",
+        "updatedAt": "2026-12-29T18:33:25.120Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pokemon-legends-arceus",
+        "updatedAt": "2026-12-29T18:33:25.120Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Pokemon-Legends-Arceus-1930510.html",
+        "updatedAt": "2026-12-29T22:52:25.294Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AW7KA.jpg",
+        "updatedAt": "2026-12-29T22:52:25.294Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonLegendsArceus_EN_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AW7KA-US-328f8811f524.jpg"
+  }
+}

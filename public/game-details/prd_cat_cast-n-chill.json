@@ -1,0 +1,69 @@
+{
+  "id": "prd_cat_cast-n-chill",
+  "slug": "cast-n-chill",
+  "title": "Cast n Chill",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:04:42.212Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Wombat Brawler",
+    "publisher": "Wombat Brawler",
+    "releaseDate": "2025-12-18",
+    "genres": [
+      "Simulation",
+      "Sports"
+    ],
+    "completionMain": 17.5,
+    "completionExtras": 18,
+    "completionAll": 25.5,
+    "numberOfPlayers": "1 - 2",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112303/814ab77ca08d341cecfe56986c7c0b09e742c88d408141bc81440659dd6aa121",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112303/9c1fdc5eab00c44525f78f158d8465cbaa33ff90d5a511336e0ba3ff04ad2a66",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112303/3885eef2fc776ad24a26e3a41bb7b8ffc5d52d005f0af3d68405d3fa9a61038b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112303/546d99ccc63f951fdfad36e2c63a8677ae05590d58ebc2f14b6215af431da306",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112303/13419a6b8f4136d801b95469958008fc87b72025d7b71809b9b298a4e6276fd8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112303/8d2c64324aebecf5a19a8814760fe911aadaa61121672137ad5e3585b29228ae",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cast-n-chill",
+        "updatedAt": "2026-12-29T20:03:07.599Z"
+      }
+    ]
+  }
+}

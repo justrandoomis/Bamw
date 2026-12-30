@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_railway-nippon-realpro-tokyo-kanagawa-tokyu-electric-railway",
+  "slug": "railway-nippon-realpro-tokyo-kanagawa-tokyu-electric-railway",
+  "title": "Railway Nippon! RealPro Tokyo-Kanagawa! Tokyu Electric Railway",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:07.636Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb49f85a4/products/D70010000096135/heroBanner/019a06a08361717db2c1e2562beadc42bffa173277c6da1853fcd27dd85a2121.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0103b0d6/products/D70010000096135/squareHeroBanner/76fd97e523a46a13ca3a51383d01b93828d6669472620e7f9f3df6cd1f0381a6.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw23b471d6/products/D70010000096135/screenShot/6e894ef5226d4b798efaf2992d69a03079b4d8688a1a265c9da5257d842a562e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6fe4e5e9/products/D70010000096135/screenShot/3d40967337709588791fb15cff13bc5f6770f5c9ac7b4afe515ee63fce903ff7.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw78ffb534/products/D70010000096135/screenShot/109a9aea8d7dc90ed8b193b6ecd43f9d63b73d9d0512e60877f8b62901fca913.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw811a05bd/products/D70010000096135/screenShot/836695f1e8a6b70ac0ef16852abcff9d34250c76c4f5b6ead42d189818102f2d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwea5e057a/products/D70010000096135/screenShot/61acf2a398c8c31604d3014a42dce7cfb2f0886e16fb035e6288b73795680523.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwea5a425a/products/D70010000096135/screenShot/65cd0e9d142f1439b208ec854ad865d3d8259e8e14b8108206ecc63685e4aab5.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000096135",
+        "updatedAt": "2026-12-29T22:31:19.946Z"
+      }
+    ]
+  }
+}

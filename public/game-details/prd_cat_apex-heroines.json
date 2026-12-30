@@ -1,0 +1,167 @@
+{
+  "id": "prd_cat_apex-heroines",
+  "slug": "apex-heroines",
+  "title": "Apex Heroines",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:11:20.230Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Happy Player",
+    "publisher": "Happy Player",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Arcade",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/apex-heroines-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-02-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.1 GB",
+    "downloadSizeGb": 4.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_ApexHeroines_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apexheroines/NSwitchDS_ApexHeroines_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apexheroines/NSwitchDS_ApexHeroines_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apexheroines/NSwitchDS_ApexHeroines_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apexheroines/NSwitchDS_ApexHeroines_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apexheroines/NSwitchDS_ApexHeroines_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apexheroines/NSwitchDS_ApexHeroines_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075096/c261d9c427803b1aa2729d78659bd522b0cd66bb414ec60595f40ae9d8a3e0c4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075096/55855bfbfbc5f25643e83129b6df09b93b7090ae5066416c141a0772b4ef8dd1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075096/8363f9eb476f2f25c30786607be125e1e4ad1457633c12259f434d6b11e01e49",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075096/Video/32ec2b9693efd468a805c2484ca9406048850f7ad422a1d067b5fbaa82c4ce8a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075096/Video/32ec2b9693efd468a805c2484ca9406048850f7ad422a1d067b5fbaa82c4ce8a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Apex-Heroines-2508515.html",
+        "updatedAt": "2026-12-29T21:10:25.755Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/apex-heroines-switch/",
+        "updatedAt": "2026-12-29T21:10:25.755Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/apex-heroines",
+        "updatedAt": "2026-12-29T21:10:25.755Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Character Outfit：Game Orange"
+      },
+      {
+        "name": "Character Outfit：Game Grape"
+      },
+      {
+        "name": "Character Outfit：Soft Maid"
+      },
+      {
+        "name": "Character Outfit：White Wedding"
+      },
+      {
+        "name": "Character Outfit：Dark Legend"
+      },
+      {
+        "name": "Character Outfit：Silver Legend"
+      },
+      {
+        "name": "Character Outfit：Summer Candy"
+      },
+      {
+        "name": "Character Outfit：Dark Maid"
+      },
+      {
+        "name": "Character Outfit：Warm-up"
+      },
+      {
+        "name": "Character Outfit：Ninja Leader"
+      },
+      {
+        "name": "Character Outfit：Flower Fairy"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_ApexHeroines_image500w.jpg"
+  }
+}

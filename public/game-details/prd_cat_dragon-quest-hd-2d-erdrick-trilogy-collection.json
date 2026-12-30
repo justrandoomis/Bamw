@@ -1,0 +1,104 @@
+{
+  "id": "prd_cat_dragon-quest-hd-2d-erdrick-trilogy-collection",
+  "slug": "dragon-quest-hd-2d-erdrick-trilogy-collection",
+  "title": "DRAGON QUEST - HD-2D Erdrick Trilogy Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:16:37.009Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ARTDINK",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dragon-quest-hd-2d-erdrick-trilogy-collection-switch/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-10-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dragonquesthd2derdricktrilogycollection_1/16x9_DragonQuestHD2DErdrickTrilogyCollection_EN_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dragonquesthd2derdricktrilogycollection_1/nswitch_dragonquesthd2derdricktrilogycollection/DragonQuestHD2DErdrickTrilogyCollection_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dragonquesthd2derdricktrilogycollection_1/nswitch_dragonquesthd2derdricktrilogycollection/DragonQuestHD2DErdrickTrilogyCollection_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dragonquesthd2derdricktrilogycollection_1/nswitch_dragonquesthd2derdricktrilogycollection/DragonQuestHD2DErdrickTrilogyCollection_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dragonquesthd2derdricktrilogycollection_1/nswitch_dragonquesthd2derdricktrilogycollection/DragonQuestHD2DErdrickTrilogyCollection_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dragonquesthd2derdricktrilogycollection_1/nswitch_dragonquesthd2derdricktrilogycollection/DragonQuestHD2DErdrickTrilogyCollection_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dragonquesthd2derdricktrilogycollection_1/nswitch_dragonquesthd2derdricktrilogycollection/DragonQuestHD2DErdrickTrilogyCollection_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000031760/277645e2a4e9e1178c104ad3828c85fa31f895d3ab29654a90a7206ba0ce2040",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/DRAGON-QUEST-HD-2D-Erdrick-Trilogy-Collection-2949218.html",
+        "updatedAt": "2026-12-29T21:30:10.196Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dragon-quest-hd-2d-erdrick-trilogy-collection-switch/",
+        "updatedAt": "2026-12-29T21:30:10.196Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dragon-quest-hd-2d-erdrick-trilogy-collection",
+        "updatedAt": "2026-12-29T21:30:10.196Z"
+      }
+    ]
+  }
+}

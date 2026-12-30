@@ -1,0 +1,153 @@
+{
+  "id": "prd_cat_towa-and-the-guardians-of-the-sacred-tree",
+  "slug": "towa-and-the-guardians-of-the-sacred-tree",
+  "title": "Towa and the Guardians of the Sacred Tree",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:14:43.064Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Bandai Namco Entertainment",
+    "developer": "Brownies Inc.",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/towa-and-the-guardians-of-the-sacred-tree-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-09-19",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.0 GB",
+    "downloadSizeGb": 6,
+    "numberOfPlayers": "Single System (1-2), Online (1-2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/towaandtheguardiansofthesacredtree/16x9_TowaAndTheGuardiansOfTheSacredTree_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/towaandtheguardiansofthesacredtree/nswitch_towaandtheguardiansofthesacredtree/TowaAndTheGuardiansOfTheSacredTree_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/towaandtheguardiansofthesacredtree/nswitch_towaandtheguardiansofthesacredtree/TowaAndTheGuardiansOfTheSacredTree_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/towaandtheguardiansofthesacredtree/nswitch_towaandtheguardiansofthesacredtree/TowaAndTheGuardiansOfTheSacredTree_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/towaandtheguardiansofthesacredtree/nswitch_towaandtheguardiansofthesacredtree/TowaAndTheGuardiansOfTheSacredTree_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/towaandtheguardiansofthesacredtree/nswitch_towaandtheguardiansofthesacredtree/TowaAndTheGuardiansOfTheSacredTree_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/towaandtheguardiansofthesacredtree/nswitch_towaandtheguardiansofthesacredtree/TowaAndTheGuardiansOfTheSacredTree_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091310/c9367f4bd404f9ba8346c3153ade1c052ae663f7346a43639507f22afec5c5c5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091310/f2efeefd36cc008e736e798b88331fa26e991ed81d4ef78a8a100cd0caa38fdc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091310/Video/9e48b794010f6a2177c11a6b07caa011c114283bf6cc44df035bebabbb8d67ec.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091310/Video/9e48b794010f6a2177c11a6b07caa011c114283bf6cc44df035bebabbb8d67ec.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091310/Video/13fdba5beeaae4789c71b5b1794a0415188a3f63f88558aa43be1dfef948c451.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091310/Video/13fdba5beeaae4789c71b5b1794a0415188a3f63f88558aa43be1dfef948c451.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091310/Video/d34a9b33e997d9908653e931fa8393a6a495c6fd0486fb90700faea28658a509.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091310/Video/d34a9b33e997d9908653e931fa8393a6a495c6fd0486fb90700faea28658a509.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091310/Video/f8f550aafb673a0bff8c14dd49aad6a2711873582fb49306556045da812e0a3b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091310/Video/f8f550aafb673a0bff8c14dd49aad6a2711873582fb49306556045da812e0a3b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091310/Video/73469e0c0c023381e53ed5e294a99c206b0653c7e40fcce69561840fe6c67764.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091310/Video/73469e0c0c023381e53ed5e294a99c206b0653c7e40fcce69561840fe6c67764.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Towa-and-the-Guardians-of-the-Sacred-Tree-2851451.html",
+        "updatedAt": "2026-12-29T20:59:45.977Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/towa-and-the-guardians-of-the-sacred-tree-switch/",
+        "updatedAt": "2026-12-29T20:59:45.977Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Towa and the Guardians of the Sacred Tree - Guardians' Vestments"
+      },
+      {
+        "name": "Towa and the Guardians of the Sacred Tree - Digital Artbook & Soundtrack"
+      }
+    ]
+  }
+}

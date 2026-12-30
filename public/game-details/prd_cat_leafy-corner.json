@@ -1,0 +1,105 @@
+{
+  "id": "prd_cat_leafy-corner",
+  "slug": "leafy-corner",
+  "title": "Leafy Corner",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:22:45.061Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Fireline Games",
+    "developer": "Fireline Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/leafy-corner-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-07-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Chinese, Polish, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Chinese, Polish, Thai",
+    "nintendoCloudSaves": true,
+    "size": "388.0 MB",
+    "downloadSizeGb": 0.37890625,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/leafycorner/16x9_LeafyCorner_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000117352/ccba8b7cd325461986eb4dbd42ee960f417079a60f32c8108c70908ea3861450",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/leafycorner/nswitch_leafycorner/LeafyCorner_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/leafycorner/nswitch_leafycorner/LeafyCorner_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/leafycorner/nswitch_leafycorner/LeafyCorner_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/leafycorner/nswitch_leafycorner/LeafyCorner_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/leafycorner/nswitch_leafycorner/LeafyCorner_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/leafycorner/nswitch_leafycorner/LeafyCorner_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000117352/e9f31b91f6f5bde97ed544fdb7652e8da731eb0370d379d4094cfc75e2fb2af9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Leafy-Corner-3126188.html",
+        "updatedAt": "2026-12-29T19:02:27.219Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/leafy-corner-switch/",
+        "updatedAt": "2026-12-29T19:02:27.219Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

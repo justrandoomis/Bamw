@@ -1,0 +1,128 @@
+{
+  "id": "prd_cat_legendary-spell",
+  "slug": "legendary-spell",
+  "title": "Legendary Spell",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:58:49.228Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Happy Player",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/legendary-spell-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "Strategy",
+      "RPG"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-03-26",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "582.0 MB",
+    "downloadSizeGb": 0.568359375,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legendaryspell/16x9_LegendarySpell_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legendaryspell/nswitch_legendaryspell/LegendarySpell_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legendaryspell/nswitch_legendaryspell/LegendarySpell_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legendaryspell/nswitch_legendaryspell/LegendarySpell_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legendaryspell/nswitch_legendaryspell/LegendarySpell_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legendaryspell/nswitch_legendaryspell/LegendarySpell_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legendaryspell/nswitch_legendaryspell/LegendarySpell_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000103570/227db3d002ed46e16f76171edab87bccc0290f8b4707ca10275e301a7ff40c1a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/j9bfvftyc5b3q0obshrp.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000103570/Video/feb2bd4e6dc660cc23e6ec7afcba06f1f5aa46606ad5ea11cd10c880d19c9238.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000103570/Video/feb2bd4e6dc660cc23e6ec7afcba06f1f5aa46606ad5ea11cd10c880d19c9238.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Legendary-Spell-3050156.html",
+        "updatedAt": "2026-12-29T19:52:10.309Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/legendary-spell-switch/",
+        "updatedAt": "2026-12-29T19:52:10.309Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Spell Panic"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legendaryspell/1x1_LegendarySpell_image500w.jpg"
+  }
+}

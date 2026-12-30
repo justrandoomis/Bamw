@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_the-midnight-walk",
+  "slug": "the-midnight-walk",
+  "title": "The Midnight Walk",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:49:47.287Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MoonHood",
+    "publisher": "Fast Travel Games",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 5,
+    "completionExtras": 6,
+    "completionAll": 8,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-midnight-walk-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-03-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean",
+    "nintendoCloudSaves": true,
+    "size": "14.7 GB",
+    "downloadSizeGb": 14.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/themidnightwalk/16x9_TheMidnightWalk_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/themidnightwalk/nswitch2_themidnightwalk/TheMidnightWalk_01.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/themidnightwalk/nswitch2_themidnightwalk/TheMidnightWalk_02.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/themidnightwalk/nswitch2_themidnightwalk/TheMidnightWalk_03.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/themidnightwalk/nswitch2_themidnightwalk/TheMidnightWalk_04.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/themidnightwalk/nswitch2_themidnightwalk/TheMidnightWalk_05.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/themidnightwalk/nswitch2_themidnightwalk/TheMidnightWalk_06.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wdmpxx7agnbad7rf75zo.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110855/Video/e75cd7b50565bcc0c40fe609a6d4ba7fbf545a608c054e64b5007fbcdf2b5d52.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110855/Video/e75cd7b50565bcc0c40fe609a6d4ba7fbf545a608c054e64b5007fbcdf2b5d52.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/The-Midnight-Walk-3041158.html",
+        "updatedAt": "2026-12-29T19:35:38.630Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-midnight-walk-switch-2/",
+        "updatedAt": "2026-12-29T19:35:38.630Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-midnight-walk",
+        "updatedAt": "2026-12-29T19:35:38.630Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/themidnightwalk/1x1_TheMidnightWalk_image500w.jpg"
+  }
+}

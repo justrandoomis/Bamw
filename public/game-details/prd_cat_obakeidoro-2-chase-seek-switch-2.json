@@ -1,0 +1,116 @@
+{
+  "id": "prd_cat_obakeidoro-2-chase-seek-switch-2",
+  "slug": "obakeidoro-2-chase-seek-switch-2",
+  "title": "OBAKEIDORO 2: Chase & Seek",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:23:09.295Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "FREESTYLE",
+    "publisher": "FREE STYLE",
+    "genres": [
+      "Action",
+      "Party"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/obakeidoro-2-chase-and-seek-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-08-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.5 GB",
+    "downloadSizeGb": 2.5,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (1-8), Online (1-8)",
+    "mpLocalPlayers": "1-8",
+    "mpOnlinePlayers": "1-8",
+    "dlc": [
+      {
+        "name": "Character DLC Bundle 1"
+      },
+      {
+        "name": "Character DLC Bundle 2"
+      },
+      {
+        "name": "Character DLC Bundle 3"
+      },
+      {
+        "name": "Character DLC Bundle 4"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/obakeidoro2chaseandseek/16x9_Obakeidoro2ChaseAndSeek_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/obakeidoro2chaseandseek/nswitch2_obakeidoro2chaseandseek/Obakeidoro2ChaseAndSeek_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/obakeidoro2chaseandseek/nswitch2_obakeidoro2chaseandseek/Obakeidoro2ChaseAndSeek_02_GBen.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/obakeidoro2chaseandseek/nswitch2_obakeidoro2chaseandseek/Obakeidoro2ChaseAndSeek_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/obakeidoro2chaseandseek/nswitch2_obakeidoro2chaseandseek/Obakeidoro2ChaseAndSeek_04_GBen.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/obakeidoro2chaseandseek/nswitch2_obakeidoro2chaseandseek/Obakeidoro2ChaseAndSeek_05_Gben.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/obakeidoro2chaseandseek/nswitch2_obakeidoro2chaseandseek/Obakeidoro2ChaseAndSeek_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130620/Video/9971b8e5b5a49d26cea4589a8659cbb95b4b7f7055c5e514d5c4299b17c1315b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130620/Video/9971b8e5b5a49d26cea4589a8659cbb95b4b7f7055c5e514d5c4299b17c1315b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130620/Video/00cffc0deb053da722db5a36561aa7d4d07be2a23d97f3b6a7ca925fa8407022.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130620/Video/00cffc0deb053da722db5a36561aa7d4d07be2a23d97f3b6a7ca925fa8407022.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/OBAKEIDORO-2-Chase-Seek-3141644.html",
+        "updatedAt": "2026-12-30T13:23:09.382Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/obakeidoro-2-chase-and-seek-switch-2/",
+        "updatedAt": "2026-12-30T13:23:09.382Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/obakeidoro-2-chase-and-seek",
+        "updatedAt": "2026-12-30T13:23:09.382Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/obakeidoro2chaseandseek/1x1_Obakeidoro2ChaseAndSeek_image500w.jpg"
+  }
+}

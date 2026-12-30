@@ -1,0 +1,87 @@
+{
+  "id": "prd_ebcb11cda2854251",
+  "slug": "hollow-knight-silksong-switch-2",
+  "title": "Hollow Knight: Silksong",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:06:13.863Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Team Cherry",
+    "publisher": "Team Cherry",
+    "genres": [
+      "Platformer"
+    ],
+    "completionMain": 28,
+    "completionExtras": 47.5,
+    "completionAll": 66,
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-09-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.4 GB",
+    "downloadSizeGb": 3.4,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hollowknightsilksong/16x9_HollowKnightSilksong_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105851/0a2182795ad66d624480d02a256dd175bab55d4b6edb9efffafeefea3874def7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105851/d890b91c76f78031bd09f5ef598c2879a882f3db46756c3942559224dd5ae997",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105851/6f8a1c5ad24373391019d1926ffee093a9b535689943dd0b0a83c5b2a7387f4b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105851/66fa053c1e9b6e068556d73469acab78a630856a766a818752121e78cea8507f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105851/d9b139de3518b79e04fdccb564ba8616fcbdcee7430d0fcab6577c22096979ea",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105851/9b4baa4f632ba3ddcab7ea9c68da2ccbbb7fcbef60419efc2d284957c399bea0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/rcr5zwoqrwfcbuk4i68y.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hollow-Knight-Silksong-1575920.html",
+        "updatedAt": "2026-12-29T18:52:16.831Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hollow-knight-silksong",
+        "updatedAt": "2026-12-29T18:52:16.831Z"
+      }
+    ],
+    "numberOfPlayers": "1",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hollowknightsilksong/1x1_HollowKnightSilksong_image500w.jpg"
+  }
+}

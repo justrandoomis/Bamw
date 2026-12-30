@@ -1,0 +1,72 @@
+{
+  "id": "prd_8550e31cb3af4dea",
+  "slug": "fuyuzono-sacrifice",
+  "title": "Fuyuzono Sacrifice",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:50.200Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw616c5260/products/D70010000079222/heroBanner/31b25c6a835786a1d6e4d7c4fa79099eb553cfb67adb014ce6f7eb8b35f1cdd6.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9a3f9594/products/D70010000079222/squareHeroBanner/d6aa86f62dad4b6f65a2dc75b89288886d29fa5334b5f7b5c193a997a4530b6b.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw04f9424a/products/D70010000079222/screenShot/57bd907d0c3a0a9c95e58bbf9cc6059abd99ac56855fecccb446e15f51c5bc92.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9ec9bbfd/products/D70010000079222/screenShot/48c8b365cddae2848a9667dc2348de15ffba69602ea28cd68dfe138949d2f24e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfaa5ee4c/products/D70010000079222/screenShot/69ffd66afab6b76d5281d67d5502a412309ac12f9f1e2503f9900e7d7daf81e8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfd125676/products/D70010000079222/screenShot/a6cb9541fa5302b3ba93ed9d0c0c9f95d17ed35c58a67ef51ea846c94eb41281.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw91e3f963/products/D70010000079222/screenShot/6f55cc5d407715adcf5b23b282fdb9d64284fca7d8583a157738f9a6c2d28808.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb1ac5f25/products/D70010000079222/screenShot/36193751798480e2a35d5bb52fea98e9b55f1435634c8e38969a38eadfa68767.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000079222",
+        "updatedAt": "2026-12-29T18:39:15.749Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fuyuzono-sacrifice",
+        "updatedAt": "2026-12-29T18:39:15.749Z"
+      }
+    ]
+  }
+}

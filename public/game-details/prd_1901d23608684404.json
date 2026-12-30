@@ -1,0 +1,132 @@
+{
+  "id": "prd_1901d23608684404",
+  "slug": "warhammer-40-000-rogue-trader",
+  "title": "Warhammer 40,000: Rogue Trader",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:02:28.724Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Owlcat Games",
+    "developer": "Owlcat Games Ltd.",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/warhammer-40-000-rogue-trader-switch-2/",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Strategy",
+      "RPG"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-12-11",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "32.2 GB",
+    "downloadSizeGb": 32.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/warhammer40000roguetrader/16x9_Warhammer40000RogueTrader_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/warhammer40000roguetrader/nswitch2_warhammer40000roguetrader/Warhammer40000RogueTrader_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/warhammer40000roguetrader/nswitch2_warhammer40000roguetrader/Warhammer40000RogueTrader_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/warhammer40000roguetrader/nswitch2_warhammer40000roguetrader/Warhammer40000RogueTrader_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/warhammer40000roguetrader/nswitch2_warhammer40000roguetrader/Warhammer40000RogueTrader_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/warhammer40000roguetrader/nswitch2_warhammer40000roguetrader/Warhammer40000RogueTrader_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/warhammer40000roguetrader/nswitch2_warhammer40000roguetrader/Warhammer40000RogueTrader_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099778/bd5d4ab619ac4d09dd069cbc213a511ef7f10d412fd2dbfa92bd0d6f8d9574a4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099778/f0af57a1cf30ba6af897eec2d3420cd0712b9bf521849e0e45744e5329e659b8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099778/Video/7fa824886874dae36c8b5e7811ed60eaa15b8d0ddfa265789c968687090d1de0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099778/Video/7fa824886874dae36c8b5e7811ed60eaa15b8d0ddfa265789c968687090d1de0.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Warhammer-40-000-Rogue-Trader-2980458.html",
+        "updatedAt": "2026-12-29T18:47:35.385Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/warhammer-40-000-rogue-trader-switch-2/",
+        "updatedAt": "2026-12-29T18:47:35.385Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Warhammer 40,000: Rogue Trader - Voidfarer Pack"
+      },
+      {
+        "name": "Warhammer 40,000: Rogue Trader - Deluxe Pack"
+      },
+      {
+        "name": "Warhammer 40,000: Rogue Trader - Lex Imperialis"
+      },
+      {
+        "name": "Warhammer 40,000: Rogue Trader - Void Shadows"
+      },
+      {
+        "name": "Warhammer 40,000: Rogue Trader - The Infinite Museion"
+      }
+    ]
+  }
+}

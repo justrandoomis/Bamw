@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_harvest-moon-echoes-of-teradea",
+  "slug": "harvest-moon-echoes-of-teradea",
+  "title": "Harvest Moon: Echoes of Teradea",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:20:40.687Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Natsume , IMAGICA GEEQ",
+    "publisher": "Natsume Inc.",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Other",
+      "RPG"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-10-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.3 GB",
+    "downloadSizeGb": 4.3,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/vij2vu8nf9udoctw9ylh",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/vlx9ofl4v3zl17you1r1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fdr0zxo4y6terqldjyni",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/wasekafcmk61auifkqak",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/rw9xkzyhv4d3msvqz49d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/nw7ya1xyxm2q7z0kbukv",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/nvx5ld1fu57gtpigvwhl",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134284/f6bb9f63a2de2e5217cc1629f3c3597d422a963bab05962cb0db2aa64fb4d756",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134284/7dee4f1f4d9eea6506c0524434895c00461c38d001f1b2ce984aa83a5c4f60c9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134284/6db44ee84190c6a89ef81e39b0bee8bd832bb89933d97cbb1d206b16d00b8f69",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134284/0f6bb4cd6155b544feeb5e2337d452dfed0d02bd59d16c8be39a9e34e06ef0a7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134284/5c66381b163473eee648f71532f032012bad2ae59463aa9ff7ca745596d8d2d0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134284/9570ebc9d40b1e8bed3637ef3b9ab544a958b44b4cb4ed23caeade9e79e5dd90",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/d5qclafc3wvqqtbkv1ae.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Harvest-Moon-Echoes-of-Teradea-3197120.html",
+        "updatedAt": "2026-12-29T22:19:13.105Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/harvest-moon-echoes-of-teradea",
+        "updatedAt": "2026-12-29T22:19:13.105Z"
+      }
+    ]
+  }
+}

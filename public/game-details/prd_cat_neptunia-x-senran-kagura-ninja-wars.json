@@ -1,0 +1,134 @@
+{
+  "id": "prd_cat_neptunia-x-senran-kagura-ninja-wars",
+  "slug": "neptunia-x-senran-kagura-ninja-wars",
+  "title": "Neptunia x SENRAN KAGURA: Ninja Wars",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:57.189Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Idea Factory",
+    "publisher": "Reef Entertainment",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 10,
+    "completionExtras": 13.5,
+    "completionAll": 20.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/neptunia-x-senran-kagura-ninja-wars-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-04-22",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_NeptuniaXSenranKaguraNinjaWars_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_neptuniaxsenrankaguraninjawars/NSwitch_NeptuniaXSenranKaguraNinjaWars_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_neptuniaxsenrankaguraninjawars/NSwitch_NeptuniaXSenranKaguraNinjaWars_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_neptuniaxsenrankaguraninjawars/NSwitch_NeptuniaXSenranKaguraNinjaWars_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_neptuniaxsenrankaguraninjawars/NSwitch_NeptuniaXSenranKaguraNinjaWars_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_neptuniaxsenrankaguraninjawars/NSwitch_NeptuniaXSenranKaguraNinjaWars_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_neptuniaxsenrankaguraninjawars/NSwitch_NeptuniaXSenranKaguraNinjaWars_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047822/8c2e9e63612202323fd241415fab1ebaf80170a0b9720fdecce6eb82a2fd36b5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/pdmjlj96zso6wxnkcfjj.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Neptunia-x-SENRAN-KAGURA-Ninja-Wars-2179486.html",
+        "updatedAt": "2026-12-29T22:27:01.465Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/neptunia-x-senran-kagura-ninja-wars-switch/",
+        "updatedAt": "2026-12-29T22:27:01.465Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/neptunia-x-senran-kagura-ninja-wars",
+        "updatedAt": "2026-12-29T22:27:01.465Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A6HVB.jpg",
+        "updatedAt": "2026-12-30T13:22:57.189Z"
+      }
+    ],
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_NeptuniaXSenranKaguraNinjaWars_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_NeptuniaXSenranKaguraNinjaWars_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A6HVB-US-c98c38072d28.jpg"
+  }
+}

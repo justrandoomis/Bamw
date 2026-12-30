@@ -13,6 +13,7 @@ import { NotificationProvider } from "@/hub/context/NotificationContext";
 import { UserProvider } from "@/hub/context/UserContext";
 import { ProductDetails } from "@/components/product-details/ProductDetails";
 import { gameFromProduct } from "@/hub/data/fromProduct";
+import { localResearchUrl, mergeGameResearch } from "@/hub/data/localResearch";
 import { GameHub } from "@/hub/gamehub/GameHub";
 import { I18nProvider } from "@/hub/i18n";
 import { SearchOfferContext } from "@/components/product-details/searchOfferContext";
@@ -57,16 +58,17 @@ export const Route = createFileRoute("/product/$productId")({
       starts with that record and never makes the request, and a preload
       nothing uses is a request and a console warning for nothing.
     */
-    links: loaderData?.seed || match.search.offer
-      ? []
-      : [
-          {
-            rel: "preload",
-            as: "fetch",
-            href: `/api/product?id=${encodeURIComponent(params.productId)}`,
-            crossOrigin: "anonymous" as const,
-          },
-        ],
+    links:
+      loaderData?.seed || match.search.offer
+        ? []
+        : [
+            {
+              rel: "preload",
+              as: "fetch",
+              href: `/api/product?id=${encodeURIComponent(params.productId)}`,
+              crossOrigin: "anonymous" as const,
+            },
+          ],
     meta: [
       /*
         The product's own name when the server drew the page from its record,
@@ -93,6 +95,12 @@ export const Route = createFileRoute("/product/$productId")({
   }),
   component: ProductPage,
 });
+
+// Research is optional. A missing static file must never block the catalogue page.
+async function readResearch(url: string, signal: AbortSignal): Promise<unknown> {
+  const response = await fetch(url, { signal });
+  return response.ok ? response.json() : null;
+}
 
 function ProductPage() {
   const { productId } = Route.useParams();
@@ -140,10 +148,13 @@ function ProductPage() {
         : ["product", productId],
     enabled: !sessionLoading,
     queryFn: async ({ signal }) => {
-      const res = await fetch(`/api/product?id=${encodeURIComponent(productId)}${offerKey ? "&shopper=1" : ""}`, {
-        signal,
-        ...(offerKey ? { cache: "no-store" as const, credentials: "omit" as const } : {}),
-      });
+      const res = await fetch(
+        `/api/product?id=${encodeURIComponent(productId)}${offerKey ? "&shopper=1" : ""}`,
+        {
+          signal,
+          ...(offerKey ? { cache: "no-store" as const, credentials: "omit" as const } : {}),
+        },
+      );
       if (!res.ok) {
         if (res.status === 404) return null;
         throw new Error("failed_to_fetch_product");
@@ -184,6 +195,28 @@ function ProductPage() {
   const section = useMemo(() => (product ? getProductCategory(product) : undefined), [product]);
   const isGame = section === "game";
 
+  const { data: researchIndex } = useQuery({
+    queryKey: ["game-details", "index"],
+    enabled: isGame && typeof window !== "undefined",
+    queryFn: ({ signal }) => readResearch("/game-details/index.json", signal),
+    staleTime: 5 * 60_000,
+    retry: false,
+    throwOnError: false,
+  });
+  const researchUrl = isGame ? localResearchUrl(product?.id, researchIndex) : undefined;
+  const { data: research } = useQuery({
+    queryKey: ["game-details", "entry", researchUrl],
+    enabled: !!researchUrl && typeof window !== "undefined",
+    queryFn: ({ signal }) => (researchUrl ? readResearch(researchUrl, signal) : null),
+    staleTime: Infinity,
+    retry: false,
+    throwOnError: false,
+  });
+  const displayProduct = useMemo(
+    () => (product && researchUrl ? mergeGameResearch(product, research) : product),
+    [product, researchUrl, research],
+  );
+
   /*
     A listing that carries a name and a price and nothing else.
 
@@ -195,8 +228,8 @@ function ProductPage() {
     appearing late is better than it appearing on a game that has a cover.
   */
   const isBare = useMemo(
-    () => (product ? isBareListing(product as Record<string, unknown>) : false),
-    [product],
+    () => (displayProduct ? isBareListing(displayProduct) : false),
+    [displayProduct],
   );
 
   const schema = useMemo(
@@ -223,10 +256,12 @@ function ProductPage() {
   }, [isGame, productId, products]);
   const similarProducts =
     similarFor?.productId === productId && similarFor.products === products ? products : undefined;
-  const game = useMemo(
-    () => (product && isGame ? gameFromProduct(product, locale, similarProducts) : null),
-    [product, isGame, locale, similarProducts],
-  );
+  const game = useMemo(() => {
+    if (!isGame || !product || !displayProduct) return null;
+    const game = gameFromProduct(displayProduct, locale, similarProducts);
+    // Cart, sale eligibility, release alerts and offer selection read the live record.
+    return displayProduct === product ? game : { ...game, rawProduct: product };
+  }, [displayProduct, product, isGame, locale, similarProducts]);
 
   // Kept on the user's device; sent with a support message as a hint only.
   useEffect(() => {

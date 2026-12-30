@@ -1,0 +1,121 @@
+{
+  "id": "prd_cat_deadzone-rogue",
+  "slug": "deadzone-rogue",
+  "title": "Deadzone Rogue",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:45:07.354Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Prophecy Games",
+    "publisher": "Prophecy Games",
+    "genres": [
+      "Action",
+      "Shooting"
+    ],
+    "completionMain": 14.5,
+    "completionExtras": 20,
+    "completionAll": 108,
+    "releaseDate": "2026-03-17",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "Single System (1), Online (2-3)",
+    "mpOnlinePlayers": true,
+    "size": "9.31 GB",
+    "downloadSizeGb": 9.3095703125,
+    "product_code": "BEEPABAMA",
+    "nintendoGameCode": "BEEPABAMA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/deadzone-rogue-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104247/9b7acba2c73cba30b8e188e1ab670a8123f420b6ef8b1491978c99ba6a2ba933",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104247/4478cd2661f2d98f9d78dc2eeb4066aff5bf6494fbafb37a65679cb6000da124",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104247/dc6f8b7ff2ffa6bb590bb34b997ef9bcdc362672070a34691a909a604ec89705",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104247/6c38e1e8a059ecf31eb503a96691847d781044bf8a071bf25f6f05180d634f87",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104247/0e42bd7036ebf14a31f176089ef8b3dbfbb556345ab3f1ed9fba3d0b94c33e30",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104247/d19111f693e323c33f7f3454ade0d2462088954df562db91f404fc4198c950a3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104247/1c625cd2dfe7167e968d71ccf9dcb92d270006e9772676bb8fd07582ffd1141e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104247/Video/27793f34a4b5b5da25b6b762e89177d9b02361c5cb4012483c4b343efc474561.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104247/Video/27793f34a4b5b5da25b6b762e89177d9b02361c5cb4012483c4b343efc474561.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/deadzone-rogue-switch-2/",
+        "updatedAt": "2026-12-29T19:26:21.732Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/deadzone-rogue",
+        "updatedAt": "2026-12-29T19:26:21.732Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Mark II Pack"
+      },
+      {
+        "name": "Operative Pack"
+      }
+    ]
+  }
+}

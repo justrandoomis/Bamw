@@ -1,0 +1,167 @@
+{
+  "id": "prd_cat_mega-man-star-force-legacy-collection",
+  "slug": "mega-man-star-force-legacy-collection",
+  "title": "Mega Man Star Force Legacy Collection",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:31:35.657Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "CAPCOM",
+    "developer": "CAPCOM CO., LTD.",
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mega-man-star-force-legacy-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Communication",
+      "Strategy",
+      "RPG"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-03-27",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "7.6 GB",
+    "downloadSizeGb": 7.6,
+    "numberOfPlayers": "Single System (1), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/megamanstarforcelegacycollection/16x9_MegaManStarForceLegacyCollection_01_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/megamanstarforcelegacycollection/nswitch_megamanstarforcelegacycollection/MegaManStarForceLegacyCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/megamanstarforcelegacycollection/nswitch_megamanstarforcelegacycollection/MegaManStarForceLegacyCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/megamanstarforcelegacycollection/nswitch_megamanstarforcelegacycollection/MegaManStarForceLegacyCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/megamanstarforcelegacycollection/nswitch_megamanstarforcelegacycollection/MegaManStarForceLegacyCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/megamanstarforcelegacycollection/nswitch_megamanstarforcelegacycollection/MegaManStarForceLegacyCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/megamanstarforcelegacycollection/nswitch_megamanstarforcelegacycollection/MegaManStarForceLegacyCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104078/46c370421391d52a7626bc6dbbec0a1f7afea1c3079bb343660ad67f10ef8ce9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104078/08b1457fe2bbbb58cd6a2dcd64b77c65e3c48b017fba0175826ba6d0190235ab",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104078/e5fa8ff3be14e8a318eec389a820edca0682dff742771fa2a07e4016f9bbc585",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/tobzuzwk1bwy6jlrj3ze.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tobzuzwk1bwy6jlrj3ze.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/pwgs6xmk7h4hydqdnmlh.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000104078/Video/0068286cdc2a4a52e24ae7242c317d4ad0f3d367213bc53741b6c937265fcd3d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000104078/Video/0068286cdc2a4a52e24ae7242c317d4ad0f3d367213bc53741b6c937265fcd3d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000104078/Video/16791772be6f4730a914d51adf7ad3fbee749675de4588ceb50431b31570fddd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000104078/Video/16791772be6f4730a914d51adf7ad3fbee749675de4588ceb50431b31570fddd.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Mega-Man-Star-Force-Legacy-Collection-2991423.html",
+        "updatedAt": "2026-12-29T19:08:55.848Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mega-man-star-force-legacy-collection-switch/",
+        "updatedAt": "2026-12-29T19:08:55.848Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Mega Man Star Force Legacy Collection – Geo Stelar and Omega-Xis Character Model Pack"
+      },
+      {
+        "name": "Mega Man Star Force Legacy Collection – Sonia Strumm and Luna Platz Character Model Pack"
+      },
+      {
+        "name": "Mega Man Star Force Legacy Collection – Mega Man Battle Network Series BGM"
+      }
+    ]
+  }
+}

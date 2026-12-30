@@ -1,0 +1,357 @@
+{
+  "id": "prd_d74598d589434852",
+  "slug": "super-mario-galaxy-plus-super-mario-galaxy-2-switch",
+  "title": "Super Mario Galaxy + Super Mario Galaxy 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:05:51.479Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/super-mario-galaxy-plus-super-mario-galaxy-2-switch/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-10-02",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/16x9_NSwitch_SuperMarioGalaxy1And2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000030770/dd17fbca346376ffe7db5e53b5500dd475f50c610098099fe03e18bff3731d26",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000030770/2eafc395d5c6fbbcbccc7e151a2552f15d83d5d881bb074d3bc881a38191e440",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000030770/3504cc11a769b7e29a25148fe5d92a7c0cc308d7889723b11e2c56b02d73400f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000030770/f33b4687628c37c083e6c34f077f5432696ea413048751e8da684ea3b4f1481b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000030770/92e54844116c79ebb07e3b4f56c454238d2e777fa61ed84c88b2f79909c51ab7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000030770/076acf13b378125791d6731ed45cbecc825abb448cc0811200ec8233802c644e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_night_scr.jpg",
+        "category": "screenshot",
+        "width": 670,
+        "height": 377
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_night_sideImg_01.png",
+        "category": "art",
+        "width": 569,
+        "height": 766
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_night_sideImg_03.png",
+        "category": "art",
+        "width": 676,
+        "height": 426
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_welcome_sideImg_01.png",
+        "category": "art",
+        "width": 440,
+        "height": 454
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_welcome_carousel_scr_01.jpg",
+        "category": "screenshot",
+        "width": 834,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_welcome_carousel_scr_02.jpg",
+        "category": "screenshot",
+        "width": 834,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_welcome_carousel_scr_03.jpg",
+        "category": "screenshot",
+        "width": 834,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_welcome_carousel_scr_04.jpg",
+        "category": "screenshot",
+        "width": 834,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_welcome_carousel_scr_05.jpg",
+        "category": "screenshot",
+        "width": 834,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_capabilities_scr.jpg",
+        "category": "screenshot",
+        "width": 670,
+        "height": 377
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_welcome_capabilities_sideImg_01.png",
+        "category": "art",
+        "width": 577,
+        "height": 576
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_stardust_scr.jpg",
+        "category": "screenshot",
+        "width": 670,
+        "height": 377
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_stardust_sideImg.png",
+        "category": "art",
+        "width": 765,
+        "height": 589
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_starship_sideImg_01.png",
+        "category": "art",
+        "width": 438,
+        "height": 455
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_starship_carousel_scr_01.jpg",
+        "category": "screenshot",
+        "width": 834,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_starship_carousel_scr_02.jpg",
+        "category": "screenshot",
+        "width": 834,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_starship_carousel_scr_03.jpg",
+        "category": "screenshot",
+        "width": 834,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_starship_carousel_scr_04.jpg",
+        "category": "screenshot",
+        "width": 834,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_starship_carousel_scr_05.jpg",
+        "category": "screenshot",
+        "width": 834,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_soar_sideImg_01.png",
+        "category": "art",
+        "width": 486,
+        "height": 504
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_soar_carousel_artwork_06.png",
+        "category": "art",
+        "width": 837,
+        "height": 524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_costar_sideImg.png",
+        "category": "art",
+        "width": 446,
+        "height": 481
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_amiibo_sideImg_01.png",
+        "category": "art",
+        "width": 287,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_amiibo_sideImg_02.png",
+        "category": "art",
+        "width": 263,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_enhanced_sideImg.png",
+        "category": "art",
+        "width": 487,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_music_sideImg_02.png",
+        "category": "art",
+        "width": 560,
+        "height": 442
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_capabilities_carousel_bullets_spritesheet.png",
+        "category": "art",
+        "width": 797,
+        "height": 266
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/SuperMarioGalaxyCombined_soar_carousel_bullets_spritesheet.png",
+        "category": "art",
+        "width": 797,
+        "height": 266
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=21HVvGkVV_8",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermariogalaxyandsupermariogalaxy2/16x9_NSwitch_SuperMarioGalaxy1And2_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=oRegFOTFjuY",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/oRegFOTFjuY/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=6Zxf_E2otSw",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/6Zxf_E2otSw/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=2A_Xlcj3pJU",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/2A_Xlcj3pJU/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=yEBKPqUhw9M",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/yEBKPqUhw9M/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Cuc88_11ImU",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/Cuc88_11ImU/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ZTDpD-d_1zM",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/ZTDpD-d_1zM/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=_QZkh9i-zIk",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/_QZkh9i-zIk/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=mBRmdTWSP7c",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/mBRmdTWSP7c/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=8dRujVf_4zI",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/8dRujVf_4zI/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4QZaan2BNIw",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/4QZaan2BNIw/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=EZgbIU_ccI4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/EZgbIU_ccI4/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=nIzv8o1QPQE",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/nIzv8o1QPQE/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=RJUuN_d7NYc",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/RJUuN_d7NYc/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ixPbSeHOVyo",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/ixPbSeHOVyo/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70070000030770/Video/e9b6edb33bdb011f277c8b970145d048e8a9c4bf96593fd724ede89b0251ebde.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70070000030770/Video/e9b6edb33bdb011f277c8b970145d048e8a9c4bf96593fd724ede89b0251ebde.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70070000030770/Video/990cb531c664f60d1e817bc23bb825ef2783195a258ac8f2e0eb20da2d028017.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70070000030770/Video/990cb531c664f60d1e817bc23bb825ef2783195a258ac8f2e0eb20da2d028017.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70070000030770/Video/73913bdd7706801a7d0f4882e3c7bedc6cd004a6499f216ba9c46d6b8f3758d6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70070000030770/Video/73913bdd7706801a7d0f4882e3c7bedc6cd004a6499f216ba9c46d6b8f3758d6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Super-Mario-Galaxy-Super-Mario-Galaxy-2-2915270.html",
+        "updatedAt": "2026-12-29T23:05:51.587Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/super-mario-galaxy-plus-super-mario-galaxy-2-switch/",
+        "updatedAt": "2026-12-29T23:05:51.587Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-mario-galaxy-and-super-mario-galaxy-2",
+        "updatedAt": "2026-12-29T23:05:51.587Z"
+      }
+    ]
+  }
+}

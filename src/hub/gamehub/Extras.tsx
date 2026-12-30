@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import { safeHttpUrl } from "@/lib/content";
 import {
-  BookOpen,
+  ChevronDown,
+  ExternalLink,
   Compass,
   Crosshair,
   Eye,
@@ -20,7 +21,7 @@ import { Chip, Reveal, SmartImage } from "@/hub/ui/Bits";
 import { useI18n } from "@/hub/i18n";
 import { useCurrency } from "@/hub/context/CurrencyContext";
 import { formatDate, formatRange } from "@/hub/utils/format";
-import { gamePath } from "@/hub/utils/seo";
+import { cn } from "@/hub/utils/cn";
 import type { Dlc, Guide } from "@/hub/types";
 
 /* -------------------------------------------------------------------------- */
@@ -58,31 +59,38 @@ export function DlcSection() {
         {dlc.map((pack, index) => {
           const verdict = pack.necessity ? NECESSITY_TONE[pack.necessity.verdict] : null;
           return (
-            <Reveal key={`${pack.id || pack.name}-${index}`} delay={index * 60}>
+            <Reveal key={`${pack.id || pack.name}-${index}`} delay={Math.min(index, 4) * 50}>
               <Panel className="overflow-hidden">
                 <div className="flex flex-col gap-5 p-5 sm:flex-row sm:p-6">
-                  <SmartImage
-                    src={pack.coverUrl}
-                    alt={pack.name}
-                    wrapperClassName="h-40 w-full shrink-0 rounded-xl sm:h-auto sm:w-32"
-                    className="h-full w-full object-cover"
-                  />
+                  {pack.coverUrl && (
+                    <SmartImage
+                      src={pack.coverUrl}
+                      alt={pack.name}
+                      sizes="(min-width: 640px) 144px, 94vw"
+                      wrapperClassName="h-40 w-full shrink-0 rounded-xl sm:h-36 sm:w-36"
+                      className="h-full w-full object-contain"
+                    />
+                  )}
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h3 className="text-base font-extrabold">{pack.name}</h3>
-                        <p className="mt-0.5 flex flex-wrap gap-x-3 text-[11px] muted">
-                          {pack.releaseDate && (
-                            <span>{formatDate(pack.releaseDate, intlLocale)}</span>
-                          )}
-                          {pack.playTimeHours && (
-                            <span>
-                              {t("dlc.playTime")}:{" "}
-                              {formatRange(pack.playTimeHours, t("common.hours"))}
-                            </span>
-                          )}
-                        </p>
+                        <h3 dir="auto" className="text-base font-extrabold wrap-anywhere">
+                          {pack.name}
+                        </h3>
+                        {(pack.releaseDate || pack.playTimeHours) && (
+                          <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs muted">
+                            {pack.releaseDate && (
+                              <span>{formatDate(pack.releaseDate, intlLocale)}</span>
+                            )}
+                            {pack.playTimeHours && (
+                              <span>
+                                {t("dlc.playTime")}:{" "}
+                                {formatRange(pack.playTimeHours, t("common.hours"))}
+                              </span>
+                            )}
+                          </p>
+                        )}
                       </div>
                       {pack.price && (
                         <span className="num text-lg font-extrabold text-good">
@@ -91,6 +99,14 @@ export function DlcSection() {
                       )}
                     </div>
 
+                    {pack.description && (
+                      <p
+                        dir="auto"
+                        className="mt-2 whitespace-pre-line text-sm leading-[1.85] text-foreground/85 wrap-anywhere"
+                      >
+                        {pack.description}
+                      </p>
+                    )}
                     {pack.contents && pack.contents.length > 0 && (
                       <ul className="mt-3 grid gap-1 text-xs muted sm:grid-cols-2">
                         {pack.contents.map((line, lineIdx) => (
@@ -156,126 +172,142 @@ const GUIDE_META: Record<Guide["category"], { icon: typeof Compass; key: string 
   completion: { icon: ListChecks, key: "guides.completion" },
 };
 
-/**
- * Guides hub: one featured guide, then a rail for the rest.
- *
- * A wall of equal cards makes nine guides look like nine chores, so the one a
- * new player needs leads at full width and the others scroll beside it.
- *
- * Guides open in the in-page reader (`openGuide`) so nobody loses their place
- * on the hub; each also has a real route at `/games/:slug/guides/:guideSlug`
- * for linking and indexing, reachable from the reader's footer.
- */
-export function GuidesSection() {
-  const { t, intlLocale } = useI18n();
-  const { game, openGuide } = useHub();
-  const guides = game.guides ?? [];
+// Some imported guides contain only a source URL. Render that as a direct link
+// and reserve the inline reader for guides with actual instructions.
+function guideLink(body?: string) {
+  const value = body?.trim();
+  return value && /^https?:\/\/\S+$/i.test(value) ? safeHttpUrl(value) : "";
+}
 
-  if (guides.length === 0) return null;
+function GuideContent({ guide }: { guide: Guide }) {
+  const { t } = useI18n();
+  const sections = guide.sections?.filter(
+    (section) => section.body?.trim() || section.steps?.length,
+  );
+  if (!sections?.length) return null;
 
-  // The beginner guide leads when there is one — it is what a visitor who has
-  // just decided to buy actually needs next.
-  const featured = guides.find((guide) => guide.category === "beginner") ?? guides[0];
-  if (!featured) return null;
-  const rest = guides.filter((guide) => guide.slug !== featured.slug);
-  const featuredImage = featured.heroImageId
-    ? game.images?.find((image) => image.id === featured.heroImageId)
-    : undefined;
-  const FeaturedIcon = GUIDE_META[featured.category].icon;
+  const link = (href: string) => (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-bold hover:underline"
+    >
+      {t("guides.openGuide")}
+      <span className="sr-only"> {guide.title}</span>
+      <ExternalLink className="size-4 shrink-0 text-nin" />
+    </a>
+  );
+
+  const first = sections[0];
+  const href = guideLink(first?.body);
+  if (sections.length === 1 && href && !first?.steps?.length && !first?.heading) return link(href);
 
   return (
-    <Section
-      id="guides"
-      title={t("guides.title")}
-      subtitle={t("guides.subtitle")}
-      weight="primary"
-      action={
-        <Link to={gamePath(game.slug, "guides")} className="btn btn-quiet h-9 px-3.5 text-xs">
-          <BookOpen className="h-3.5 w-3.5" />
-          {t("common.viewAll")} ({guides.length})
-        </Link>
-      }
-    >
-      {/* Featured guide — image-led, full width */}
-      <Reveal>
-        <button
-          onClick={() => openGuide(featured.slug)}
-          className="group relative block w-full overflow-hidden rounded-panel border border-border/70 text-start"
-        >
-          <div className="grid sm:grid-cols-[1.15fr_1fr]">
-            <div className="relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-[220px]">
-              <SmartImage
-                src={featuredImage?.url}
-                alt={featuredImage?.alt ?? featured.title}
-                wrapperClassName="absolute inset-0"
-                className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
-              />
-              <span className="absolute inset-0 bg-gradient-to-t from-ink-850 to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-ink-850" />
+    <details className="group mt-1">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg text-sm font-bold hover:underline [&::-webkit-details-marker]:hidden">
+        {t("guides.openGuide")}
+        <span className="sr-only"> {guide.title}</span>
+        <ChevronDown className="size-4 text-nin group-open:rotate-180" />
+      </summary>
+      <div className="space-y-4 border-s-2 border-border ps-4 text-sm leading-[1.85]">
+        {sections.map((section, index) => {
+          const href = guideLink(section.body);
+          return (
+            <div key={index} className="space-y-1">
+              {section.heading && (
+                <h4 dir="auto" className="font-bold">
+                  {section.heading}
+                </h4>
+              )}
+              {href
+                ? link(href)
+                : section.body && (
+                    <p dir="auto" className="whitespace-pre-line">
+                      {section.body}
+                    </p>
+                  )}
+              {!!section.steps?.length && (
+                <ol className="list-decimal space-y-1 ps-5 marker:font-bold">
+                  {section.steps.map((step, i) => (
+                    <li key={i}>
+                      <bdi>{step}</bdi>
+                    </li>
+                  ))}
+                </ol>
+              )}
             </div>
-            <div className="flex flex-col justify-center bg-ink-850 p-6">
-              <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider muted">
-                <FeaturedIcon className="h-3.5 w-3.5 text-nin-soft" />
-                {t(GUIDE_META[featured.category].key as never)}
-              </span>
-              <span className="mt-2 text-lg font-extrabold leading-snug transition-colors group-hover:text-nin-soft">
-                {featured.title}
-              </span>
-              <span className="mt-2 text-xs leading-relaxed muted">{featured.summary}</span>
-              <span className="mt-3 flex items-center gap-2 text-[10px] muted">
-                {featured.readingTime != null && (
-                  <span>{t("guides.readingTime", { minutes: featured.readingTime })}</span>
-                )}
-                {featured.updatedAt && <span>· {formatDate(featured.updatedAt, intlLocale)}</span>}
-              </span>
-            </div>
-          </div>
-        </button>
-      </Reveal>
+          );
+        })}
+      </div>
+    </details>
+  );
+}
 
-      {/* The rest — horizontal rail, not a wall of cards */}
-      {rest.length > 0 && (
-        <Reveal delay={80}>
-          <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
-            {rest.map((guide, guideIdx) => {
-              const Icon = GUIDE_META[guide.category].icon;
-              return (
-                <button
-                  key={`${guide.slug}-${guideIdx}`}
-                  onClick={() => openGuide(guide.slug)}
-                  className="group flex w-56 shrink-0 flex-col rounded-2xl border border-border/70 bg-muted/50 p-4 text-start transition-all duration-200 hover:border-foreground/20 hover:bg-muted/60"
-                >
-                  <span className="flex items-center gap-2">
-                    <Icon className="h-3.5 w-3.5 shrink-0 text-nin-soft" />
-                    <span className="text-[10px] font-bold uppercase tracking-wider muted">
-                      {t(GUIDE_META[guide.category].key as never)}
+export function GuidesSection() {
+  const { t, intlLocale } = useI18n();
+  const { game, imagesById } = useHub();
+  const guides = game.guides ?? [];
+  if (!guides.length) return null;
+  const featured = guides.find((guide) => guide.category === "beginner");
+  const ordered = featured ? [featured, ...guides.filter((guide) => guide !== featured)] : guides;
+
+  return (
+    <Section id="guides" title={t("guides.title")} subtitle={t("guides.subtitle")} weight="primary">
+      <Reveal>
+        <Panel className="divide-y divide-border/70 px-4 sm:px-6">
+          {ordered.map((guide, index) => {
+            const Icon = guideCategoryIcon(guide.category);
+            const image = guide.heroImageId ? imagesById.get(guide.heroImageId) : undefined;
+            return (
+              <article
+                key={`${guide.slug}-${index}`}
+                className="flex flex-col gap-4 py-5 sm:flex-row sm:items-start sm:gap-6"
+              >
+                {image?.url && (
+                  <SmartImage
+                    src={image.url}
+                    alt={image.alt ?? guide.title}
+                    sizes="(min-width: 640px) 192px, 95vw"
+                    wrapperClassName="aspect-video w-full shrink-0 rounded-xl sm:w-48"
+                    className="size-full object-cover"
+                  />
+                )}
+                <div className="min-w-0 flex-1 wrap-anywhere">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5 font-semibold">
+                      <Icon className="size-4 shrink-0 text-nin" />
+                      {guideCategoryLabel(guide.category, t)}
                     </span>
-                  </span>
-                  <span className="mt-2 text-xs font-extrabold leading-snug transition-colors group-hover:text-nin-soft">
-                    {guide.title}
-                  </span>
-                  <span className="mt-1.5 line-clamp-2 flex-1 text-[11px] leading-relaxed muted">
-                    {guide.summary}
-                  </span>
-                  <span className="mt-3 flex items-center gap-2 text-[10px] muted">
                     {guide.readingTime != null && (
                       <span>{t("guides.readingTime", { minutes: guide.readingTime })}</span>
                     )}
+                    {guide.updatedAt && <span>{formatDate(guide.updatedAt, intlLocale)}</span>}
                     {guide.spoilerLevel && guide.spoilerLevel !== "none" && (
-                      <span className="rounded bg-warn/10 px-1.5 py-0.5 font-bold text-warn">
+                      <Chip tone="warn">
                         {t(
                           guide.spoilerLevel === "heavy"
                             ? "guides.spoilerHeavy"
                             : "guides.spoilerLight",
                         )}
-                      </span>
+                      </Chip>
                     )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </Reveal>
-      )}
+                  </div>
+                  <h3 dir="auto" className="mt-2 text-base font-extrabold leading-relaxed">
+                    {guide.title}
+                  </h3>
+                  {guide.summary && (
+                    <p dir="auto" className="mt-1 text-sm leading-[1.85] text-foreground/85">
+                      {guide.summary}
+                    </p>
+                  )}
+                  <GuideContent guide={guide} />
+                </div>
+              </article>
+            );
+          })}
+        </Panel>
+      </Reveal>
     </Section>
   );
 }
@@ -318,22 +350,24 @@ export function CompletionSection() {
       weight="support"
     >
       <Reveal>
-        <div className="grid gap-3 lg:grid-cols-2">
+        <div
+          className={cn("grid gap-3", durations.length > 0 && hasTrackables && "lg:grid-cols-2")}
+        >
           {durations.length > 0 && (
             <Panel className="p-5 sm:p-6">
-              <div className="space-y-3">
-                {durations.map((duration, durIdx) => (
+              <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))]">
+                {durations.map((duration) => (
                   <div
-                    key={`${duration.label}-${durIdx}`}
-                    className="flex items-baseline justify-between gap-3 border-b border-border/70 pb-2.5 last:border-b-0 last:pb-0"
+                    key={duration.label}
+                    className="flex items-baseline justify-between gap-2 sm:flex-col"
                   >
-                    <span className="text-xs muted">{duration.label}</span>
-                    <span dir="auto" className="text-sm font-extrabold tabular-nums">
-                      {formatRange(duration.range, t("common.hours"))}
-                    </span>
+                    <dt className="text-sm text-muted-foreground">{duration.label}</dt>
+                    <dd className="text-base font-extrabold tabular-nums sm:text-lg">
+                      <bdi>{formatRange(duration.range, t("common.hours"))}</bdi>
+                    </dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </Panel>
           )}
 
@@ -380,16 +414,13 @@ export function CompletionSection() {
   );
 }
 
-/** Small helper reused by the guides route. */
-export function guideCategoryLabel(
+function guideCategoryLabel(
   category: Guide["category"],
   t: ReturnType<typeof useI18n>["t"],
 ): string {
   return t(GUIDE_META[category].key as never);
 }
 
-export function guideCategoryIcon(category: Guide["category"]) {
+function guideCategoryIcon(category: Guide["category"]) {
   return GUIDE_META[category].icon;
 }
-
-export { GUIDE_META };

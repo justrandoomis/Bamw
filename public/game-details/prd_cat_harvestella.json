@@ -1,0 +1,107 @@
+{
+  "id": "prd_cat_harvestella",
+  "slug": "harvestella",
+  "title": "HARVESTELLA",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:57:38.629Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SQUARE ENIX",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/harvestella-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Simulation",
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-11-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, German",
+    "languages": "Japanese, English, Spanish, French, German",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "9.5 GB",
+    "downloadSizeGb": 9.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_HARVESTELLA_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestella/NSwitch_HARVESTELLA_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestella/NSwitch_HARVESTELLA_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestella/NSwitch_HARVESTELLA_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestella/NSwitch_HARVESTELLA_EN_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestella/NSwitch_HARVESTELLA_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestella/NSwitch_HARVESTELLA_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/HARVESTELLA-2232234.html",
+        "updatedAt": "2026-12-29T19:49:36.778Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/harvestella-switch/",
+        "updatedAt": "2026-12-29T19:49:36.778Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A727A.jpg",
+        "updatedAt": "2026-12-29T23:57:38.629Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA727A",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_HARVESTELLA_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A727A-US-026c1419b753.jpg"
+  }
+}

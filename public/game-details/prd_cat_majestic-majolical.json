@@ -1,0 +1,19 @@
+{
+  "id": "prd_cat_majestic-majolical",
+  "slug": "majestic-majolical",
+  "title": "Majestic Majolical",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:39:06.867Z",
+  "origin": "matched",
+  "patch": {
+    "releaseDate": "2022-12-22",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/majestic-majolical",
+        "updatedAt": "2026-12-29T19:39:06.867Z"
+      }
+    ]
+  }
+}

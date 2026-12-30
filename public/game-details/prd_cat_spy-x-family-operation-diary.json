@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_spy-x-family-operation-diary",
+  "slug": "spy-x-family-operation-diary",
+  "title": "SPY x FAMILY OPERATION DIARY",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:08.653Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd159e480/products/D70010000064539/heroBanner/0cc0a24125175a78c328e6fc3b49f0179751b17270070c9dbc335e6f5fa25352.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1a9e15bc/products/D70010000064539/squareHeroBanner/61f984070272f22443a986592eb29dce952c248760557e4149b0e3ec904bf257.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb973ef70/products/D70010000064539/screenShot/0c528cfd7c882668a2cb565c259b1ad3052fa1ed7c373d4bbf1c903a78021b30.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw31819a01/products/D70010000064539/screenShot/5dd3199220a7091e5edad4c6809b78ec754715047eca317cb230702100665b5c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwee2613b9/products/D70010000064539/screenShot/69a519101b25ad6b17b26b292165db788258b89026057e68fd81870e8e2ea9a9.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe8969d28/products/D70010000064539/screenShot/8c37651255422e98c1c81bd7585262be1eaa57a44aa7759d3c4e3ab149425ab7.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd997fc55/products/D70010000064539/screenShot/1e3ab137fc326c32585970ffc35f5d7a18388ddfe3fcd317f7278242c530d539.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw69b4797f/products/D70010000064539/screenShot/b6b4fafda6e06e6bdc6fef1975ff58d28aee8a6e7f21b05ba3120292d7274923.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000064539",
+        "updatedAt": "2026-12-29T22:34:24.934Z"
+      }
+    ]
+  }
+}

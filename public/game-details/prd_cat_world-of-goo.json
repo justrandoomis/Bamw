@@ -1,0 +1,138 @@
+{
+  "id": "prd_cat_world-of-goo",
+  "slug": "world-of-goo",
+  "title": "World of Goo",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:05:31.522Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "2D BOY",
+    "publisher": "Tomorrow Corporation",
+    "genres": [
+      "Puzzle",
+      "Simulation",
+      "Strategy"
+    ],
+    "completionMain": 6,
+    "completionExtras": 8,
+    "completionAll": 14,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/world-of-goo-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2017-03-23",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch",
+    "languages": "English, Spanish, French, German, Italian, Dutch",
+    "nintendoCloudSaves": true,
+    "size": "139.0 MB",
+    "downloadSizeGb": 0.1357421875,
+    "numberOfPlayers": "Single System (1-2), Local Wireless (1-2)",
+    "mpLocalPlayers": "1-2",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_WorldOfGoo_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_worldofgoo/NSwitchDS_WorldOfGoo_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_worldofgoo/NSwitchDS_WorldOfGoo_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_worldofgoo/NSwitchDS_WorldOfGoo_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000165/9f103dd5fb231a7e8e037caf38b23512406095d064d5be4322d8e9efe92725eb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000165/bb73e833b32bc23673c406a0709d7154900af4fc3803ea8ac330ce9ea77e6a74",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000165/a09611e75b95309294af5fca7c5ff643d9ea611a465f70f373547c78affd745d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000165/664e2f16b1322f92ca43b0eb0538faddd8134430048b89586c82a2ded0ce8c20",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000165/dece5a574878d343b61070d8c9f82d0567be6c0180685b120ef287cf499820b3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/vbi9mosnugr1fuhhqzir.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000165/Video/4b93022172e9f02e33793d453116c0d8a1abdf6ff177a0d024a42dcd1b2246af.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000165/Video/4b93022172e9f02e33793d453116c0d8a1abdf6ff177a0d024a42dcd1b2246af.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/World-of-Goo-1207865.html",
+        "updatedAt": "2026-12-29T20:05:10.205Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/world-of-goo-switch/",
+        "updatedAt": "2026-12-29T20:05:10.205Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/world-of-goo",
+        "updatedAt": "2026-12-29T20:05:10.205Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAB2GA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_WorldOfGoo_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_WorldOfGoo_image500w.jpg"
+  }
+}

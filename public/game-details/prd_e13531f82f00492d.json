@@ -1,0 +1,106 @@
+{
+  "id": "prd_e13531f82f00492d",
+  "slug": "rise-of-the-tomb-raider-20-year-celebration-switch-2",
+  "title": "Rise of the Tomb Raider: 20 Year Celebration",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:00:21.807Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Crystal Dynamics",
+    "publisher": "Aspyr",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 14,
+    "completionExtras": 23.5,
+    "completionAll": 39,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/rise-of-the-tomb-raider-20-year-celebration-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-06-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "17.6 GB",
+    "downloadSizeGb": 17.6,
+    "numberOfPlayers": "Single System (1-2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/riseofthetombraider20yc/16x9_RiseOfTheTombRaider20YC_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/riseofthetombraider20yc/nswitch2_riseofthetombraider20yc/RiseOfTheTombRaider20YC_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/riseofthetombraider20yc/nswitch2_riseofthetombraider20yc/RiseOfTheTombRaider20YC_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/riseofthetombraider20yc/nswitch2_riseofthetombraider20yc/RiseOfTheTombRaider20YC_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/riseofthetombraider20yc/nswitch2_riseofthetombraider20yc/RiseOfTheTombRaider20YC_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/riseofthetombraider20yc/nswitch2_riseofthetombraider20yc/RiseOfTheTombRaider20YC_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/riseofthetombraider20yc/nswitch2_riseofthetombraider20yc/RiseOfTheTombRaider20YC_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100722/Video/bbc9f320dc8f175d35ad43e24d6576afde64583638d5fb17b90ed471079a99d8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100722/Video/bbc9f320dc8f175d35ad43e24d6576afde64583638d5fb17b90ed471079a99d8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Rise-of-the-Tomb-Raider-20-Year-Celebration-3109152.html",
+        "updatedAt": "2026-12-29T18:45:43.120Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/rise-of-the-tomb-raider-20-year-celebration-switch-2/",
+        "updatedAt": "2026-12-29T18:45:43.120Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rise-of-the-tomb-raider-20-year-celebration",
+        "updatedAt": "2026-12-29T18:45:43.120Z"
+      }
+    ]
+  }
+}

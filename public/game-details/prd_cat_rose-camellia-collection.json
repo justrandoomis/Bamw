@@ -1,0 +1,114 @@
+{
+  "id": "prd_cat_rose-camellia-collection",
+  "slug": "rose-camellia-collection",
+  "title": "Rose & Camellia Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:16.726Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "WayForward",
+    "genres": [
+      "Action",
+      "Fighting"
+    ],
+    "completionMain": 1.5,
+    "completionAll": 2,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/rose-and-camellia-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-04-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_RoseAndCamelliaCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_roseandcamelliacollection/NSwitchDS_RoseAndCamelliaCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_roseandcamelliacollection/NSwitchDS_RoseAndCamelliaCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_roseandcamelliacollection/NSwitchDS_RoseAndCamelliaCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_roseandcamelliacollection/NSwitchDS_RoseAndCamelliaCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_roseandcamelliacollection/NSwitchDS_RoseAndCamelliaCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_roseandcamelliacollection/NSwitchDS_RoseAndCamelliaCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000069867/Video/39aaa47eca1fadd573ec61ff1fcaa0ae2811c3666c1b191e0b396cf7cdc70fcb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000069867/Video/39aaa47eca1fadd573ec61ff1fcaa0ae2811c3666c1b191e0b396cf7cdc70fcb.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Rose-Camellia-Collection-2555661.html",
+        "updatedAt": "2026-12-30T13:24:16.822Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/rose-and-camellia-collection-switch/",
+        "updatedAt": "2026-12-30T13:24:16.822Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rose-and-camellia-collection",
+        "updatedAt": "2026-12-30T13:24:16.822Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_RoseAndCamelliaCollection_image500w.jpg"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_absolum",
+  "slug": "absolum",
+  "title": "Absolum",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:41:23.890Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Dotemu",
+    "publisher": "Dotemu",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 15.5,
+    "completionAll": 26.5,
+    "numberOfPlayers": "Offline (1 - 2), Online (1 - 2)",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131706/395248034fa3b0105c1c3e1204b44e96bef651a4d519cdb29c7ec6ebc81843eb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131706/9260b82f4507d527dc4dbcb31be542dcbdb29a6f69c74d67a7eb0b314f9ab00d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131706/a957f1388c7be4250a7ed5f580d07014f348e357140450e2ef114d05242d37a1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131706/198a17ce3b0a5e1c3317b4409b2bf96cb6219a4f17d703eba6be8c17f5989d34",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131706/591855e4a23ef083fb60f78baf3805109c5e892efd99eb640d00917713faf41d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131706/bf7aa507f1d333efb267a76b0cafd93cc9db0fb469046548e897d6195ee4f73f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/absolum",
+        "updatedAt": "2026-12-29T19:21:51.090Z"
+      }
+    ]
+  }
+}

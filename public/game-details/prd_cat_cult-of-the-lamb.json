@@ -1,0 +1,78 @@
+{
+  "id": "prd_cat_cult-of-the-lamb",
+  "slug": "cult-of-the-lamb",
+  "title": "Cult of the Lamb",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:48:16.235Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Devolver Digital",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-08-11",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.8 GB",
+    "downloadSizeGb": 1.8,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_CultOfTheLamb_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cultofthelamb/NSwitchDS_CultOfTheLamb_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cultofthelamb/NSwitchDS_CultOfTheLamb_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cultofthelamb/NSwitchDS_CultOfTheLamb_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cultofthelamb/NSwitchDS_CultOfTheLamb_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cultofthelamb/NSwitchDS_CultOfTheLamb_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cultofthelamb/NSwitchDS_CultOfTheLamb_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/aqkdp6fctgwuwysm5hof.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cult-of-the-Lamb-2210770.html",
+        "updatedAt": "2026-12-29T18:25:46.805Z"
+      }
+    ]
+  }
+}

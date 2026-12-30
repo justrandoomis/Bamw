@@ -1,0 +1,99 @@
+{
+  "id": "prd_cat_cities-skylines-nintendo-switch-edition",
+  "slug": "cities-skylines-nintendo-switch-edition",
+  "title": "Cities: Skylines – Nintendo Switch Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:25:35.621Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Paradox Interactive",
+    "developer": "Tantalus Media",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cities-skylines-nintendo-switch-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2018-09-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.2 GB",
+    "downloadSizeGb": 2.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_CitySkylinesNintendoSwitchEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_citiesskylinesnintendoswitchedition/NSwitchDS_CitiesSkylinesNintendoSwitchEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_citiesskylinesnintendoswitchedition/NSwitchDS_CitiesSkylinesNintendoSwitchEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_citiesskylinesnintendoswitchedition/NSwitchDS_CitiesSkylinesNintendoSwitchEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_citiesskylinesnintendoswitchedition/NSwitchDS_CitiesSkylinesNintendoSwitchEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000011966/a6c507aaa1f7708ee03f5b611a75b7e77fd06f7d68f3325f69139f5c9a3564ed",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/c4chhzbwsode5vt9rctv.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000011966/Video/42bb262f01696e60d12e5ecaa12be4ab780bfa82d62d4b78c758d4fdcb489f81.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000011966/Video/42bb262f01696e60d12e5ecaa12be4ab780bfa82d62d4b78c758d4fdcb489f81.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cities-Skylines-Nintendo-Switch-Edition-1438748.html",
+        "updatedAt": "2026-12-29T19:05:30.487Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cities-skylines-nintendo-switch-edition-switch/",
+        "updatedAt": "2026-12-29T19:05:30.487Z"
+      }
+    ]
+  }
+}

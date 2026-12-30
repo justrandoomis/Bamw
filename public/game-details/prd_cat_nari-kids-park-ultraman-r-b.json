@@ -1,0 +1,22 @@
+{
+  "id": "prd_cat_nari-kids-park-ultraman-r-b",
+  "slug": "nari-kids-park-ultraman-r-b",
+  "title": "Nari Kids Park: Ultraman R/B",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:24:42.322Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "バンダイナムコエンターテインメント",
+    "releaseDate": "2018-11-21",
+    "numberOfPlayers": "1 - 2",
+    "nintendoPlayModes": "TV, Tabletop",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/nari-kids-park-ultraman-r-b",
+        "updatedAt": "2026-12-29T23:24:42.845Z"
+      }
+    ]
+  }
+}

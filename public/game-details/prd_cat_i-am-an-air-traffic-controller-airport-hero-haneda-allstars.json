@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_i-am-an-air-traffic-controller-airport-hero-haneda-allstars",
+  "slug": "i-am-an-air-traffic-controller-airport-hero-haneda-allstars",
+  "title": "I am an Air Traffic Controller AIRPORT HERO HANEDA ALLSTARS",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:19.043Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3589e774/products/D70010000068247/heroBanner/2ab7357609a3cf20532ff6179d4be9d2ae40ba1f52d1410f231306e45625f056.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw739a6b90/products/D70010000068247/squareHeroBanner/676fd093501e562ca3c076d44144a0c59a3ac66ae0977dc441fd14a06bc685d1.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw043bd3d2/products/D70010000068247/screenShot/d474c80d19c8dc437660ad127856c52fe9481f6fc913ed0ddc6aec6e3a4ec515.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe326f20c/products/D70010000068247/screenShot/8160f60aa22178b0b70a1d30b49759b275593e6792716423b609cd8ce9063ac3.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1b94af0d/products/D70010000068247/screenShot/bb57fd61c3b4c482d8c482a11618318876d2e00a8cea4fb84ab3ad97cb5441ad.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw351ee489/products/D70010000068247/screenShot/8f1b3842245d97034d0b4ec7ee6f83230391c6cfe022b3237c87e8126ad5f7a3.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw68330ea9/products/D70010000068247/screenShot/739c3a4aecc3f452c4696d025c07c49a5a0d5078b12e519336faf40bfb826608.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwde86d749/products/D70010000068247/screenShot/a56227f1211e079e51f7729f25c8276747f59d7f0144e99500ce6466d2c5a154.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000068247",
+        "updatedAt": "2026-12-29T22:20:38.010Z"
+      }
+    ]
+  }
+}

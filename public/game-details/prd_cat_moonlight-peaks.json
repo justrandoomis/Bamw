@@ -1,0 +1,70 @@
+{
+  "id": "prd_cat_moonlight-peaks",
+  "slug": "moonlight-peaks",
+  "title": "Moonlight Peaks",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:20:28.175Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Little Chicken",
+    "publisher": "Marvelous",
+    "releaseDate": "2026-07-07",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 67,
+    "completionExtras": 118.5,
+    "completionAll": 130,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, German, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126913/a532c1773345084382878f8f2046d3479fa9fa95176cf894bc3b0a74a17a8640",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126913/f14586b9eacb2c4e0e22ffe78b25436afe4d3afe5ed800cb8b3a2bcd94bcdd97",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126913/a27107d6b085d6cf544c629a709805f62053f2c0c55db187268caffae36d048e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126913/87796971534cc7b8f1b85e7412586b473da385672d58297bd98771647d82f7c9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126913/c6646975e79972bd7b1029dbcd60998afd45879f3f6587698d85b6013b1ecfa9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126913/3e036b69363b1aa32d1b572fd45b1d4ca460fff55dae6c2cc71ee68b8fb9ee7b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/moonlight-peaks",
+        "updatedAt": "2026-12-29T18:59:39.769Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "prd_cat_warriors-abyss",
+  "slug": "warriors-abyss",
+  "title": "Warriors: Abyss",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:54:29.979Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO AMERICA",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 6,
+    "completionExtras": 14.5,
+    "completionAll": 35.5,
+    "releaseDate": "2025-02-13",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "3.76 GB",
+    "downloadSizeGb": 3.763671875,
+    "product_code": "HACPBK6PB",
+    "nintendoGameCode": "HACPBK6PB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/warriors-abyss-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087146/41c848c6ba90306dd2ca0bb958293f59fb9bbb2aaa1c42a600b15927c8260414",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087146/b07ac8f4b24ddcd2d12c0ca732a4cc5a5bad4b73173902efa0ace97c4962a47d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087146/a2ec9aed6ee6f52ac731551756bb9ac31afc8eb24db848fb6d584ffe03f81540",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087146/77703f8d7b59f74fb469a4d1cb02d867b4d56394456bc267d839cc2ec3c5aa01",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087146/0bcdd2d16148fb322c560e41f8831846632f703c910508725848492e4771f427",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087146/5fabf3e2ca1cf03cd8573ee65a655ef4477c43efb0fc48e7b67e203ae2fbac0d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087146/Video/c0968f693b765f693f4bfca1ff781910b128aeb60e0bd6d3759a4143a02adab9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087146/Video/c0968f693b765f693f4bfca1ff781910b128aeb60e0bd6d3759a4143a02adab9.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/warriors-abyss-switch/",
+        "updatedAt": "2026-12-29T18:37:20.497Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/warriors-abyss",
+        "updatedAt": "2026-12-29T18:37:20.497Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "DYNASTY WARRIORS: ORIGINS Main Content Set + Playable Character Set"
+      },
+      {
+        "name": "DYNASTY WARRIORS: ORIGINS Main Content Set"
+      },
+      {
+        "name": "DYNASTY WARRIORS: ORIGINS Playable Character Set"
+      },
+      {
+        "name": "DYNASTY WARRIORS: ORIGINS Other Character Version Set (Full Set)"
+      },
+      {
+        "name": "DW 25th Anniversary Top Characters Costume Set Pack"
+      },
+      {
+        "name": "DYNASTY WARRIORS: ORIGINS Other Character Version Set (Wei)"
+      },
+      {
+        "name": "DYNASTY WARRIORS: ORIGINS Other Character Version Set (Wu)"
+      },
+      {
+        "name": "DYNASTY WARRIORS: ORIGINS Other Character Version Set (Shu)"
+      },
+      {
+        "name": "DYNASTY WARRIORS: ORIGINS Other Character Version Set (Other)"
+      },
+      {
+        "name": "Zuo Ci Costume Set"
+      },
+      {
+        "name": "Lianshi Costume Set"
+      },
+      {
+        "name": "Yu Jin Costume"
+      },
+      {
+        "name": "Dong Bai Costume Set"
+      },
+      {
+        "name": "WARRIORS: Abyss - MASTER NINJA Formal Costume Set"
+      },
+      {
+        "name": "WARRIORS: Abyss - MASTER NINJA Legacy Costume Set"
+      },
+      {
+        "name": "WARRIORS: Abyss - SAMURAI WARRIORS Western Japan Classic Costume Set"
+      },
+      {
+        "name": "WARRIORS: Abyss - NOBUNAGA'S AMBITION Yukimura Sanada Costume Set"
+      },
+      {
+        "name": "WARRIORS: Abyss - Atelier Series Vacation Costume Set"
+      },
+      {
+        "name": "WARRIORS: Abyss - Atelier Series Academy Costume Set"
+      },
+      {
+        "name": "WARRIORS: Abyss - DYNASTY WARRIORS Jin Dynasty Classic Costume Set"
+      },
+      {
+        "name": "WARRIORS: Abyss - DYNASTY WARRIORS Classic Costume Set"
+      },
+      {
+        "name": "WARRIORS: Abyss - SAMURAI WARRIORS Classic Costume Set"
+      },
+      {
+        "name": "WARRIORS: Abyss - Hack'n'Dash Legendary Costume Set"
+      },
+      {
+        "name": "3,000 Karma Embers"
+      },
+      {
+        "name": "5,000 Karma Embers"
+      }
+    ]
+  }
+}

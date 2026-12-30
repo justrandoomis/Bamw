@@ -1,0 +1,612 @@
+{
+  "id": "prd_45936dd725184027",
+  "slug": "the-legend-of-zelda-links-awakening-switch",
+  "title": "The Legend of Zelda: Link's Awakening",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:56:45.501Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 14,
+    "completionExtras": 16.5,
+    "completionAll": 21,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-links-awakening-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2019-09-20",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "5.9 GB",
+    "downloadSizeGb": 5.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TheLegendOfZeldaLinksAwakening_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_01.png",
+        "width": 1920,
+        "height": 1090,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_02.png",
+        "width": 1920,
+        "height": 1090,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_03.png",
+        "width": 1920,
+        "height": 1090,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_04.png",
+        "width": 1920,
+        "height": 1090,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_05.png",
+        "width": 1920,
+        "height": 1090,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_06.png",
+        "width": 1920,
+        "height": 1090,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_08.png",
+        "width": 1920,
+        "height": 1090,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_09.png",
+        "width": 1920,
+        "height": 1090,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_10.jpg",
+        "width": 1920,
+        "height": 1088,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_17.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_23.jpg",
+        "width": 1920,
+        "height": 1088,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_25.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_26.jpg",
+        "width": 1502,
+        "height": 852,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_27.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_28.jpg",
+        "width": 1920,
+        "height": 1088,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_29.png",
+        "width": 1920,
+        "height": 1090,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020033/e1b9dea18517d21f8ab3fcb0c1aa5a28331ca33da11c354e681d79a013fadfb4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_island_en.png",
+        "category": "art",
+        "width": 1420,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_island_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 634
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Char_Tarin.png",
+        "category": "characters",
+        "width": 514,
+        "height": 598
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Char_Link_front.png",
+        "category": "characters",
+        "width": 664,
+        "height": 650
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Char_Madam.png",
+        "category": "characters",
+        "width": 720,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Music_Bell.png",
+        "category": "art",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Music_Cello.png",
+        "category": "art",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Music_Drum.png",
+        "category": "art",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Music_Harp.png",
+        "category": "art",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Music_Horn.png",
+        "category": "art",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Music_Marimba.png",
+        "category": "art",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Music_Organ.png",
+        "category": "art",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Music_Triangle.png",
+        "category": "art",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Char_Marin.png",
+        "category": "characters",
+        "width": 442,
+        "height": 620
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Char_Owl.png",
+        "category": "characters",
+        "width": 556,
+        "height": 556
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Char_OldMan.png",
+        "category": "characters",
+        "width": 460,
+        "height": 610
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_adventure_en.png",
+        "category": "art",
+        "width": 1420,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Char_Link_side.png",
+        "category": "characters",
+        "width": 550,
+        "height": 628
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_Adventure_Rock.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1088
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_Adventure_Powder.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1088
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_Adventure_002.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1090
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_Adventure_003.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1090
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_Goomba.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1088
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_Kirby.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1088
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Char_Octorok.png",
+        "category": "characters",
+        "width": 556,
+        "height": 624
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Char_Link_attack.png",
+        "category": "characters",
+        "width": 690,
+        "height": 644
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Char_Link_Moblin.png",
+        "category": "characters",
+        "width": 720,
+        "height": 562
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_wish_en.png",
+        "category": "art",
+        "width": 1420,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_creations_en.png",
+        "category": "art",
+        "width": 1420,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_Char_LinkAndDampe.png",
+        "category": "characters",
+        "width": 992,
+        "height": 800
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_Dungeons_02.png",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_Dungeons_04.png",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_Dungeons_03_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_Dungeons_04_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_Dungeons_05_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_amiibo_en.png",
+        "category": "art",
+        "width": 1420,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_TheLegendofZeldaLinksAwakening_amiibo.png",
+        "category": "art",
+        "width": 559,
+        "height": 736
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_island_en_mob.png",
+        "category": "art",
+        "width": 720,
+        "height": 320
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_adventure_en_mob.png",
+        "category": "art",
+        "width": 720,
+        "height": 230
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_wish_en_mob.png",
+        "category": "art",
+        "width": 720,
+        "height": 230
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_creations_en_mob.png",
+        "category": "art",
+        "width": 720,
+        "height": 230
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_amiibo_en_mob.png",
+        "category": "art",
+        "width": 720,
+        "height": 230
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_vouchers_en_mob.png",
+        "category": "art",
+        "width": 720,
+        "height": 320
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/NSwitch_ZeldaLinksAwakening_headline_packaged_en_mob.png",
+        "category": "art",
+        "width": 720,
+        "height": 230
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/black_tile.png",
+        "category": "art",
+        "width": 473,
+        "height": 946
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldalinksawakening/golden_back_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 748
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=ZROB4TnYH_I",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TheLegendOfZeldaLinksAwakening_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=T3wR917RUoo",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/T3wR917RUoo/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=FEObiOBEnB4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/FEObiOBEnB4/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=MWkX4fzAi7A",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/MWkX4fzAi7A/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=aoZgYNnFtro",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/aoZgYNnFtro/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=GOlD-iJ5_Yw",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/GOlD-iJ5_Yw/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4QiAYFfsGy4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/4QiAYFfsGy4/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=o22wmpYRXNQ",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/o22wmpYRXNQ/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YBasp6AUKu4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/YBasp6AUKu4/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=2QiVsL5sfk0",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/2QiVsL5sfk0/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=_38xH6-72AE",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/_38xH6-72AE/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=hfYf-G6eSsg",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/hfYf-G6eSsg/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4zR43uDTMRQ",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/4zR43uDTMRQ/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020033/Video/da26db6962cff2799dfd8db4092fd3513def28ef5b4107250a4337951a402e27.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020033/Video/da26db6962cff2799dfd8db4092fd3513def28ef5b4107250a4337951a402e27.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Zelda-Link-s-Awakening-1514327.html",
+        "updatedAt": "2026-12-29T18:42:27.917Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-links-awakening-switch/",
+        "updatedAt": "2026-12-29T18:42:27.917Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-legend-of-zelda-links-awakening",
+        "updatedAt": "2026-12-29T18:42:27.917Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AR3NA.jpg",
+        "updatedAt": "2026-12-29T22:56:45.501Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAR3NA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_TheLegendOfZeldaLinksAwakening_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheLegendOfZeldaLinksAwakening_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AR3NA-EN-679e12705316.jpg"
+  }
+}

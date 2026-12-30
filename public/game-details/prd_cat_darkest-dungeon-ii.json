@@ -1,0 +1,89 @@
+{
+  "id": "prd_cat_darkest-dungeon-ii",
+  "slug": "darkest-dungeon-ii",
+  "title": "Darkest Dungeon II",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:53:29.976Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Red Hook Studios",
+    "publisher": "Red Hook Studios",
+    "genres": [
+      "Adventure",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 35.5,
+    "completionExtras": 70,
+    "completionAll": 100,
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-07-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.4 GB",
+    "downloadSizeGb": 3.4,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_DarkestDungeonII_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_darkestdungeonii/NSwitch_DarkestDungeonII_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_darkestdungeonii/NSwitch_DarkestDungeonII_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_darkestdungeonii/NSwitch_DarkestDungeonII_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_darkestdungeonii/NSwitch_DarkestDungeonII_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_darkestdungeonii/NSwitch_DarkestDungeonII_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_darkestdungeonii/NSwitch_DarkestDungeonII_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/mwqrggeinhqundfowk62.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Darkest-Dungeon-II-2589522.html",
+        "updatedAt": "2026-12-29T19:42:46.113Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/darkest-dungeon-ii",
+        "updatedAt": "2026-12-29T19:42:46.113Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_DarkestDungeonII_image500w.jpg"
+  }
+}

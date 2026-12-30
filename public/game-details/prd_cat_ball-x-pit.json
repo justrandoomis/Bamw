@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_ball-x-pit",
+  "slug": "ball-x-pit",
+  "title": "Ball x Pit",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:47:01.501Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Kenny Sun",
+    "publisher": "Devolver Digital",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 19.5,
+    "completionExtras": 25,
+    "completionAll": 36.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional), Thai, Polish",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108201/22e236760a3581199b94c63eb8085c226312452f2226500f265cea48df79c14f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108201/d501bdbc81388dee720926fac7f4f787bbabea499ba9602b94a0b177974699e9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108201/a1acbc41554e8462b16fce7cc12deeadf8410e54308261ae839e1e92ea02417f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108201/f27019ad07b988133841d91f8482b5a1854badba20cd18376be2aa5ddbe872b5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108201/683168ee8e894005a81af76352d48937fb10c1b06e9c80f50c30dd26d32cce39",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108201/d2295db354e63c443ab9d61a51eb2fb4a095b484d8eaaf77bbe3e30af4e00ddc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ball-x-pit",
+        "updatedAt": "2026-12-29T18:22:25.787Z"
+      }
+    ]
+  }
+}

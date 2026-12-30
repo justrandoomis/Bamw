@@ -1,0 +1,163 @@
+{
+  "id": "prd_cat_kemono-teatime",
+  "slug": "kemono-teatime",
+  "title": "Kemono Teatime",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:27.917Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Studio Lalala , Kotoneiro , WHO YOU",
+    "publisher": "FURYU Corporation",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 9,
+    "completionExtras": 12.5,
+    "completionAll": 25,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kemono-teatime-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-09-03",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.5 GB",
+    "downloadSizeGb": 1.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kemonoteatime/16x9_KemonoTeatime_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kemonoteatime/nswitch_kemonoteatime/KemonoTeatime_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kemonoteatime/nswitch_kemonoteatime/KemonoTeatime_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kemonoteatime/nswitch_kemonoteatime/KemonoTeatime_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kemonoteatime/nswitch_kemonoteatime/KemonoTeatime_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kemonoteatime/nswitch_kemonoteatime/KemonoTeatime_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kemonoteatime/nswitch_kemonoteatime/KemonoTeatime_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083653/1b7767fdd96527ae3a72f3f0110a075d4c7bd4090d13cb8a57dca422254b91ac",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083653/c2a6bfc656ad02ce8ecb984705289c290ea25feab180ad7ed7ba0030067e1524",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083653/51b756ff5cdc49d9811bef00e78eb48904a19e98831a598b02ac7f777d1b385b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083653/37263330922360c4dae3d3101b98a6a235b228ed97eaa7a777b8953a711e0287",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083653/afca4b08f083093e6c6290de502f92ce6f76f39f9e06b89947dfe121553b684d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083653/ab1860afbfb7ac2f18679fd42f2af8ece618822c6e98f74fb69bd9f6e2897761",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/sfx4l8lmlji1bfxsuhve.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/sfx4l8lmlji1bfxsuhve.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083653/Video/ffe3e392b10c1a087683a5a05dab5cb9e3d0166b4c42d58d4ce5eab091838e46.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083653/Video/ffe3e392b10c1a087683a5a05dab5cb9e3d0166b4c42d58d4ce5eab091838e46.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Kemono-Teatime-2909719.html",
+        "updatedAt": "2026-12-29T22:21:38.306Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kemono-teatime-switch/",
+        "updatedAt": "2026-12-29T22:21:38.306Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kemono-teatime",
+        "updatedAt": "2026-12-29T22:21:38.306Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kemonoteatime/1x1_KemonoTeatime_image500w.jpg"
+  }
+}

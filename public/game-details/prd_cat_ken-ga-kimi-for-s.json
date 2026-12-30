@@ -1,0 +1,72 @@
+{
+  "id": "prd_cat_ken-ga-kimi-for-s",
+  "slug": "ken-ga-kimi-for-s",
+  "title": "Ken ga Kimi for S",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:30.218Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1f36c1a7/products/D70010000037628/heroBanner/a48a46eb8a52b55d584d34253ae396c27c887ad34ed261db9da1b344805c10c8.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw63aff05d/products/D70010000037628/squareHeroBanner/ac14460ddc66c1211a3666a44f126d4a1e3750cbba257ef17a1ed70a93a7c142.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwdaba0f1d/products/D70010000037628/screenShot/ccbeeb6c05dcc5ef126cc80672dc775642f634ef8acc744afaabcb50506cbaeb.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc5c8e5c4/products/D70010000037628/screenShot/44bfb00aa7f3290ec10ae33e3f2a0d3ed0a12801f5aca2ac3a59fff5680003cd.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6084b245/products/D70010000037628/screenShot/dda4dced34e73e9339bd5a28043c4f4a4bce235aa547a3e113d92a6c2b0283b2.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5b67c369/products/D70010000037628/screenShot/ec3dda5fbf4d701fcda5c5094d8a6f02aa0086b8361f2f0a77220dbffe3d3164.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw012859c0/products/D70010000037628/screenShot/54c10e402d8ab1427532fb15e8f1c7e53d25daa4b31932594d4b842256aa008b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3781875f/products/D70010000037628/screenShot/cd4ea41bcefc268471361fa4694cfcac3bfdfc3c3487830a21415158d6de06b9.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000037628",
+        "updatedAt": "2026-12-29T22:21:45.149Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ken-ga-kimi-for-s",
+        "updatedAt": "2026-12-29T22:21:45.149Z"
+      }
+    ]
+  }
+}

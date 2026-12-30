@@ -1,0 +1,137 @@
+{
+  "id": "prd_cat_charade-maniacs",
+  "slug": "charade-maniacs",
+  "title": "CHARADE MANIACS",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:44:18.401Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Reef Entertainment",
+    "developer": "Idea Factory",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/charade-maniacs-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-06-27",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "2.8 GB",
+    "downloadSizeGb": 2.8,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_CharadeManiacs_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_charademaniacs/NSwitch_CharadeManiacs_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_charademaniacs/NSwitch_CharadeManiacs_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_charademaniacs/NSwitch_CharadeManiacs_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_charademaniacs/NSwitch_CharadeManiacs_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_charademaniacs/NSwitch_CharadeManiacs_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000059489/7049d7d9020785d9af787b12564c8dd8c174400d32deb8c1e0fcc4c21a78e3ce",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000059489/a68c63ddb3640a43ed9452138b419fd1ea8012316c2e7afbf1c2e8d9dac5db5c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000059489/3de0122ca38e73f83d911dfe0cd0629d8c67fd36fa9abcfed1bed39793273f68",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000059489/a11c77832932e9f7bfc753cb5299a0a97d9b067a6d8e56630d7bbd05499eadd8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000059489/45606006db694d34741a0b7af7fc7d6cfa3ef019fed72e094e8b47c800d07904",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000059489/779ab45f60d0e2b51fc2dc87522c46864447fcf1c6d173f1351e291c0fd57eac",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000059489/Video/42cbdf79d53e00cb6bc345763f07e4f1326f5297ccd3c189794b7b24625c9113.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000059489/Video/42cbdf79d53e00cb6bc345763f07e4f1326f5297ccd3c189794b7b24625c9113.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Charade-Maniacs-2365639.html",
+        "updatedAt": "2026-12-29T19:24:46.042Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/charade-maniacs-switch/",
+        "updatedAt": "2026-12-29T19:24:46.042Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A4UZB.jpg",
+        "updatedAt": "2026-12-29T23:44:18.401Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_CharadeManiacs_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A4UZB-US-ecf0b58c0920.jpg"
+  }
+}

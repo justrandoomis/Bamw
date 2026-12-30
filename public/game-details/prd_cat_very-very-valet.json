@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_very-very-valet",
+  "slug": "very-very-valet",
+  "title": "Very Very Valet",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:13:06.797Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Toyful",
+    "developer": "Toyful LLC",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/very-very-valet-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Party",
+      "Simulation"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-05-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "928.0 MB",
+    "downloadSizeGb": 0.90625,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_VeryVeryValet_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_veryveryvalet/NSwitch_VeryVeryValet_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_veryveryvalet/NSwitch_VeryVeryValet_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_veryveryvalet/NSwitch_VeryVeryValet_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_veryveryvalet/NSwitch_VeryVeryValet_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_veryveryvalet/NSwitch_VeryVeryValet_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_veryveryvalet/NSwitch_VeryVeryValet_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000036326/ad7c2fc5a286eba2706b34e1636c0531dfedcc7a3d246c8d74167a0c806d0b2a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000036326/2a4a6529bb9bdd09704c6b07939ccff53c95e6a492e4e8f379740db01e49ac02",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000036326/df09995eb4113c94a827759c49e7fef4e98e5be5fddd7e0ab8731d8e1c7c01be",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000036326/160665bae8537a57d4a0ec29d3b561697cb3f0d1d28e149c93ea9ae2d930caa2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000036326/3c13743f067b7b09784aa71707d1fbaa04fd981955081513ffb7cf890473bc29",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000036326/e79035c6b11ddb1a46c977566728098022d778f06b631eb42a7b652ac04d46fe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/h32sxg9oyzcijt3e3svf.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000036326/Video/c450700cd7c22d0e4f2b9cd8875a0f5d8193a6ceb6b6761e668a623281e562a3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000036326/Video/c450700cd7c22d0e4f2b9cd8875a0f5d8193a6ceb6b6761e668a623281e562a3.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Very-Very-Valet-1952355.html",
+        "updatedAt": "2026-12-29T20:21:04.284Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/very-very-valet-switch/",
+        "updatedAt": "2026-12-29T20:21:04.284Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA2QXA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_VeryVeryValet_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_VeryVeryValet_image500w.jpg"
+  }
+}

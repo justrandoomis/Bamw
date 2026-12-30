@@ -1,0 +1,74 @@
+{
+  "id": "prd_cat_prinny-party-going-overboard",
+  "slug": "prinny-party-going-overboard",
+  "title": "Prinny Party: Going Overboard!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:23:53.621Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nippon Ichi Software",
+    "publisher": "NIS America",
+    "genres": [
+      "Party",
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-11-11",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "572.0 MB",
+    "downloadSizeGb": 0.55859375,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ycxunwnscmtnezf6j8si",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/nc0zcme2h79mvsiwybej",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ikofon2op6xnfildhmqo",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/yza1uoo0y6s7wlhr1gv3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dqcvusy9lpp8swo2my3c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/zs9805kxbqlipvn28x5k",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Prinny-Party-Going-Overboard--3193577.html",
+        "updatedAt": "2026-12-29T22:30:24.717Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/prinny-party-going-overboard",
+        "updatedAt": "2026-12-29T22:30:24.717Z"
+      }
+    ],
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/lw2qylxixdvz1nbzkoor"
+  }
+}

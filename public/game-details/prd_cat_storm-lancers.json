@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_storm-lancers",
+  "slug": "storm-lancers",
+  "title": "Storm Lancers",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:15:14.377Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ProbablyMonsters",
+    "publisher": "ProbablyMonsters",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 4,
+    "completionExtras": 8,
+    "completionAll": 10,
+    "numberOfPlayers": "1 - 2",
+    "supportedLanguages": "English, Spanish, Portuguese, French, German, Italian",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109974/9eeabdd528ee8c931dbda9b39fd32b3442e9481bd87ac5789316f2679fe26169",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109974/7afb0e50eb22f29ae749a28125063b6133788a68dd03d9e5a555c7d6aeb61140",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109974/e728778fe91875022431f6cc37b2cb36c86fc265b2b631a27f806effa7560b5f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109974/64189e9555e989b7cd7a171d397e81a48b80cf58901f07b752ebc3ee502461d8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109974/ec59e2cf063cdac02de52687ba681c273577e767e7ef2ce8da885c3b2aa4a565",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109974/9aae0ab55017f7215a0a2017eeb1c081e16b583eb410e170fa6419cbe5ead9a1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/storm-lancers",
+        "updatedAt": "2026-12-29T21:00:50.136Z"
+      }
+    ]
+  }
+}

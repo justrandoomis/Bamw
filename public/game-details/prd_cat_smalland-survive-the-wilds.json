@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_smalland-survive-the-wilds",
+  "slug": "smalland-survive-the-wilds",
+  "title": "Smalland: Survive the Wilds",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:20:11.465Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Max Ent Games",
+    "publisher": "MAXIMUM ENT FRANCE",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 31,
+    "completionExtras": 33.5,
+    "completionAll": 34.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/smalland-survive-the-wilds-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-05-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "13.0 GB",
+    "downloadSizeGb": 13,
+    "numberOfPlayers": "Single System (1), Online (1-10)",
+    "mpOnlinePlayers": "1-10",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/smallandsurvivethewilds/16x9_SmallandSurviveTheWilds_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000110336/bf6655493954fea8cf8b5deacbf964dc3b32050b9be7e76b4d7f533bb378a04b",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/smallandsurvivethewilds/nswitch2_smallandsurvivethewilds/SmallandSurviveTheWilds_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/smallandsurvivethewilds/nswitch2_smallandsurvivethewilds/SmallandSurviveTheWilds_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/smallandsurvivethewilds/nswitch2_smallandsurvivethewilds/SmallandSurviveTheWilds_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/smallandsurvivethewilds/nswitch2_smallandsurvivethewilds/SmallandSurviveTheWilds_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/smallandsurvivethewilds/nswitch2_smallandsurvivethewilds/SmallandSurviveTheWilds_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/smallandsurvivethewilds/nswitch2_smallandsurvivethewilds/SmallandSurviveTheWilds_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/b2y2ycgwrdvh6vtwc1so.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110336/Video/8f36f40ffa5e3a1680323d203d860c2a43364210b0cdc462812b37538ec6c230.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110336/Video/8f36f40ffa5e3a1680323d203d860c2a43364210b0cdc462812b37538ec6c230.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Smalland-Survive-the-Wilds-3093356.html",
+        "updatedAt": "2026-12-29T18:59:03.916Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/smalland-survive-the-wilds-switch-2/",
+        "updatedAt": "2026-12-29T18:59:03.916Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/smalland-survive-the-wilds",
+        "updatedAt": "2026-12-29T18:59:03.916Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true
+  }
+}

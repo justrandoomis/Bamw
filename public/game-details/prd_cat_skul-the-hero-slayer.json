@@ -1,0 +1,188 @@
+{
+  "id": "prd_cat_skul-the-hero-slayer",
+  "slug": "skul-the-hero-slayer",
+  "title": "Skul: The Hero Slayer",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:49:57.440Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SOUTHPAW GAMES",
+    "publisher": "NEOWIZ",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 20.5,
+    "completionExtras": 40.5,
+    "completionAll": 64.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/skul-the-hero-slayer-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-10-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.4 GB",
+    "downloadSizeGb": 1.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تخوض تحديات القفز بين المنصات على خرائط ومراحل عشوائية.",
+    "descriptionEn": "Jump between platforms across randomized maps and stages.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_SkulTheHeroSlayer_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_skultheheroslayer/NSwitchDS_SkulTheHeroSlayer_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_skultheheroslayer/NSwitchDS_SkulTheHeroSlayer_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_skultheheroslayer/NSwitchDS_SkulTheHeroSlayer_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_skultheheroslayer/NSwitchDS_SkulTheHeroSlayer_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_skultheheroslayer/NSwitchDS_SkulTheHeroSlayer_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_skultheheroslayer/NSwitchDS_SkulTheHeroSlayer_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037370/93eb27984af5546cc75639cf259ad10915bf21f069ded060111145d4a1aa3c8a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037370/bd9d66789ed7918bdfe8e1cbd3360d9d1abb36b38f62a4eaecd09a0ce933a0f6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037370/464248c97b6a9ec7fdf3c523c3f82798af1be0bdd6bad26df26452fc7b0773d4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037370/cd3173f585986dfb677fe41212317af8633037bad6c13f93683e29776f26fa00",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037370/bed094ecb523b31143a3dac6448b85800d641fa971e67c3a2874840135d382ef",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037370/72ea6b1bc56a9750f1e647d36f6a5bab8a406bbd600e10fd0a60d90895fa934b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/lz0akrnwopiqrhq6xvmt.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037370/Video/3e240ea9881ce2e73c60df6329f2e029ef9fe190d8d67676dd09b6b5a3d3f123.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037370/Video/3e240ea9881ce2e73c60df6329f2e029ef9fe190d8d67676dd09b6b5a3d3f123.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037370/Video/84fd0d52940a825518f4f73e97034706728a4e7d6f663ab1c8a80fd4597b2f6f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037370/Video/84fd0d52940a825518f4f73e97034706728a4e7d6f663ab1c8a80fd4597b2f6f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Skul-The-Hero-Slayer-1950789.html",
+        "updatedAt": "2026-12-29T19:35:58.392Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/skul-the-hero-slayer-switch/",
+        "updatedAt": "2026-12-29T19:35:58.392Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/skul-the-hero-slayer",
+        "updatedAt": "2026-12-29T19:35:58.392Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A24HA.jpg",
+        "updatedAt": "2026-12-29T23:49:57.440Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Skul: Mythology Pack"
+      }
+    ],
+    "nintendoGameCode": "HACPA24HA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SkulTheHeroSlayer_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A24HA-US-0db4512e4000.jpg"
+  }
+}

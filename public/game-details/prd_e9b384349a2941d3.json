@@ -1,0 +1,137 @@
+{
+  "id": "prd_e9b384349a2941d3",
+  "slug": "danganronpa-2x2",
+  "title": "Danganronpa 2x2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:56:10.454Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Gemdrops, Inc.",
+    "publisher": "Spike Chunsoft US",
+    "genres": [
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/danganronpa-2x2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwea11756d/products/D70010000099560/heroBanner/7cbd61aa49234dd9bdb5851e962ab3a49b7f3e83efe380d6b63647ceabc70ae2.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5e84a2eb/products/D70010000099560/squareHeroBanner/41a7490a0ca96ecc773f14abc17fbf05a264736acbabf68cb3a5dc02103a12cc.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100266/79bc970f21bec5be47a952bd1895263306df3064455c1a2eea5b352d8e12884d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100266/65d436bc168ac8233f91712bb0ae130d949d127fda9bed2fc1379fb568804871",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100266/9f21cd34aad04152eaa2b57bdec024e5eff77d2f8990221f213a066fd5ab44ae",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100266/21a1a7de71490dea81371148e0fafbe16f373b6471eebca375fce731118e04c7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100266/051778e8fb0962267990adc39674cd3b2644f34b10107eb34bea71e3dbf3ac4e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100266/a9a4e64d102db9b8fa24918289f8115596ad492881a2c57f4ba887f024dfbb06",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw44c2f0d6/products/D70010000099560/screenShot/bf4f346309a4a8c2ea8a5987d4e7cce9b262d0f99b979e85232aa018e2bcd5ed.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw615aa126/products/D70010000099560/screenShot/286d6752462226a9ec526acd7591147ea8469eedc13f631dc8d574efdbc8226a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw50e5963d/products/D70010000099560/screenShot/1d1cbc118ebe641fafdbd487f647519b4d3d582431fc8d46c6568af0646005b5.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw52635d15/products/D70010000099560/screenShot/830d9a3091eeeaaa1616216958b0b16867a4c19315246a06ce43f8fe2c940ee8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw12bcdb4b/products/D70010000099560/screenShot/374e1ac742948b29863d669c2aad265d89476742778d87a294b3905e67273140.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwba23952c/products/D70010000099560/screenShot/0553dc17e13574055893191e38efd6d56036351c2e85f18d085ceb7d44164e5a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000100266/Video/4cb03ca654d33050ed66bbc7efdbad6ec769ce471f1c3a43871ca2de7355cf3d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000100266/Video/4cb03ca654d33050ed66bbc7efdbad6ec769ce471f1c3a43871ca2de7355cf3d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/danganronpa-2x2-switch/",
+        "updatedAt": "2026-12-29T18:40:11.358Z"
+      },
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000099560",
+        "updatedAt": "2026-12-29T18:40:11.358Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/danganronpa-2x2",
+        "updatedAt": "2026-12-29T18:40:11.358Z"
+      }
+    ]
+  }
+}

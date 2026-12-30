@@ -1,0 +1,116 @@
+{
+  "id": "prd_cat_achilles-legends-untold",
+  "slug": "achilles-legends-untold",
+  "title": "Achilles: Legends Untold",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:44:44.564Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Dark Point Games",
+    "publisher": "Dark Point Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 10,
+    "completionExtras": 16,
+    "completionAll": 27.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/achilles-legends-untold-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-01-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "8.9 GB",
+    "downloadSizeGb": 8.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/achilleslegendsuntold/2x1_AchillesLegendsUntold_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/achilleslegendsuntold/nswitchds_achilleslegendsuntold/AchillesLegendsUntold_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/achilleslegendsuntold/nswitchds_achilleslegendsuntold/AchillesLegendsUntold_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/achilleslegendsuntold/nswitchds_achilleslegendsuntold/AchillesLegendsUntold_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/achilleslegendsuntold/nswitchds_achilleslegendsuntold/AchillesLegendsUntold_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/achilleslegendsuntold/nswitchds_achilleslegendsuntold/AchillesLegendsUntold_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/achilleslegendsuntold/nswitchds_achilleslegendsuntold/AchillesLegendsUntold_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083871/Video/e7174c59c034ac142be7581b99d230466f11aa86e7d019b0fc84b17b21f35e66.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083871/Video/e7174c59c034ac142be7581b99d230466f11aa86e7d019b0fc84b17b21f35e66.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Achilles-Legends-Untold-2733105.html",
+        "updatedAt": "2026-12-29T19:25:38.102Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/achilles-legends-untold-switch/",
+        "updatedAt": "2026-12-29T19:25:38.102Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/achilles-legends-untold",
+        "updatedAt": "2026-12-29T19:25:38.102Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/achilleslegendsuntold/1x1_AchillesLegendsUntold_image500w.jpg"
+  }
+}

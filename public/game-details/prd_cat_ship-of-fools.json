@@ -1,0 +1,152 @@
+{
+  "id": "prd_cat_ship-of-fools",
+  "slug": "ship-of-fools",
+  "title": "Ship of Fools",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:13:07.737Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Fika Productions",
+    "publisher": "Team17",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Other"
+    ],
+    "completionMain": 6,
+    "completionExtras": 15,
+    "completionAll": 49,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ship-of-fools-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-11-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.0 GB",
+    "downloadSizeGb": 1,
+    "numberOfPlayers": "Single System (1-2), Online (1-2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-2",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_ShipOfFools_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shipoffools/NSwitchDS_ShipOfFools_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shipoffools/NSwitchDS_ShipOfFools_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shipoffools/NSwitchDS_ShipOfFools_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shipoffools/NSwitchDS_ShipOfFools_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shipoffools/NSwitchDS_ShipOfFools_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shipoffools/NSwitchDS_ShipOfFools_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000052587/237c9b311a77e879a4950336be7c18e69c7fb299d26ebd29252e03e782d91400",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/xky5krrraxie5sv4i0se.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000052587/Video/818a97f8e5d9e5c68f6806868f85d939987aede5a2f867afacfc91c95c4b2ee0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000052587/Video/818a97f8e5d9e5c68f6806868f85d939987aede5a2f867afacfc91c95c4b2ee0.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ship-of-Fools-2304790.html",
+        "updatedAt": "2026-12-29T20:21:11.462Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ship-of-fools-switch/",
+        "updatedAt": "2026-12-29T20:21:11.462Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ship-of-fools",
+        "updatedAt": "2026-12-29T20:21:11.462Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/A8JCA.jpg",
+        "updatedAt": "2026-12-30T00:13:07.737Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Ship of Fools - Deep Sea Duo"
+      },
+      {
+        "name": "Ship of Fools - Water Garden Duo"
+      },
+      {
+        "name": "Ship of Fools - Golden Bay Duo"
+      },
+      {
+        "name": "Ship of Fools - Thunder Tide Duo"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_ShipOfFools_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A8JCA-EN-5b5830bef344.jpg"
+  }
+}

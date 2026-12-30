@@ -1,0 +1,119 @@
+{
+  "id": "prd_cat_final-fantasy-x-x-2-hd-remaster",
+  "slug": "final-fantasy-x-x-2-hd-remaster",
+  "title": "FINAL FANTASY X/X-2 HD Remaster",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:49:31.888Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SQUARE ENIX",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "Role playing"
+    ],
+    "releaseDate": "2026-07-23",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "27.41 GB",
+    "downloadSizeGb": 27.4111328125,
+    "product_code": "BEEPABPVA",
+    "nintendoGameCode": "BEEPABPVA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/final-fantasy-x-x-2-hd-remaster-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113865/1d64f4ba11f085404d1b255a1686683fa65a26117bee7b0d4d60d31985d25f2c",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113865/f5aa971b97f9465be8e2771239ae636dbfc359bd789904c4e176e1b3d7d1d66a",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113865/f01b2cba3374ca974481a41b7fbe59c9a0d4aa02a99a31e7a27cff5d30b2802d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113865/a40864e2a40d42b3e63015e693d8ea303ac99c8bc892e6c03c1c1b21c7c20c54",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113865/fe6b3d6b4095d45067322715d142be35cf6ea910fdd4787c74d308f6f7855de6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113865/3175da14b170c48e6a4092c5140de3f2af1f14221e89ba0185a544358456db0f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113865/42a2d52b281f815c76c253501d16834dd1723cee88f8e77b2ae387a0cdb37812",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113865/bff60055c21193b4dc751518ac692058a9683bdd2cd9f06a932fd6cf2754ffa1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000015381/1d91fb045fbf5e31188864050ccc937137753045bcb5f40c116c48a06f579bd3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000015381/5963e479ba37731755a3440ac5d66a27cb70fa1214016c5b0a5c48f89e383fba",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000015381/0476cb8246e0b1858675f1663087db283c8505d198f5985e9fb20061cbf7ca55",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000015381/0f85147589009fd9457cb200f72e8f3d7c636dcf5c131e96fce8dc4f1ff5409e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113865/Video/af2c6a5baebc8229c29f6c79d2f1e33c6233dd127e5a837c547dcbac4508c4d4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113865/Video/af2c6a5baebc8229c29f6c79d2f1e33c6233dd127e5a837c547dcbac4508c4d4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/final-fantasy-x-x-2-hd-remaster-switch-2/",
+        "updatedAt": "2026-12-29T18:28:17.192Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/final-fantasy-x-x-2-hd-remaster",
+        "updatedAt": "2026-12-29T18:28:17.192Z"
+      }
+    ]
+  }
+}

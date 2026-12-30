@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_frederica",
+  "slug": "frederica",
+  "title": "FREDERICA",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:19:12.495Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Action"
+    ],
+    "supportedLanguages": "Japanese, English, French, German, Spanish, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, English, French, German, Spanish, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe03063cc/products/D70010000061317/heroBanner/9fc1b26047aeeaa416d27753eafbad914aa1d9b8078f3659ff288b87eca53b6e.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw52f21b26/products/D70010000061317/squareHeroBanner/3a040b412a77a60575b8dc029c6e91f7013c261198bbff784504aab77dc38c23.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1b4b8ffd/products/D70010000061317/screenShot/242ba88d2304fa1ec264cf64dc57486f35de323fddefb83930ded25378ec733b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwaef6aad2/products/D70010000061317/screenShot/95fff5592d2e975a7f5f7a45e254ed13dccd51c144057b647bf5b44a2204cb85.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw838050ee/products/D70010000061317/screenShot/60c5b5b6982559223c5dee0797584e7b40393df976c3a20c0be59dc5a3e7b6fd.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3c2f4cf4/products/D70010000061317/screenShot/64258dd1c065d17bf5a01815e5893b06f0212cfcbfceb26f54002ebfbcb4fd06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwba148add/products/D70010000061317/screenShot/6ba2e056fecbb4a0ecc923c58e5f6216305d184a49521b9714fae84827348e8e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw77e3362b/products/D70010000061317/screenShot/db08bbe4ae81b8786633b7f715e45aecf6a07c46e1fee26e3298e323b0bb8dbb.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000061317",
+        "updatedAt": "2026-12-29T21:57:38.037Z"
+      }
+    ]
+  }
+}

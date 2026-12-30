@@ -1,0 +1,126 @@
+{
+  "id": "prd_4ecfb092d8f54893",
+  "slug": "crash-bandicoot-n-sane-trilogy",
+  "title": "Crash Bandicoot N. Sane Trilogy",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:27.528Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Toys For Bob",
+    "publisher": "Activision",
+    "genres": [
+      "Action",
+      "Platformer"
+    ],
+    "completionMain": 15,
+    "completionExtras": 24,
+    "completionAll": 47.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/crash-bandicoot-n-sane-trilogy-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2018-06-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoCloudSaves": true,
+    "size": "5.3 GB",
+    "downloadSizeGb": 5.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_CrashBandicootNSaneTrilogy_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_crashbandicootnsanetrilogy/NSwitch_CrashBandicootNSaneTrilogy_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_crashbandicootnsanetrilogy/NSwitch_CrashBandicootNSaneTrilogy_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_crashbandicootnsanetrilogy/NSwitch_CrashBandicootNSaneTrilogy_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_crashbandicootnsanetrilogy/NSwitch_CrashBandicootNSaneTrilogy_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_crashbandicootnsanetrilogy/NSwitch_CrashBandicootNSaneTrilogy_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_crashbandicootnsanetrilogy/NSwitch_CrashBandicootNSaneTrilogy_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_crashbandicootnsanetrilogy/NSwitch_CrashBandicootNSaneTrilogy_07.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=4I614KGHVsk",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/4I614KGHVsk/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Crash-Bandicoot-N-Sane-Trilogy-1347784.html",
+        "updatedAt": "2026-12-29T18:38:36.029Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/crash-bandicoot-n-sane-trilogy-switch/",
+        "updatedAt": "2026-12-29T18:38:36.029Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/crash-bandicoot-n-sane-trilogy",
+        "updatedAt": "2026-12-29T18:38:36.029Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AHQ3A.jpg",
+        "updatedAt": "2026-12-29T22:55:27.528Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AHQ3A-EN-cd2afb5809a3.jpg"
+  }
+}

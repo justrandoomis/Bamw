@@ -1,0 +1,105 @@
+{
+  "id": "prd_cat_another-eden-begins-nintendo-switch-2-edition",
+  "slug": "another-eden-begins-nintendo-switch-2-edition",
+  "title": "Another Eden Begins Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:11:15.632Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "WRIGHT FLYER STUDIOS",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/another-eden-begins-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-09-16",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "11.3 GB",
+    "downloadSizeGb": 11.3,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/kblfhroevumaxywsfzrz",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000128636/88c8245f8835f6b84b3e35eb4d3d8aace01558d022c745de1422a6fba85514f7",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/qsq6mcjzz0ehlsffaqto",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ffkublr5rilrcflt3rgv",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/tddxffclr0cum9bjvkvj",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/wvaba9mlj4pwdfskae0a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/nbqdpkxmu04siyjpmjo0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/zgvd4jolrpwkrwjzryzp",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Another-Eden-Begins-Nintendo-Switch-2-Edition-3150434.html",
+        "updatedAt": "2026-12-29T21:10:17.382Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/another-eden-begins-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T21:10:17.382Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Another Eden Begins Season Pass"
+      },
+      {
+        "name": "Another Eden Begins - Character Pack Vol. 1: Thillelille & Tiramisu"
+      },
+      {
+        "name": "Another Eden Begins - Character Pack Vol. 2: Elseal & Benedict"
+      },
+      {
+        "name": "Another Eden Begins - Character Pack Vol. 3: Aoife & Wenefica"
+      },
+      {
+        "name": "Another Eden Begins - Character Pack Vol. 4: Isuka & Claude"
+      },
+      {
+        "name": "Another Eden Begins - Character Pack Vol. 5: Ashtear & Victor"
+      }
+    ]
+  }
+}

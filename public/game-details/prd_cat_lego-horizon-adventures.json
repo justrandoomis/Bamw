@@ -1,0 +1,149 @@
+{
+  "id": "prd_cat_lego-horizon-adventures",
+  "slug": "lego-horizon-adventures",
+  "title": "LEGO Horizon Adventures",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:24:47.759Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Guerrilla Games , Studio Gobo",
+    "publisher": "PlayStation Publishing",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 7,
+    "completionExtras": 11,
+    "completionAll": 16,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/lego-horizon-adventures-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-11-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "7.3 GB",
+    "downloadSizeGb": 7.3,
+    "numberOfPlayers": "Single System (1-2), Online (1-2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legohorizonadventures/2x1_LEGOHorizonAdventures_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legohorizonadventures/nswitch_legohorizonadventures/LEGOHorizonAdventures_01.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legohorizonadventures/nswitch_legohorizonadventures/LEGOHorizonAdventures_02.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legohorizonadventures/nswitch_legohorizonadventures/LEGOHorizonAdventures_03.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/legohorizonadventures/nswitch_legohorizonadventures/LEGOHorizonAdventures_04.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065644/89577198b00668e236e01948d0d73428d3581adaee9f7e468237abc6f1cd4b49",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065644/b7aae62f3c6c001b23d74e4f35f33df02012f24c1f8d4f775f4d3e77b9e93674",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065644/8bce0110063232866f84acf2fb114efffd8bfa896b69c2787ba3d9a86328f4dc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000065644/850dbd1a21f291d4fb6fff139aa81aeccaede7f3f0e7c29672509d615c487c3e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065644/Video/06ae337a849ed8fe8f029d3df8160266b6993d08b708c2352738bb0b80e930ad.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065644/Video/06ae337a849ed8fe8f029d3df8160266b6993d08b708c2352738bb0b80e930ad.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/LEGO-Horizon-Adventures--2670620.html",
+        "updatedAt": "2026-12-29T19:04:16.901Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/lego-horizon-adventures-switch/",
+        "updatedAt": "2026-12-29T19:04:16.901Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lego-horizon-adventures",
+        "updatedAt": "2026-12-29T19:04:16.901Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/BCHKA.jpg",
+        "updatedAt": "2026-12-29T23:24:47.759Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "LEGO® Horizon Adventures™ Digital Deluxe Edition Content"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BCHKA-EN-7ba0764d1527.jpg"
+  }
+}

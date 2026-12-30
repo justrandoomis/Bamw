@@ -1,0 +1,63 @@
+{
+  "id": "prd_cat_unrailed-2-back-on-track",
+  "slug": "unrailed-2-back-on-track",
+  "title": "Unrailed 2: Back on Track",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:42:09.742Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Indoor Astronaut",
+    "publisher": "Indoor Astronaut",
+    "releaseDate": "2026-06-11",
+    "genres": [
+      "Action",
+      "Simulation"
+    ],
+    "completionMain": 8.5,
+    "completionExtras": 9,
+    "completionAll": 75,
+    "numberOfPlayers": "Offline (1 - 8), Online (1 - 8)",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Russian, Korean, Chinese (Simplified), Chinese (Traditional), Polish",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126710/6cf64f63ae53677df5e8745e975e4bc01f257f4e6d15010885667fc9ed69ccaa",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126710/a968bb00b7cea4ea7087326e6860474c8cacf625fc82c3437c3b7af902daf4e2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126710/293dc2c8cb6b5ec94f7a16390e8f781eabdc8e4291a120c90144575e7f31dd67",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126710/43434e2f278f5b49f2ce23ac18a77cc314f507940a54a3670d2e6bc368686aec",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126710/e4b162476fb6fda1635068f4cc5c174e2603c9249fceac11c67a8818247ca2bc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/unrailed-2-back-on-track",
+        "updatedAt": "2026-12-29T19:22:40.234Z"
+      }
+    ]
+  }
+}

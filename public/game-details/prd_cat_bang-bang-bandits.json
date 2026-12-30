@@ -1,0 +1,65 @@
+{
+  "id": "prd_cat_bang-bang-bandits",
+  "slug": "bang-bang-bandits",
+  "title": "BANG! BANG! BANDITS",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:47:01.910Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "NIPPON COLUMBIA",
+    "releaseDate": "2026-03-19",
+    "genres": [
+      "Action"
+    ],
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1 - 4",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108838/7bc4e1120917cbcce5868493063e99b9993d01851e01dc120b5c7b45f9aacefa",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108838/fee89ef71321a06288ac6667e4ed8c6be5ab3249071fe323aeb1a259cb5bd7a2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108838/66a1d6054881a0207c33048486162b534b828e79bcd7fbdd33085cfa5cc39fb9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108838/8d4b302841025ebedfeeacd965b2cf4a1354710a8e37a95726ac0580b31b833d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108838/5509329059b7a8540d76c8abbefca18435627924e1bcaf24a2b12d0301044010",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108838/9a6a7e7ae9447f9ada6a27afeba861faea00bcb04b51a9f99d141f445cb807cc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/bang-bang-bandits",
+        "updatedAt": "2026-12-29T18:22:29.132Z"
+      }
+    ]
+  }
+}

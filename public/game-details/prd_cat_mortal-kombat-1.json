@@ -1,0 +1,152 @@
+{
+  "id": "prd_cat_mortal-kombat-1",
+  "slug": "mortal-kombat-1",
+  "title": "Mortal Kombat 1",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:51:26.419Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "NetherRealm Studios",
+    "publisher": "WB Games",
+    "genres": [
+      "Fighting"
+    ],
+    "completionMain": 7,
+    "completionExtras": 15,
+    "completionAll": 60.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mortal-kombat-1-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2023-09-19",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "size": "42.9 GB",
+    "downloadSizeGb": 42.9,
+    "numberOfPlayers": "Single System (1-2), Online (1-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "MK1: Madam Bo"
+      },
+      {
+        "name": "MK1: Tournament Liu Kang Skin"
+      },
+      {
+        "name": "MK1: MKII Movie Skins"
+      },
+      {
+        "name": "Mortal Kombat™ 1: Khaos Reigns Expansion"
+      },
+      {
+        "name": "MK1: Khaos Reigns Story Expansion"
+      },
+      {
+        "name": "MK1: Sektor"
+      },
+      {
+        "name": "MK1: Cyrax"
+      },
+      {
+        "name": "MK1: Noob Saibot"
+      },
+      {
+        "name": "MK1: Ghostface"
+      },
+      {
+        "name": "MK1: T-1000"
+      },
+      {
+        "name": "MK1: Conan the Barbarian"
+      },
+      {
+        "name": "MK1: One-Time Dragon Pack Kitana"
+      },
+      {
+        "name": "MK1: Kombat Pack"
+      },
+      {
+        "name": "MK1: Shang Tsung"
+      },
+      {
+        "name": "MK1: One-Time Dragon Pack"
+      },
+      {
+        "name": "MK1: Jean-Claude Van Damme Skin"
+      },
+      {
+        "name": "MK1: Omni-Man"
+      },
+      {
+        "name": "MK1: Quan Chi"
+      },
+      {
+        "name": "MK1: Peacemaker"
+      },
+      {
+        "name": "MK1: Ermac"
+      },
+      {
+        "name": "MK1: Homelander"
+      },
+      {
+        "name": "MK1: Takeda Takahashi"
+      },
+      {
+        "name": "MK1: Tremor"
+      },
+      {
+        "name": "MK1: Khameleon"
+      },
+      {
+        "name": "MK1: Janet Cage"
+      },
+      {
+        "name": "MK1: Mavado"
+      },
+      {
+        "name": "MK1: Ferra"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MortalKombat1_image1280w.jpg",
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mortal-Kombat-1-2393191.html",
+        "updatedAt": "2026-12-29T18:31:37.986Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mortal-kombat-1-switch/",
+        "updatedAt": "2026-12-29T18:31:37.986Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mortal-kombat-1",
+        "updatedAt": "2026-12-29T18:31:37.986Z"
+      }
+    ]
+  }
+}

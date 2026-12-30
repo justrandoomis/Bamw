@@ -1,0 +1,84 @@
+{
+  "id": "prd_cat_charming-hearts",
+  "slug": "charming-hearts",
+  "title": "Charming Hearts",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:14:14.450Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Kunyu Games , 一冉影视",
+    "publisher": "Kunyu Studio",
+    "genres": [
+      "Simulation",
+      "Strategy",
+      "Other",
+      "RPG"
+    ],
+    "completionMain": 6,
+    "completionExtras": 8.5,
+    "completionAll": 9,
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-10-15",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "7.4 GB",
+    "downloadSizeGb": 7.4,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/charminghearts/16x9_CharmingHearts_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/charminghearts/nswitch_charminghearts/CharmingHearts_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/charminghearts/nswitch_charminghearts/CharmingHearts_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/charminghearts/nswitch_charminghearts/CharmingHearts_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/charminghearts/nswitch_charminghearts/CharmingHearts_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/charminghearts/nswitch_charminghearts/CharmingHearts_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/charminghearts/nswitch_charminghearts/CharmingHearts_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Charming-Hearts-2925736.html",
+        "updatedAt": "2026-12-29T21:13:18.399Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/charming-hearts",
+        "updatedAt": "2026-12-29T21:13:18.399Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/charminghearts/1x1_CharmingHearts_image500w.jpg"
+  }
+}

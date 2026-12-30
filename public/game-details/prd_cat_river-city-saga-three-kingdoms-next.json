@@ -1,0 +1,110 @@
+{
+  "id": "prd_cat_river-city-saga-three-kingdoms-next",
+  "slug": "river-city-saga-three-kingdoms-next",
+  "title": "River City Saga: Three Kingdoms Next",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:13.220Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Arc System Works",
+    "publisher": "ARC SYSTEM WORKS",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fighting",
+      "RPG"
+    ],
+    "completionMain": 14.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/river-city-saga-three-kingdoms-next-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-11-06",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.6 GB",
+    "downloadSizeGb": 3.6,
+    "numberOfPlayers": "Single System (1-2), Local Wireless (1-2), Online (1-2)",
+    "mpLocalPlayers": "1-2",
+    "mpOnlinePlayers": "1-2",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagathreekingdomsnext/2x1_RiverCitySagaThreeKingdomsNext_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagathreekingdomsnext/nswitch_rivercitysagathreekingdomsnext/RiverCitySagaThreeKingdomsNext_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagathreekingdomsnext/nswitch_rivercitysagathreekingdomsnext/RiverCitySagaThreeKingdomsNext_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagathreekingdomsnext/nswitch_rivercitysagathreekingdomsnext/RiverCitySagaThreeKingdomsNext_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagathreekingdomsnext/nswitch_rivercitysagathreekingdomsnext/RiverCitySagaThreeKingdomsNext_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagathreekingdomsnext/nswitch_rivercitysagathreekingdomsnext/RiverCitySagaThreeKingdomsNext_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/River-City-Saga-Three-Kingdoms-Next-2688052.html",
+        "updatedAt": "2026-12-29T22:31:48.453Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/river-city-saga-three-kingdoms-next-switch/",
+        "updatedAt": "2026-12-29T22:31:48.453Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/river-city-saga-three-kingdoms-next",
+        "updatedAt": "2026-12-29T22:31:48.453Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagathreekingdomsnext/1x1_RiverCitySagaThreeKingdomsNext_image500w.jpg"
+  }
+}

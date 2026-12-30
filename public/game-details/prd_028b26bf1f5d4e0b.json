@@ -1,0 +1,144 @@
+{
+  "id": "prd_028b26bf1f5d4e0b",
+  "slug": "super-mario-rpg-switch-1",
+  "title": "Super Mario RPG",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:00:45.859Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "completionMain": 12,
+    "completionExtras": 14.5,
+    "completionAll": 20,
+    "releaseDate": "2023-11-17",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1",
+    "size": "6.53 GB",
+    "downloadSizeGb": 6.533203125,
+    "product_code": "HACPA8LUA",
+    "nintendoGameCode": "HACPA8LUA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/super-mario-rpg-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068683/fe4afe940b0e707798332e86f0af56cdbde48da59dc37cdfb8d59febb88ac72a",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068683/dad2dfa044f3b1809bfb65e0145f824e25d2a363e446a142b5d46b27766463ea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068683/4c7e8dd48d4502fe6e055a4123edb756884df4c3b9e38b6e0b2e6467f0e3f156",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068683/6f1e4ece77f40f695a7589fb098bc07c26ea34dcb740f31ad65f5b6fe157d006",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068683/9e65faa68da4e6401bec610a841c4767843058906b4dbca5b809a9fe7eb7bc81",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068683/163e4c00b087ebce4aba847ea045c6447847f8441799cff4742ca0b96e16fbb5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068683/b6ddbc898fcb6c78c6d186d914c9cbdf446652b930d16eabb30b169fbf9b94c1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068683/Video/d11d90d9dacd7f3989408f0344b57007c7819d55a64d2f66875dbfdc8a367ba4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068683/Video/d11d90d9dacd7f3989408f0344b57007c7819d55a64d2f66875dbfdc8a367ba4.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068683/Video/6bb094ef423723e048f826f7c7a2b0e291aef86aa5793d2eab846cc682afe53f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068683/Video/6bb094ef423723e048f826f7c7a2b0e291aef86aa5793d2eab846cc682afe53f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068683/Video/946fb66280168f451a6b0c588f39905d721f477d9160de718f95cb222e684d5f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068683/Video/946fb66280168f451a6b0c588f39905d721f477d9160de718f95cb222e684d5f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068683/Video/b41c674b67c256fd9ae8e8bd750cbb8626c592d963a63e1e94822ef399833ef3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068683/Video/b41c674b67c256fd9ae8e8bd750cbb8626c592d963a63e1e94822ef399833ef3.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068683/Video/4c976eb0bd02998acb23ee0bcfede0060116923f67e21929918b032f2bf36fae.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068683/Video/4c976eb0bd02998acb23ee0bcfede0060116923f67e21929918b032f2bf36fae.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/super-mario-rpg-switch/",
+        "updatedAt": "2026-12-29T18:46:20.486Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-mario-rpg",
+        "updatedAt": "2026-12-29T18:46:20.486Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A8LUA.jpg",
+        "updatedAt": "2026-12-29T23:00:45.859Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A8LUA-US-4221339469a8.jpg"
+  }
+}

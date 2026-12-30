@@ -1,0 +1,158 @@
+{
+  "id": "prd_cat_garden-story",
+  "slug": "garden-story",
+  "title": "Garden Story",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:09:42.246Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Picogram",
+    "publisher": "Rose City Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 11,
+    "completionExtras": 14.5,
+    "completionAll": 19.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/garden-story-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-08-11",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "203.0 MB",
+    "downloadSizeGb": 0.1982421875,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_GardenStory_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gardenstory/NSwitchDS_GardenStory_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gardenstory/NSwitchDS_GardenStory_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gardenstory/NSwitchDS_GardenStory_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gardenstory/NSwitchDS_GardenStory_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gardenstory/NSwitchDS_GardenStory_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032052/a67b19b3173f2865a9205e42b7e4f41f11d08579563ca77fc50a720319ee91fc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032052/b0e26388c5007128a12cd7c203767a775f8479d4fe31c267d645f3caae96732c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032052/da4023bd4ba51c3e87f58c0cb9b44b2421b6908dd35a661d15bc5a92690c0611",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032052/e0b1d07acbe9d5e9a13392a29a50908f96e467f071274ee90b18b0ac3712ebb9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032052/9af2fd4e0846ab1d046baf4ecc9ccd88f95b7884f389df54222d27e788fe14f7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032052/Video/ce67204df72e10056890167a0709ae3579bb2e8d7edd5aedf7355b850b39bcd3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032052/Video/ce67204df72e10056890167a0709ae3579bb2e8d7edd5aedf7355b850b39bcd3.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032052/Video/62ac46b17adc4983c10fc1f84ec3874cf33489be80b1c949efe3552e06de7191.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032052/Video/62ac46b17adc4983c10fc1f84ec3874cf33489be80b1c949efe3552e06de7191.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Garden-Story-1821737.html",
+        "updatedAt": "2026-12-29T20:14:03.715Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/garden-story-switch/",
+        "updatedAt": "2026-12-29T20:14:03.715Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/garden-story",
+        "updatedAt": "2026-12-29T20:14:03.715Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AYPNA.jpg",
+        "updatedAt": "2026-12-30T00:09:42.246Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAYPNA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GardenStory_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AYPNA-US-cbe5870f7c0b.jpg"
+  }
+}

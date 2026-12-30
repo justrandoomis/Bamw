@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_urban-myth-dissolution-center",
+  "slug": "urban-myth-dissolution-center",
+  "title": "Urban Myth Dissolution Center",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:13:02.425Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Hakababunko",
+    "publisher": "SHUEISHA GAMES",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 13,
+    "completionExtras": 13.5,
+    "completionAll": 13.5,
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-02-12",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "827.0 MB",
+    "downloadSizeGb": 0.8076171875,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/urbanmythdissolutioncenter/2x1_UrbanMythDissolutionCenter_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/urbanmythdissolutioncenter/nswitchds_urbanmythdissolutioncenter/UrbanMythDissolutionCenter_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/urbanmythdissolutioncenter/nswitchds_urbanmythdissolutioncenter/UrbanMythDissolutionCenter_02_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/urbanmythdissolutioncenter/nswitchds_urbanmythdissolutioncenter/UrbanMythDissolutionCenter_03_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139418/d32b12434b5780fc69b0e50de0233268494bc03b9086b41436ba076b8a13a7ec",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/urbanmythdissolutioncenter/nswitchds_urbanmythdissolutioncenter/UrbanMythDissolutionCenter_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139418/b46512e6c7267960726fa403764711c1a2de157c7c6f0888587ff7286fe1d116",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139418/a64249755384290b02706c3eae3f23a5d01c417461636622983d1021c1a4d24b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139418/be57eb7faf3ac42508037256532b919e110d63a99ab9608d0cf88788bdf620f6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139418/bafaefc4ec047b8be08f63a42055fbee7f244ce2559bf4823ae34bd1039657b2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139418/eb6af7a370f2e75f552c9533f6c024a6b6e6130eeba76347815226e4f6d6ab54",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/aw2uur1iuahotqb3fa80.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/a8kmqmgckwgmzm2jhtkm.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Urban-Myth-Dissolution-Center-2480665.html",
+        "updatedAt": "2026-12-29T20:20:54.285Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/urban-myth-dissolution-center",
+        "updatedAt": "2026-12-29T20:20:54.285Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/urbanmythdissolutioncenter/1x1_UrbanMythDissolutionCenter_image500w.jpg"
+  }
+}

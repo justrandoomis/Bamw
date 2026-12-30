@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_cafe-enchant",
+  "slug": "cafe-enchant",
+  "title": "Cafe Enchanté",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:54:16.213Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Aksys Games",
+    "developer": "Idea Factory",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cafe-enchante-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2020-11-05",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "5.2 GB",
+    "downloadSizeGb": 5.2,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_CafeEnchante_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cafeenchante/NSwitch_CafeEnchante_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cafeenchante/NSwitch_CafeEnchante_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cafeenchante/NSwitch_CafeEnchante_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cafeenchante/NSwitch_CafeEnchante_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cafeenchante/NSwitch_CafeEnchante_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cafeenchante/NSwitch_CafeEnchante_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/mzpsnykrl6n7vpongeza.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029070/Video/70652fd5eb11afdc47e485699f0d24f5f30cd5ab16c2f7ba5f6399086d55c7a6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029070/Video/70652fd5eb11afdc47e485699f0d24f5f30cd5ab16c2f7ba5f6399086d55c7a6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Cafe-Enchante-1860356.html",
+        "updatedAt": "2026-12-29T19:44:03.522Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cafe-enchante-switch/",
+        "updatedAt": "2026-12-29T19:44:03.522Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AXTHA.jpg",
+        "updatedAt": "2026-12-29T23:54:16.213Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAXTHB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_CafeEnchante_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_CafeEnchante_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AXTHA-US-bba7bdc0c467.jpg"
+  }
+}

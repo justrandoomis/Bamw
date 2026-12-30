@@ -1,0 +1,152 @@
+{
+  "id": "prd_cat_boomerang-fu",
+  "slug": "boomerang-fu",
+  "title": "Boomerang Fu",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:47:26.311Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Cranky Watermelon",
+    "publisher": "Cranky Watermelon",
+    "genres": [
+      "Action",
+      "Party",
+      "Fighting"
+    ],
+    "completionMain": 1,
+    "completionExtras": 3,
+    "completionAll": 3.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/boomerang-fu-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2020-08-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "708.0 MB",
+    "downloadSizeGb": 0.69140625,
+    "numberOfPlayers": "1-6",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_BoomerangFu_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_boomerangfu/NSwitchDS_BoomerangFu_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_boomerangfu/NSwitchDS_BoomerangFu_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_boomerangfu/NSwitchDS_BoomerangFu_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_boomerangfu/NSwitchDS_BoomerangFu_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_boomerangfu/NSwitchDS_BoomerangFu_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_boomerangfu/NSwitchDS_BoomerangFu_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000021921/ba9d23cfd85d2011ba98c52d30ea4f02fd265b968d6c87905e199b25aa3d32ef",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/geajqnftw0guxspmkgov.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/sw6mejjblljmbeepzy9b.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000021921/Video/a9a29a7547d6f8e6bb3c67b5f70f2a6ef7cf9c56794551ec0c8d6a6f0bca8b53.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000021921/Video/a9a29a7547d6f8e6bb3c67b5f70f2a6ef7cf9c56794551ec0c8d6a6f0bca8b53.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000021921/Video/17f543fa1177dd91e3daf592839d404a2dc7b13ac9c41bae758b3a038e608a06.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000021921/Video/17f543fa1177dd91e3daf592839d404a2dc7b13ac9c41bae758b3a038e608a06.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Boomerang-Fu-1811849.html",
+        "updatedAt": "2026-12-29T19:30:26.885Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/boomerang-fu-switch/",
+        "updatedAt": "2026-12-29T19:30:26.885Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/boomerang-fu",
+        "updatedAt": "2026-12-29T19:30:26.885Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Boomerang Fu - Street Food DLC"
+      },
+      {
+        "name": "Just Desserts DLC"
+      },
+      {
+        "name": "Boomerang Fu - Fresh Flavors Pack"
+      }
+    ],
+    "nintendoGameCode": "HACPAU8TA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_BoomerangFu_image500w.jpg"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_xcom-2-collection",
+  "slug": "xcom-2-collection",
+  "title": "XCOM 2 Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:46:02.593Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Firaxis Games/Virtuos Games",
+    "publisher": "2K",
+    "genres": [
+      "Action",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 32.5,
+    "completionExtras": 48.5,
+    "completionAll": 90,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/xcom-2-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2020-05-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "24.4 GB",
+    "downloadSizeGb": 24.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_XCom2Collection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xcom2collection/NSwitch_Xcom2Collection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xcom2collection/NSwitch_Xcom2Collection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xcom2collection/NSwitch_Xcom2Collection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xcom2collection/NSwitch_Xcom2Collection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xcom2collection/NSwitch_Xcom2Collection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_xcom2collection/NSwitch_Xcom2Collection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000025496/1677ac6c1c937b42e3480e878e2badcb39e7001adb676ad9bb29a2a4a0ca1ec2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000025496/Video/8403c6df06a142cf9f60fb3cfb9733c039c3f273fdb1ea926bac391efb4d4808.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000025496/Video/8403c6df06a142cf9f60fb3cfb9733c039c3f273fdb1ea926bac391efb4d4808.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/XCOM-2-Collection-1748331.html",
+        "updatedAt": "2026-12-29T19:27:38.356Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/xcom-2-collection-switch/",
+        "updatedAt": "2026-12-29T19:27:38.356Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/xcom-2-collection",
+        "updatedAt": "2026-12-29T19:27:38.356Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AWCVA.jpg",
+        "updatedAt": "2026-12-29T23:46:02.593Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AWCVA-US-897c83ccbf35.jpg"
+  }
+}

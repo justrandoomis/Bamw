@@ -1,0 +1,102 @@
+{
+  "id": "prd_cat_grand-mountain-adventure",
+  "slug": "grand-mountain-adventure",
+  "title": "Grand Mountain Adventure",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:58:42.867Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Microids",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Sports",
+      "Racing"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2022-03-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (1-4)",
+    "mpLocalPlayers": "1-4",
+    "mpLocalWireless": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_GrandMountainAdventure_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_grandmountainadventure/NSwitch_GrandMountainAdventure_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_grandmountainadventure/NSwitch_GrandMountainAdventure_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_grandmountainadventure/NSwitch_GrandMountainAdventure_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_grandmountainadventure/NSwitch_GrandMountainAdventure_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_grandmountainadventure/NSwitch_GrandMountainAdventure_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_grandmountainadventure/NSwitch_GrandMountainAdventure_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/dfrw5d3b8elf3sjnak6p.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/dfrw5d3b8elf3sjnak6p.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Grand-Mountain-Adventure-2177852.html",
+        "updatedAt": "2026-12-29T19:51:48.276Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A3KEB.jpg",
+        "updatedAt": "2026-12-29T23:58:42.867Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA3KEB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_GrandMountainAdventure_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A3KEB-US-017be28bd2d9.jpg"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "id": "prd_cat_rabbids-party-of-legends",
+  "slug": "rabbids-party-of-legends",
+  "title": "Rabbids: Party of Legends",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:52:47.016Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "UBISOFT CHENGDU",
+    "publisher": "Ubisoft",
+    "genres": [
+      "Party"
+    ],
+    "completionMain": 3,
+    "completionExtras": 3.5,
+    "completionAll": 4,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/rabbids-party-of-legends-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-06-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.0 GB",
+    "downloadSizeGb": 3,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_RabbidsPartyOfLegends_EN_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_rabbidspartyoflegends/NSwitch_RabbidsPartyOfLegends_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_rabbidspartyoflegends/NSwitch_RabbidsPartyOfLegends_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_rabbidspartyoflegends/NSwitch_RabbidsPartyOfLegends_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_rabbidspartyoflegends/NSwitch_RabbidsPartyOfLegends_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_rabbidspartyoflegends/NSwitch_RabbidsPartyOfLegends_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_rabbidspartyoflegends/NSwitch_RabbidsPartyOfLegends_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039789/559a12ba15ab015c43c2ba78317684485b34311e36ba9df2b902f50cc4479bdd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039789/41c940bc42fa5d5070bee61c6534da9619aeb1d0da6b2c48b761530586737784",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039789/d2b28389fa24f209eedef19dd2f6427dddaf5913578a55709ffac3bad8050f23",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039789/6888fa1a35a346d06d10f60c5bd5ebbeb112d98744067aa519b4df4d74bf76e2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039789/6ba097e6400ebe4c4ee2aa61d97731b3950d7a3a71cc14fc4d4c7e299338e51a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039789/c7b3ca42b6bdd2b5468d3868ca8e40b36221fe0842f93861de86d25a4b8a2823",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Rabbids-Party-of-Legends-2212470.html",
+        "updatedAt": "2026-12-29T18:34:20.458Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/rabbids-party-of-legends-switch/",
+        "updatedAt": "2026-12-29T18:34:20.458Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rabbids-party-of-legends",
+        "updatedAt": "2026-12-29T18:34:20.458Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AXAYB.jpg",
+        "updatedAt": "2026-12-29T22:52:47.016Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_RabbidsPartyOfLegends_EN_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AXAYB-US-9c4b13bcf014.jpg"
+  }
+}

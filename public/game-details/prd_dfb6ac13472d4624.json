@@ -1,0 +1,208 @@
+{
+  "id": "prd_dfb6ac13472d4624",
+  "slug": "super-mario-party-switch",
+  "title": "Super Mario Party",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:06:04.428Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Party",
+      "Board Game"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 15.5,
+    "completionAll": 23.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/super-mario-party-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2018-10-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_SuperMarioParty_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000014158/d71c8c45b08ce91bf8aee85525a1dd452e04682bdd2f1e547341e05baea97ec0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000014158/2ff569ab045a4ff91e29902f74bbca021246569b538c4a1f61fb475c211d7c43",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000014158/cd7ff3e86a6590c56fc4d4ca5df94212aadecf20bb5b2ae82e5cd70bd7dc0e2f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000014158/e43eb0272bbb5172a88acec87a26789660bf1c63a05dd41cca79174b7e71a2d4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000014158/41b452b025c17b17042db267da7cc22bffa8f9c6e8178e94ac2a5ae5e8bd1cd3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000014158/d8c4900e15464a9ef153442202596dd018d4250077cc45905780da199a759952",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioparty/NSwitch_SuperMarioParty_MarioParty_Party_Scr_01_image600w.jpg",
+        "category": "screenshot",
+        "width": 600,
+        "height": 337
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioparty/NSwitch_SuperMarioParty_MarioParty_Party_Scr_02_image600w.jpg",
+        "category": "screenshot",
+        "width": 600,
+        "height": 337
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioparty/NSwitch_SuperMarioParty_MarioParty_Characters_Scr_image600w.jpg",
+        "category": "screenshot",
+        "width": 600,
+        "height": 337
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioparty/NSwitch_SuperMarioParty_MarioParty_Party_SideArtworks.png",
+        "category": "art",
+        "width": 1283,
+        "height": 541
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioparty/NSwitch_SuperMarioParty_MarioParty_Characters_Img.png",
+        "category": "characters",
+        "width": 797,
+        "height": 504
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioparty/NSwitch_SuperMarioParty_MarioParty_Characters_SideImg.png",
+        "category": "characters",
+        "width": 1197,
+        "height": 504
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioparty/NSwitch_SuperMarioParty_MarioParty_Characters_deco.png",
+        "category": "characters",
+        "width": 1313,
+        "height": 356
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioparty/NSwitch_SuperMarioParty_MarioParty_Boards_SideChars.png",
+        "category": "art",
+        "width": 1329,
+        "height": 506
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioparty/NSwitch_SuperMarioParty_Minigames_SideImages.png",
+        "category": "art",
+        "width": 1369,
+        "height": 1552
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioparty/NSwitch_SuperMarioParty_OnlineMariothon_SideImg.png",
+        "category": "art",
+        "width": 1349,
+        "height": 1247
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermarioparty/NSwitch_SuperMarioParty_MoreFunModes_SideImages.png",
+        "category": "art",
+        "width": 1297,
+        "height": 365
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=k8syRb-QJPw",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/k8syRb-QJPw/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=uo5TG_7vsaI",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/uo5TG_7vsaI/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=EMU-WrvFawg",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/EMU-WrvFawg/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=bHG-Y2kC2D8",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/bHG-Y2kC2D8/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=zBCysoctduc",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/zBCysoctduc/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000014158/Video/1c76f88402435556fb67d9dc76adc9bef19132b71d766d6f1c7d46a8bb07a8b7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000014158/Video/1c76f88402435556fb67d9dc76adc9bef19132b71d766d6f1c7d46a8bb07a8b7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Super-Mario-Party-1388641.html",
+        "updatedAt": "2026-12-29T18:52:03.923Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/super-mario-party-switch/",
+        "updatedAt": "2026-12-29T18:52:03.923Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-mario-party",
+        "updatedAt": "2026-12-29T18:52:03.923Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/ADFJA.jpg",
+        "updatedAt": "2026-12-29T23:06:04.428Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/ADFJA-EN-69b5af6af595.jpg"
+  }
+}

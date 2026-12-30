@@ -1,0 +1,121 @@
+{
+  "id": "prd_cat_tengoku-struggle-strayside",
+  "slug": "tengoku-struggle-strayside",
+  "title": "Tengoku Struggle -Strayside-",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:47.818Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Idea Factory",
+    "publisher": "Aksys Games",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 19.5,
+    "completionExtras": 34.5,
+    "completionAll": 49.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tengoku-struggle-strayside-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-04-04",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "6.8 GB",
+    "downloadSizeGb": 6.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TengokuStruggleStrayside_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tengokustrugglestrayside/NSwitch_TengokuStruggleStrayside_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tengokustrugglestrayside/NSwitch_TengokuStruggleStrayside_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tengokustrugglestrayside/NSwitch_TengokuStruggleStrayside_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tengokustrugglestrayside/NSwitch_TengokuStruggleStrayside_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tengokustrugglestrayside/NSwitch_TengokuStruggleStrayside_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tengokustrugglestrayside/NSwitch_TengokuStruggleStrayside_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/y84hasxmdd5t1bryj7ko.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000074308/Video/12c377fbfa7d641b065a3a33c0d62f8927f06094c86606f4663cc6387d5d687a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000074308/Video/12c377fbfa7d641b065a3a33c0d62f8927f06094c86606f4663cc6387d5d687a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Tengoku-Struggle-Strayside-2542493.html",
+        "updatedAt": "2026-12-29T22:36:27.161Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tengoku-struggle-strayside-switch/",
+        "updatedAt": "2026-12-29T22:36:27.161Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tengoku-struggle-strayside",
+        "updatedAt": "2026-12-29T22:36:27.161Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A7Q3B.jpg",
+        "updatedAt": "2026-12-30T13:25:47.818Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TengokuStruggleStrayside_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A7Q3B-US-3eb4c99f23da.jpg"
+  }
+}

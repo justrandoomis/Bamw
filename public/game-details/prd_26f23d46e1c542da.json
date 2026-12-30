@@ -1,0 +1,479 @@
+{
+  "id": "prd_26f23d46e1c542da",
+  "slug": "the-legend-of-zelda-echoes-of-wisdom-switch",
+  "title": "The Legend of Zelda: Echoes of Wisdom",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:56:29.581Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 21,
+    "completionExtras": 26.5,
+    "completionAll": 34.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-echoes-of-wisdom-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-09-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "5.6 GB",
+    "downloadSizeGb": 5.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TheLegendofZeldaEchoesOfWisdom_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_01.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_02.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_03.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_04.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_05.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_06.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_07.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_08.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_09.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_10.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_11.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_12.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_13.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_14.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_15.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_16.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_17.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_18.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_19.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_20.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_21.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_22.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_23.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_24.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_25.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_26.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaechoesofwisdom/NSwitch_TheLegendOfZeldaEchoesOfWisdom_27.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084618/a54fb6614092ad9b29fc94fa0d405a1208eef65dc42822085b8c63710096c50b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Princess_SideImg_Zelda.png",
+        "category": "art",
+        "width": 448,
+        "height": 332
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Zelda_SideImg_ZeldaTri.png",
+        "category": "art",
+        "width": 383,
+        "height": 487
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Echoes_01_Img_01.png",
+        "category": "art",
+        "width": 470,
+        "height": 249
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Echoes_01_Img_02.jpg",
+        "category": "art",
+        "width": 548,
+        "height": 249
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Echoes_02_Img_Zelda.png",
+        "category": "art",
+        "width": 499,
+        "height": 230
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Echoes_03_Img_01.jpg",
+        "category": "art",
+        "width": 350,
+        "height": 348
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Echoes_03_Img_02.jpg",
+        "category": "art",
+        "width": 350,
+        "height": 348
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Echoes_03_Img_03.jpg",
+        "category": "art",
+        "width": 350,
+        "height": 348
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_06.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_07.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_08.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_09.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_10.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_11.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_01_Scr_12.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Rifts_01_SideImg.png",
+        "category": "art",
+        "width": 430,
+        "height": 320
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Rifts_02_Img_Zelda.png",
+        "category": "art",
+        "width": 309,
+        "height": 406
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_03_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_03_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_03_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_03_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesOfWisdom_Rifts_03_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 720,
+        "height": 405
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_amiibo_Img_amiibo.png",
+        "category": "art",
+        "width": 629,
+        "height": 269
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/2x1_Hub_TheLegendOfZelda_ToTK.jpg",
+        "category": "art",
+        "width": 2000,
+        "height": 1000
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Border_video.png",
+        "category": "art",
+        "width": 891,
+        "height": 561
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Border_video_white.png",
+        "category": "art",
+        "width": 891,
+        "height": 561
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaechoesofwisdom/TheLegendOfZeldaEchoesofWisdom_Border_round.png",
+        "category": "art",
+        "width": 392,
+        "height": 393
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=jsV_WPYnVhk",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/jsV_WPYnVhk/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=X70n8WGqFNA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/X70n8WGqFNA/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084618/Video/69575e07adb7363c6298cea45f22d38e5da36ab9e82751283be885ac0fa3bbc3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084618/Video/69575e07adb7363c6298cea45f22d38e5da36ab9e82751283be885ac0fa3bbc3.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084618/Video/068bbb1e6edb9e9007ec6a3f956ca856631cefe35627e4cada883f1edc305f3b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084618/Video/068bbb1e6edb9e9007ec6a3f956ca856631cefe35627e4cada883f1edc305f3b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084618/Video/84249910ba5afec7edf62afc6f09967e0895a03ad2003d9b880e0c0f449d4270.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084618/Video/84249910ba5afec7edf62afc6f09967e0895a03ad2003d9b880e0c0f449d4270.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084618/Video/8b1bc26f4999ca40d093ede64c1fa50daac54b8921855e8a41da398ec535de67.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084618/Video/8b1bc26f4999ca40d093ede64c1fa50daac54b8921855e8a41da398ec535de67.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084618/Video/2267e827eda1b8e13de122320c5d2572998208ed3ac4ecaab8e2c8677fe4eca8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084618/Video/2267e827eda1b8e13de122320c5d2572998208ed3ac4ecaab8e2c8677fe4eca8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Zelda-Echoes-of-Wisdom-2590490.html",
+        "updatedAt": "2026-12-29T18:41:00.549Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-echoes-of-wisdom-switch/",
+        "updatedAt": "2026-12-29T18:41:00.549Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-legend-of-zelda-echoes-of-wisdom",
+        "updatedAt": "2026-12-29T18:41:00.549Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/BDGEA.jpg",
+        "updatedAt": "2026-12-29T22:56:29.581Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBDGEA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TheLegendofZeldaEchoesOfWisdom_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BDGEA-EN-022903158d47.jpg"
+  }
+}

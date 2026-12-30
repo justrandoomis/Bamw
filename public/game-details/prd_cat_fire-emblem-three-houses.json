@@ -1,0 +1,295 @@
+{
+  "id": "prd_cat_fire-emblem-three-houses",
+  "slug": "fire-emblem-three-houses",
+  "title": "Fire Emblem: Three Houses",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:49:34.990Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 49.5,
+    "completionExtras": 76.5,
+    "completionAll": 210,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fire-emblem-three-houses-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2019-07-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "11.6 GB",
+    "downloadSizeGb": 11.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_FireEmblemThreeHouses_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000007606/f327f0631d04e9e648e673b9ee28cdf451a1646ac370a463bd82ce93afa77115",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000007606/5feaf8b63474d05e568b61fc9dddf7ea4e50f374020e292ab415c661d0ec5760",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_Overview_War_scr_mob.jpg",
+        "category": "screenshot",
+        "width": 280,
+        "height": 470
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/CI_NSwitch_FireEmblemThreeHouses_FromTheBattlefield_01.jpg",
+        "category": "art",
+        "width": 766,
+        "height": 430
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/CI_NSwitch_FireEmblemThreeHouses_FromTheBattlefield_02.jpg",
+        "category": "art",
+        "width": 766,
+        "height": 430
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/CI_NSwitch_FireEmblemThreeHouses_ToTheAcademy_01.jpg",
+        "category": "art",
+        "width": 766,
+        "height": 430
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/CI_NSwitch_FireEmblemThreeHouses_ToTheAcademy_02.jpg",
+        "category": "art",
+        "width": 766,
+        "height": 430
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_Overview_War_char_left.png",
+        "category": "characters",
+        "width": 347,
+        "height": 309
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_Overview_War_char_right.png",
+        "category": "characters",
+        "width": 362,
+        "height": 330
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_Battlefield_Intervention_artwork.png",
+        "category": "art",
+        "width": 386,
+        "height": 687
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_pattern_stone_white.png",
+        "category": "art",
+        "width": 1762,
+        "height": 772
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_pattern_stone_grey_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 511
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_pattern_stone_brown.png",
+        "category": "art",
+        "width": 1762,
+        "height": 772
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_pattern_stone_brown_dark_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 416
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_fireemblemthreehouses/NSwitch_FireEmblemThreeHouses_Video_border.jpg",
+        "category": "art",
+        "width": 868,
+        "height": 500
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/rqbdsa9dfbor2ek8wvzd.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=xdkyi7Myg-c",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/xdkyi7Myg-c/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Fire-Emblem-Three-Houses-1175482.html",
+        "updatedAt": "2026-12-29T18:28:40.742Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fire-emblem-three-houses-switch/",
+        "updatedAt": "2026-12-29T18:28:40.742Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fire-emblem-three-houses",
+        "updatedAt": "2026-12-29T18:28:40.742Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/ANVYA.jpg",
+        "updatedAt": "2026-12-29T22:49:34.990Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Fire Emblem™: Three Houses – Expansion Pass"
+      },
+      {
+        "name": "Side Story: Cindered Shadows"
+      },
+      {
+        "name": "Officers Academy Uniform (Byleth)"
+      },
+      {
+        "name": "Auxiliary Battle Maps"
+      },
+      {
+        "name": "Additional Support Items"
+      },
+      {
+        "name": "Additional Quests"
+      },
+      {
+        "name": "New Attire"
+      }
+    ],
+    "nintendoGameCode": "HACPANVYA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_FireEmblemThreeHouses_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_FireEmblemThreeHouses_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ANVYA-EN-832672941955.jpg"
+  }
+}

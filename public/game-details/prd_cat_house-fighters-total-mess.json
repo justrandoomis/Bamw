@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_house-fighters-total-mess",
+  "slug": "house-fighters-total-mess",
+  "title": "House Fighters: Total Mess",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:47:54.145Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Revulo Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/house-fighters-total-mess-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Simulation",
+      "Arcade",
+      "Shooter"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-11-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.0 GB",
+    "downloadSizeGb": 2,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/housefighterstotalmess/16x9_HouseFightersTotalMess_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/housefighterstotalmess/nswitch_housefighterstotalmess/HouseFightersTotalMess_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/housefighterstotalmess/nswitch_housefighterstotalmess/HouseFightersTotalMess_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/housefighterstotalmess/nswitch_housefighterstotalmess/HouseFightersTotalMess_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/housefighterstotalmess/nswitch_housefighterstotalmess/HouseFightersTotalMess_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/housefighterstotalmess/nswitch_housefighterstotalmess/HouseFightersTotalMess_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/housefighterstotalmess/nswitch_housefighterstotalmess/HouseFightersTotalMess_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047890/40be3c03fc1031309f9202fdec98d88642f4cde569921eee1896efe867459636",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wgjmr6s9k4myzrnyip5d.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/fm8dxc2lmp4mydnjiml0.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047890/Video/670605775429f7f5118d57e04b23732c0b2894113a50643a58cf223d23bb9409.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047890/Video/670605775429f7f5118d57e04b23732c0b2894113a50643a58cf223d23bb9409.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047890/Video/6e3d27ff7b922a39fc6f47485c5bc0821ade896a3cf27d2545b5129f1fe5e693.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047890/Video/6e3d27ff7b922a39fc6f47485c5bc0821ade896a3cf27d2545b5129f1fe5e693.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/House-Fighters-Total-Mess-2864595.html",
+        "updatedAt": "2026-12-29T19:31:14.559Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/house-fighters-total-mess-switch/",
+        "updatedAt": "2026-12-29T19:31:14.559Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/housefighterstotalmess/1x1_HouseFightersTotalMess_image500w.jpg"
+  }
+}

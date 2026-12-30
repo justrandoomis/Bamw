@@ -1,0 +1,61 @@
+{
+  "id": "prd_cat_demon-castle-story",
+  "slug": "demon-castle-story",
+  "title": "Demon Castle Story",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:57:36.482Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Kairosoft",
+    "publisher": "Kairosoft",
+    "releaseDate": "2026-04-09",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 11,
+    "completionExtras": 19,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120961/bcb4c8b38a7efb63e6b742fa7d04a163ce853285b2c77e2c10ac5cc11aaa3895",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120961/24ad59b1db5cefc32b251057f6bcb5f7fc81254149161cc48385a17879bc391b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120961/63445bd97c0102d45d78a44160092ff6fbf22073b92ef3f8295a5cf9a53b1fb5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120961/bec1e7ec08afed31202f86ebaaed9ca1fa9c4d8cc058bc22e0fe42f6e769ccbd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120961/aac90d4b9137392762a4ef1c29cc8c1d4716391b09261a0cdacf256cb9d076ad",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/demon-castle-story",
+        "updatedAt": "2026-12-29T19:49:24.645Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "prd_cat_tomb-raider-definitive-edition-switch-2",
+  "slug": "tomb-raider-definitive-edition-switch-2",
+  "title": "Tomb Raider: Definitive Edition [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:45.661Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Aspyr",
+    "publisher": "Aspyr",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tomb-raider-definitive-edition-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-11-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "18.1 GB",
+    "downloadSizeGb": 18.1,
+    "numberOfPlayers": "Single System (1), Online (4-8)",
+    "mpOnlinePlayers": "4-8",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tombraiderdefinitiveedition_1/16x9_TombRaiderDefinitiveEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tombraiderdefinitiveedition_1/nswitch2_tombraiderdefinitiveedition/TombRaiderDefinitiveEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tombraiderdefinitiveedition_1/nswitch2_tombraiderdefinitiveedition/TombRaiderDefinitiveEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tombraiderdefinitiveedition_1/nswitch2_tombraiderdefinitiveedition/TombRaiderDefinitiveEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tombraiderdefinitiveedition_1/nswitch2_tombraiderdefinitiveedition/TombRaiderDefinitiveEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tombraiderdefinitiveedition_1/nswitch2_tombraiderdefinitiveedition/TombRaiderDefinitiveEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tombraiderdefinitiveedition_1/nswitch2_tombraiderdefinitiveedition/TombRaiderDefinitiveEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000108193/Video/8e02dce1a46497dcd72544962ef9d305d943f788ac9873958b96972f3671be62.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000108193/Video/8e02dce1a46497dcd72544962ef9d305d943f788ac9873958b96972f3671be62.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Tomb-Raider-Definitive-Edition-2967684.html",
+        "updatedAt": "2026-12-29T22:43:45.245Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tomb-raider-definitive-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:43:45.245Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tomb-raider-definitive-edition",
+        "updatedAt": "2026-12-29T22:43:45.245Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tombraiderdefinitiveedition_1/1x1_TombRaiderDefinitiveEdition_image500w.jpg"
+  }
+}

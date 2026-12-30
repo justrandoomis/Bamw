@@ -1,0 +1,119 @@
+{
+  "id": "prd_cat_starship-troopers-ultimate-bug-war",
+  "slug": "starship-troopers-ultimate-bug-war",
+  "title": "Starship Troopers: Ultimate Bug War",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:39:53.459Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Auroch Digital",
+    "publisher": "Dotemu",
+    "genres": [
+      "Action",
+      "First-Person Shooter",
+      "Arcade",
+      "Shooter"
+    ],
+    "completionMain": 5,
+    "completionExtras": 6,
+    "completionAll": 7.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/starship-troopers-ultimate-bug-war-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-03-16",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "10.4 GB",
+    "downloadSizeGb": 10.4,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/starshiptroopersultimatebugwar/16x9_StarshipTroopersUltimateBugWar_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/starshiptroopersultimatebugwar/nswitch2_starshiptroopersultimatebugwar/StarshipTroopersUltimateBugWar_01.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/starshiptroopersultimatebugwar/nswitch2_starshiptroopersultimatebugwar/StarshipTroopersUltimateBugWar_02.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/starshiptroopersultimatebugwar/nswitch2_starshiptroopersultimatebugwar/StarshipTroopersUltimateBugWar_03.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/starshiptroopersultimatebugwar/nswitch2_starshiptroopersultimatebugwar/StarshipTroopersUltimateBugWar_04.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/starshiptroopersultimatebugwar/nswitch2_starshiptroopersultimatebugwar/StarshipTroopersUltimateBugWar_05.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/starshiptroopersultimatebugwar/nswitch2_starshiptroopersultimatebugwar/StarshipTroopersUltimateBugWar_06.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ir7oarrqv7j0xcxgnga4.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113576/Video/dd060dff0046571059edd1ead2f627f1dd1906f98f7871fc412e002eea8ed7df.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113576/Video/dd060dff0046571059edd1ead2f627f1dd1906f98f7871fc412e002eea8ed7df.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113576/Video/0da0fd0462978740a368d649907d16055c270a16cd62c4e748f2cff681ed8bbc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113576/Video/0da0fd0462978740a368d649907d16055c270a16cd62c4e748f2cff681ed8bbc.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Starship-Troopers-Ultimate-Bug-War--3046458.html",
+        "updatedAt": "2026-12-29T19:19:05.851Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/starship-troopers-ultimate-bug-war-switch-2/",
+        "updatedAt": "2026-12-29T19:19:05.851Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/starship-troopers-ultimate-bug-war",
+        "updatedAt": "2026-12-29T19:19:05.851Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/starshiptroopersultimatebugwar/1x1_StarshipTroopersUltimateBugWar_image500w.jpg"
+  }
+}

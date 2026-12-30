@@ -1,0 +1,89 @@
+{
+  "id": "prd_cat_sugardew-island",
+  "slug": "sugardew-island",
+  "title": "Sugardew Island",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:17:09.899Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "rokaplay",
+    "publisher": "Rokaplay",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Shop",
+      "Lifestyle"
+    ],
+    "completionExtras": 10,
+    "completionAll": 15,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-03-07",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sugardewisland/2x1_SugardewIsland_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sugardewisland/nswitchds_sugardewisland/SugardewIsland_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sugardewisland/nswitchds_sugardewisland/SugardewIsland_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sugardewisland/nswitchds_sugardewisland/SugardewIsland_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sugardewisland/nswitchds_sugardewisland/SugardewIsland_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sugardewisland/nswitchds_sugardewisland/SugardewIsland_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sugardewisland/nswitchds_sugardewisland/SugardewIsland_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/taqj8iugzz0xzvnbgx0d.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Sugardew-Island-2745303.html",
+        "updatedAt": "2026-12-29T21:04:12.030Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sugardew-island",
+        "updatedAt": "2026-12-29T21:04:12.030Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sugardewisland/1x1_SugardewIsland_image500w.jpg"
+  }
+}

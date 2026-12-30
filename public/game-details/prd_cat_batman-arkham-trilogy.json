@@ -1,0 +1,155 @@
+{
+  "id": "prd_cat_batman-arkham-trilogy",
+  "slug": "batman-arkham-trilogy",
+  "title": "Batman: Arkham Trilogy",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:47:02.289Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "WB Games",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 39,
+    "completionExtras": 60,
+    "completionAll": 121,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/batman-arkham-trilogy-switch/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2023-12-01",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_BatmanArkhamTrilogy_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_batmanarkhamtrilogy/NSwitchDS_BatmanArkhamTrilogy_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_batmanarkhamtrilogy/NSwitchDS_BatmanArkhamTrilogy_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_batmanarkhamtrilogy/NSwitchDS_BatmanArkhamTrilogy_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_batmanarkhamtrilogy/NSwitchDS_BatmanArkhamTrilogy_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_batmanarkhamtrilogy/NSwitchDS_BatmanArkhamTrilogy_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_batmanarkhamtrilogy/NSwitchDS_BatmanArkhamTrilogy_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000018073/de6ebb445e39acc5449f1712ea852d7d681ee72ca7accceefc871e43e91a8ac0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000018073/c5ead1b7d2b7dc8d1156272391cf6de3be43480a634f01cbfcae36cfa331f284",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000018073/f89fde8277661ea78c04099d72028d24b9d226f5170c15867ffb808aad64a9b7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000018073/4bac630bd0a194bb0428deca688a26af2c0f15d9640a89d90f03dad4ac4f0020",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000018073/6ca1dead586a88e8a254111b24870f4838e4eb8352d20d577ab1ac27ca5b7c99",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000018073/43cdc7ceb42b3a4e25b5ba77ec5d60d0cfcc55703c8cb11beebffc0a38933bd7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ar3dncwtumrqpsjbyz2r.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70070000018073/Video/0a7c47187bda9bf9a4b0ae6b3b4bbd67014d96ec7c2cb131e892e267503a795f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70070000018073/Video/0a7c47187bda9bf9a4b0ae6b3b4bbd67014d96ec7c2cb131e892e267503a795f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Batman-Arkham-Trilogy-2403114.html",
+        "updatedAt": "2026-12-29T18:22:31.062Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/batman-arkham-trilogy-switch/",
+        "updatedAt": "2026-12-29T18:22:31.062Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/batman-arkham-trilogy",
+        "updatedAt": "2026-12-29T18:22:31.062Z"
+      }
+    ],
+    "numberOfPlayers": "1",
+    "nintendoGameCode": "HACYBD2VA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_BatmanArkhamTrilogy_image500w.jpg"
+  }
+}

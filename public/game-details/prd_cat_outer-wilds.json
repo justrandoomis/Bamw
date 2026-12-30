@@ -1,0 +1,142 @@
+{
+  "id": "prd_cat_outer-wilds",
+  "slug": "outer-wilds",
+  "title": "Outer Wilds",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:50:36.550Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Annapurna Interactive",
+    "publisher": "Annapurna Interactive",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 17,
+    "completionExtras": 23,
+    "completionAll": 29,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/outer-wilds-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-12-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.1 GB",
+    "downloadSizeGb": 6.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_OuterWilds_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_outerwilds/NSwitch_OuterWilds_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_outerwilds/NSwitch_OuterWilds_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_outerwilds/NSwitch_OuterWilds_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_outerwilds/NSwitch_OuterWilds_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_outerwilds/NSwitch_OuterWilds_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038712/06cff701a73edf841bfc20fcbb235540230fd486f57a4126a0ce7b8d4b1b47e6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038712/5b41cee1871ab7a0541e72dcd41a2c1f84ef0e3b03bdcb330552592a6f0ac2a7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038712/1102981ffe4d6d09b88187fc55df15a7a207635406e39e2a1d2fe77b3ff86ec7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038712/19cace2e4d084eb7e0b1615b579e003a3d6a541d6c7b7ba4af852854dc88df25",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038712/545eb9d835aafb86710f6246f1d9fec22d5f2ab3369d37e65229764973bfa197",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038712/5c90aecec1d337a77b96f10ff05f9964f6424e63edd0a9e6428eaef9de19c78e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038712/Video/a56e743895cb140c2fce8e621322cff7239c27145d2ad0874adde1fa4f69076f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038712/Video/a56e743895cb140c2fce8e621322cff7239c27145d2ad0874adde1fa4f69076f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Outer-Wilds-1923577.html",
+        "updatedAt": "2026-12-29T19:37:12.385Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/outer-wilds-switch/",
+        "updatedAt": "2026-12-29T19:37:12.385Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/outer-wilds",
+        "updatedAt": "2026-12-29T19:37:12.385Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Outer Wilds: Echoes of the Eye"
+      }
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": "prd_cat_skating-rink-story",
+  "slug": "skating-rink-story",
+  "title": "Skating Rink Story",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:56:26.258Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Kairosoft",
+    "publisher": "Kairosoft",
+    "genres": [
+      "Simulation",
+      "Sports",
+      "Strategy",
+      "Other"
+    ],
+    "completionAll": 18.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/skating-rink-story-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-05-07",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "145.0 MB",
+    "downloadSizeGb": 0.1416015625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/skatingrinkstory/2x1_SkatingRinkStory_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/skatingrinkstory/nswitchds_skatingrinkstory/SkatingRinkStory_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/skatingrinkstory/nswitchds_skatingrinkstory/SkatingRinkStory_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/skatingrinkstory/nswitchds_skatingrinkstory/SkatingRinkStory_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/skatingrinkstory/nswitchds_skatingrinkstory/SkatingRinkStory_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/skatingrinkstory/nswitchds_skatingrinkstory/SkatingRinkStory_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095305/cd4894bf022c5fa4c5a9b8a1430a245d61649e3ca88c490174aa212e780b3bb0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095305/061e9daac91e8e4bc7128e7a507a659c73c1446f95055d52f6601398cfae686a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095305/17c3ba4cca4ffc445100633cf8be9937f272c3198e5278486598e9d78d8b1590",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095305/3ebeb4113441813b77eb29c43598ac4ea88eb70637a02dfbf2432a4be6575c1c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/aine1orwc6ym2d7acbfn.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/aine1orwc6ym2d7acbfn.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Skating-Rink-Story-2814097.html",
+        "updatedAt": "2026-12-29T19:47:19.898Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/skating-rink-story-switch/",
+        "updatedAt": "2026-12-29T19:47:19.898Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/skating-rink-story",
+        "updatedAt": "2026-12-29T19:47:19.898Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/skatingrinkstory/1x1_SkatingRinkStory_image500w.jpg"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "prd_cat_ganbare-goemon-daishuugou-great-collection",
+  "slug": "ganbare-goemon-daishuugou-great-collection",
+  "title": "Ganbare Goemon Daishuugou! (Great Collection)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:19:35.749Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "genres": [
+      "Action",
+      "Role playing",
+      "Puzzle"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw50936ceb/products/D70010000095701/heroBanner/1c9ccaccfaf8b1cff17e1d816188f0fe338957e92a4c8b01f6aa31c5a8f28ec8.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw92229b5c/products/D70010000095701/squareHeroBanner/4e666ad13fdc5c3a1897ffde7881d92742ba701f738fd25e747ec2948026389e.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe3840914/products/D70010000095701/screenShot/77195733c61bd080cdef5b4f73e3fa51a28ecdbc88bd6f0f60fdbb466265510c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw96b22ec1/products/D70010000095701/screenShot/8078fe6299c22e497acfb6e57915cb037e9f64cdde02d380b6f6abed7321c785.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0cf1b41a/products/D70010000095701/screenShot/835eb950f06aec9f879bda222ca9e42638af8f9ab6ece7860f56930f696bedcf.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw45306568/products/D70010000095701/screenShot/980a604fa85c4abacc8b5f6c41d85e189402f17d0945288e3d94a862859710f4.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd11a907d/products/D70010000095701/screenShot/f5de6818adfbe416df06308e326600851800c39263b4693a671bc6d9addca116.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0de336b1/products/D70010000095701/screenShot/cc4d856a412889e032807093092eaf13e9044ddd22e6ff681920ce2082333f1f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000095701",
+        "updatedAt": "2026-12-30T13:19:38.138Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "prd_cat_the-elder-scrolls-iv-oblivion-remastered-deluxe-edition",
+  "slug": "the-elder-scrolls-iv-oblivion-remastered-deluxe-edition",
+  "title": "The Elder Scrolls IV: Oblivion Remastered – Deluxe Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:53:40.702Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bethesda Game Studios , Virtuos",
+    "publisher": "Bethesda",
+    "releaseDate": "2026-08-11",
+    "genres": [
+      "Role-Playing"
+    ],
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese (Traditional), Polish",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70070000038015/09eb6ebd27dc8328eabe6cff8cc1e2724ef459028db0ece05add9d29b6d567ab",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70070000038015/0b4c29c40789df804a520aa3cbec0c011b918623a7d7e6ed5f750aa25daed2c4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70070000038015/51e34a5c0f8e75b6ca8b2b429c4e7e3c14715e3836a43ba7511f0d04fb7139d7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70070000038015/1eb9dd5b6d1b8ce1a4da2b32c99766b688192b0422c0b620abbf70c3405b9b04",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70070000038015/21e4447806216a668627c6962f437b8ae270ce319967bb4a01cc4020ca792f0d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-elder-scrolls-iv-oblivion-remastered-deluxe-edition",
+        "updatedAt": "2026-12-29T22:53:40.803Z"
+      }
+    ]
+  }
+}

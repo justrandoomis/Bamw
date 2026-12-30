@@ -1,0 +1,131 @@
+{
+  "id": "prd_cat_sonic-mania",
+  "slug": "sonic-mania",
+  "title": "Sonic Mania",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:35:15.049Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Christian Whitehead",
+    "publisher": "SEGA",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 5.5,
+    "completionExtras": 9.5,
+    "completionAll": 19,
+    "releaseDate": "2017-08-15",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "size": "390.0 MB",
+    "downloadSizeGb": 0.380859375,
+    "product_code": "HACPABD7A",
+    "nintendoGameCode": "HACPABD7A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sonic-mania-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "لعب تعاوني",
+        "valueEn": "Cooperative play"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000809/2292c70c99e9a181e9e3a60f42961da13a9e80e5178954bb8c42f5ffda379849",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000809/5d975098bc6508d15edcec629c61eedcfd4a3cccd605d9c020448b15715e00a1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000809/061ad13a1e1d42bec3270dce388bc73ef1d8b3fdf095790cbcdf0a186a945034",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000809/1944d1877701e8079313682bdac3245a3985b439f3d5aeb0e987fd73650e89ec",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000809/bb4a4b116ab368e24f186475bbceae002bb06a28ae05bd2c10bac85569de60f3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000809/f8e881469ee8131745fdb808f860e96019f6599be3c85d8ea48f0f09c0d6cff5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000809/7eabed2cd485b529ffd9d5729796c2f1b318eea67e3fb0768d51415ccdbc2111",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000809/Video/ed8aeed2fd29ed77df072804115e839970746999f6d6768418f927b1acb5bccb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000809/Video/ed8aeed2fd29ed77df072804115e839970746999f6d6768418f927b1acb5bccb.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sonic-mania-switch/",
+        "updatedAt": "2026-12-29T19:14:44.063Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sonic-mania",
+        "updatedAt": "2026-12-29T19:14:44.063Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Sonic-Mania-1174779.html",
+        "updatedAt": "2026-12-29T23:35:15.049Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Encore DLC"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SonicMania_image500w.jpg"
+  }
+}

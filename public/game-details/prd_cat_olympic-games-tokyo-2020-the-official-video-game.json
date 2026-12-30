@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_olympic-games-tokyo-2020-the-official-video-game",
+  "slug": "olympic-games-tokyo-2020-the-official-video-game",
+  "title": "Olympic Games Tokyo 2020 – The Official Video Game",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:52:02.315Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SEGA",
+    "publisher": "SEGA",
+    "releaseDate": "2021-06-21",
+    "genres": [
+      "Sports"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 7.5,
+    "completionAll": 12.5,
+    "numberOfPlayers": "Offline (1 - 2), Online (2 - 8)",
+    "supportedLanguages": "English, Portuguese, Spanish, French, German, Italian, Russian",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019615/3121a70fb6831b09cd2d106cbf6240b8d71009d41e5b78d81c8c62d216ef59b1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019615/818d82295a377fb2a19636e0b3b0ee069f9ac5c884cd788bfccc18ec0daf723e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019615/21c8ae7b1c9316586eb0e957944cec09ad51d1ef14e10a61d847f89f8ef0beee",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019615/ee45676663ef02280062cc31321dddd9d8f20d4b2d7e01f24d162650e164bb7a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019615/3e1e95df016056f6ebb320f89e9d5aad4fef1245da111d3a9623e27b48c38b13",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019615/dde8dd0b9c25b23e96a076494cd4858605ed799c0987d4f956d95a4b77dceb5b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/olympic-games-tokyo-2020-the-official-video-game",
+        "updatedAt": "2026-12-29T18:32:31.470Z"
+      }
+    ]
+  }
+}

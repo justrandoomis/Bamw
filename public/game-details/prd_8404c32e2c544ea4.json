@@ -1,0 +1,143 @@
+{
+  "id": "prd_8404c32e2c544ea4",
+  "slug": "sonic-x-shadow-generations-switch2",
+  "title": "Sonic X Shadow Generations switch 2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:55:47.771Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SONIC TEAM",
+    "publisher": "SEGA",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 11.5,
+    "completionAll": 29,
+    "releaseDate": "2025-06-05",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1",
+    "size": "22.15 GB",
+    "downloadSizeGb": 22.1513671875,
+    "product_code": "BEEPAAHPA",
+    "nintendoGameCode": "BEEPAAHPA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sonic-x-shadow-generations-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "SONIC X SHADOW GENERATIONS Digital Deluxe Upgrade"
+      },
+      {
+        "name": "SONIC X SHADOW GENERATIONS Digital Deluxe Edition Content Pack"
+      },
+      {
+        "name": "SONIC X SHADOW GENERATIONS: Sonic the Hedgehog 3 Movie Pack"
+      },
+      {
+        "name": "SONIC X SHADOW GENERATIONS Sonic Jam Skin"
+      },
+      {
+        "name": "SONIC X SHADOW GENERATIONS Sonic Adventure Skin"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095220/bd042de319136af8b91fd23ca401ccab764cfe24aadfdd97e7e7c3498d7071ed",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095220/604a4edc7ec7d0e94178eff00e652589c34fab1f922621dbf2787c529737945c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095220/a238b93d4e1ec89433dbcff71b9ea3da41ed478eeb96576f752f4ffb0bcbd74a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095220/57b223090846ac618205b07cd68b26f320177204ae34c4430847fb0d30d64c0f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095220/87997721e9b55e7c80aa165f85a103e8ca9eb50eca0b03876c2861acfd36f6a5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095220/9a9fbd6348b93a04214e6c9cbe8648fbf427698be545fee982c56b4ecfd3c0e1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095220/87bfb393ca7d4abb5b66fdf24e6b3bac62c4a4a42f0e92beae75074655013f2c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000069536/077ef07564abf3e771c7ed4338218fabdc99e3048f7a3304b33109870a6bb97b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000069536/b4800c5a6a5ddea4a92671ec64b19f105623320accda74f17857c35d133e39f9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000069536/eedf5a2f7aabf4b30256ed05930168b48c52645fb1b919dabc5bbd6b3a545dbf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000069536/2c96ea0ef8e676dfe4e68965a24d5a89837f0ee3f25093cf6adb6f37e3fe0ef4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000069536/49790de1ccce070ac2ea82ff8765e751d80e8df40d9b1dd3e291d16561d11cda",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000069536/bbb29b9fb263a9f5603f3c18617097b4a99a3c870aeed5b0b64d52c493eb9290",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sonic-x-shadow-generations-switch-2/",
+        "updatedAt": "2026-12-29T22:55:47.885Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sonic-x-shadow-generations",
+        "updatedAt": "2026-12-29T22:55:47.885Z"
+      }
+    ]
+  }
+}

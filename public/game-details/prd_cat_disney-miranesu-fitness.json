@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_disney-miranesu-fitness",
+  "slug": "disney-miranesu-fitness",
+  "title": "Disney Miranesu Fitness",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:15:53.271Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Training"
+    ],
+    "supportedLanguages": "Japanese, English, Korean, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, English, Korean, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw09f3a20e/products/D70010000091497/heroBanner/e34ecf8ea424494b6db55ce81d3c3c32711e86125671bc1804b93c05e70f1638.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb3bcda2f/products/D70010000091497/squareHeroBanner/c807ff1d9a8044481501964a799bcd2f7742821c158cfe3da75e3cd6e6e7ad31.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5e211f40/products/D70010000091497/screenShot/c2a6d7e7b63e8a956d499b7852219761b59b21a8bf6329c06eeb344b58fa825d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbec360d4/products/D70010000091497/screenShot/c7d44897facf0b5dfcdee324914eb9c2612915335fbbefea70c4eff017b5dffd.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw143fcfb0/products/D70010000091497/screenShot/e2550af110ef0c5a1a5ddbd611e8085271356198cf11d5f38d7ceaf018c319f1.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4df264eb/products/D70010000091497/screenShot/b239b42fcf95f4c5948edd627810319c8aad5e6dbf03214d4c0a70f0158e03ad.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw99402997/products/D70010000091497/screenShot/d43a0d4ffd1153cbc133731af582216e64fa0291b489c0e05c75c9e7a3198899.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw803ba2a1/products/D70010000091497/screenShot/5b201256b88d457e09ed75fb2112833ed86057df157a42629ae90251b025c5da.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000091497",
+        "updatedAt": "2026-12-29T21:15:57.400Z"
+      }
+    ]
+  }
+}

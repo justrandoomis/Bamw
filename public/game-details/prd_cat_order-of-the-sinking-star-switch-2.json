@@ -1,0 +1,105 @@
+{
+  "id": "prd_cat_order-of-the-sinking-star-switch-2",
+  "slug": "order-of-the-sinking-star-switch-2",
+  "title": "Order of the Sinking Star",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:23:29.092Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Thekla",
+    "publisher": "Arc Games",
+    "genres": [
+      "Puzzle"
+    ],
+    "completionMain": 45,
+    "completionExtras": 81.5,
+    "completionAll": 138,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/order-of-the-sinking-star-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-10-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "14.8 GB",
+    "downloadSizeGb": 14.8,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/musfqkt6kk0kiufdyedg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109838/41d30e5ea27f3d1dff6fa28a0cd10098c84f472d3beba9a9a3fdcddd30357c72",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/s5zout5th9diqj3yap9a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/up1ch3hul5d474uphvmh",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/nzjxrbsore89pzyvwocb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/wvra3frnqflppr84vxyc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/xscfofewsetbw5bfgagx",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/hzrjsrrfrv78smydqhzk",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000109838/Video/685a254305de1a68867a9e8dd6b31974b4cedbbe53cf4d9c735e3d09e451aafd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000109838/Video/685a254305de1a68867a9e8dd6b31974b4cedbbe53cf4d9c735e3d09e451aafd.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000109838/Video/f7c082097a914ec840ae898a7b3ae603f4240df35c335274dc358e022741c4e0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000109838/Video/f7c082097a914ec840ae898a7b3ae603f4240df35c335274dc358e022741c4e0.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000109838/Video/e7e1329a9b69fcf267e0fef39378b27889a098df3e3fdd6da53df867a5a98491.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000109838/Video/e7e1329a9b69fcf267e0fef39378b27889a098df3e3fdd6da53df867a5a98491.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Order-of-the-Sinking-Star-3184538.html",
+        "updatedAt": "2026-12-29T22:28:51.516Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/order-of-the-sinking-star-switch-2/",
+        "updatedAt": "2026-12-29T22:28:51.516Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/order-of-the-sinking-star",
+        "updatedAt": "2026-12-29T22:28:51.516Z"
+      }
+    ]
+  }
+}

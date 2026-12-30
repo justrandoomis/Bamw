@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_metal-slug-tactics",
+  "slug": "metal-slug-tactics",
+  "title": "Metal Slug Tactics",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:46:16.025Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Leikir Studio",
+    "publisher": "Dotemu",
+    "genres": [
+      "Action",
+      "Strategy",
+      "Arcade",
+      "RPG"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 16,
+    "completionAll": 61,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/metal-slug-tactics-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-11-05",
+    "supportedLanguages": "English, Spanish, French, German, Portuguese",
+    "languages": "English, Spanish, French, German, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.4 GB",
+    "downloadSizeGb": 1.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "الأسلحة",
+        "titleEn": "Weapons",
+        "description": "تضم اللعبة 36 سلاحًا.",
+        "descriptionEn": "The game includes 36 weapons."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_MetalSlugTactics_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/metalslugtactics/nswitch_metalslugtactics/MetalSlugTactics_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/metalslugtactics/nswitch_metalslugtactics/MetalSlugTactics_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/metalslugtactics/nswitch_metalslugtactics/MetalSlugTactics_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/metalslugtactics/nswitch_metalslugtactics/MetalSlugTactics_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/metalslugtactics/nswitch_metalslugtactics/MetalSlugTactics_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/metalslugtactics/nswitch_metalslugtactics/MetalSlugTactics_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/adsmz42juqrscbu7ugtz.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/adsmz42juqrscbu7ugtz.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tf31aqmzpi3vwscg7rsa.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Metal-Slug-Tactics-2018254.html",
+        "updatedAt": "2026-12-29T19:28:08.656Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/metal-slug-tactics-switch/",
+        "updatedAt": "2026-12-29T19:28:08.656Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/metal-slug-tactics",
+        "updatedAt": "2026-12-29T19:28:08.656Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/A499A.jpg",
+        "updatedAt": "2026-12-29T23:46:16.025Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_MetalSlugTactics_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A499A-EN-f0f9390845e8.jpg"
+  }
+}

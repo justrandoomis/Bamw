@@ -1,71 +1,89 @@
-import { useState } from "react";
-import { Sparkles } from "lucide-react";
+import { useId, useState } from "react";
+import { ChevronDown, Sparkles } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import type { Game } from "@/hub/types";
 import { useHub } from "./hubContext";
 import { Section } from "@/hub/ui/Section";
 import { Panel } from "@/hub/ui/Panel";
 import { Chip, Reveal, SmartImage } from "@/hub/ui/Bits";
 import { useI18n } from "@/hub/i18n";
 import { gamePath } from "@/hub/utils/seo";
+import { catalogueGenre } from "@/hub/utils/catalogueLabels";
 import { cn } from "@/hub/utils/cn";
-import { cdnImage } from "@/lib/img";
 
 /*
   "About the game" + "Is this game for you?".
 */
 
-/**
- * Whether the overview has anything in it — now, whether the game has a
- * description, since the facts live in the hero.
- *
- * Exported because the nav chip has to ask the same question: a chip that
- * scrolls to a section that was dropped is the failure `buildNavItems`
- * promises cannot happen.
- */
-export function hasOverviewFacts(game: Game): boolean {
-  return Boolean(game.description);
-}
-
 export function GlanceSection() {
-  const { t } = useI18n();
+  const { t, intlLocale } = useI18n();
   const { game } = useHub();
   const [expanded, setExpanded] = useState(false);
-
-  const description = game.description;
-  const isLong = (description?.length ?? 0) > 320;
-
-  /*
-    The facts moved up: the hero's strip carries the platform, size, players,
-    languages and date, and its badges the score and the age rating, so tiles
-    here would only say them a second time a screen later. What is left is the
-    one thing the hero has no room for — what the game is about. A game with
-    no description has no section, and no chip pointing at one.
-  */
-  if (!hasOverviewFacts(game)) return null;
+  const detailsId = useId();
+  const description = game.description?.trim();
+  if (!description) return null;
+  const paragraphs = description.split(/\n\s*\n/);
+  const long = description.length > 420 || paragraphs.length > 2;
+  // Keep the full genre list and the two studio roles distinct. The quick
+  // facts above the tabs already show the platform, player count and size.
+  const credits = [
+    { label: t("hero.developer"), value: game.developer?.name },
+    { label: t("hero.publisher"), value: game.publisher?.name },
+    {
+      label: t("glance.genre"),
+      value: game.genres?.map((name) => catalogueGenre(name, intlLocale)).join(" · "),
+    },
+  ].filter((item) => item.value?.trim());
 
   return (
     <Section id="overview" title={t("glance.about")} weight="primary">
       <Reveal>
-        <Panel className="p-5 sm:p-6">
-          {/* English or Arabic, each laid out its own way (see the hero's tagline). */}
-          <p
-            dir="auto"
-            className={cn(
-              "max-w-3xl text-[15px] leading-[1.85] text-foreground/85",
-              !expanded && isLong && "line-clamp-5",
-            )}
-          >
-            {description}
-          </p>
-          {isLong && (
-            <button
-              type="button"
-              onClick={() => setExpanded((v) => !v)}
-              className="mt-3 text-[13px] font-bold text-nin hover:underline"
+        <Panel
+          className={cn(
+            "grid min-w-0 items-start gap-5 p-4 sm:p-6",
+            credits.length > 0 && "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-8",
+          )}
+        >
+          <div className="min-w-0">
+            <div
+              id={detailsId}
+              className={cn(
+                "space-y-3 text-[15px] leading-[1.9] text-foreground/90",
+                long && !expanded && "line-clamp-6",
+              )}
             >
-              {expanded ? t("common.showLess") : t("common.readMore")}
-            </button>
+              {paragraphs.map((paragraph, index) => (
+                <p key={index} dir="auto" className="whitespace-pre-line wrap-anywhere">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            {long && (
+              <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={detailsId}
+                onClick={() => setExpanded((value) => !value)}
+                className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-lg text-sm font-bold text-foreground hover:underline"
+              >
+                {expanded ? t("common.showLess") : t("common.readMore")}
+                <ChevronDown
+                  aria-hidden
+                  className={cn("size-4 text-nin", expanded && "rotate-180")}
+                />
+              </button>
+            )}
+          </div>
+          {credits.length > 0 && (
+            <dl className="grid min-w-0 gap-3 border-t border-border/70 pt-4 sm:grid-cols-3 lg:grid-cols-1 lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
+              {credits.map(({ label, value }) => (
+                <div key={label} className="min-w-0">
+                  <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
+                  <dd className="mt-0.5 text-sm font-bold leading-relaxed wrap-anywhere">
+                    <bdi>{value}</bdi>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           )}
         </Panel>
       </Reveal>
@@ -92,7 +110,12 @@ export function FitSection() {
 
   return (
     <Section id="fit" title={t("fit.title")} subtitle={t("fit.subtitle")} weight="primary">
-      <div className="grid gap-4 lg:grid-cols-[1fr_1.1fr]">
+      <div
+        className={cn(
+          "grid gap-4",
+          tags.length > 0 && picks.length > 0 && "lg:grid-cols-[1fr_1.1fr]",
+        )}
+      >
         {tags.length > 0 && (
           <Reveal>
             <Panel className="h-full p-5 sm:p-6">
@@ -118,25 +141,32 @@ export function FitSection() {
                 <Sparkles className="h-3.5 w-3.5 text-warn" />
                 {t("fit.perfectIf")}
               </p>
-              <ul className="space-y-2.5">
+              <ul
+                className={cn(
+                  "grid gap-2",
+                  tags.length === 0 && picks.length > 1 && "md:grid-cols-2",
+                )}
+              >
                 {picks.map((pick, index) => (
                   <li key={`${pick.slug || pick.title}-${index}`}>
                     <Link
                       to={gamePath(pick.slug)}
                       className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-muted/60"
                     >
-                      <SmartImage
-                        src={cdnImage(pick.coverUrl)}
-                        sizes="44px"
-                        alt={pick.title}
-                        wrapperClassName="h-14 w-11 shrink-0 rounded-md"
-                        className="h-full w-full object-cover"
-                      />
+                      {pick.coverUrl && (
+                        <SmartImage
+                          src={pick.coverUrl}
+                          sizes="44px"
+                          alt=""
+                          wrapperClassName="h-14 w-11 shrink-0 rounded-md"
+                          className="h-full w-full object-contain"
+                        />
+                      )}
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-bold transition-colors group-hover:text-nin-soft">
                           {pick.title}
                         </span>
-                        <span className="line-clamp-2 block text-[11px] leading-snug muted">
+                        <span dir="auto" className="line-clamp-2 text-xs leading-relaxed muted">
                           {pick.reasons[0]?.text}
                         </span>
                       </span>

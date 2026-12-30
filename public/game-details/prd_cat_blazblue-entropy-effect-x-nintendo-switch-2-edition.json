@@ -1,0 +1,96 @@
+{
+  "id": "prd_cat_blazblue-entropy-effect-x-nintendo-switch-2-edition",
+  "slug": "blazblue-entropy-effect-x-nintendo-switch-2-edition",
+  "title": "Blazblue Entropy Effect X – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:13:16.587Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "91Act",
+    "developer": "91Act",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/blazblue-entropy-effect-x-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-08-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "17.3 GB",
+    "downloadSizeGb": 17.3,
+    "numberOfPlayers": "Single System (1-2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/blazblueentropyeffectxnintendoswitch2edition/16x9_BlazblueEntropyEffectXNintendoSwitch2Edition_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000129004/14d89b8ddd013c39746e490f1d033f5ee9fe6bd0a6fc4386d68951e83020a12b",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/blazblueentropyeffectxnintendoswitch2edition/nswitch2_blazblueentropyeffectxnintendoswitch2edition/BlazblueEntropyEffectXNintendoSwitch2Edition_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/blazblueentropyeffectxnintendoswitch2edition/nswitch2_blazblueentropyeffectxnintendoswitch2edition/BlazblueEntropyEffectXNintendoSwitch2Edition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/blazblueentropyeffectxnintendoswitch2edition/nswitch2_blazblueentropyeffectxnintendoswitch2edition/BlazblueEntropyEffectXNintendoSwitch2Edition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/blazblueentropyeffectxnintendoswitch2edition/nswitch2_blazblueentropyeffectxnintendoswitch2edition/BlazblueEntropyEffectXNintendoSwitch2Edition_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/blazblueentropyeffectxnintendoswitch2edition/nswitch2_blazblueentropyeffectxnintendoswitch2edition/BlazblueEntropyEffectXNintendoSwitch2Edition_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129004/1d73ed1e46122b703415321fba996e15ecde8f9571a1c8bc5e230130247d3279",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Blazblue-Entropy-Effect-X-Nintendo-Switch-2-Edition-3140932.html",
+        "updatedAt": "2026-12-29T21:12:09.478Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/blazblue-entropy-effect-x-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T21:12:09.478Z"
+      }
+    ]
+  }
+}

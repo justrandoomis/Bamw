@@ -1,0 +1,111 @@
+{
+  "id": "prd_cat_just-crow-things",
+  "slug": "just-crow-things",
+  "title": "Just Crow Things",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:07:24.404Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Unbound Creations",
+    "publisher": "Unbound Creations",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 5,
+    "completionAll": 7.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/just-crow-things-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-08-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "970.0 MB",
+    "downloadSizeGb": 0.947265625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_JustCrowThings_GBen_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_justcrowthings/NSwitchDS_JustCrowThings_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_justcrowthings/NSwitchDS_JustCrowThings_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_justcrowthings/NSwitchDS_JustCrowThings_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_justcrowthings/NSwitchDS_JustCrowThings_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_justcrowthings/NSwitchDS_JustCrowThings_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_justcrowthings/NSwitchDS_JustCrowThings_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000071826/Video/da95aa0ea9d08e8a3eb3aeddde2a11059c80b09745b1d43cf0b95ba036cdd439.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000071826/Video/da95aa0ea9d08e8a3eb3aeddde2a11059c80b09745b1d43cf0b95ba036cdd439.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Just-Crow-Things-2622785.html",
+        "updatedAt": "2026-12-29T21:05:48.011Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/just-crow-things-switch/",
+        "updatedAt": "2026-12-29T21:05:48.011Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/just-crow-things",
+        "updatedAt": "2026-12-29T21:05:48.011Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_JustCrowThings_GBen_image500w.jpg"
+  }
+}

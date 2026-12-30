@@ -1,0 +1,133 @@
+{
+  "id": "prd_cat_hunter-hunter-nen-impact",
+  "slug": "hunter-hunter-nen-impact",
+  "title": "HUNTER×HUNTER NEN×IMPACT",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:44:03.176Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "ARC SYSTEM WORKS",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hunterxhunter-nenximpact-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Fighting",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-07-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "Single System (1-2), Online (2-9)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "dlc": [
+      {
+        "name": "Season Pass 1 Limited Character Arrangement Costume（Chrollo）"
+      },
+      {
+        "name": "Additional Character 1 Neferpitou"
+      },
+      {
+        "name": "Additional Character 2 Phinks"
+      },
+      {
+        "name": "Additional Character 3 Shizuku"
+      },
+      {
+        "name": "Additional Character 4 Zeno"
+      },
+      {
+        "name": "HUNTER×HUNTER NEN×IMPACT Season Pass 1"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hunterxhunternenximpact/2x1_HunterXHunterNenXImpact_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hunterxhunternenximpact/nswitchds_hunterxhunternenximpact/HunterXHunterNenXImpact_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hunterxhunternenximpact/nswitchds_hunterxhunternenximpact/HunterXHunterNenXImpact_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hunterxhunternenximpact/nswitchds_hunterxhunternenximpact/HunterXHunterNenXImpact_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hunterxhunternenximpact/nswitchds_hunterxhunternenximpact/HunterXHunterNenXImpact_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hunterxhunternenximpact/nswitchds_hunterxhunternenximpact/HunterXHunterNenXImpact_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hunterxhunternenximpact/nswitchds_hunterxhunternenximpact/HunterXHunterNenXImpact_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084027/780509c7f707852056d54ed125dc43f99caea21280ac6a73f2226ce7ad34cd37",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084027/24ac5f020da61f6d3c5f4c2e675255b76a3b4b7cef47ecce0e168894a86be1c6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/HUNTER-HUNTER-NEN-IMPACT-2782432.html",
+        "updatedAt": "2026-12-29T23:44:03.283Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hunterxhunter-nenximpact-switch/",
+        "updatedAt": "2026-12-29T23:44:03.283Z"
+      }
+    ]
+  }
+}

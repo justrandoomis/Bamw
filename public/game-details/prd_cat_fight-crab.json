@@ -1,0 +1,145 @@
+{
+  "id": "prd_cat_fight-crab",
+  "slug": "fight-crab",
+  "title": "Fight Crab",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:39:16.698Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Calappa Games",
+    "publisher": "Mastiff",
+    "genres": [
+      "Action",
+      "Fighting",
+      "Simulation"
+    ],
+    "completionMain": 3,
+    "completionExtras": 5,
+    "completionAll": 9,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fight-crab-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2020-09-15",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "858.0 MB",
+    "downloadSizeGb": 0.837890625,
+    "numberOfPlayers": "Single System (1-2), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": "2-4",
+    "mpOnlinePlayers": "2-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_FightCrab_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fightcrab/NSwitchDS_FightCrab_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fightcrab/NSwitchDS_FightCrab_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fightcrab/NSwitchDS_FightCrab_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fightcrab/NSwitchDS_FightCrab_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fightcrab/NSwitchDS_FightCrab_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fightcrab/NSwitchDS_FightCrab_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000034148/9fe130732230508a95d299c994677bec3c9986a35858d4d2f43badc12ba163b0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000034148/f2f76fcc973631ecbe80dc0697c7b6d5f0103a66b9f9c2716629c99687faa732",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000034148/Video/257745f82c071e4fcf1a1cec6a42851b2522cdb7fc77b5647b9daae0ee5081a6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000034148/Video/257745f82c071e4fcf1a1cec6a42851b2522cdb7fc77b5647b9daae0ee5081a6.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000034148/Video/905fc0d04ee516674f573a391a53141efeed302977c219cd67d87a98d8c38795.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000034148/Video/905fc0d04ee516674f573a391a53141efeed302977c219cd67d87a98d8c38795.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Fight-Crab-1837208.html",
+        "updatedAt": "2026-12-29T19:17:41.225Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fight-crab-switch/",
+        "updatedAt": "2026-12-29T19:17:41.225Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fight-crab",
+        "updatedAt": "2026-12-29T19:17:41.225Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AWPNC.jpg",
+        "updatedAt": "2026-12-29T23:39:16.698Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAWPNC",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_FightCrab_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AWPNC-US-c23618c995fc.jpg"
+  }
+}

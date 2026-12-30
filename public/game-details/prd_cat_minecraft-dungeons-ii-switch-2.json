@@ -1,0 +1,114 @@
+{
+  "id": "prd_cat_minecraft-dungeons-ii-switch-2",
+  "slug": "minecraft-dungeons-ii-switch-2",
+  "title": "Minecraft Dungeons II [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:29.719Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Mojang Studios",
+    "publisher": "Mojang",
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "completionMain": 9,
+    "completionExtras": 13.5,
+    "completionAll": 21.5,
+    "releaseDate": "2026-09-29",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "size": "7.08 GB",
+    "downloadSizeGb": 7.0810546875,
+    "product_code": "BEEPABGVA",
+    "nintendoGameCode": "BEEPABGVA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/minecraft-dungeons-ii-switch-2/",
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Russian, Simplified Chinese, Latin American Spanish, Canadian French, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Russian, Simplified Chinese, Latin American Spanish, Canadian French, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "dlc": [
+      {
+        "name": "Minecraft Dungeons II Soul Pack"
+      },
+      {
+        "name": "Minecraft Dungeons II: The Humblers Awaken"
+      },
+      {
+        "name": "DLC 2"
+      },
+      {
+        "name": "Minecraft Dungeons II Deluxe Upgrade"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110905/943ac82193671174ecae54dabc8c85897b561153d830d86ac288476d3a9d02e4",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000110905/20a536f4ecb1c181833d8b5c2883658699248da7754bb0565610697f81389f20",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110905/abd4a34aeb0c99f08c9659a565dd557b0910defd2662bfb6620b85b739cf6a85",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110905/1024a2a09b6480480dec17a86e93831d33b6d0979f9a810f74a1cc5758e982b6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110905/e8c2a105778868f6dba1a471525caf95ebedee7ca713b3eb181e44b155117ad7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110905/3706a21528993ea68782fb1a87a1dd47083707cc30c96558d337cde58a475e48",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110905/c5c33cb276e468188a060a7363f1121f0c2626021a5a3de13582a2802f49dee8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110905/d5708b150ad987bd6ee4288d2ddefe65d959d161dd4c0dbe92cc0bb7ad591d54",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110905/Video/58f14daefb1f080e40de81d13378b179f5f62524c21d09c0d2611a26f479851f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110905/Video/58f14daefb1f080e40de81d13378b179f5f62524c21d09c0d2611a26f479851f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110905/Video/6fe95a0397203d8fd5ad2a44ce14ccb77dfc2ae37219f094e84433dfb6c2120d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110905/Video/6fe95a0397203d8fd5ad2a44ce14ccb77dfc2ae37219f094e84433dfb6c2120d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/minecraft-dungeons-ii-switch-2/",
+        "updatedAt": "2026-12-29T22:42:55.098Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/minecraft-dungeons-ii",
+        "updatedAt": "2026-12-29T22:42:55.098Z"
+      }
+    ]
+  }
+}

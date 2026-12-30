@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_super-bunny-man",
+  "slug": "super-bunny-man",
+  "title": "Super Bunny Man",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:53:29.334Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Catobyte Limited",
+    "publisher": "Catobyte",
+    "genres": [
+      "Action",
+      "Party",
+      "Arcade"
+    ],
+    "completionMain": 10,
+    "completionExtras": 19.5,
+    "completionAll": 22.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/super-bunny-man-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-11-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (1-4)",
+    "mpLocalPlayers": "2-4",
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/superbunnyman/2x1_SuperBunnyMan_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/superbunnyman/nswitchds_superbunnyman/SuperBunnyMan_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/superbunnyman/nswitchds_superbunnyman/SuperBunnyMan_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/superbunnyman/nswitchds_superbunnyman/SuperBunnyMan_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/superbunnyman/nswitchds_superbunnyman/SuperBunnyMan_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/superbunnyman/nswitchds_superbunnyman/SuperBunnyMan_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/superbunnyman/nswitchds_superbunnyman/SuperBunnyMan_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075278/b5831ee325ea86bf3275fb7ecfea0b868e60d3493c77f3604acd9ddcbf7dd933",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075278/Video/abfb6133bb52ca292fe75055f6e9612170d804a2e544be4e3a51b9f4285b8f9b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075278/Video/abfb6133bb52ca292fe75055f6e9612170d804a2e544be4e3a51b9f4285b8f9b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Super-Bunny-Man-2690738.html",
+        "updatedAt": "2026-12-29T18:35:54.959Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/super-bunny-man-switch/",
+        "updatedAt": "2026-12-29T18:35:54.959Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-bunny-man",
+        "updatedAt": "2026-12-29T18:35:54.959Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/superbunnyman/1x1_SuperBunnyMan_image500w.jpg"
+  }
+}

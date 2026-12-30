@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_magical-librarian-ariana-the-books-of-the-seven-heroes",
+  "slug": "magical-librarian-ariana-the-books-of-the-seven-heroes",
+  "title": "Magical Librarian Ariana: The Books of the Seven Heroes",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:05.133Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Action"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw807dcc3b/products/D70010000092474/heroBanner/cea719d1a9d1eb0d364804e3661087fb1d06e5e70b407c4c84cffa27bc8e2f9c.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw03db7c0c/products/D70010000092474/squareHeroBanner/26a5e7f5bb3ffb38ee3bdc42f391ac97d758ba59ae746328d519f5faee54885c.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8b084838/products/D70010000092474/screenShot/0c0788973a3df66231a12f858057e5fef33978ad35826ad4927ea8b2f4ed035c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc9e9efcd/products/D70010000092474/screenShot/1ab1a4c336c852d3dc32da3cd61e9f178a9f374cd3c0b9f451d85ee9f66a73a3.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw174a7d47/products/D70010000092474/screenShot/3f149d0faf7444f4723ea1c72c8eb2318dafebeb5968f327a0f9bd8d706ae9c3.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa973e92d/products/D70010000092474/screenShot/d691289c5cf811093630c59e5dadc92565623bce5ea17c055b848b98f9305ee8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf1b80c31/products/D70010000092474/screenShot/ce6917eae7f065279d716647e6963e3a55d28d99051b3f3df63fb3fd8f0ddfff.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa0dbf3ab/products/D70010000092474/screenShot/7d4fe61b058955fe06a0da9bfdc8a28fb73353c7020bb6eda880401d8cdcc74a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000092474",
+        "updatedAt": "2026-12-29T22:23:31.823Z"
+      }
+    ]
+  }
+}

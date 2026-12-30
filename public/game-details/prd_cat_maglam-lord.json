@@ -1,0 +1,238 @@
+{
+  "id": "prd_cat_maglam-lord",
+  "slug": "maglam-lord",
+  "title": "MAGLAM LORD",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:16:57.273Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "©2021-2022 FELISTELLA",
+    "publisher": "PQube",
+    "genres": [
+      "Adventure",
+      "Fighting",
+      "Other",
+      "RPG"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 18.5,
+    "completionAll": 24,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/maglam-lord-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-02-04",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.0 GB",
+    "downloadSizeGb": 5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MaglamLord_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_maglamlord/NSwitch_MaglamLord_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_maglamlord/NSwitch_MaglamLord_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_maglamlord/NSwitch_MaglamLord_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_maglamlord/NSwitch_MaglamLord_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_maglamlord/NSwitch_MaglamLord_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_maglamlord/NSwitch_MaglamLord_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042702/4f9dc51c14f1191945d1cb238fcbc0e04884f7befe1bd12936413755dc14747a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042702/64627e38b2a9561de6ec2830f9ff66554a98b6e75e7870f0b7e8516e02d7bd6a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042702/7c3606453b02433e6ce3061bdb44d58b1b6a339fb28a5386530c65788d03b972",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/MAGLAM-LORD-2102393.html",
+        "updatedAt": "2026-12-29T21:03:47.338Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/maglam-lord-switch/",
+        "updatedAt": "2026-12-29T21:03:47.338Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/maglam-lord",
+        "updatedAt": "2026-12-29T21:03:47.338Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AYSGC.jpg",
+        "updatedAt": "2026-12-30T00:16:57.273Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Deco: Bladelord's Sword"
+      },
+      {
+        "name": "Deco: Bladelord's Axe"
+      },
+      {
+        "name": "Deco: Bladelord's Spear"
+      },
+      {
+        "name": "Deco: Katzburger"
+      },
+      {
+        "name": "Deco: Pizza Cutter"
+      },
+      {
+        "name": "Deco: The Skewer"
+      },
+      {
+        "name": "Deco: Magic Cane"
+      },
+      {
+        "name": "Deco: Cuddlebear"
+      },
+      {
+        "name": "Deco: Magic Umbrella"
+      },
+      {
+        "name": "Deco: Gold Coat"
+      },
+      {
+        "name": "Deco: Mr. Bladelord Mark"
+      },
+      {
+        "name": "Deco: Ms. Bladelord Mark"
+      },
+      {
+        "name": "Deco: Darius Mark"
+      },
+      {
+        "name": "Deco: Charme Mark"
+      },
+      {
+        "name": "Deco: M.O.A.V. Mark"
+      },
+      {
+        "name": "Deco: Julette Mark"
+      },
+      {
+        "name": "Deco: Acklao Mark"
+      },
+      {
+        "name": "Deco: Satyus Mark"
+      },
+      {
+        "name": "Deco: Balga Mark"
+      },
+      {
+        "name": "Beginner's Forging Kit"
+      },
+      {
+        "name": "Beginner's Healing Kit"
+      },
+      {
+        "name": "Healing Kit (1)"
+      },
+      {
+        "name": "Healing Kit (2)"
+      },
+      {
+        "name": "Healing Kit (3)"
+      },
+      {
+        "name": "Darius's Favorite (x5)"
+      },
+      {
+        "name": "Charme's Favorite (x5)"
+      },
+      {
+        "name": "M.O.A.V.'s Favorite (x5)"
+      },
+      {
+        "name": "Julette's Favorite (x5)"
+      },
+      {
+        "name": "Acklao's Favorite (x5)"
+      },
+      {
+        "name": "Satyus's Favorite (x5)"
+      },
+      {
+        "name": "Deco: The Power of Love"
+      },
+      {
+        "name": "Deco Item: S. Dymlos"
+      },
+      {
+        "name": "Deco Item: S. Chaltier"
+      },
+      {
+        "name": "Deco Item: Durandal"
+      },
+      {
+        "name": "Deco Item: Soma"
+      }
+    ],
+    "nintendoGameCode": "HACPAYSGC",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_MaglamLord_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MaglamLord_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AYSGC-US-99ca57ad6eba.jpg"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "id": "prd_cat_master-detective-archives-rain-code",
+  "slug": "master-detective-archives-rain-code",
+  "title": "Master Detective Archives: RAIN CODE",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:09.051Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Spike Chunsoft",
+    "developer": "Spike Chunsoft Co., Ltd",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/master-detective-archives-rain-code-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2023-06-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "15.2 GB",
+    "downloadSizeGb": 15.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Master Detective Archives: RAIN CODE - The Book of Death + Noise of Neon"
+      },
+      {
+        "name": "Ch. Desuhiko: Charisma Killed the Cat"
+      },
+      {
+        "name": "Ch. Fubuki: Fubuki’s Luckiest Day"
+      },
+      {
+        "name": "Ch. Halara: Raining Cats & Dog"
+      },
+      {
+        "name": "Ch. Vivia: The Near-Death Detective + Ch. Yakou: Thank You, My Detective"
+      },
+      {
+        "name": "Master Detective Archives: RAIN CODE - Season Pass"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MasterDetectiveArchivesRainCode_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_masterdetectivearchivesraincode/NSwitch_MasterDetectiveArchivesRainCode_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_masterdetectivearchivesraincode/NSwitch_MasterDetectiveArchivesRainCode_07.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_masterdetectivearchivesraincode/NSwitch_MasterDetectiveArchivesRainCode_08.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_masterdetectivearchivesraincode/NSwitch_MasterDetectiveArchivesRainCode_09.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_masterdetectivearchivesraincode/NSwitch_MasterDetectiveArchivesRainCode_10.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_masterdetectivearchivesraincode/NSwitch_MasterDetectiveArchivesRainCode_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_masterdetectivearchivesraincode/NSwitch_MasterDetectiveArchivesRainCode_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_masterdetectivearchivesraincode/NSwitch_MasterDetectiveArchivesRainCode_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_masterdetectivearchivesraincode/NSwitch_MasterDetectiveArchivesRainCode_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_masterdetectivearchivesraincode/NSwitch_MasterDetectiveArchivesRainCode_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058013/8f55bec3ffec5b7e31c3d67316885c91f7598b0e73f209dd402478b547a0638d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_masterdetectivearchivesraincode/CI_NSwitch_MasterDetectiveArchivesRainCode_Collage_2.png",
+        "category": "art",
+        "width": 1079,
+        "height": 849
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_masterdetectivearchivesraincode/NSwitch_MasterDetectiveArchivesRainCode_05_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_masterdetectivearchivesraincode/CI_NSwitch_MasterDetectiveArchivesRainCode_Yuma_final_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_masterdetectivearchivesraincode/CI_NSwitch_MasterDetectiveArchivesRainCode_Shinigami_final_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_masterdetectivearchivesraincode/CI_NSwitch_MasterDetectiveArchivesRainCode_MasterDetectives_final_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=Ckhb45QJYbs",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/Ckhb45QJYbs/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/32a1cf4358f23d2c3467653674d10d381bb135d2d9a68f5afd54c5c1f6e22b55.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/32a1cf4358f23d2c3467653674d10d381bb135d2d9a68f5afd54c5c1f6e22b55.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/b8e8b6ab7141f506a41afa27582aebe547191ec30195b35857d8f616fa9ca062.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/b8e8b6ab7141f506a41afa27582aebe547191ec30195b35857d8f616fa9ca062.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/d13244217eef6a794a48a7c364a08d676adf398618dd545d549e4bcde62cf80c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/d13244217eef6a794a48a7c364a08d676adf398618dd545d549e4bcde62cf80c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/106efa0f5db9906f4b6c239eaeeb252d89394772b28f8107fc2b169b37f00a1b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/106efa0f5db9906f4b6c239eaeeb252d89394772b28f8107fc2b169b37f00a1b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/37860b5bfed4c9b0f20677c050ccc5f7552e1971758b739f3d6a29642633d818.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/37860b5bfed4c9b0f20677c050ccc5f7552e1971758b739f3d6a29642633d818.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/0d36592d1ae962c0e65d579327c473a9335e6a5e74d3088f00a2d07fb5ee5bc7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058013/Video/0d36592d1ae962c0e65d579327c473a9335e6a5e74d3088f00a2d07fb5ee5bc7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Master-Detective-Archives-RAIN-CODE-2266897.html",
+        "updatedAt": "2026-12-29T22:24:01.485Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/master-detective-archives-rain-code-switch/",
+        "updatedAt": "2026-12-29T22:24:01.485Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A97LB.jpg",
+        "updatedAt": "2026-12-30T13:22:09.051Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A97LB-US-b315bbdcb7bd.jpg"
+  }
+}

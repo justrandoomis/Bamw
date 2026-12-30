@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_police-simulator-patrol-officers",
+  "slug": "police-simulator-patrol-officers",
+  "title": "Police Simulator: Patrol Officers",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:52:39.674Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Aesir Interactive",
+    "publisher": "astragon",
+    "releaseDate": "2026-06-04",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 14,
+    "completionExtras": 23,
+    "completionAll": 23.5,
+    "numberOfPlayers": "Offline (1), Online (1 - 2)",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional), Polish",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000121318/ec13ee4ad2c9437f2a4d5343f45a1b5943243fd5656ddc7c92109b087f36515e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000121318/be40f3e901fb68d4f721f452af905af3c1802031a337a39bc8c8aa3d0b4b74f5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000121318/4302c92f64ac48c96f4aa77a9b7a3b1434d21876b7630bfcd60fc67babd4789e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000121318/720dc9131abb17672237c6eada4561ef95d9da8faa1c079e5746f9912a51f864",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000121318/0501fab79b38435c0a16dfb25b9f3327ea49522599cbf8c8db60f9cbcb7902b5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000121318/285415830fe48cad4e7e54e816582f2859d45e450333808a395ce90965dcdcf8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/police-simulator-patrol-officers",
+        "updatedAt": "2026-12-29T18:33:59.847Z"
+      }
+    ]
+  }
+}

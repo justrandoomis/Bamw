@@ -1,0 +1,119 @@
+{
+  "id": "prd_cat_teenage-mutant-ninja-turtles-splintered-fate-nintendo-switch-2-edition",
+  "slug": "teenage-mutant-ninja-turtles-splintered-fate-nintendo-switch-2-edition",
+  "title": "Teenage Mutant Ninja Turtles: Splintered Fate – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:25:44.652Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Super Evil Mega",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/teenage-mutant-ninja-turtles-splintered-fate-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fighting"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-12-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Teenage Mutant Ninja Turtles: Splintered Fate - Casey Jones & the Junkyard Jam"
+      },
+      {
+        "name": "Teenage Mutant Ninja Turtles: Splintered Fate - Metalhead Character DLC"
+      },
+      {
+        "name": "Teenage Mutant Ninja Turtles: Splintered Fate - Alopex Character DLC"
+      },
+      {
+        "name": "Teenage Mutant Ninja Turtles: Splintered Fate - Slash Character DLC"
+      },
+      {
+        "name": "Teenage Mutant Ninja Turtles: Splintered Fate - Samurai Armor Pack"
+      },
+      {
+        "name": "Teenage Mutant Ninja Turtles: Splintered Fate - Trench Coat Pack"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/teenagemutantninjaturtlessplinteredfatens2e/16x9_TeenageMutantNinjaTurtlesSplinteredFateNS2E_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/teenagemutantninjaturtlessplinteredfatens2e/nswitch2_teenagemutantninjaturtlessplinteredfatens2e/TeenageMutantNinjaTurtlesSplinteredFateNS2E_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/teenagemutantninjaturtlessplinteredfatens2e/nswitch2_teenagemutantninjaturtlessplinteredfatens2e/TeenageMutantNinjaTurtlesSplinteredFateNS2E_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/teenagemutantninjaturtlessplinteredfatens2e/nswitch2_teenagemutantninjaturtlessplinteredfatens2e/TeenageMutantNinjaTurtlesSplinteredFateNS2E_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/teenagemutantninjaturtlessplinteredfatens2e/nswitch2_teenagemutantninjaturtlessplinteredfatens2e/TeenageMutantNinjaTurtlesSplinteredFateNS2E_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/teenagemutantninjaturtlessplinteredfatens2e/nswitch2_teenagemutantninjaturtlessplinteredfatens2e/TeenageMutantNinjaTurtlesSplinteredFateNS2E_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/teenagemutantninjaturtlessplinteredfatens2e/nswitch2_teenagemutantninjaturtlessplinteredfatens2e/TeenageMutantNinjaTurtlesSplinteredFateNS2E_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/schqmdiifvw8cmdd2lvu.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000112327/Video/053b69189a6edcc6569b2157a9707b2f58b683ae4bac890432368b69185e5e22.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000112327/Video/053b69189a6edcc6569b2157a9707b2f58b683ae4bac890432368b69185e5e22.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Teenage-Mutant-Ninja-Turtles-Splintered-Fate-Nintendo-Switch-2-Edition-2990308.html",
+        "updatedAt": "2026-12-29T22:36:20.083Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/teenage-mutant-ninja-turtles-splintered-fate-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:36:20.083Z"
+      }
+    ]
+  }
+}

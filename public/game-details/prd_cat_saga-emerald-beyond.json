@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_saga-emerald-beyond",
+  "slug": "saga-emerald-beyond",
+  "title": "SaGa Emerald Beyond",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:04:10.423Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SQUARE ENIX",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/saga-emerald-beyond-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-04-25",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.7 GB",
+    "downloadSizeGb": 4.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_SaGaEmeraldBeyond_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sagaemeraldbeyond/NSwitchDS_SaGaEmeraldBeyond_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sagaemeraldbeyond/NSwitchDS_SaGaEmeraldBeyond_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sagaemeraldbeyond/NSwitchDS_SaGaEmeraldBeyond_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sagaemeraldbeyond/NSwitchDS_SaGaEmeraldBeyond_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sagaemeraldbeyond/NSwitchDS_SaGaEmeraldBeyond_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sagaemeraldbeyond/NSwitchDS_SaGaEmeraldBeyond_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077231/2cecaf3f3783317597b5da801ba4149cbd05ba0c1531c09233e1c933c7b9f6e5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077231/84129335963af7173c8cf2a8196c9b123335c96cecde03f279a11dbfb7ec273a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/SaGa-Emerald-Beyond-2440564.html",
+        "updatedAt": "2026-12-29T20:01:43.669Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/saga-emerald-beyond-switch/",
+        "updatedAt": "2026-12-29T20:01:43.669Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (ZH)",
+        "nameEn": "GameTDB sleeve (ZH)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/ZH/BCUJB.jpg",
+        "updatedAt": "2026-12-30T00:04:10.423Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_SaGaEmeraldBeyond_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BCUJB-ZH-41e8e6cb5bb9.jpg"
+  }
+}

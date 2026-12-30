@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_baldur-s-gate-and-baldur-s-gate-ii-enhanced-editions",
+  "slug": "baldur-s-gate-and-baldur-s-gate-ii-enhanced-editions",
+  "title": "Baldur's Gate and Baldur's Gate II: Enhanced Editions",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:12:19.713Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Beamdog",
+    "developer": "Beamdog",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/baldurs-gate-and-baldurs-gate-ii-enhanced-editions-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-10-15",
+    "supportedLanguages": "English, French, German",
+    "languages": "English, French, German",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.2 GB",
+    "downloadSizeGb": 6.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_BaldursGateAndBaldursGate2EnhancedEditions_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_baldursgateandbaldursgate2enhancededitions_1/NSwitch_BaldursGateAndBaldursGate2EnhancedEditions_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_baldursgateandbaldursgate2enhancededitions_1/NSwitch_BaldursGateAndBaldursGate2EnhancedEditions_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_baldursgateandbaldursgate2enhancededitions_1/NSwitch_BaldursGateAndBaldursGate2EnhancedEditions_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_baldursgateandbaldursgate2enhancededitions_1/NSwitch_BaldursGateAndBaldursGate2EnhancedEditions_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_baldursgateandbaldursgate2enhancededitions_1/NSwitch_BaldursGateAndBaldursGate2EnhancedEditions_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_baldursgateandbaldursgate2enhancededitions_1/NSwitch_BaldursGateAndBaldursGate2EnhancedEditions_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000018581/Video/45207ba435d59803915e7287be0f6eab79e3e52e3d639575d4d71dae14f1e88c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000018581/Video/45207ba435d59803915e7287be0f6eab79e3e52e3d639575d4d71dae14f1e88c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Baldur-s-Gate-and-Baldur-s-Gate-II-Enhanced-Editions-1647359.html",
+        "updatedAt": "2026-12-29T21:11:23.432Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/baldurs-gate-and-baldurs-gate-ii-enhanced-editions-switch/",
+        "updatedAt": "2026-12-29T21:11:23.432Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ATNRA.jpg",
+        "updatedAt": "2026-12-30T13:12:19.713Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "International Voice Pack"
+      }
+    ],
+    "nintendoGameCode": "HACPATNRA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_BaldursGateAndBaldursGate2EnhancedEditions_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_BaldursGateAndBaldursGate2EnhancedEditions_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ATNRA-US-2494bc3d0fa6.jpg"
+  }
+}

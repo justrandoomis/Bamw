@@ -1,0 +1,75 @@
+{
+  "id": "prd_cat_supermarket-simulator",
+  "slug": "supermarket-simulator",
+  "title": "Supermarket Simulator",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:51:00.614Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Silver Lining Interactive",
+    "releaseDate": "2026-11-12",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": true,
+    "size": "2.56 GB",
+    "downloadSizeGb": 2.564453125,
+    "product_code": "BEEPACMTA",
+    "nintendoGameCode": "BEEPACMTA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/supermarket-simulator-switch-2/",
+    "genres": [
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Portuguese, Russian, Simplified Chinese, Brazilian Portuguese, Polish",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Portuguese, Russian, Simplified Chinese, Brazilian Portuguese, Polish",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000130093/2e09a54d9a63d37b2249dd444076dc2a4a6add68e7733ba5b4228eef6fe4764f",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000130093/c1ecdb5bc14f6bd330268d42f2b1588d0047466ec0c396dcc11228201a50485d",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000130093/6907cdc76c34eb39b4a6bf43f6634d0596037844fe48888a659101a704536fa6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000130093/046629b8f480f1d532217a63d6212c80a1e773861a5342f31f1e8a88da254d08",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000130093/fed501dbd7da0f8b11b9fe21af13e3ccebb2ab0a38481c576694d424c5e35ead",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130093/Video/45fcede2c728a475b33a0f2f3d862c177db2b970bd11c21668b7080ea102bf0b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130093/Video/45fcede2c728a475b33a0f2f3d862c177db2b970bd11c21668b7080ea102bf0b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130093/Video/a4e86ea2d28825192600f673a94fd903724fe707357cb3288b3fdca07b9e990a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130093/Video/a4e86ea2d28825192600f673a94fd903724fe707357cb3288b3fdca07b9e990a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/supermarket-simulator-switch-2/",
+        "updatedAt": "2026-12-29T19:38:12.421Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Supermarket Simulator: DLC Bundle"
+      }
+    ]
+  }
+}

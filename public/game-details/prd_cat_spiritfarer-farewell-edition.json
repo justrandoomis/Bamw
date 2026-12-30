@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_spiritfarer-farewell-edition",
+  "slug": "spiritfarer-farewell-edition",
+  "title": "Spiritfarer: Farewell Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:21:58.155Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Thunder Lotus Games",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2020-08-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.1 GB",
+    "downloadSizeGb": 4.1,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Spiritfarer_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spiritfarer_1/NSwitchDS_Spiritfarer_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spiritfarer_1/NSwitchDS_Spiritfarer_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spiritfarer_1/NSwitchDS_Spiritfarer_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spiritfarer_1/NSwitchDS_Spiritfarer_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spiritfarer_1/NSwitchDS_Spiritfarer_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spiritfarer_1/NSwitchDS_Spiritfarer_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wtvukr0yvqbzhe5rpgef.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/w4upfflm4jzzyzapzmkw.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/gxidjbpkr6akja93eoig.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/yl8mx8oir2ymuddrmsby.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Spiritfarer-Farewell-Edition-1822685.html",
+        "updatedAt": "2026-12-29T19:00:56.933Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AUQEA.jpg",
+        "updatedAt": "2026-12-29T23:21:58.155Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAUQEA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_Spiritfarer_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Spiritfarer_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AUQEA-US-7c1b3a84a5a5.jpg"
+  }
+}

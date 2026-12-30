@@ -1,0 +1,119 @@
+{
+  "id": "prd_1f71e51f89264fbc",
+  "slug": "rotwood",
+  "title": "Rotwood",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:02:34.593Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Klei Entertainment Inc.",
+    "publisher": "Klei Entertainment",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 16,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/rotwood-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-03-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.4 GB",
+    "downloadSizeGb": 2.4,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": "1-4",
+    "mpOnlinePlayers": "1-4",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      },
+      {
+        "value": "معارك الزعماء",
+        "valueEn": "Boss battles"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/rotwood/16x9_Rotwood_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/rotwood/nswitch2_rotwood/Rotwood_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/rotwood/nswitch2_rotwood/Rotwood_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/rotwood/nswitch2_rotwood/Rotwood_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/rotwood/nswitch2_rotwood/Rotwood_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/rotwood/nswitch2_rotwood/Rotwood_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/rotwood/nswitch2_rotwood/Rotwood_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099153/Video/8d930352a9d0a97534cb98ec7b1f4bcec9ee0ff900f9ffba7931b1fb6460498a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099153/Video/8d930352a9d0a97534cb98ec7b1f4bcec9ee0ff900f9ffba7931b1fb6460498a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Rotwood-3037803.html",
+        "updatedAt": "2026-12-29T18:47:46.787Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/rotwood-switch-2/",
+        "updatedAt": "2026-12-29T18:47:46.787Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rotwood",
+        "updatedAt": "2026-12-29T18:47:46.787Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Rotwood: Drakin Armoury Pack"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/rotwood/1x1_Rotwood_image500w.jpg"
+  }
+}

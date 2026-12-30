@@ -1,0 +1,285 @@
+{
+  "id": "prd_f6d5e0cd65c341c8",
+  "slug": "triangle-strategy",
+  "title": "TRIANGLE STRATEGY",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:56:11.224Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Square Enix",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 34.5,
+    "completionExtras": 49,
+    "completionAll": 104,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/triangle-strategy-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-03-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "7.0 GB",
+    "downloadSizeGb": 7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TriangleStrategy_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_trianglestrategy/NSwitch_TriangleStrategy_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_trianglestrategy/NSwitch_TriangleStrategy_02_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_trianglestrategy/NSwitch_TriangleStrategy_03_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_trianglestrategy/NSwitch_TriangleStrategy_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_trianglestrategy/NSwitch_TriangleStrategy_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046322/b7c21601c0371a03457917751290a43288a95798598846557a3f5025f8981aff",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046322/d06f726491dba1a1eb772e04a85515d01d049deb84814a30d710c33e4697441b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_KeyVisual.png",
+        "category": "art",
+        "width": 1920,
+        "height": 988
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Aesfrost_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 368
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Hyzante_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 368
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Glenbrook_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 368
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_SaltironWar_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 368
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Character_Serenoa.png",
+        "category": "characters",
+        "width": 764,
+        "height": 888
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Character_Roland.png",
+        "category": "characters",
+        "width": 764,
+        "height": 888
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Character_Benedict.png",
+        "category": "characters",
+        "width": 764,
+        "height": 888
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Character_Anna.png",
+        "category": "characters",
+        "width": 764,
+        "height": 888
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Character_Archduke.png",
+        "category": "characters",
+        "width": 764,
+        "height": 888
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Character_General.png",
+        "category": "characters",
+        "width": 764,
+        "height": 888
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Character_Idore.png",
+        "category": "characters",
+        "width": 764,
+        "height": 888
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Character_Sorsley.png",
+        "category": "characters",
+        "width": 764,
+        "height": 888
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Character_Frederica.png",
+        "category": "characters",
+        "width": 764,
+        "height": 888
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_ScalesOfConviction_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_ScalesOfConviction_01_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_ScalesOfConviction_02_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_BattleStategy_01_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_BattleStategy_02_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_RecruitAllies_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Camp_01_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_trianglestrategy/CI_NSwitch_TriangleStrategy_Camp_02_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=wV-YRckSKdk",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TriangleStrategy_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046322/Video/0cb15f8d04865fa1f2402412673a9dca97533936a82e2b2738f557b4c832d819.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046322/Video/0cb15f8d04865fa1f2402412673a9dca97533936a82e2b2738f557b4c832d819.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046322/Video/ede08cdc6450ad4f899a5367987566ccfcfa187cd723d61408428ec824e32053.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046322/Video/ede08cdc6450ad4f899a5367987566ccfcfa187cd723d61408428ec824e32053.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046322/Video/1f6c973a65eb3bc3c77bfa4b1b550863b2f08baf776a7452536633f042580b9a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046322/Video/1f6c973a65eb3bc3c77bfa4b1b550863b2f08baf776a7452536633f042580b9a.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046322/Video/473d188ff9631b284a112f714009fe6771192cd9e353b8cf34fdfef750f006fa.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046322/Video/473d188ff9631b284a112f714009fe6771192cd9e353b8cf34fdfef750f006fa.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/TRIANGLE-STRATEGY--1923371.html",
+        "updatedAt": "2026-12-29T18:40:15.972Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/triangle-strategy-switch/",
+        "updatedAt": "2026-12-29T18:40:15.972Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/triangle-strategy",
+        "updatedAt": "2026-12-29T18:40:15.972Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A3AWB.jpg",
+        "updatedAt": "2026-12-29T22:56:11.224Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA3AWB",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TriangleStrategy_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A3AWB-US-4d0698d71a24.jpg"
+  }
+}

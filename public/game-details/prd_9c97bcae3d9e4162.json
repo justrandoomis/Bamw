@@ -1,0 +1,576 @@
+{
+  "id": "prd_9c97bcae3d9e4162",
+  "slug": "donkey-kong-bananza-switch-2",
+  "title": "Donkey Kong Bananza",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:05:18.627Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Platformer"
+    ],
+    "completionMain": 19,
+    "completionExtras": 30.5,
+    "completionAll": 50,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/donkey-kong-bananza-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-07-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "nintendoCloudSaves": true,
+    "size": "9.0 GB",
+    "downloadSizeGb": 9,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/16x9_NSwitch2_DonkeyKongBananza_Launch_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/gallery/DonkeyKongBananza_01.png",
+        "width": 2880,
+        "height": 1620,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/gallery/DonkeyKongBananza_02.png",
+        "width": 2880,
+        "height": 1620,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/gallery/DonkeyKongBananza_03.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/gallery/DonkeyKongBananza_04.png",
+        "width": 2880,
+        "height": 1620,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/gallery/DonkeyKongBananza_05.png",
+        "width": 2880,
+        "height": 1620,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/gallery/DonkeyKongBananza_06.png",
+        "width": 2880,
+        "height": 1620,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/gallery/DonkeyKongBananza_07.png",
+        "width": 2880,
+        "height": 1620,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/gallery/DonkeyKongBananza_08.png",
+        "width": 2880,
+        "height": 1620,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/gallery/DonkeyKongBananza_09.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/gallery/DonkeyKongBananza_10.png",
+        "width": 2880,
+        "height": 1620,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096809/c111819ae2b07f446ab92d64c8d37e9ef8e541e30b687121fa6d5976096b61f9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096809/b8ae4b278d62fb9683adf9939c79a3fc5ac71a671d1d644eb8774c4904e34ee2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096809/1db3e042985d95332cb7750d9353a343b33415b12fbb82be6bffbcf0848949c3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096809/eedd5cf569384e972df7ee8cebb8a84ec86a7ab7f382f3f34b40e2cc4d22b8e1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096809/760dd462413e23f48dd733041689430bf6446b9f88494c4edee7a44fd86ebabf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096809/2b26c97324f4f252bfafeb75737a50629f53a9b101594fa6ad8d207876053b77",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_Intro_DonkeyKong.webp",
+        "category": "art",
+        "width": 1400,
+        "height": 1352
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_banandium.webp",
+        "category": "art",
+        "width": 1468,
+        "height": 1468
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_chardk.webp",
+        "category": "art",
+        "width": 1186,
+        "height": 1198
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_charpauline.webp",
+        "category": "art",
+        "width": 1186,
+        "height": 1198
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_charvoidcom.webp",
+        "category": "art",
+        "width": 1569,
+        "height": 1424
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_voidco_scr1.png",
+        "category": "screenshot",
+        "width": 969,
+        "height": 620
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_voidco_scr2.png",
+        "category": "screenshot",
+        "width": 969,
+        "height": 620
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_voidco_scr3.png",
+        "category": "screenshot",
+        "width": 969,
+        "height": 620
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_break_char.webp",
+        "category": "characters",
+        "width": 1702,
+        "height": 1524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_layersSlide1.webp",
+        "category": "art",
+        "width": 1120,
+        "height": 751
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_layersSlide2.webp",
+        "category": "art",
+        "width": 1120,
+        "height": 751
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_layersSlide3.webp",
+        "category": "art",
+        "width": 1120,
+        "height": 751
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_layersSlide4.webp",
+        "category": "art",
+        "width": 1120,
+        "height": 751
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_layersSlide5.webp",
+        "category": "art",
+        "width": 1120,
+        "height": 751
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_banana_dk.webp",
+        "category": "art",
+        "width": 1362,
+        "height": 924
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_banana_banadium.webp",
+        "category": "art",
+        "width": 770,
+        "height": 618
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_banana_slider1.webp",
+        "category": "art",
+        "width": 1386,
+        "height": 549
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_banana_slider2.webp",
+        "category": "art",
+        "width": 1386,
+        "height": 549
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_banana_slider3.webp",
+        "category": "art",
+        "width": 1386,
+        "height": 549
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_banana_slider4.webp",
+        "category": "art",
+        "width": 1386,
+        "height": 549
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_banana_slider5.webp",
+        "category": "art",
+        "width": 1386,
+        "height": 549
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_banana_slider6.webp",
+        "category": "art",
+        "width": 1386,
+        "height": 549
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananza_Pauline.webp",
+        "category": "art",
+        "width": 622,
+        "height": 986
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananzaKong.webp",
+        "category": "art",
+        "width": 1130,
+        "height": 1154
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananzaKongSCR.png",
+        "category": "art",
+        "width": 420,
+        "height": 252
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananzaZebra.webp",
+        "category": "art",
+        "width": 1130,
+        "height": 1154
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananzaZebraSCR.png",
+        "category": "art",
+        "width": 421,
+        "height": 274
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananzaOstrich.webp",
+        "category": "art",
+        "width": 1130,
+        "height": 1154
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananzaOstrichSCR.png",
+        "category": "art",
+        "width": 420,
+        "height": 252
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/DK_Artist_Screenshot_All.jpg",
+        "category": "screenshot",
+        "width": 3840,
+        "height": 2160
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_amiibo_img.webp",
+        "category": "art",
+        "width": 1127,
+        "height": 746
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_outroDK.webp",
+        "category": "art",
+        "width": 802,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_RockBG.jpg",
+        "category": "art",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_IntroBG.jpg",
+        "category": "art",
+        "width": 1364,
+        "height": 768
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_GoldBG.jpg",
+        "category": "art",
+        "width": 1473,
+        "height": 1169
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_VoidCoBG.jpg",
+        "category": "art",
+        "width": 1374,
+        "height": 1373
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_travBG.jpg",
+        "category": "art",
+        "width": 1372,
+        "height": 1986
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_tile_gallery.png",
+        "category": "art",
+        "width": 936,
+        "height": 936
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_tile_black.png",
+        "category": "art",
+        "width": 936,
+        "height": 936
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_layersBG.png",
+        "category": "art",
+        "width": 1373,
+        "height": 678
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananaBG.webp",
+        "category": "art",
+        "width": 1379,
+        "height": 1232
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_banana_blackBG.png",
+        "category": "art",
+        "width": 960,
+        "height": 625
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananza_topBG.png",
+        "category": "art",
+        "width": 719,
+        "height": 731
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananza_crslBG.png",
+        "category": "art",
+        "width": 835,
+        "height": 491
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananza_crslBGmob.png",
+        "category": "art",
+        "width": 706,
+        "height": 1014
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananzaKongBG.png",
+        "category": "art",
+        "width": 1360,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananzaZebraBG.png",
+        "category": "art",
+        "width": 1360,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_bananzaOstrichBG.png",
+        "category": "art",
+        "width": 1360,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_fashionBG.webp",
+        "category": "art",
+        "width": 1400,
+        "height": 1400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_fashion_img.webp",
+        "category": "art",
+        "width": 1972,
+        "height": 1108
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_compoundBG.webp",
+        "category": "art",
+        "width": 1037,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_compoundBGmirror.webp",
+        "category": "art",
+        "width": 1037,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_amiiboBG.webp",
+        "category": "art",
+        "width": 1360,
+        "height": 1483
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_banana_yellowBGtile.jpg",
+        "category": "art",
+        "width": 800,
+        "height": 800
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_DLC_teaser_emerald.webp",
+        "category": "art",
+        "width": 1140,
+        "height": 620
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_DLC_DKIslandBG.webp",
+        "category": "art",
+        "width": 1351,
+        "height": 771
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_DLC_DKIslandback.webp",
+        "category": "art",
+        "width": 2318,
+        "height": 784
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_DLC_DKIslandback_mob.webp",
+        "category": "art",
+        "width": 1438,
+        "height": 1664
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_DLC_tile.png",
+        "category": "art",
+        "width": 328,
+        "height": 328
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_DLC_camu_blk.jpg",
+        "category": "art",
+        "width": 590,
+        "height": 590
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_DLC_camu_dark.jpg",
+        "category": "art",
+        "width": 690,
+        "height": 580
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_DLC_camu_lite.jpg",
+        "category": "art",
+        "width": 647,
+        "height": 582
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/donkey_kong_bananza_1/NSwitch2_DonkeyKongBananza_DLC_Emerald_gems.webp",
+        "category": "art",
+        "width": 1268,
+        "height": 702
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=Z_EIYSSl3cY",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/donkey_kong_bananza/16x9_NSwitch2_DonkeyKongBananza_Launch_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=yAebZ8aHK18",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/yAebZ8aHK18/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=dXWGs1HKMoQ",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/dXWGs1HKMoQ/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=j04xoDiPmjA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/j04xoDiPmjA/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000096809/Video/049f264bfaa0b2f3d8a5fc0774b0a4d6be4a5f4b7fe686df272296b4429efe29.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000096809/Video/049f264bfaa0b2f3d8a5fc0774b0a4d6be4a5f4b7fe686df272296b4429efe29.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000096809/Video/4c1dbdd84a6d73f82e1c282283f3bcd64284a55edac54938b687a8bda62e5007.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000096809/Video/4c1dbdd84a6d73f82e1c282283f3bcd64284a55edac54938b687a8bda62e5007.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Donkey-Kong-Bananza-2785804.html",
+        "updatedAt": "2026-12-29T18:50:46.380Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/donkey-kong-bananza-switch-2/",
+        "updatedAt": "2026-12-29T18:50:46.380Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/donkey-kong-bananza",
+        "updatedAt": "2026-12-29T18:50:46.380Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Donkey Kong™ Bananza: DK Island & Emerald Rush"
+      }
+    ]
+  }
+}

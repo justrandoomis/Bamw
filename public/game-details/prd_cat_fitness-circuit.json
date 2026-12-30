@@ -1,0 +1,155 @@
+{
+  "id": "prd_cat_fitness-circuit",
+  "slug": "fitness-circuit",
+  "title": "Fitness Circuit",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:39:23.140Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Spike Chunsoft US",
+    "genres": [
+      "Training",
+      "Party",
+      "Sports"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fitness-circuit-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-05-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.0 GB",
+    "downloadSizeGb": 4,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_FitnessCircuit_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnesscircuit/NSwitch_FitnessCircuit_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnesscircuit/NSwitch_FitnessCircuit_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnesscircuit/NSwitch_FitnessCircuit_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnesscircuit/NSwitch_FitnessCircuit_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnesscircuit/NSwitch_FitnessCircuit_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnesscircuit/NSwitch_FitnessCircuit_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062166/ce8559dec8c3701921da156ab65e67e85799c74fc18642f5547bdfdbd1aaca2f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062166/8e21e279c0f444748d86f0ccb9a8b8e05e471cd21e867bb1731da4899df99952",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062166/605919d624bb033a6905dd074064df1406d4a6b8594dc1fda14f955cd84f5ea1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062166/a9dfdbe278da4a9859cafb6a4a430d4b490c2a2737d961954dc486203671b95d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062166/939d0e0d585ec493f47187649e21076f451b4f19277dbd9906efd66b3e293a94",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062166/80d6e9a638a1016b9ab4a264c8a0580fbe3a624301eb1214b6f5d03753023ddc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062166/Video/7abe9c4d7184130c41470b65a2ea346b5e2ebbaca60aeeb385cca9b4ec627d04.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062166/Video/7abe9c4d7184130c41470b65a2ea346b5e2ebbaca60aeeb385cca9b4ec627d04.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062166/Video/a25d0c69c1414bb3c79aaef3f526f0ffffd4ec777a4f4e5c22e45bb767cbffba.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062166/Video/a25d0c69c1414bb3c79aaef3f526f0ffffd4ec777a4f4e5c22e45bb767cbffba.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Fitness-Circuit-2372222.html",
+        "updatedAt": "2026-12-29T19:18:09.239Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fitness-circuit-switch/",
+        "updatedAt": "2026-12-29T19:18:09.239Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fitness-circuit",
+        "updatedAt": "2026-12-29T19:18:09.239Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_FitnessCircuit_image500w.jpg"
+  }
+}

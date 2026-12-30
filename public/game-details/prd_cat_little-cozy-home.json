@@ -1,0 +1,153 @@
+{
+  "id": "prd_cat_little-cozy-home",
+  "slug": "little-cozy-home",
+  "title": "Little Cozy Home",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:12:09.879Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Baltoro Minis",
+    "developer": "Baltoro Minis",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/little-cozy-home-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Study",
+      "Simulation",
+      "Arcade",
+      "Lifestyle"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-12-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "747.0 MB",
+    "downloadSizeGb": 0.7294921875,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlecozyhome/16x9_LittleCozyHome_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlecozyhome/nswitch_littlecozyhome/LittleCozyHome_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlecozyhome/nswitch_littlecozyhome/LittleCozyHome_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlecozyhome/nswitch_littlecozyhome/LittleCozyHome_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlecozyhome/nswitch_littlecozyhome/LittleCozyHome_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlecozyhome/nswitch_littlecozyhome/LittleCozyHome_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlecozyhome/nswitch_littlecozyhome/LittleCozyHome_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000101710/0a89406d3056e8503f5bb1fd3bc28c0b289d105c2f33ce1838b4943552a7c761",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000101710/3f3d1c95bc6e75e30e0c681b7ff5fc03c40642196818d0d97248b9393cc70f2f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000101710/cb50fb9d763ddea0d9c6a812c3dfa2510486313344b398fc9c279a32adfc4fc8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000101710/65c37b2833f537956ea6e52df498558f0594a75c7d19abdeca11a9d24d877a8f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000101710/2ccfb9f20bcb77f5da623362eb6fa03effef52f8750f247de1cf1b34f3d12e2d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000101710/23d05765c5cdfe2a70a034e317239fa906863843f70a9cc58bbec806537a2210",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/nmkyfaml1vj6ronk8o7b.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000101710/Video/b24d6d848a9cec25524361cbcbeb7f154c59c69c4f24e24e4ec69b8c60e18a3a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000101710/Video/b24d6d848a9cec25524361cbcbeb7f154c59c69c4f24e24e4ec69b8c60e18a3a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Little-Cozy-Home-2994509.html",
+        "updatedAt": "2026-12-29T20:18:46.420Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/little-cozy-home-switch/",
+        "updatedAt": "2026-12-29T20:18:46.420Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Little Cozy Home: Creative Desk"
+      },
+      {
+        "name": "Little Cozy Home: Cozy Living"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlecozyhome/1x1_LittleCozyHome_image500w.jpg"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": "prd_cat_castlevania-anniversary-collection",
+  "slug": "castlevania-anniversary-collection",
+  "title": "Castlevania Anniversary Collection",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:43:32.234Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KONAMI",
+    "developer": "Konami Digital Entertainment",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/castlevania-anniversary-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2019-05-16",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.4 GB",
+    "downloadSizeGb": 1.4,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_CastlevaniaAnniversaryCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniaanniversarycollection/NSwitchDS_CastlevaniaAnniversaryCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniaanniversarycollection/NSwitchDS_CastlevaniaAnniversaryCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniaanniversarycollection/NSwitchDS_CastlevaniaAnniversaryCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniaanniversarycollection/NSwitchDS_CastlevaniaAnniversaryCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniaanniversarycollection/NSwitchDS_CastlevaniaAnniversaryCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniaanniversarycollection/NSwitchDS_CastlevaniaAnniversaryCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017486/c95ae017f79249bd525e61301244d298f7f0bb70f26ccfee744227a93834c5e6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017486/16155dbbc583fe8a8f8bac54f25c599b2fd3d43ed5fe58c7e813bc17e3bbed0c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017486/1dbfaf6c1eae97840baeaa8560226a0bc39a7d7861e844f1dbff878567e6bca8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017486/dc27d8993710378bcfb6871e4feae028d3fa61a53cb250ef8bcc06fcacbf8e3f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017486/5ac1aa581d4a14300a5be1ac9db2359d454154df8e0ba023dc66e11cf5fecbc9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017486/37862b296aed3b1ccb87320eae6f4eabcea712972a79ea6ead6652e6892f9ff5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ueg5rfjaea4lv0vsemkx.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Castlevania-Anniversary-Collection-1559688.html",
+        "updatedAt": "2026-12-29T19:23:28.269Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/castlevania-anniversary-collection-switch/",
+        "updatedAt": "2026-12-29T19:23:28.269Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ATA9B.jpg",
+        "updatedAt": "2026-12-29T23:43:32.234Z"
+      }
+    ],
+    "nintendoGameCode": "HACPATA9B",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_CastlevaniaAnniversaryCollection_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ATA9B-US-9256afb4728b.jpg"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_starsand-island",
+  "slug": "starsand-island",
+  "title": "Starsand Island",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:53:21.597Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Seed Sparkle Lab",
+    "publisher": "Seed Sparkle Lab",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "completionExtras": 66,
+    "completionAll": 70.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/starsand-island-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-08-18",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "10.1 GB",
+    "downloadSizeGb": 10.1,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Starsand Island Chinese New Year Furniture & Outfit DLC"
+      },
+      {
+        "name": "Starsand Island Classical Furniture, Outfit & Vehicle DLC"
+      },
+      {
+        "name": "Starsand Island Ribbit Holiday DLC"
+      },
+      {
+        "name": "Starsand Island \"Shining Star\"Outfit Set"
+      },
+      {
+        "name": "Starsand Island Apprentice Chef DLC"
+      },
+      {
+        "name": "Starsand Island Quirky Stitch DLC"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ya4tgnnu2gbrqwnfgxbo",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118533/49b4573e56c25fb392715d848db9f52b76212e90b9acc99691869ed2369532d9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118533/371234fcb101f76324baa801be3c6d6f72d0dac9990dd95419d28596dcde24ee",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118533/b00d32441d5fe5b7e28b654e908fb249d47e54d511d07fc3d21d3fef0d0e5833",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118533/1db6f95b63dd5e7fe50029e3dd942148972fd09f2852cdb0d1a13e4006f107d6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118533/2020fe120d38d695e8d08f3bb0d763792dd43928c74f432a7fcce6708bf706f4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118533/9a2e1e92f79adc4549a22161d9c8a19eb475be607f2c8102de84ce857804c3de",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Starsand-Island-3173808.html",
+        "updatedAt": "2026-12-29T18:35:39.781Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/starsand-island-switch-2/",
+        "updatedAt": "2026-12-29T18:35:39.781Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/starsand-island",
+        "updatedAt": "2026-12-29T18:35:39.781Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/jldtptgf0wuko4vgny1h"
+  }
+}

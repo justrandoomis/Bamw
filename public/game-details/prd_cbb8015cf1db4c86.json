@@ -1,0 +1,107 @@
+{
+  "id": "prd_cbb8015cf1db4c86",
+  "slug": "nobunagas-ambition-awakening-complete-edition",
+  "title": "NOBUNAGA'S AMBITION: Awakening Complete Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:56:03.759Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KOEI TECMO AMERICA",
+    "genres": [
+      "Adventure"
+    ],
+    "releaseDate": "2025-06-05",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "12.40 GB",
+    "downloadSizeGb": 12.40234375,
+    "product_code": "BEEPAAEXA",
+    "nintendoGameCode": "BEEPAAEXA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/nobunagas-ambition-awakening-complete-edition-switch-2/",
+    "supportedLanguages": "American English",
+    "languages": "American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095207/635e204914d98c2c07d1edad077103b9bdf90101b34f59144bd95030c18fc7c1",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095207/28813ba31a6ec5c54be43f63077e5a16f1b291e959115e7238fcbef3dfcb8e78",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095207/211d297d599a82c341786519a644a811bdda20b0d58a377470e5cdbb2d71ccbd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095207/69245efe4815dc637bba3c59347134901406a421392e9d334bed3b218648448a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095207/6a93fe070f9760876f8f61e776e2b749e88da749cfafb24fa7d67c989726565d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095207/827107f02caf66bb500d9bafccebb1ac1c6adc98feb59fe748b51bc648ff1382",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095207/dbbef67f48a6f960f6601618856c2c9fe3790fde8e4903250457944e15b8130f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095207/Video/15cf1ada53cd33334d760debaee4b932a324c35cfd5477ef31615fb29688b45c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095207/Video/15cf1ada53cd33334d760debaee4b932a324c35cfd5477ef31615fb29688b45c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/nobunagas-ambition-awakening-complete-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:39:41.952Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/nobunagas-ambition-awakening-complete-edition",
+        "updatedAt": "2026-12-29T18:39:41.952Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "NOBUNAGA'S AMBITION: Awakening - Kou Shibusawa Secret Strategy Data & Officers Art Book, Soundtrack"
+      },
+      {
+        "name": "NOBUNAGA'S AMBITION: Awakening - 40th Anniversary Commemorative Book, Officer Artbook, and Soundtrack"
+      }
+    ]
+  }
+}

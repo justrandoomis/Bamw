@@ -1,0 +1,110 @@
+{
+  "id": "prd_cat_ikaruga",
+  "slug": "ikaruga",
+  "title": "IKARUGA",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:20:08.000Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "TREASURE",
+    "publisher": "Nicalis",
+    "genres": [
+      "Shooting"
+    ],
+    "completionMain": 1.5,
+    "completionExtras": 18,
+    "releaseDate": "2018-05-29",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "size": "403.0 MB",
+    "downloadSizeGb": 0.3935546875,
+    "product_code": "HACPALF5A",
+    "nintendoGameCode": "HACPALF5A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ikaruga-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, American English",
+    "languages": "Japanese, British English, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003962/7f29f0e1bfbf9e2193717bae2af2508ef8637bde7480ccb703818c3b53d33003",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003962/bc1db290d2db85900907569848ad04e98327cccd85c540cbabb51369c64cd114",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003962/d3ed7e2fbe29f2a49c864f69ed796d7e81f7667bf45edef42b62dafd111153bc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003962/530cd4b2085de952772cc700b4d52b8f2aa12fd9d6b059bfd25bc89c180a7151",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003962/e235509d07dc349bf2dc45e8cc49153fcd6582a1c8412c8b7d8f0aba0dd014b6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003962/80945df9fdd7ef23580bff49eb1d1fae78eb0f249821500436e5baeab1aebe96",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003962/fc82aa41ac85720cc368f524ae082a2a27a9f176521974bacc1752643919fed8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ikaruga-switch/",
+        "updatedAt": "2026-12-29T18:58:58.144Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ikaruga",
+        "updatedAt": "2026-12-29T18:58:58.144Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ALF5A.jpg",
+        "updatedAt": "2026-12-29T23:20:08.000Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/ALF5A-US-db07306a322c.jpg"
+  }
+}

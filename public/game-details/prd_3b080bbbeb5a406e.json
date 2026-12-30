@@ -1,0 +1,124 @@
+{
+  "id": "prd_3b080bbbeb5a406e",
+  "slug": "the-hundred-line-last-defense-academy-switch",
+  "title": "The Hundred Line: Last Defense Academy",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:56:42.277Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Too Kyo Games , Media.Vision",
+    "publisher": "Marvelous (XSEED)",
+    "genres": [
+      "Adventure",
+      "Role playing",
+      "Strategy"
+    ],
+    "completionMain": 35.5,
+    "completionExtras": 80.5,
+    "completionAll": 167,
+    "releaseDate": "2025-04-24",
+    "ageRating": "ESRB Mature",
+    "numberOfPlayers": "1",
+    "size": "13.36 GB",
+    "downloadSizeGb": 13.3642578125,
+    "product_code": "HACPBE4JD",
+    "nintendoGameCode": "HACPBE4JD",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-hundred-line-last-defense-academy-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, American English",
+    "languages": "Japanese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091116/0661c6f5ed39ad40cf6046d190653a073d8a23ba56dc77c7fe716e72e05233de",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091116/894e31aea85a473dab1ae289d03382f437289f5f3d5c51d43578dbe7014687b4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091116/7687083458dbf557c6d1a3f2e6ceb5c8e7926c2b2ff7bad8f624575824dc7982",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091116/d0ad19eccb1222e5972d60a7b51a4346d25c993a5f86868d2e20b4a8b6ec768c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091116/70ea0724bd1f839a244c5c153c46e640a3333ad0d9cd7e8b1526b3dead65d16f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091116/1399a1aafbfcc46026f680c720f679d5444656e931d3d490fa44b25c99610c47",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091116/e69554673545d4bfa5d5bdd98bd54370f4eb1902c990b2cc6e1b8a78a2654e55",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091116/Video/b1fd68a372713912b069ec9a4c0fd3bedf7b68e6bf64b1cf0539a14b23af4a83.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091116/Video/b1fd68a372713912b069ec9a4c0fd3bedf7b68e6bf64b1cf0539a14b23af4a83.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091116/Video/e08791a09b909948178d682e87fc9afe0f5862a758ee0ca66948ee13462594ec.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091116/Video/e08791a09b909948178d682e87fc9afe0f5862a758ee0ca66948ee13462594ec.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-hundred-line-last-defense-academy-switch/",
+        "updatedAt": "2026-12-29T18:42:16.448Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-hundred-line-last-defense-academy",
+        "updatedAt": "2026-12-29T18:42:16.448Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BE4JD.jpg",
+        "updatedAt": "2026-12-29T22:56:42.277Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BE4JD-US-cf5c84bb9803.jpg"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_planet-of-lana-ii",
+  "slug": "planet-of-lana-ii",
+  "title": "Planet of Lana II",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:54:18.718Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Wishfully",
+    "publisher": "Thunderful",
+    "releaseDate": "2026-03-05",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 7,
+    "completionAll": 7.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Italian, Dutch, Russian, Korean, Chinese (Simplified), Chinese (Traditional), Thai, Polish",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120153/659ae6e29a827fc596f3fddd7c62f627a29708de66f928d84bf1861ce36fa3be",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120153/7b4e09f2fb9fb00f94b61ab48bbc4a11ab86a0de452223988b9720a7375f1fed",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120153/fbf8b021e4c954baf87ddf68548774c105b3b28a639a823bafdc34af6d67c561",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120153/0a9ded566ab11f06f68d51cb050ad7f0458aac9bbce16b47f40b5eee6fc61d2d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120153/e94caef6c2d445a484516b5736a5159867a667c1481a66454e8c1ebdc0169ef1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120153/80ec4c20089688a51aa4a648a55d46a1fb37810222aeb3f66bc433e2da0434bf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/planet-of-lana-ii",
+        "updatedAt": "2026-12-29T19:44:12.779Z"
+      }
+    ]
+  }
+}

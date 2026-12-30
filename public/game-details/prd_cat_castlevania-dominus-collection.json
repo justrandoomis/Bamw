@@ -1,0 +1,153 @@
+{
+  "id": "prd_cat_castlevania-dominus-collection",
+  "slug": "castlevania-dominus-collection",
+  "title": "Castlevania Dominus Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:52:36.856Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KONAMI",
+    "publisher": "KONAMI",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/castlevania-dominus-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-08-27",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_CastlevaniaDominusCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniadominuscollection/NSwitchDS_CastlevaniaDominusCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniadominuscollection/NSwitchDS_CastlevaniaDominusCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniadominuscollection/NSwitchDS_CastlevaniaDominusCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniadominuscollection/NSwitchDS_CastlevaniaDominusCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniadominuscollection/NSwitchDS_CastlevaniaDominusCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_castlevaniadominuscollection/NSwitchDS_CastlevaniaDominusCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065729/5a258710950bc18a96b87f0f3f99c5867dc45b3719939acee95fa8d27d4b1211",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065729/a4fe4f7531c24b50e12e5cc72335ea439fd0d2a1747dcbeda4756e8dc3005f24",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065729/ef41bb8a7c83b3d62fce521c965dd56a99609802a34107bab3c03f1616da5bdf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065729/a4feab58df06e64f3e785a52891bb9f11cd1195d0a17378e4c86042e8446b746",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wq2udienrpnmgxexlmxf.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065729/Video/f8b21e8a86f4df0cd28a51ae7fb79712659e028387fc0be6e50ab0e82dd1caff.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065729/Video/f8b21e8a86f4df0cd28a51ae7fb79712659e028387fc0be6e50ab0e82dd1caff.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Castlevania-Dominus-Collection-2639407.html",
+        "updatedAt": "2026-12-29T19:41:14.674Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/castlevania-dominus-collection-switch/",
+        "updatedAt": "2026-12-29T19:41:14.674Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/castlevania-dominus-collection",
+        "updatedAt": "2026-12-29T19:41:14.674Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BCJMA.jpg",
+        "updatedAt": "2026-12-29T23:52:36.856Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_CastlevaniaDominusCollection_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BCJMA-US-cf125e82c07b.jpg"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "prd_cat_nero-sci-integral-edition",
+  "slug": "nero-sci-integral-edition",
+  "title": "Nero & Sci Integral Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:29:06.701Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Souris-Lab",
+    "publisher": "Souris-Lab",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/nero-and-sci-integral-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "supportedLanguages": "Japanese, English, French, German, Spanish, Korean, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, English, French, German, Spanish, Korean, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "العوالم",
+        "titleEn": "Worlds",
+        "description": "تضم اللعبة 4 عوالم.",
+        "descriptionEn": "The game includes 4 worlds."
+      }
+    ],
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb1b3e90a/products/D70010000126571/heroBanner/06b85d91bb1f29cf1d0efa93f653c46435bae5ef4442248664545d991e49aa71.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw784bc901/products/D70010000126571/squareHeroBanner/251999e7d7ee89dcede3dfa32d139a1ffb6bda70ecd757c545280eda70dbcebd.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000123051/6567d79996fa70c60824d9d8c6d1e770c3ca9d3dde176dc475c750d2d38c0244",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000123051/75e95841e13c45d3695934e167f929d16822f5513fb860b235f6fc824b43ef9e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000123051/385b53857198257cbb03074be5441c9e3d00f7c97abf33f22b6977592ecdf511",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000123051/b7377c24c8c749d91199f0ac24e06a97c51cb1a940a05355d6db3b6182a8d753",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000123051/010e16933833774fdb2d61c28598aaca884299a630cd09358eca1b99c2730131",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000123051/39a9e4171a0ac778060f651ae2ab76fd5419e6d90c20542371dd7d397c2f3dfe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw03709400/products/D70010000126571/screenShot/2a1c1370a4c33c21bf99b0a42a8a8f9a79f205fe68b8d90a030069291969b95f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw51616bf5/products/D70010000126571/screenShot/3cdccbb5068a8dc02a71eb3108f68cf8ccdd74a545e99bb1f58178ffde4dbe19.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw79f2c09c/products/D70010000126571/screenShot/8734917f7499902f574c945c45f831b373b6ec7da1d1200dead02f1b1bfa5b39.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5b59619c/products/D70010000126571/screenShot/343aa207b27ae25fc4c301c2599356b09ef731f87d187175c8f506c317081039.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw04f97d2b/products/D70010000126571/screenShot/edf03451ed18e43e03adc6e9bd3b79c11f4ce44ef512ced5fae12c5ebe242d47.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000123051/Video/9ff57bb08ef3beefb50a36dec243531c44b660767ec23b0dc14a6f33290a6152.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000123051/Video/9ff57bb08ef3beefb50a36dec243531c44b660767ec23b0dc14a6f33290a6152.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/nero-and-sci-integral-edition-switch/",
+        "updatedAt": "2026-12-29T22:44:59.303Z"
+      },
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000126571",
+        "updatedAt": "2026-12-29T22:44:59.303Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/nero-and-sci-integral-edition",
+        "updatedAt": "2026-12-29T22:44:59.303Z"
+      }
+    ]
+  }
+}

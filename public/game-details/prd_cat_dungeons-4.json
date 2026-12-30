@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_dungeons-4",
+  "slug": "dungeons-4",
+  "title": "Dungeons 4",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:11:24.907Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Realmforge Studios",
+    "publisher": "Kalypso Media",
+    "releaseDate": "2024-10-17",
+    "genres": [
+      "Strategy"
+    ],
+    "completionMain": 25.5,
+    "completionExtras": 36.5,
+    "completionAll": 39.5,
+    "numberOfPlayers": "Offline (1), Online (2)",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000058929/ec55af9e6a92b10b77ec8e6b4b1c826b52b1d6eb0432ea5cfbc233b72006b316",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000058929/d0d53c50246052a8d2f323b2edfbca134a03f47fed7bc0fa2db73d137a9ab330",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000058929/729b7a68a370fd3ad31fd20b8524f9515c9d2db49bfbfde901ad48f2b66cac7f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000058929/a498216c26432fb4bf2b7f81ca2a4812e506170e5a6140bb7524ee042f61c362",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000058929/e3228a84478952ca63bb569c97b70eade409255e1995fa8951d0b8349a11b407",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000058929/8399b253454add3ff2a8da28bb64879498d8aecbdeff335359d1b632132aa970",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dungeons-4",
+        "updatedAt": "2026-12-30T00:11:25.014Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "id": "prd_cat_arms",
+  "slug": "arms",
+  "title": "ARMS",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:49:28.161Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Fighting"
+    ],
+    "completionMain": 2,
+    "completionExtras": 18,
+    "completionAll": 89,
+    "releaseDate": "2017-06-16",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "3.24 GB",
+    "downloadSizeGb": 3.244140625,
+    "product_code": "HACPAABQA",
+    "nintendoGameCode": "HACPAABQA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/arms-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Dutch, Russian, Latin American Spanish, Canadian French, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Dutch, Russian, Latin American Spanish, Canadian French, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000392/f904982d4ad208926f0ae354b7295548d37ae4389e78192fae941fbd0e94f46b",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000392/3dd486c71b96aaffee5bc431db67a0e1971547409c416844cc3bbc20a05ab6c1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000392/89893bea59bda4781632798621950d5fa2c9d55f8079c6b4093a029044c19c00",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000392/20744d3b9bd0bb989429a0af3baad49f322555e650c73b1952e78384e46e5cac",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000392/6461b5144e2d4ff1ae866496f0cc5e4b63398df51b13242ef3602ca0e1c739e8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000392/82f2efc668060105935869d168d8502a6cb62015db9d51692a93457ce68716e6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000392/004f7eecdc3bf6a4078c7f55716e4ed8241f91f5fd3bb421fe3ed38bc9e617b1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/fe3f48764491dd2b6da9320c6f970ab2716f2b10933770147fdb95a05750febd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/fe3f48764491dd2b6da9320c6f970ab2716f2b10933770147fdb95a05750febd.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/790176692410b0ff3fbb6d6d45a30da651072e62fe18ed779a543c792bfc3546.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/790176692410b0ff3fbb6d6d45a30da651072e62fe18ed779a543c792bfc3546.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/d36b5db0ee398d93519ceb045df003dbd8c9536565d6ea24431190bc7c63803b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/d36b5db0ee398d93519ceb045df003dbd8c9536565d6ea24431190bc7c63803b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/4bd821d8cef47ea6a0e37566d8184ab86af8bbdf6ffa963a7c2e6d9bbc707805.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/4bd821d8cef47ea6a0e37566d8184ab86af8bbdf6ffa963a7c2e6d9bbc707805.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/7b2292e6df55204bc802aa4480e526f9c6a59479e6024c53dc6f60f3b6c015b9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/7b2292e6df55204bc802aa4480e526f9c6a59479e6024c53dc6f60f3b6c015b9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/cfc1b4070d29d92d10a35b687e2a35f91dcb155f0831648b2637ff9cb8e50f16.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/cfc1b4070d29d92d10a35b687e2a35f91dcb155f0831648b2637ff9cb8e50f16.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/0b1bc1d246ad4687bbd0869d6ecb4b32429b81a604e02f17da652867b504a071.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/0b1bc1d246ad4687bbd0869d6ecb4b32429b81a604e02f17da652867b504a071.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/292fa577cf1e0cf3d9e50659b29484868913f0ae97d9bedcd8a016c7bb8c55e6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/292fa577cf1e0cf3d9e50659b29484868913f0ae97d9bedcd8a016c7bb8c55e6.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/92638af5e796b7c54b6ac8a704a9281b2a53292058aab3a25838852cfcd59c20.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/92638af5e796b7c54b6ac8a704a9281b2a53292058aab3a25838852cfcd59c20.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/718ad17ee4985ac24151ba82853f1e627b78ffbebed214ca862cfc9cff21b4e6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/718ad17ee4985ac24151ba82853f1e627b78ffbebed214ca862cfc9cff21b4e6.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/22ea1c5de3f3918537202b6bd5860a092a47d96a3fb1c94aec91b45293c587d5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/22ea1c5de3f3918537202b6bd5860a092a47d96a3fb1c94aec91b45293c587d5.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/9f00d890b2b606053c855665edea75ab4d7aaaf924141369ffc4b83f1ab3cba3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/9f00d890b2b606053c855665edea75ab4d7aaaf924141369ffc4b83f1ab3cba3.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/06e85a58f700e1f9d80db2abbacc4799932eecfe90159ef150b906092770d5b1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/06e85a58f700e1f9d80db2abbacc4799932eecfe90159ef150b906092770d5b1.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/c644c170b2a873b30285546c1375a9292c72e5ec8ea5814dd4cf2c2be3ac4570.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/c644c170b2a873b30285546c1375a9292c72e5ec8ea5814dd4cf2c2be3ac4570.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/70ae8ac310aad19d5b6967f7cce9ff5a0e7bda7bee644de4e3fdfed819f991fd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000392/Video/70ae8ac310aad19d5b6967f7cce9ff5a0e7bda7bee644de4e3fdfed819f991fd.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/arms-switch/",
+        "updatedAt": "2026-12-29T19:34:40.118Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/arms",
+        "updatedAt": "2026-12-29T19:34:40.118Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/ARMS-1173200.html",
+        "updatedAt": "2026-12-29T23:49:28.161Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AABQA.jpg",
+        "updatedAt": "2026-12-29T23:49:28.161Z"
+      }
+    ],
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_Arms_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Arms_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AABQA-US-3861a379304d.jpg"
+  }
+}

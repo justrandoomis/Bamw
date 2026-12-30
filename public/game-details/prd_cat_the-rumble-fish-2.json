@@ -1,0 +1,65 @@
+{
+  "id": "prd_cat_the-rumble-fish-2",
+  "slug": "the-rumble-fish-2",
+  "title": "The Rumble Fish 2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:59:54.556Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "3goo KK",
+    "publisher": "3goo",
+    "genres": [
+      "Fighting"
+    ],
+    "completionMain": 0.5,
+    "numberOfPlayers": "Offline (1 - 2), Online (2 - 3)",
+    "supportedLanguages": "Japanese, English, Spanish, French, Portuguese, German, Italian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105103/4f7a954c06d96e36623f9a3d06a85d6dec9af036189c9e72927ef6bfac2bbbf4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105103/4976254e2ccc5b43d2436f2e036498fbafc040c2f14b06bd9e4d6a5ee2fa0bc8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105103/657727cdb54afee539e08d264b218feef31591a63d1b67a83bb1ae3ae3cf1b55",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105103/b7ee5b14cff3935182802c503848153f4682bc42203e5331f4df5dc861e3d4bb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105103/346b5c80c35fe3442e0c829557969a1cc0af057366878f63b560ed7c9e744802",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105103/13d89b0c076526ebddb670aa9b950993c04c9c9a40ca4d3fac627fd81831f12b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-rumble-fish-2",
+        "updatedAt": "2026-12-29T19:54:51.947Z"
+      }
+    ]
+  }
+}

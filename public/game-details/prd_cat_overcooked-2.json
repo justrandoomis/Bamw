@@ -1,0 +1,132 @@
+{
+  "id": "prd_cat_overcooked-2",
+  "slug": "overcooked-2",
+  "title": "Overcooked! 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:52:11.148Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ghost Town Games and Team17 Digital",
+    "publisher": "Team17",
+    "genres": [
+      "Party",
+      "Strategy"
+    ],
+    "completionMain": 7,
+    "completionExtras": 12,
+    "completionAll": 26,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2018-08-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.2 GB",
+    "downloadSizeGb": 6.2,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_Overcooked2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_overcooked2/NSwitch_Overcooked2_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_overcooked2/NSwitch_Overcooked2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_overcooked2/NSwitch_Overcooked2_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_overcooked2/NSwitch_Overcooked2_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_overcooked2/NSwitch_Overcooked2_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_overcooked2/NSwitch_Overcooked2_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112136/1c06d12cf785ef75977e5fde31bc820d202c001af0cd44ff95043c570348555e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112136/6b1ddfd7a4d8e6382a631d1ab565090e06c99c534989b66c073422b3184a1328",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112136/b1b90614ae4aeb1081a0f7c4d3450d3a54946fa3bfac86349f449e90878d9a87",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112136/4bef11b434a2115c90250df3dec29c5ccfcc7a0620befdd16d14ca1aecb2ff3c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112136/6ea07beee6b4c048cbce74ba8a7a41729fa75139a9192105426741c1fe6e7147",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112136/c2326be5129267debe021f4cbf478779c64e6f480fdce04dc4c3783b2a0b404f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/a4in7jyeieei4hkr5ziu.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/a4in7jyeieei4hkr5ziu.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Overcooked-2-1388792.html",
+        "updatedAt": "2026-12-29T18:32:56.072Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/overcooked-2",
+        "updatedAt": "2026-12-29T18:32:56.072Z"
+      }
+    ]
+  }
+}

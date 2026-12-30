@@ -1,12 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { ar, en, type Dictionary } from "./dictionaries";
 import { useI18n as useAppLanguage } from "@/i18n";
 
@@ -27,8 +19,6 @@ const LOCALE_META: Record<Locale, { dir: "rtl" | "ltr"; intlLocale: string; ogLo
   ar: { dir: "rtl", intlLocale: "ar-u-nu-latn", ogLocale: "ar_SA" },
   en: { dir: "ltr", intlLocale: "en-US", ogLocale: "en_US" },
 };
-
-const STORAGE_KEY = "banam:locale";
 
 interface I18nValue {
   locale: Locale;

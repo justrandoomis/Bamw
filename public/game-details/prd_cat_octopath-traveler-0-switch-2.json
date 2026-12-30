@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_octopath-traveler-0-switch-2",
+  "slug": "octopath-traveler-0-switch-2",
+  "title": "OCTOPATH TRAVELER 0",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:23:16.734Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SQUARE ENIX",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/octopath-traveler-0-switch-2/",
+    "genres": [
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-12-04",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.2 GB",
+    "downloadSizeGb": 5.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "OCTOPATH TRAVELER 0 Digital Deluxe Upgrade"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/octopathtraveler0_1/16x9_OctopathTraveler0_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/octopathtraveler0_1/nswitch2_octopathtraveler0/OctopathTraveler0_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/octopathtraveler0_1/nswitch2_octopathtraveler0/OctopathTraveler0_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/octopathtraveler0_1/nswitch2_octopathtraveler0/OctopathTraveler0_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/octopathtraveler0_1/nswitch2_octopathtraveler0/OctopathTraveler0_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/octopathtraveler0_1/nswitch2_octopathtraveler0/OctopathTraveler0_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/octopathtraveler0_1/nswitch2_octopathtraveler0/OctopathTraveler0_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097827/d76f5c2f2a22f30f64c221425f9c79ed5ff77af2132b725e8c002f857de9fd86",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jwaplh5irssnrfl1kdps.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097827/Video/21293c0c7bc060466fc16e23082cf7897e55fc385e9c8a7bc039c73f0141ce98.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097827/Video/21293c0c7bc060466fc16e23082cf7897e55fc385e9c8a7bc039c73f0141ce98.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/OCTOPATH-TRAVELER-0-2914713.html",
+        "updatedAt": "2026-12-29T22:28:13.811Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/octopath-traveler-0-switch-2/",
+        "updatedAt": "2026-12-29T22:28:13.811Z"
+      }
+    ]
+  }
+}

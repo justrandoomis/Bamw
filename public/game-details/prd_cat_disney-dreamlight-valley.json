@@ -1,0 +1,82 @@
+{
+  "id": "prd_cat_disney-dreamlight-valley",
+  "slug": "disney-dreamlight-valley",
+  "title": "Disney Dreamlight Valley",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:34:41.500Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Gameloft",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2022-09-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "size": "10.5 GB",
+    "downloadSizeGb": 10.5,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/disneydreamlightvalley/16x9_DisneyDreamlightValley16_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_disneydreamlightvalley/NSwitchDS_DisneyDreamlightValley_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_disneydreamlightvalley/NSwitchDS_DisneyDreamlightValley_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_disneydreamlightvalley/NSwitchDS_DisneyDreamlightValley_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_disneydreamlightvalley/NSwitchDS_DisneyDreamlightValley_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_disneydreamlightvalley/NSwitchDS_DisneyDreamlightValley_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_disneydreamlightvalley/NSwitchDS_DisneyDreamlightValley_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/fzot4vcowl42mnv64r5y.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tzziy6wzgdijdinzwneb.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Disney-Dreamlight-Valley-2232608.html",
+        "updatedAt": "2026-12-29T19:14:04.613Z"
+      }
+    ]
+  }
+}

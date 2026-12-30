@@ -1,0 +1,74 @@
+{
+  "id": "prd_cat_memories-off-sousou-not-always-true",
+  "slug": "memories-off-sousou-not-always-true",
+  "title": "Memories Off Sousou ~Not always true~",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:17.195Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MAGES.",
+    "publisher": "株式会社MAGES.(5pb.)",
+    "genres": [
+      "Adventure"
+    ],
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa3aced83/products/D70010000082301/heroBanner/65c3d6c8f202012a4797e095b4a0672793df1701347934b0d4da54c24140aab0.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa307583f/products/D70010000082301/squareHeroBanner/27fcaa0435543727d50f10fbb05047b5ffb020a0e24bc31aaf961a681967b4b7.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc726047a/products/D70010000082301/screenShot/0223ad0418cbf772771868fbfb33b05c335394bfc52c1ed291c46c916ee9946c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf36a4b5f/products/D70010000082301/screenShot/223e3802735a7f4b1a7fe6b9fa5b150913d043ca19d32a81ac1294ff491bdeee.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw39c09b25/products/D70010000082301/screenShot/d153fcf55f95e0224eeb9428a11f8c35723aff684ac08ec6d89376e4e1db59a0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9c8bea17/products/D70010000082301/screenShot/10aed6a06221d9d1762cf933cd711c09f08da4e7d5f8c3255ccde1c067746251.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb7bdc2b0/products/D70010000082301/screenShot/e0169a951614336d6b911844bdcc395a5a4c2583d34e4aef67220032c907c7c9.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4c73a3b0/products/D70010000082301/screenShot/589bfba236af449f71ffc4bc7309ed28ac6710b226e1249c2011da6ba7e69d7b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000082301",
+        "updatedAt": "2026-12-29T22:24:25.738Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/memories-off-sousou-not-always-true",
+        "updatedAt": "2026-12-29T22:24:25.738Z"
+      }
+    ]
+  }
+}

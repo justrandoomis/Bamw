@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_dragon-quest-iii-hd-2d-remake",
+  "slug": "dragon-quest-iii-hd-2d-remake",
+  "title": "DRAGON QUEST III HD-2D Remake",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:49:03.016Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SQUARE ENIX",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dragon-quest-iii-hd-2d-remake-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-11-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "7.8 GB",
+    "downloadSizeGb": 7.8,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_DragonQuestIIIHD2DRemake_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dragonquestiiihd2dremake/NSwitch_DragonQuestIIIHD2DRemake_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dragonquestiiihd2dremake/NSwitch_DragonQuestIIIHD2DRemake_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dragonquestiiihd2dremake/NSwitch_DragonQuestIIIHD2DRemake_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dragonquestiiihd2dremake/NSwitch_DragonQuestIIIHD2DRemake_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dragonquestiiihd2dremake/NSwitch_DragonQuestIIIHD2DRemake_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/onxs3nn9cfp5upx3jqmt.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=W6as3ANh-eU",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/W6as3ANh-eU/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077709/Video/5d8b25ff67f4e39e7813dcae8cc41c094c88cacbeb853b7ac063e80686bb8cdd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077709/Video/5d8b25ff67f4e39e7813dcae8cc41c094c88cacbeb853b7ac063e80686bb8cdd.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077709/Video/2fca67578e96b09e5e23e1b814b089eb4bfeedd8fbea939444c0ff4b6bedd424.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077709/Video/2fca67578e96b09e5e23e1b814b089eb4bfeedd8fbea939444c0ff4b6bedd424.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077709/Video/dbb7757dce5120265a52dd34e4b5a41ca7fb479f9d946f20784ab696e4cfc567.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077709/Video/dbb7757dce5120265a52dd34e4b5a41ca7fb479f9d946f20784ab696e4cfc567.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/DRAGON-QUEST-III-HD-2D-Remake-2639673.html",
+        "updatedAt": "2026-12-29T18:27:12.297Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dragon-quest-iii-hd-2d-remake-switch/",
+        "updatedAt": "2026-12-29T18:27:12.297Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BGX2A.jpg",
+        "updatedAt": "2026-12-29T22:49:03.016Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BGX2A-US-c53d71545a0c.jpg"
+  }
+}

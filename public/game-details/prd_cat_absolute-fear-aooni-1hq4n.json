@@ -1,0 +1,109 @@
+{
+  "id": "prd_cat_absolute-fear-aooni-1hq4n",
+  "slug": "absolute-fear-aooni-1hq4n",
+  "title": "Absolute Fear -AOONI-",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:03:13.161Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "LiTMUS株式会社",
+    "publisher": "LiTMUS",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "releaseDate": "2024-09-13",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "1.33 GB",
+    "downloadSizeGb": 1.333984375,
+    "product_code": "HACPBJ2AA",
+    "nintendoGameCode": "HACPBJ2AA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/absolute-fear-aooni-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, Simplified Chinese, American English",
+    "languages": "Japanese, Simplified Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "المستويات",
+        "titleEn": "Levels",
+        "description": "تضم اللعبة 18 مستوى.",
+        "descriptionEn": "The game includes 18 levels."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084140/3570346b497f023dbf0f5a33b02781772ce1393679e9e69df2e86a6dc92ceea5",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084140/8b52294dc9286e94cca91f33cd08924fd0a99afdc79d51293d1797b4ae149d8d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084140/e329e7a467db675ae2fa04fa22690f85c9880f480a7473ceca72381ec2b86f50",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084140/7a74d9d9b69e3c92de31d236b7ac237a5210338a2e975cb68cb91a2444e5ee5b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084140/3eaf0a2c7f5b07ff17c009ff631499a1234ad5f49ab9a04a74b81c972dd573ac",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084140/33cb5200a8686e6b3cde250de05ca2de0492276e319d1d78db9897c38cc685f5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084140/7e2fcaa75a9b1236cad2743c664b3c6370bf665b77cbfa3de769121c619c371b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/absolute-fear-aooni-switch/",
+        "updatedAt": "2026-12-30T00:03:13.268Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/absolute-fear-aooni",
+        "updatedAt": "2026-12-30T00:03:13.268Z"
+      }
+    ]
+  }
+}

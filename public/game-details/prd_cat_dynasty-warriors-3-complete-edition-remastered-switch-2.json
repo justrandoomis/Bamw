@@ -1,0 +1,163 @@
+{
+  "id": "prd_cat_dynasty-warriors-3-complete-edition-remastered-switch-2",
+  "slug": "dynasty-warriors-3-complete-edition-remastered-switch-2",
+  "title": "DYNASTY WARRIORS 3: Complete Edition Remastered",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:17:38.067Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO EUROPE",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 5.5,
+    "completionExtras": 18,
+    "completionAll": 64,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dynasty-warriors-3-complete-edition-remastered-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-10-01",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "28.7 GB",
+    "downloadSizeGb": 28.7,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "DYNASTY WARRIORS 3: Complete Edition Remastered Digital Deluxe Edition Upgrade"
+      },
+      {
+        "name": "DYNASTY WARRIORS 3 Retro Costumes (42 total)"
+      },
+      {
+        "name": "Wind Scroll x1 and Tiger Amulet x1"
+      },
+      {
+        "name": "Six Secret Teachings x1"
+      },
+      {
+        "name": "Weapons that can also be used for fusion (42 total)"
+      },
+      {
+        "name": "Officer Concept Art Collection"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/igzktm5jjzwl1gfyl9k5",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105788/16527c46e4fb8590553cb9fc89571e42d5c0363b42d816a40f0f2059807f4d23",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/xku2vwau6xnevu6g0suf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/tc0gj8awtzncfoe74jxe",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ahhwlf96azzofejerrwm",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dsytkubpj7vrg3opkmno",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/wvexmjbxfc8mudw4krql",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/pvqxzzev4zrk4hxovbgz",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/pvmgbrvcyz0jsoolltef.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105788/7d1ee696e9e24e1b299601396e5343205ab3aff922ac3a80e596d3efae7c1bd3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105788/43d9d49677afb113c205a0798d19c353601b2052b8232bb62ba5807c94202626",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105788/2de9676c9b55dfa2a626d363e2b3db363811a6983dd264638d656856f08c2956",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105788/faebfd2770c82370e16519eb7f8a70d434c151bc523dab52939f29f8b49c2465",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105788/b93e329263cd26936df257c0f40ec21ab26eaae3cd021e86a5358d5f93033a60",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105788/Video/aba9302d0582f05529ad09a9f534cfbddf30c55143e19430016992f4808b0c26.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105788/Video/aba9302d0582f05529ad09a9f534cfbddf30c55143e19430016992f4808b0c26.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105788/Video/6f2f0443817736b8627f61b37939fc51fb55b2d0ee2ca534d95df4055edde9f3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105788/Video/6f2f0443817736b8627f61b37939fc51fb55b2d0ee2ca534d95df4055edde9f3.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/DYNASTY-WARRIORS-3-Complete-Edition-Remastered-3185656.html",
+        "updatedAt": "2026-12-29T21:45:12.975Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dynasty-warriors-3-complete-edition-remastered-switch-2/",
+        "updatedAt": "2026-12-29T21:45:12.975Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dynasty-warriors-3-complete-edition-remastered",
+        "updatedAt": "2026-12-29T21:45:12.975Z"
+      }
+    ]
+  }
+}

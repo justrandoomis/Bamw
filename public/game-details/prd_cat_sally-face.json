@@ -1,0 +1,111 @@
+{
+  "id": "prd_cat_sally-face",
+  "slug": "sally-face",
+  "title": "Sally Face",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:54:04.381Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Portable Moose LLC",
+    "publisher": "Portable Moose",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Other"
+    ],
+    "completionMain": 9,
+    "completionExtras": 10.5,
+    "completionAll": 16,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sally-face-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2021-01-21",
+    "supportedLanguages": "English, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "English, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.4 GB",
+    "downloadSizeGb": 2.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_SallyFace_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sallyface/NSwitchDS_SallyFace_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sallyface/NSwitchDS_SallyFace_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sallyface/NSwitchDS_SallyFace_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_sallyface/NSwitchDS_SallyFace_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000031667/f71c7ff3085629e0cb0f97d0918327d66a006dc81a06a40d38acddef72e3d67b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000031667/08285ff37ce6421f2433ef2b212cf49138dc157b5cd5668945dbc84073bfd25f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000031667/Video/7a8b4cccc6aece5244d704789e303552b960a8b51ac8a5adb0103611df819723.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000031667/Video/7a8b4cccc6aece5244d704789e303552b960a8b51ac8a5adb0103611df819723.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Sally-Face-1900834.html",
+        "updatedAt": "2026-12-29T19:43:36.074Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sally-face-switch/",
+        "updatedAt": "2026-12-29T19:43:36.074Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sally-face",
+        "updatedAt": "2026-12-29T19:43:36.074Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAYJ4A",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SallyFace_image500w.jpg"
+  }
+}

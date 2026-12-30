@@ -1,0 +1,129 @@
+{
+  "id": "prd_cat_romancing-saga-2",
+  "slug": "romancing-saga-2",
+  "title": "Romancing SaGa 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:07:46.915Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Square Enix , ArtePiazza",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 35,
+    "completionExtras": 49,
+    "completionAll": 85,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/romancing-saga-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2017-12-15",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "size": "1.4 GB",
+    "downloadSizeGb": 1.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_RomancingSaga2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga2/NSwitchDS_RomancingSaga2_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga2/NSwitchDS_RomancingSaga2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga2/NSwitchDS_RomancingSaga2_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga2/NSwitchDS_RomancingSaga2_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga2/NSwitchDS_RomancingSaga2_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga2/NSwitchDS_RomancingSaga2_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003604/a59e4b295ba9ca8acf137df1708798685870a31aed4e5466e7fb9e5a766f64d7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003604/b4483326ee2246ed1c9c7ce4f17b5683917524e984afe5cb5e634097c03efbb9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003604/640778a7447a3b8b18979ad5172549d8bc6b0df8f0e2953d8f5dee4e94dea896",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Romancing-SaGa-2-1319093.html",
+        "updatedAt": "2026-12-29T20:09:53.209Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/romancing-saga-2-switch/",
+        "updatedAt": "2026-12-29T20:09:53.209Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/romancing-saga-2",
+        "updatedAt": "2026-12-29T20:09:53.209Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAG27B",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_RomancingSaga2_image500w.jpg"
+  }
+}

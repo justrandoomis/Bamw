@@ -1,0 +1,279 @@
+{
+  "id": "prd_cat_donkey-kong-country-tropical-freeze",
+  "slug": "donkey-kong-country-tropical-freeze",
+  "title": "Donkey Kong Country: Tropical Freeze",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:48:48.891Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Retro Studios",
+    "publisher": "Nintendo",
+    "genres": [
+      "Platformer"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 18.5,
+    "completionAll": 31.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/donkey-kong-country-tropical-freeze-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2018-05-04",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.7 GB",
+    "downloadSizeGb": 6.7,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "لعب تعاوني",
+        "valueEn": "Cooperative play"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DonkeyKongCountryTropicalFreeze_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/Switch_Donkey_Kong_TropicalFreeze_PR_05_LR.jpg",
+        "width": 1771,
+        "height": 996,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/Switch_Donkey_Kong_TropicalFreeze_PR_06_LR.jpg",
+        "width": 1771,
+        "height": 996,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/Switch_Donkey_Kong_TropicalFreeze_PR_08_LR.jpg",
+        "width": 1771,
+        "height": 996,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/Switch_Donkey_Kong_TropicalFreeze_PR_09_LR.jpg",
+        "width": 1771,
+        "height": 996,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/Switch_Donkey_Kong_TropicalFreeze_PR_13_LR.jpg",
+        "width": 1771,
+        "height": 996,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001339/9d4b389a867dbe52cada3d0604f10bf57bd4a56d99f1d8d68713929199314768",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001339/ae28d4f496c6772a581c72dc7c4156b31a10644179edffbaf3ebea894944e638",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001339/a8312d774560a21622cd00ffd607f02d0465ba66ec187432bdf4b2c51b75d781",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001339/392412c45bc921523a0aa3f5ba11a90fb93f82e24233feb2fdf981522f96f09c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001339/8eb183209b6b81f03304101d512e152d09d9736208d17841d5be00cd62641f38",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001339/6a0dc6e35174823113da5906d35f4324891f5b2b497f638f58330b2a478d6930",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_03_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_donkeykongcountrytropicalfreeze/NSwitch_DonkeyKongCountryTropicalFreeze_15_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=UtPfTW7X-dw",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/UtPfTW7X-dw/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000001339/Video/8c3ae35fb4a2ff26c424d264696a72059c0eed81b9319ed2cb80ee099d6e6e4c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000001339/Video/8c3ae35fb4a2ff26c424d264696a72059c0eed81b9319ed2cb80ee099d6e6e4c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000001339/Video/70884371e44fdec08c53e1102611d6f481e5834a0f92538955ecfc0288562f09.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000001339/Video/70884371e44fdec08c53e1102611d6f481e5834a0f92538955ecfc0288562f09.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000001339/Video/3b51d4ceb3fb4f1965c1f1f58dacbf9fa809c941548207c7b8ba3f28c5850b9b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000001339/Video/3b51d4ceb3fb4f1965c1f1f58dacbf9fa809c941548207c7b8ba3f28c5850b9b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Donkey-Kong-Country-Tropical-Freeze-1325706.html",
+        "updatedAt": "2026-12-29T18:26:50.616Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/donkey-kong-country-tropical-freeze-switch/",
+        "updatedAt": "2026-12-29T18:26:50.616Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/donkey-kong-country-tropical-freeze",
+        "updatedAt": "2026-12-29T18:26:50.616Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AFWTA.jpg",
+        "updatedAt": "2026-12-29T22:48:48.891Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAFWTA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_DonkeyKongTropicalFreeze_UKV_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DonkeyKongCountryTropicalFreeze_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AFWTA-EN-88e9f3e34a6f.jpg"
+  }
+}

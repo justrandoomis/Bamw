@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_just-dance-2023-edition",
+  "slug": "just-dance-2023-edition",
+  "title": "Just Dance 2023 Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:05:06.512Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "UBISOFT MONTREUIL",
+    "publisher": "Ubisoft",
+    "releaseDate": "2022-11-22",
+    "genres": [
+      "Music",
+      "Action"
+    ],
+    "numberOfPlayers": "Offline (1 - 6), Online (1 - 6)",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70070000015577/c495dd8a3db6dc9c4aa3d692c64708257c2530a6c3877df8174b647f3e5162c3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70070000015577/298c7c5501c5d240d3ed369b529f5742f5139b9a36792f87bed2f3e72e8aea12",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70070000015577/5ee179efa964020a5980cb917a44324da1bad14893237c598fa8ce9f4fca456f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70070000015577/7f51d90af1f01fd2e6fa59286114ef0c5b6de6b94158910cfe702482524fe14a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70070000015577/c2e86d06417c2c4250978e2da872fcd96532cc84a65387d8d7946636a14c91fe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70070000015577/90d846131f389ef76b51a829f00e9cc927412333e2c68a9494be3ad8b2edbcf9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/just-dance-2023-edition",
+        "updatedAt": "2026-12-29T20:04:22.539Z"
+      }
+    ]
+  }
+}

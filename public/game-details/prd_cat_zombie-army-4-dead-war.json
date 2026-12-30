@@ -1,0 +1,215 @@
+{
+  "id": "prd_cat_zombie-army-4-dead-war",
+  "slug": "zombie-army-4-dead-war",
+  "title": "Zombie Army 4: Dead War",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:54:48.078Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Rebellion",
+    "publisher": "RebellionInteract",
+    "genres": [
+      "Action",
+      "Shooter"
+    ],
+    "completionMain": 11.5,
+    "completionExtras": 18.5,
+    "completionAll": 54.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/zombie-army-4-dead-war-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2022-04-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.5 GB",
+    "downloadSizeGb": 6.5,
+    "numberOfPlayers": "Single System (1), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": "2-4",
+    "mpOnlinePlayers": "2-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_ZombieArmy4DeadWar_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_zombiearmy4deadwar/NSwitch_ZombieArmy4DeadWar_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_zombiearmy4deadwar/NSwitch_ZombieArmy4DeadWar_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_zombiearmy4deadwar/NSwitch_ZombieArmy4DeadWar_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_zombiearmy4deadwar/NSwitch_ZombieArmy4DeadWar_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_zombiearmy4deadwar/NSwitch_ZombieArmy4DeadWar_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_zombiearmy4deadwar/NSwitch_ZombieArmy4DeadWar_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/yqiujojgp0bthtlwje7p.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041809/Video/765a6acd61f24eb13f11595f11a5f57b6a48e37ae6078ad8dc5203a12e01c68d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041809/Video/765a6acd61f24eb13f11595f11a5f57b6a48e37ae6078ad8dc5203a12e01c68d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041809/Video/4fa7bdf761a6b5380be89c89eed07f1b81bcc3c7822e893353692e02514adb88.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041809/Video/4fa7bdf761a6b5380be89c89eed07f1b81bcc3c7822e893353692e02514adb88.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041809/Video/d0c2a7bb1eb554d0ad2ee10b4a16141ba805aaa64fe87932d096c28ee91108b4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041809/Video/d0c2a7bb1eb554d0ad2ee10b4a16141ba805aaa64fe87932d096c28ee91108b4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Zombie-Army-4-Dead-War-2170731.html",
+        "updatedAt": "2026-12-29T18:37:57.648Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/zombie-army-4-dead-war-switch/",
+        "updatedAt": "2026-12-29T18:37:57.648Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/zombie-army-4-dead-war",
+        "updatedAt": "2026-12-29T18:37:57.648Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Zombie Army 4: Ragnarök Campaign & Character Pack"
+      },
+      {
+        "name": "Zombie Army 4: Season Pass Two"
+      },
+      {
+        "name": "Zombie Army 4: Season Pass Three"
+      },
+      {
+        "name": "Zombie Army 4: Mission 4 - Damnation Valley"
+      },
+      {
+        "name": "Zombie Army 4: Weapons Bundle"
+      },
+      {
+        "name": "Zombie Army 4: Mission 7 - Terminal Error"
+      },
+      {
+        "name": "Zombie Army 4: Mission 8 - Abaddon Asylum"
+      },
+      {
+        "name": "Zombie Army 4: Mission 9 - Return to Hell"
+      },
+      {
+        "name": "Zombie Army 4: Left 4 Dead Bundle"
+      },
+      {
+        "name": "Zombie Army 4: Undercover Marie Bundle"
+      },
+      {
+        "name": "Zombie Army 4: WW1 Josiah Bundle"
+      },
+      {
+        "name": "Zombie Army 4: Herman Wolff Werner Bundle"
+      },
+      {
+        "name": "Zombie Army 4: Desert Rat Shola Bundle"
+      },
+      {
+        "name": "Zombie Army 4: Occult Karl Bundle"
+      },
+      {
+        "name": "Zombie Army 4: Mission 5 - Alpine Blitz"
+      },
+      {
+        "name": "Zombie Army 4: Mission 6 - Dead Zeppelin"
+      },
+      {
+        "name": "Zombie Army 4: Gentleman Hector Bundle"
+      },
+      {
+        "name": "Zombie Army 4: Berserker Boris Bundle"
+      },
+      {
+        "name": "Zombie Army 4: Night Ops Jun Bundle"
+      },
+      {
+        "name": "Zombie Army 4: Armour Plated Shola Bundle"
+      },
+      {
+        "name": "Zombie Army 4: Afrika Karl bundle"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_ZombieArmy4DeadWar_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_ZombieArmy4DeadWar_image500w.jpg"
+  }
+}

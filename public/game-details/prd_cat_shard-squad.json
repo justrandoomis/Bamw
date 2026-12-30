@@ -1,0 +1,130 @@
+{
+  "id": "prd_cat_shard-squad",
+  "slug": "shard-squad",
+  "title": "Shard Squad",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:32:57.165Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "NUNTIUS GAMES",
+    "developer": "The Root Studios",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/shard-squad-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-07-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.2 GB",
+    "downloadSizeGb": 2.2,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shardsquad_1/16x9_ShardSquad_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000107396/dec1bea99bb033f946a4fc88e82bd36f2e6ae5999a4162351db6ee435fd10b9e",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shardsquad_1/nswitch_shardsquad_1/ShardSquad_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shardsquad_1/nswitch_shardsquad_1/ShardSquad_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shardsquad_1/nswitch_shardsquad_1/ShardSquad_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shardsquad_1/nswitch_shardsquad_1/ShardSquad_04.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shardsquad_1/nswitch_shardsquad_1/ShardSquad_05.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shardsquad_1/nswitch_shardsquad_1/ShardSquad_06.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000107396/473323efccc32440eb6ccb10c2e3ad1ca988ac76c003487018d2ab02bfe7de8a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000107396/Video/d47d61ce4cfd36a053b5916fd21bf1a13c81d8a2e4470714f88ed74f97ad71c3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000107396/Video/d47d61ce4cfd36a053b5916fd21bf1a13c81d8a2e4470714f88ed74f97ad71c3.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Shard-Squad-3133777.html",
+        "updatedAt": "2026-12-29T19:10:58.296Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/shard-squad-switch/",
+        "updatedAt": "2026-12-29T19:10:58.296Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Shard Squad - Wind Character Pack"
+      }
+    ]
+  }
+}

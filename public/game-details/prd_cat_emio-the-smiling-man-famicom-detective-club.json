@@ -1,0 +1,220 @@
+{
+  "id": "prd_cat_emio-the-smiling-man-famicom-detective-club",
+  "slug": "emio-the-smiling-man-famicom-detective-club",
+  "title": "Emio – The Smiling Man: Famicom Detective Club",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:17:47.521Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 11,
+    "completionExtras": 13,
+    "completionAll": 13,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/emio-the-smiling-man-famicom-detective-club-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2024-08-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.4 GB",
+    "downloadSizeGb": 5.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_EmioTSMFamDetClub_Gamepage_GB_en_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084623/f4134b6daff81e785ba5a900d8d2bed5ac5d6b8dae3093d0fe8b1e614560699e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084623/f68bb1fc83b1682a97383d35e76af9d663a174ce56c720aef27ddd9f1ef6c125",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084623/654a69902ed8c2fcd6834c14c9b16d967f9e34725132740461b2f5aea292762f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084623/ef372a0a0e7b9b028e805531e56a4fc2d55ef9eb77d9003d09bf7b690eef9eed",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084623/e167f6d64555a4303f055dd1f579dbfec1b012ddc54b6f2fb085ef03fd18ec50",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084623/bcc0ae7c87187be0304fdd470ac80054566398df1d7a72621f47e23ea0a6749d",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_emiotsmfdc/CI_NSwitch_EmioTSMFamDetClub_flair_image2_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 435
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_emiotsmfdc/CI_NSwitch_EmioTSMFamDetClub_Photo1_image500w.png",
+        "category": "art",
+        "width": 500,
+        "height": 641
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_emiotsmfdc/CI_NSwitch_EmioTSMFamDetClub_Photo4_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 1444
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_emiotsmfdc/CI_NSwitch_EmioTSMFamDetClub_Photo3_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 1444
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_emiotsmfdc/CI_NSwitch_EmioTSMFamDetClub_Photo2_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 1444
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_emiotsmfdc/CI_NSwitch_EmioTSMFamDetClub_Emio_B.png",
+        "category": "art",
+        "width": 714,
+        "height": 1044
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_emiotsmfdc/CI_NSwitch_EmioTSMFamDetClub_JunkoKuze.png",
+        "category": "art",
+        "width": 695,
+        "height": 1042
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_emiotsmfdc/CI_NSwitch_EmioTSMFamDetClub_DaisukeKamihara.png",
+        "category": "art",
+        "width": 673,
+        "height": 1069
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_emiotsmfdc/CI_NSwitch_EmioTSMFamDetClub_Kimiharu.png",
+        "category": "art",
+        "width": 714,
+        "height": 1044
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_emiotsmfdc_1/NSwitch_EmioTSMFDC_04_EN_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_emiotsmfdc/CI_NSwitch_EmioTSMFamDetClub_deskimages_2908_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=w-Ux1zlw8CY",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_EmioTSMFamDetClub_Gamepage_GB_en_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=WpFWGeMLhjw",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/WpFWGeMLhjw/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/4d68daac77cdeff7f0a8e6b8b7acf32612c08d395793dfd2d88db387486d9f5e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/4d68daac77cdeff7f0a8e6b8b7acf32612c08d395793dfd2d88db387486d9f5e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/eb5f6b9c2b610bfb927a172e433988302e7e6500728225d9a1ef8e63574797be.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/eb5f6b9c2b610bfb927a172e433988302e7e6500728225d9a1ef8e63574797be.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/549c6a6023284d28717f9bb92a9d4b2135b8b6ed7bd88992a1fc2dfd9a598994.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/549c6a6023284d28717f9bb92a9d4b2135b8b6ed7bd88992a1fc2dfd9a598994.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/3159235b921b7261ff0d50fc2212cd6265f3062f5a677d18f7490b7f4b230e6c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/3159235b921b7261ff0d50fc2212cd6265f3062f5a677d18f7490b7f4b230e6c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/8287968a20bf4be411c3cbf6ca3808114f98baf0f8de2514701c1c0c4c3b779e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/8287968a20bf4be411c3cbf6ca3808114f98baf0f8de2514701c1c0c4c3b779e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/d05178fcc3abb6015f3dddd2229418443e6367745b1af47a5c8541e2d147708f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/d05178fcc3abb6015f3dddd2229418443e6367745b1af47a5c8541e2d147708f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/b7245d33b93edd270c41da5a0ad7fa5daa3ce7f862487030a811df91eb35d40d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084623/Video/b7245d33b93edd270c41da5a0ad7fa5daa3ce7f862487030a811df91eb35d40d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Emio-The-Smiling-Man-Famicom-Detective-Club-2615498.html",
+        "updatedAt": "2026-12-29T21:46:43.310Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/emio-the-smiling-man-famicom-detective-club-switch/",
+        "updatedAt": "2026-12-29T21:46:43.310Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/emio-the-smiling-man-famicom-detective-club",
+        "updatedAt": "2026-12-29T21:46:43.310Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A7LQA.jpg",
+        "updatedAt": "2026-12-30T13:17:47.521Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_EmioTSMFamDetClub_BASE_GB_en_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A7LQA-US-efe5ea204808.jpg"
+  }
+}

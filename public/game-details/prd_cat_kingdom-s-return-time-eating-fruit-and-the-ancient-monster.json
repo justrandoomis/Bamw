@@ -1,0 +1,119 @@
+{
+  "id": "prd_cat_kingdom-s-return-time-eating-fruit-and-the-ancient-monster",
+  "slug": "kingdom-s-return-time-eating-fruit-and-the-ancient-monster",
+  "title": "Kingdom's Return: Time-Eating Fruit and the Ancient Monster",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:35.844Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "INTI CREATES",
+    "publisher": "Inti Creates",
+    "genres": [
+      "Action",
+      "Simulation",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 8,
+    "completionAll": 12.5,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-04-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "704.0 MB",
+    "downloadSizeGb": 0.6875,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingdomsreturntimeeatingfruitandtheancientmonster/16x9_KingdomsReturnTimeEatingFruitAndTheAncientMonster_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingdomsreturntimeeatingfruitandtheancientmonster/nswitch_kingdomsreturntimeeatingfruitandtheancientmonster/KingdomsReturnTimeEatingFruitAndTheAncientMonster_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingdomsreturntimeeatingfruitandtheancientmonster/nswitch_kingdomsreturntimeeatingfruitandtheancientmonster/KingdomsReturnTimeEatingFruitAndTheAncientMonster_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingdomsreturntimeeatingfruitandtheancientmonster/nswitch_kingdomsreturntimeeatingfruitandtheancientmonster/KingdomsReturnTimeEatingFruitAndTheAncientMonster_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingdomsreturntimeeatingfruitandtheancientmonster/nswitch_kingdomsreturntimeeatingfruitandtheancientmonster/KingdomsReturnTimeEatingFruitAndTheAncientMonster_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingdomsreturntimeeatingfruitandtheancientmonster/nswitch_kingdomsreturntimeeatingfruitandtheancientmonster/KingdomsReturnTimeEatingFruitAndTheAncientMonster_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingdomsreturntimeeatingfruitandtheancientmonster/nswitch_kingdomsreturntimeeatingfruitandtheancientmonster/KingdomsReturnTimeEatingFruitAndTheAncientMonster_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000123417/3428f42634887198eaf633169072af20bbcea9c4a8dfe2b3485d429770b1f01f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000123417/dc68a4a1fa234adc2ff26637bfeabb950cbb93a0e5c245e419ff6e69dd78e535",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000123417/a9394288298ffa15a9b9a823bb23cc9654dc057a9f040b520379fb06980cec1a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000123417/199538e6070b8d9018992b0fba716c2317e03adc54a35c6f651513c048be2634",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000123417/4cf1f725b75bcf037fce2bd1af1abeb6b782eefca49d16ce9d04704f8aa4cb6d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000123417/9b2c795fa05fd248f6409cbbce730ce43a364c61ee0a71540634b4fb6f2d4d93",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Kingdom-s-Return-Time-Eating-Fruit-and-the-Ancient-Monster-3054158.html",
+        "updatedAt": "2026-12-29T22:22:13.153Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kingdoms-return-time-eating-fruit-and-the-ancient-monster",
+        "updatedAt": "2026-12-29T22:22:13.153Z"
+      }
+    ]
+  }
+}

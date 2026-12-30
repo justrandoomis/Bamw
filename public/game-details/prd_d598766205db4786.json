@@ -1,0 +1,107 @@
+{
+  "id": "prd_d598766205db4786",
+  "slug": "little-nightmares-i-and-ii-bundle",
+  "title": "Little Nightmares I & II Bundle",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:13:09.388Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Tarsier Studios",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/little-nightmares-i-and-ii-bundle-switch/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2022-07-01",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_LittleNightmares1And2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_littlenightmares1and2/NSwitchDS_LittleNightmares1And2_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_littlenightmares1and2/NSwitchDS_LittleNightmares1And2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_littlenightmares1and2/NSwitchDS_LittleNightmares1And2_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_littlenightmares1and2/NSwitchDS_LittleNightmares1And2_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_littlenightmares1and2/NSwitchDS_LittleNightmares1And2_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_littlenightmares1and2/NSwitchDS_LittleNightmares1And2_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000014574/23082cf0316fe9086a321581f237f2eb17ed8b6c942e46d580f7492b3bc9831c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70070000014574/Video/a50940b0eff81b61a234df7c26a46fb08b0aab98746924cea0d7d5c32f09cd9a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70070000014574/Video/a50940b0eff81b61a234df7c26a46fb08b0aab98746924cea0d7d5c32f09cd9a.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70070000014574/Video/6d7ba22bced30304d4d5eb6749c29a598f4bc28d3035a426daa1b0e71bff52b5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70070000014574/Video/6d7ba22bced30304d4d5eb6749c29a598f4bc28d3035a426daa1b0e71bff52b5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Little-Nightmares-I-II-Bundle-2235755.html",
+        "updatedAt": "2026-12-29T23:13:09.669Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/little-nightmares-i-and-ii-bundle-switch/",
+        "updatedAt": "2026-12-29T23:13:09.669Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/little-nightmares-i-ii-bundle",
+        "updatedAt": "2026-12-29T23:13:09.669Z"
+      }
+    ]
+  }
+}

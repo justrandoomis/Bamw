@@ -1,0 +1,149 @@
+{
+  "id": "prd_cat_puzzle-quest-immortal-edition",
+  "slug": "puzzle-quest-immortal-edition",
+  "title": "Puzzle Quest: Immortal Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:23:55.917Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Infinity Plus 2",
+    "publisher": "505 Games",
+    "genres": [
+      "Puzzle",
+      "RPG"
+    ],
+    "completionMain": 28.5,
+    "completionExtras": 45.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/puzzle-quest-immortal-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-09-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "585.0 MB",
+    "downloadSizeGb": 0.5712890625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/puzzlequestimmortaledition/16x9_PuzzleQuestImmortalEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/puzzlequestimmortaledition/nswitch_puzzlequestimmortaledition/PuzzleQuestImmortalEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/puzzlequestimmortaledition/nswitch_puzzlequestimmortaledition/PuzzleQuestImmortalEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/puzzlequestimmortaledition/nswitch_puzzlequestimmortaledition/PuzzleQuestImmortalEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/puzzlequestimmortaledition/nswitch_puzzlequestimmortaledition/PuzzleQuestImmortalEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/puzzlequestimmortaledition/nswitch_puzzlequestimmortaledition/PuzzleQuestImmortalEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000096459/ff8970baed4704b16a6f3322ca22df7f298f1784d7a74a3260faad2a5dd1ab6f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000096459/9950206d6c76abce91bf412adf7d7f84fbf4ce29af7f3eeeadd5e29650702711",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000096459/43a9a5d75be91c58a986140ac48ea10b3c4c55d291b2901fc9b4fbdbec268ade",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000096459/cb88e0bac1a38ce710e7650376d66dc25a778eadd681ad130985610f947d05a1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/vryitggtvcgpfcyuntp0.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/vryitggtvcgpfcyuntp0.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096459/Video/2e5281ae79f47e97d8203e87163e25962806957e0fd6c3941a66c27d914ef5aa.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096459/Video/2e5281ae79f47e97d8203e87163e25962806957e0fd6c3941a66c27d914ef5aa.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096459/Video/cd9503dfd73c24d569d2291b3cf744fe4e863e6a94369e19b76fe448014aebce.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096459/Video/cd9503dfd73c24d569d2291b3cf744fe4e863e6a94369e19b76fe448014aebce.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Puzzle-Quest-Immortal-Edition-2910804.html",
+        "updatedAt": "2026-12-29T22:30:27.227Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/puzzle-quest-immortal-edition-switch/",
+        "updatedAt": "2026-12-29T22:30:27.227Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/puzzle-quest-immortal-edition",
+        "updatedAt": "2026-12-29T22:30:27.227Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/puzzlequestimmortaledition/1x1_PuzzleQuestImmortalEdition_image500w.jpg"
+  }
+}

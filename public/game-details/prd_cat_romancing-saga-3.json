@@ -1,0 +1,119 @@
+{
+  "id": "prd_cat_romancing-saga-3",
+  "slug": "romancing-saga-3",
+  "title": "Romancing SaGa 3",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:11:05.057Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SQUARE ENIX",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 33.5,
+    "completionExtras": 49.5,
+    "completionAll": 148,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/romancing-saga-3-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2019-11-11",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.8 GB",
+    "downloadSizeGb": 1.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_RomancingSaga3_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga3/NSwitchDS_RomancingSaga3_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga3/NSwitchDS_RomancingSaga3_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga3/NSwitchDS_RomancingSaga3_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga3/NSwitchDS_RomancingSaga3_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga3/NSwitchDS_RomancingSaga3_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_romancingsaga3/NSwitchDS_RomancingSaga3_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Romancing-SaGa-3-1673819.html",
+        "updatedAt": "2026-12-29T20:16:31.267Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/romancing-saga-3-switch/",
+        "updatedAt": "2026-12-29T20:16:31.267Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/romancing-saga-3",
+        "updatedAt": "2026-12-29T20:16:31.267Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (ZH)",
+        "nameEn": "GameTDB sleeve (ZH)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/ZH/ASYTA.jpg",
+        "updatedAt": "2026-12-30T00:11:05.057Z"
+      }
+    ],
+    "nintendoGameCode": "HACPASYTA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_RomancingSaga3_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ASYTA-ZH-b3388f0428bf.jpg"
+  }
+}

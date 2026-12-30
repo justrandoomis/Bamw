@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_virche-evermore-error-salvation",
+  "slug": "virche-evermore-error-salvation",
+  "title": "Virche Evermore -ErroR: Salvation-",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:27:19.132Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Idea Factory",
+    "publisher": "Aksys Games",
+    "genres": [
+      "Adventure",
+      "Other"
+    ],
+    "completionMain": 15,
+    "completionExtras": 42.5,
+    "completionAll": 59,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/virche-evermore-error-salvation-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2023-11-09",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "6.7 GB",
+    "downloadSizeGb": 6.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_VircheEvermoreErrorSalvation_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_vircheevermoreerrorsalvation/NSwitch_VircheEvermoreErrorSalvation_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_vircheevermoreerrorsalvation/NSwitch_VircheEvermoreErrorSalvation_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_vircheevermoreerrorsalvation/NSwitch_VircheEvermoreErrorSalvation_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_vircheevermoreerrorsalvation/NSwitch_VircheEvermoreErrorSalvation_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_vircheevermoreerrorsalvation/NSwitch_VircheEvermoreErrorSalvation_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_vircheevermoreerrorsalvation/NSwitch_VircheEvermoreErrorSalvation_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/yswtypnfcv2dmmjy2csj.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068238/Video/658c95e03ba90ff13f452fc981ebd8fe705382e51d4b080f95cfefec7190f004.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068238/Video/658c95e03ba90ff13f452fc981ebd8fe705382e51d4b080f95cfefec7190f004.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Virche-Evermore-ErroR-Salvation-2458612.html",
+        "updatedAt": "2026-12-29T22:40:01.894Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/virche-evermore-error-salvation-switch/",
+        "updatedAt": "2026-12-29T22:40:01.894Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/virche-evermore-error-salvation",
+        "updatedAt": "2026-12-29T22:40:01.894Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A39SC.jpg",
+        "updatedAt": "2026-12-30T13:27:19.132Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA39SD",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_VircheEvermoreErrorSalvation_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A39SC-US-bcc7b97554a7.jpg"
+  }
+}

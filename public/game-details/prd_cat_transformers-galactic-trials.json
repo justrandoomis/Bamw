@@ -1,0 +1,152 @@
+{
+  "id": "prd_cat_transformers-galactic-trials",
+  "slug": "transformers-galactic-trials",
+  "title": "Transformers: Galactic Trials",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:27:00.616Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "3DClouds",
+    "publisher": "Outright Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Racing"
+    ],
+    "completionMain": 4.5,
+    "completionAll": 30,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/transformers-galactic-trials-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-10-11",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.4 GB",
+    "downloadSizeGb": 3.4,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TransformersGalacticTrials_GBen_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_transformersgalactictrials/NSwitch_TransformersGalacticTrials_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_transformersgalactictrials/NSwitch_TransformersGalacticTrials_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_transformersgalactictrials/NSwitch_TransformersGalacticTrials_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_transformersgalactictrials/NSwitch_TransformersGalacticTrials_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_transformersgalactictrials/NSwitch_TransformersGalacticTrials_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_transformersgalactictrials/NSwitch_TransformersGalacticTrials_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068086/3e3b02411d356fdb417ec8cab54b78092d3dad5c5cac7c9cccb2f65cfa8504e6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068086/51b7d0be194784e626b4f4133d5e27d595ab294958dade7396885fa0efc09663",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068086/e0cb18365bc2a28c15fd4507723d4661281cbc46edb56ad2bf57dd9aa2e83268",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068086/48eafb1b5ec47fe517b757be397ee7fc2bf007b2c94278af45c962e8eb670abf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/rwrfzxzwfhwds8x4fetb.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068086/Video/d32d1602517ee21e71be2c589dede0bbfa8cc31c7ebaad23439e9ee3260d53cc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068086/Video/d32d1602517ee21e71be2c589dede0bbfa8cc31c7ebaad23439e9ee3260d53cc.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068086/Video/916be2540470148b6ee5482a91868cc3fd890738d184a2f84f187b4b7de7b99f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068086/Video/916be2540470148b6ee5482a91868cc3fd890738d184a2f84f187b4b7de7b99f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/TRANSFORMERS-Galactic-Trials-2628874.html",
+        "updatedAt": "2026-12-29T19:06:49.717Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/transformers-galactic-trials-switch/",
+        "updatedAt": "2026-12-29T19:06:49.717Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/transformers-galactic-trials",
+        "updatedAt": "2026-12-29T19:06:49.717Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A74GA.jpg",
+        "updatedAt": "2026-12-29T23:27:00.616Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TransformersGalacticTrials_GBen_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A74GA-US-7ac485711ab5.jpg"
+  }
+}

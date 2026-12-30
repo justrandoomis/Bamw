@@ -1,0 +1,164 @@
+{
+  "id": "prd_cat_youtubers-life-2",
+  "slug": "youtubers-life-2",
+  "title": "Youtubers Life 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:51:47.799Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "UPLAY Online",
+    "publisher": "U-PLAY Online",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 25.5,
+    "completionExtras": 36.5,
+    "completionAll": 49,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/youtubers-life-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-10-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_YoutubersLife2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_youtuberslife2/NSwitchDS_YoutubersLife2_01_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_youtuberslife2/NSwitchDS_YoutubersLife2_02_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_youtuberslife2/NSwitchDS_YoutubersLife2_03_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_youtuberslife2/NSwitchDS_YoutubersLife2_04_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_youtuberslife2/NSwitchDS_YoutubersLife2_05_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_youtuberslife2/NSwitchDS_YoutubersLife2_06_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037430/0d4d59a9b2384da4f90a6921767834a25404d322b871bf94ddc05bda0c5f3025",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037430/9ed3d2a3db0218ab774a0600127010cef39d691425058c37071a1604fe69c11b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037430/a3307631cf73290c1bbadb2f396754ba59473d3b938864de660e9ef2c5ec633c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037430/20714a0e328b54e010a941bb2c7089f279b6341f869648053aa10831078b3d5e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037430/db44aa23b5f756a4b39af8819c85605b51e00fc7acd34b4db86932949e31a1a8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037430/ac6022250f0a702f4a38c77211b7112aaff5e88f361b34c1942433a5e9a512e8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wltmi2npl6dbtygtupug.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037430/Video/122f53f93ea709316d5c33460a6322ed6b7c69f4aa3b55e7fb4729c5e4e05231.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037430/Video/122f53f93ea709316d5c33460a6322ed6b7c69f4aa3b55e7fb4729c5e4e05231.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Youtubers-Life-2-2045512.html",
+        "updatedAt": "2026-12-29T19:39:46.395Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/youtubers-life-2-switch/",
+        "updatedAt": "2026-12-29T19:39:46.395Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/youtubers-life-2",
+        "updatedAt": "2026-12-29T19:39:46.395Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A25BA.jpg",
+        "updatedAt": "2026-12-29T23:51:47.799Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA25BA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_YoutubersLife2_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A25BA-US-f0488a71184f.jpg"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "prd_cat_ultimate-chicken-horse",
+  "slug": "ultimate-chicken-horse",
+  "title": "Ultimate Chicken Horse",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:33:49.869Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Clever Endeavour Games",
+    "publisher": "Clever Endeavour Games",
+    "genres": [
+      "Party",
+      "Platformer",
+      "Arcade"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ultimate-chicken-horse-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2018-09-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_UltimateChickenHorse_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ultimatechickenhorse/NSwitchDS_UltimateChickenHorse_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ultimatechickenhorse/NSwitchDS_UltimateChickenHorse_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ultimatechickenhorse/NSwitchDS_UltimateChickenHorse_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ultimatechickenhorse/NSwitchDS_UltimateChickenHorse_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ultimatechickenhorse/NSwitchDS_UltimateChickenHorse_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ultimatechickenhorse/NSwitchDS_UltimateChickenHorse_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002401/c9c0fbb5b7751859a5c0ed3a18c7e31f65c56a86373991395005bde0c4197be8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/e7lxkiijknqd6rpo0hsy.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/e7lxkiijknqd6rpo0hsy.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/hoexroewc8u2hrkjl3uq.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002401/Video/0d50de8e982d6019d56e0bcde31332f95dfc492971ce4da17279ae4074eafc9b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002401/Video/0d50de8e982d6019d56e0bcde31332f95dfc492971ce4da17279ae4074eafc9b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002401/Video/e8655a6b20c49c8699657a5712c799758a9a91cdb26959e8aac84049bceb81e4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002401/Video/e8655a6b20c49c8699657a5712c799758a9a91cdb26959e8aac84049bceb81e4.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002401/Video/d0f69f9e7209603c05ca1751003b2746405e188100609b0476aecf46622ada16.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002401/Video/d0f69f9e7209603c05ca1751003b2746405e188100609b0476aecf46622ada16.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002401/Video/2263f6bb8f76df04eeb1779aa13bdb6d1f3dac955ac3a718c6078c74fd73f192.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002401/Video/2263f6bb8f76df04eeb1779aa13bdb6d1f3dac955ac3a718c6078c74fd73f192.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ultimate-Chicken-Horse-1442452.html",
+        "updatedAt": "2026-12-29T19:12:48.339Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ultimate-chicken-horse-switch/",
+        "updatedAt": "2026-12-29T19:12:48.339Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ultimate-chicken-horse",
+        "updatedAt": "2026-12-29T19:12:48.339Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AH3YA.jpg",
+        "updatedAt": "2026-12-29T23:33:49.869Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAH3YA",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_UltimateChickenHorse_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AH3YA-US-82bbb3bb0ac2.jpg"
+  }
+}

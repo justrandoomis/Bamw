@@ -1,0 +1,133 @@
+{
+  "id": "prd_cat_bear-and-breakfast",
+  "slug": "bear-and-breakfast",
+  "title": "Bear and Breakfast",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:05:19.888Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Gummy Cat",
+    "publisher": "Armor Games Studios",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 22,
+    "completionExtras": 26.5,
+    "completionAll": 35,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bear-and-breakfast-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-09-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_BearAndBreakfast_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bearandbreakfast_1/NSwitchDS_BearAndBreakfast_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bearandbreakfast_1/NSwitchDS_BearAndBreakfast_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bearandbreakfast_1/NSwitchDS_BearAndBreakfast_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bearandbreakfast_1/NSwitchDS_BearAndBreakfast_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bearandbreakfast_1/NSwitchDS_BearAndBreakfast_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bearandbreakfast_1/NSwitchDS_BearAndBreakfast_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028856/46ac9401101565a1a386c096f6c1d2740eaa78644254d0fcf8af1e040135d988",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028856/267f8d4e3780cb1671912d94e1426e792816350fb29f6e9329e627798b595787",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028856/5d9e6ffd49fa7941165d4114b6dd1001425ed7c6edb8a69f7e6b6443ac5ce756",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028856/Video/340018f4a33edaca0060f2179bbb2eee6704e5755ab6556a3fc79ef5f32f518c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028856/Video/340018f4a33edaca0060f2179bbb2eee6704e5755ab6556a3fc79ef5f32f518c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Bear-and-Breakfast-1822741.html",
+        "updatedAt": "2026-12-29T20:04:47.102Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bear-and-breakfast-switch/",
+        "updatedAt": "2026-12-29T20:04:47.102Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/bear-and-breakfast",
+        "updatedAt": "2026-12-29T20:04:47.102Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AXQFA.jpg",
+        "updatedAt": "2026-12-30T00:05:19.888Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_BearAndBreakfast_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AXQFA-US-667eab17834e.jpg"
+  }
+}

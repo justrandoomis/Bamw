@@ -1,0 +1,137 @@
+{
+  "id": "prd_cat_kirby-star-allies",
+  "slug": "kirby-star-allies",
+  "title": "Kirby Star Allies",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:50:44.555Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "HAL Laboratory, Inc.",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 6,
+    "completionExtras": 8.5,
+    "completionAll": 17,
+    "releaseDate": "2018-03-16",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "size": "3.95 GB",
+    "downloadSizeGb": 3.951171875,
+    "product_code": "HACPAH26A",
+    "nintendoGameCode": "HACPAH26A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kirby-star-allies-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002365/56eb33b93862176250495b53d3ad8fee4f84a73a5d99da99585260b403a6ec69",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002365/0883a59e4f9c90c791f7851b1f16a9abc25dc401e313312398abf767498cd4be",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002365/1051a9487eb27f061f0397abde49fe531b35e6a34a5e6e283063afb11f6eaab2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002365/134671c0d99cf19320a7ce7f6cb6a9accb8f1fec6742079827f90a50dd4c2749",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002365/c83d14ffbe0a14b45754747cff8585c92bd8c593896ff044806bbbf19bb4bb32",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002365/26a105d081811945137bea4f9630d2df1cf46e457a7b32b7edbc3c614f29d698",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/1ff13d82647a6f7c0c7e7ed663358c4ddfa970c7903d131a4089825e44bc08cd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/1ff13d82647a6f7c0c7e7ed663358c4ddfa970c7903d131a4089825e44bc08cd.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/d620cae3e939211853db37f999bd84170870dcccd8c25f062c4ee99638e3dad9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/d620cae3e939211853db37f999bd84170870dcccd8c25f062c4ee99638e3dad9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/284472f464b03caa4f2508af2027c4a063a3bf72fdc3ded3f7cf5d9b18d3aa8b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/284472f464b03caa4f2508af2027c4a063a3bf72fdc3ded3f7cf5d9b18d3aa8b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/226476b4c496abc221d7264e41cd0fc55bd7695c7f45041515ed35374a02f897.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/226476b4c496abc221d7264e41cd0fc55bd7695c7f45041515ed35374a02f897.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/5547d62f3641523dcef93d18c9ab8ce7c6580bab9866a93999007d19fdb53bc9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/5547d62f3641523dcef93d18c9ab8ce7c6580bab9866a93999007d19fdb53bc9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/a4e80002b25407ec139bdbaa611f7c59a2c835e5b70e595ddca56146d8e26cd6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002365/Video/a4e80002b25407ec139bdbaa611f7c59a2c835e5b70e595ddca56146d8e26cd6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kirby-star-allies-switch/",
+        "updatedAt": "2026-12-29T18:30:25.668Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kirby-star-allies",
+        "updatedAt": "2026-12-29T18:30:25.668Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AH26A.jpg",
+        "updatedAt": "2026-12-29T22:50:44.555Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AH26A-US-bf935e61ea41.jpg"
+  }
+}

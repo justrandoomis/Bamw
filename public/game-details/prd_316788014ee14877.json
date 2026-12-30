@@ -1,0 +1,316 @@
+{
+  "id": "prd_316788014ee14877",
+  "slug": "metroid-dread-switch",
+  "title": "Metroid Dread",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:56:37.513Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MercurySteam",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 12,
+    "completionAll": 14,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/metroid-dread-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-10-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "4.3 GB",
+    "downloadSizeGb": 4.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MetroidDread_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metroiddread/NSwitch_MetroidDread_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metroiddread/NSwitch_MetroidDread_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metroiddread/NSwitch_MetroidDread_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metroiddread/NSwitch_MetroidDread_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metroiddread/NSwitch_MetroidDread_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metroiddread/NSwitch_MetroidDread_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metroiddread/NSwitch_MetroidDread_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metroiddread/NSwitch_MetroidDread_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metroiddread/NSwitch_MetroidDread_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metroiddread/NSwitch_MetroidDread_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042924/afd6050096ab1d1bf3cdc536526f632cd401e64f419ac8d0ed55bd96debd7452",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Demo_Char.png",
+        "category": "characters",
+        "width": 943,
+        "height": 1327
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Dread_Img01.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 742
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Dread_Img02.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 742
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Dread_Img03.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 742
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Dread_Img04.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 742
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Dread_Img05.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 742
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Road_Char.png",
+        "category": "characters",
+        "width": 578,
+        "height": 557
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Threat_Char.png",
+        "category": "characters",
+        "width": 876,
+        "height": 860
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Threat_Scr_01_mob.png",
+        "category": "screenshot",
+        "width": 850,
+        "height": 275
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Threat_Scr_02_mob.png",
+        "category": "screenshot",
+        "width": 850,
+        "height": 275
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Boss_Kraid.png",
+        "category": "art",
+        "width": 512,
+        "height": 462
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_amiibo_Img.png",
+        "category": "art",
+        "width": 468,
+        "height": 371
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Intel_Char.png",
+        "category": "characters",
+        "width": 943,
+        "height": 938
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Road_Deco.png",
+        "category": "art",
+        "width": 488,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Overview_Armed_Deco.png",
+        "category": "art",
+        "width": 525,
+        "height": 832
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Reports_Intro_Deco_01.png",
+        "category": "art",
+        "width": 760,
+        "height": 1525
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_metroiddread/Metroid_Dread_Reports_Intro_Deco_02.png",
+        "category": "art",
+        "width": 488,
+        "height": 339
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=FmSctyvQwNY",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MetroidDread_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=jb83TSP19DY",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/jb83TSP19DY/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=yIzGFkqttcM",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/yIzGFkqttcM/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=g9ISxfBVvpo",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/g9ISxfBVvpo/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Gd4t5SrYiMs",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/Gd4t5SrYiMs/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=NT9Ttl8UI0I",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/NT9Ttl8UI0I/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=oVuxnMhdjX8",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/oVuxnMhdjX8/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=hhVJ8aNhiJc",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/hhVJ8aNhiJc/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042924/Video/f8aade841942297cd19b4d14ad4ec506fd6316813767f3295deb9145a5850702.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042924/Video/f8aade841942297cd19b4d14ad4ec506fd6316813767f3295deb9145a5850702.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042924/Video/108eba74975cb5b86a704357b65e925f0ee88d2f1d06fb6981beebbec42c4c9f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042924/Video/108eba74975cb5b86a704357b65e925f0ee88d2f1d06fb6981beebbec42c4c9f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042924/Video/62e4df34bb077271bcff1f4b684dc0c30c5060211c49f39f9a4194444d119209.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042924/Video/62e4df34bb077271bcff1f4b684dc0c30c5060211c49f39f9a4194444d119209.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042924/Video/632042a015e1d6bf5e5dc83a251126db9bf095817db014c0ed85caee1c0fc68a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042924/Video/632042a015e1d6bf5e5dc83a251126db9bf095817db014c0ed85caee1c0fc68a.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042924/Video/c2d2ce3bc232ecfd8383029ad943150b2a20925e28963a0d2036285daa1bb871.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042924/Video/c2d2ce3bc232ecfd8383029ad943150b2a20925e28963a0d2036285daa1bb871.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Metroid-Dread-1987653.html",
+        "updatedAt": "2026-12-29T18:41:33.154Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/metroid-dread-switch/",
+        "updatedAt": "2026-12-29T18:41:33.154Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/metroid-dread",
+        "updatedAt": "2026-12-29T18:41:33.154Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AYL8A.jpg",
+        "updatedAt": "2026-12-29T22:56:37.513Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAYL8A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_MetroidDread_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AYL8A-US-a783a062093e.jpg"
+  }
+}

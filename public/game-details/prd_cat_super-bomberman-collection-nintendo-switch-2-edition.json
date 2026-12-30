@@ -1,0 +1,130 @@
+{
+  "id": "prd_cat_super-bomberman-collection-nintendo-switch-2-edition",
+  "slug": "super-bomberman-collection-nintendo-switch-2-edition",
+  "title": "SUPER BOMBERMAN COLLECTION - Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:25:22.729Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KONAMI",
+    "developer": "Red Art Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/super-bomberman-collection-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Action",
+      "Party"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-02-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.0 GB",
+    "downloadSizeGb": 3,
+    "numberOfPlayers": "1-5",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "معارك الزعماء",
+        "valueEn": "Boss battles"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/superbombermancollectionns2e/16x9_SuperBombermanCollectionNS2E_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/superbombermancollectionns2e/nswitch2_superbombermancollectionns2e/SuperBombermanCollectionNS2E_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/superbombermancollectionns2e/nswitch2_superbombermancollectionns2e/SuperBombermanCollectionNS2E_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/superbombermancollectionns2e/nswitch2_superbombermancollectionns2e/SuperBombermanCollectionNS2E_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/superbombermancollectionns2e/nswitch2_superbombermancollectionns2e/SuperBombermanCollectionNS2E_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/superbombermancollectionns2e/nswitch2_superbombermancollectionns2e/SuperBombermanCollectionNS2E_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/superbombermancollectionns2e/nswitch2_superbombermancollectionns2e/SuperBombermanCollectionNS2E_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113451/35e901ab5cece58a66e2808a857c65ee15cbc658f414dd564b83854c1720fe4a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113451/76ddb275c0f01100ea55b35cebf6d77c4816792b5217dbdcaefc0013b0d35780",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113451/36b22446be36fb8a784af707664aa736c4f5790f4eb5a0c69a55ecf5d7fd1c91",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113451/b3ad18df2c5f3fca0c54e26d2a9fab632ac2fc3b4efe461407c25d9c277fe75b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113451/38efd171c149c71405d6c1a307b6258677191771f8c6276244e027cfde35be2c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000113451/ad7a3ec415eca4cb9c0165180b3eeb857fb0a84921044e6dc4acb46607944480",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/SUPER-BOMBERMAN-COLLECTION-Nintendo-Switch-2-Edition-3016685.html",
+        "updatedAt": "2026-12-29T22:35:29.159Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/super-bomberman-collection-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:35:29.159Z"
+      }
+    ]
+  }
+}

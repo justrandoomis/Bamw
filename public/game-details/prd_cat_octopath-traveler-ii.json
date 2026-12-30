@@ -1,0 +1,104 @@
+{
+  "id": "prd_cat_octopath-traveler-ii",
+  "slug": "octopath-traveler-ii",
+  "title": "OCTOPATH TRAVELER II",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:51:56.012Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SQUARE ENIX",
+    "releaseDate": "2023-02-24",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "6.09 GB",
+    "downloadSizeGb": 6.0869140625,
+    "product_code": "HACPA98RA",
+    "nintendoGameCode": "HACPA98RA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/octopath-traveler-ii-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Role playing"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058128/1e6e0b547a00e768e9c67263fedd6c34be54521169b7eb597892767bc72113b4",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058128/5c5af73eec0fdf6ef01fc2ed7995d040b9de6b4c465095adedae80e3d13b7d9e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058128/8d3b3df8100b378cf09c2e6de78e4bf8b0f9d847136d97243dbcb3d97e46496d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058128/0d6dd1558da2a0e4a26e00bb9d0e1e05730c8bad66633341f168c847c7698ea8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058128/9a1c25733b53442a73e37b2513185d97e849d4465a8e65f5ebee72e806bdf23d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058128/ecf660d3fdea328677c23316daaa4f4f667dd45e0d765f08cb28ec4bff16463d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058128/ca8c8f6ee4a52375600d3ef17a12f268db1cd91577dcf301ecf2eb9b3777bdc1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/octopath-traveler-ii-switch/",
+        "updatedAt": "2026-12-29T18:32:22.013Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A98RA.jpg",
+        "updatedAt": "2026-12-29T22:51:56.012Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A98RA-US-86e442375324.jpg"
+  }
+}

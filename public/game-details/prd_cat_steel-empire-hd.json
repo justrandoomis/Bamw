@@ -1,0 +1,60 @@
+{
+  "id": "prd_cat_steel-empire-hd",
+  "slug": "steel-empire-hd",
+  "title": "STEEL EMPIRE HD",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:08.995Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Shooting"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8665347e/products/D70010000057260/heroBanner/104f4b8695c6ec8bc30da1fde4657b85c05159d1f08cd97a8e3b5a45bc5cb99b.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa195a1ec/products/D70010000057260/squareHeroBanner/d2aa04b68f1f31f10f0e0e07aef5bffbc2c9d04deabadbcdb7ee2342dc466154.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw368d26d0/products/D70010000057260/screenShot/a64054cce0c5d392d1403d573b9d1fd316deecfbb702a1eb88543addfddb9249.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6f02ab79/products/D70010000057260/screenShot/3328725f0012c8a26b265df74897133eed43684f951936514ca3b9035a05e680.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa5ffab3f/products/D70010000057260/screenShot/ee8c0439e181d5dcf2be8372d086549187a4ecd051d59a85ec832eb9ee39df02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf4862727/products/D70010000057260/screenShot/838a7d4d0e5109ad92d9d0cdc804a881d064890627fcc31769600b3a8d4309e0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw76c1c68a/products/D70010000057260/screenShot/bc78f492aae47ff1af91ea2bfa4a17f588207fde397f4c3fb119928c49270c7b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000057260",
+        "updatedAt": "2026-12-29T22:34:30.599Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "id": "prd_c29e3d30355b447a",
+  "slug": "atelier-ryza-secret-trilogy-deluxe-pack-switch-2",
+  "title": "Atelier Ryza Secret Trilogy Deluxe Pack switch 2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:55:59.030Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO EUROPE",
+    "genres": [
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/atelier-ryza-secret-trilogy-deluxe-pack-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-11-13",
+    "supportedLanguages": "Japanese, English, French",
+    "languages": "Japanese, English, French",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/atelierryzasecrettrilogydeluxepack_1/16x9_AtelierRyzaSecretTrilogyDeluxePack_GBen_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/atelierryzasecrettrilogydeluxepack_1/nswitch2_atelierryzasecrettrilogydeluxepack/AtelierRyzaSecretTrilogyDeluxePack_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/atelierryzasecrettrilogydeluxepack_1/nswitch2_atelierryzasecrettrilogydeluxepack/AtelierRyzaSecretTrilogyDeluxePack_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/atelierryzasecrettrilogydeluxepack_1/nswitch2_atelierryzasecrettrilogydeluxepack/AtelierRyzaSecretTrilogyDeluxePack_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/atelierryzasecrettrilogydeluxepack_1/nswitch2_atelierryzasecrettrilogydeluxepack/AtelierRyzaSecretTrilogyDeluxePack_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/atelierryzasecrettrilogydeluxepack_1/nswitch2_atelierryzasecrettrilogydeluxepack/AtelierRyzaSecretTrilogyDeluxePack_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/atelierryzasecrettrilogydeluxepack_1/nswitch2_atelierryzasecrettrilogydeluxepack/AtelierRyzaSecretTrilogyDeluxePack_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70070000028846/47fae01c96e3e768aa750d01e2bc530ca1a8afcfd92262900fc57ace82628f32",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000028845/3cae423acd922267dcb97dff48ddb3e2c076daf8e7c58e557d1e62a9bfa63de2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000028845/2f17c9b79db4bf2b80b6fee39e48ce09c7ecbbac9b35fe9289221513af2df98c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000028845/a617420063e738e61e11b8f8214dbb96db142908200cc00f44066d327f5513eb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000028845/ced2af6692cc9ad063f0395d3ed1aa5d8291b2ab2ab6eb60e70a31f0719291eb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000028845/ee2671de431df977de9b5ef025d4b48a231832ebbf92a5a53ab044d9e785694e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000028845/5cc38fec5b6eaa578108e10a6d5c4ae283293378353b28bcfac72cb3b2f378e6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70070000028846/Video/ba7abe7fec0f07bac3bd5d68665cc71bdffd1d63066860ea8b4c956d418413d8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70070000028846/Video/ba7abe7fec0f07bac3bd5d68665cc71bdffd1d63066860ea8b4c956d418413d8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Atelier-Ryza-Secret-Trilogy-Deluxe-Pack-2943805.html",
+        "updatedAt": "2026-12-29T22:55:59.133Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/atelier-ryza-secret-trilogy-deluxe-pack-switch-2/",
+        "updatedAt": "2026-12-29T22:55:59.133Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/atelier-ryza-secret-trilogy-deluxe-pack",
+        "updatedAt": "2026-12-29T22:55:59.133Z"
+      }
+    ],
+    "nintendoGameCode": "BEEYAA29A",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/atelierryzasecrettrilogydeluxepack_1/1x1_AtelierRyzaSecretTrilogyDeluxePack_GBen_image500w.jpg"
+  }
+}

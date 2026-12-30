@@ -1,0 +1,133 @@
+{
+  "id": "prd_cat_dungeon-minesweeper",
+  "slug": "dungeon-minesweeper",
+  "title": "Dungeon Minesweeper",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:11:32.319Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Stamina Zero",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dungeon-minesweeper-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Arcade",
+      "RPG"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-10-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "393.0 MB",
+    "downloadSizeGb": 0.3837890625,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonminesweeper/16x9_DungeonMinesweeper_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonminesweeper/nswitch_dungeonminesweeper/DungeonMinesweeper_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonminesweeper/nswitch_dungeonminesweeper/DungeonMinesweeper_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonminesweeper/nswitch_dungeonminesweeper/DungeonMinesweeper_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonminesweeper/nswitch_dungeonminesweeper/DungeonMinesweeper_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonminesweeper/nswitch_dungeonminesweeper/DungeonMinesweeper_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonminesweeper/nswitch_dungeonminesweeper/DungeonMinesweeper_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099830/6bdd1b74a88ad72ede706bc8b9f8036c7590a06c618c45be43f57a1aeab8fefb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ksjcoqvxnweeditp8inp.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000099830/Video/85adf6e0cd66845d0f36f778cc7ee9cbd14b1d6148dc3a68b74b94e725a9124b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000099830/Video/85adf6e0cd66845d0f36f778cc7ee9cbd14b1d6148dc3a68b74b94e725a9124b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000099830/Video/9fcb4b0a3cd8a54b9f0c20411155a53789cfa5c5e4ce456ee8de56566451457a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000099830/Video/9fcb4b0a3cd8a54b9f0c20411155a53789cfa5c5e4ce456ee8de56566451457a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Dungeon-Minesweeper-2937927.html",
+        "updatedAt": "2026-12-29T20:17:21.401Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dungeon-minesweeper-switch/",
+        "updatedAt": "2026-12-29T20:17:21.401Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dungeonminesweeper/1x1_DungeonMinesweeper_image500w.jpg"
+  }
+}

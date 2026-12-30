@@ -1,0 +1,254 @@
+{
+  "id": "prd_cat_pok-mon-let-s-go-eevee",
+  "slug": "pok-mon-let-s-go-eevee",
+  "title": "Pokémon: Let's Go, Eevee!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:52:28.463Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "GAME FREAK",
+    "publisher": "Nintendo",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 25,
+    "completionExtras": 35.5,
+    "completionAll": 54.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pokemon-lets-go-eevee-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2018-11-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "size": "4.2 GB",
+    "downloadSizeGb": 4.2,
+    "numberOfPlayers": "Single System (1-2), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_PokemonLetsGoEevee_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000450/771cb88f521c207aa1e6e2f218513c44c0400c3526c11f3c2f128907feafeec3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000450/ab6bfba08d011b6452497b95342c999d4618844d9eb1198f1291001b3721fd13",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000450/e8e1f203fc2d8ead2c7542e78e97675a01c0291180a7b8e1afe0d1488b05ada9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000450/8e1cdb55150575a161611ac27c0e7cb51d5efabfaa9fb606b8825ddbd6bcde0d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000450/26499388750145229f5b819c57c2e7e6ecf86edb4c7f33ba18f50630edf4d10f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000450/da8dcb4e97597a9aa5d4ccd225a4bf96592244b38958da9d763704ccca3deefe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/CI_NSwitch_PokemonLetsGo_EeveeAndTrainer_CMM_big.jpg",
+        "category": "art",
+        "width": 265,
+        "height": 310
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/CI_nswitch_pokemonletsgo_eeveeballoons_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 912
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/ci_nswitch_pokemonletsgopikachupokemonletsgoeevee_partner_VeeveeVolley_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 912
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/ci_nswitch_pokemonletsgo_eevee_partner_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 989
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/ci_nswitch_pokemonletsgo_eeveepartner3_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/CI_NSwitch_PokemonLetsGo_Catching_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 855
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/ci_nswitch_pokemonletsgopikachupokemonletsgoeevee_JigglypuffCatch_02_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/CI_pokemonletsgo_eeveebattle_EN_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/ci_nswitch_pokemonletsgopikachupokemonletsgoeevee_battle_02_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/CI_NSwitch_PokemonLetsGo_CharsCombo1_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 381
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/CI_NSwitch_PokemonLetsGoPikachuPokemonLetsGoEevee_01_Map_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 645
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/CI_NSwitch_PokemonLetsGoPikachuPokemonLetsGoEevee_Kanto_07_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/ci_nswitch_pokemonletsgopikachupokemonletsgoeevee_kanto_03_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/ci_nswitch_pokemonletsgopikachupokemonletsgoeevee_partner_TeamRocket_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/ci_nswitch_pokemonletsgopikachupokemonletsgoeevee_kanto_05_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/CI_NSwitch_PokemonLetsGoPikachuPokemonLetsGoEevee_TV_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 692
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/CI_NSwitch_PokemonLetsGoPikachuPokemonLetsGoEevee_Handheld_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 456
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/CI_NSwitch_PokemonLetsGoPikachuPokemonLetsGoEevee_Tabletop_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 606
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/ci_nswitch_pokemonletsgopikachupokemonletsgoeevee_GO_Park_CMM_big.jpg",
+        "category": "art",
+        "width": 265,
+        "height": 187
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonletsgopikachupokemonletsgoeevee/ci_nswitch_pokemonletsgo_pokeballplus_CMM_big.jpg",
+        "category": "art",
+        "width": 265,
+        "height": 265
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000450/Video/e200cb031ae199c59b058f029a76402beeca85676e075a41621af682071ed9df.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000450/Video/e200cb031ae199c59b058f029a76402beeca85676e075a41621af682071ed9df.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000450/Video/0c2c20258df5e68ef73caa08676a51cff7f1ca17312aa87b1cc944c3a615bcad.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000450/Video/0c2c20258df5e68ef73caa08676a51cff7f1ca17312aa87b1cc944c3a615bcad.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Pokemon-Let-s-Go-Eevee--1382835.html",
+        "updatedAt": "2026-12-29T18:33:31.552Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pokemon-lets-go-eevee-switch/",
+        "updatedAt": "2026-12-29T18:33:31.552Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pokemon-lets-go-eevee",
+        "updatedAt": "2026-12-29T18:33:31.552Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ADW3A.jpg",
+        "updatedAt": "2026-12-29T22:52:28.463Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/ADW3A-US-9da21c370fb4.jpg"
+  }
+}

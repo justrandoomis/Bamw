@@ -28,7 +28,7 @@ export interface HubActions {
   openBuy: (editionId?: string) => void;
   openAlert: () => void;
   openVideo: (video: GameVideo) => void;
-  openLightbox: (imageId: string) => void;
+  openLightbox: (imageId: string, selection?: GameImage[]) => void;
   openGuide: (slug: string) => void;
   toggleWishlist: () => void;
   setRegion: (region: RegionCode | "ALL") => void;

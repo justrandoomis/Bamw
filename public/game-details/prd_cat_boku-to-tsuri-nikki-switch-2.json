@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_boku-to-tsuri-nikki-switch-2",
+  "slug": "boku-to-tsuri-nikki-switch-2",
+  "title": "Boku to Tsuri Nikki",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:07.523Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Action",
+      "Sports",
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1e2174cb/products/D70010000130609/heroBanner/99ce2ae2ae9894644f7c99d1ac2ef011892a03d5c486263f46e9c28080b2d79a.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfa499146/products/D70010000130609/squareHeroBanner/01d5c18bb5f300580923cd183dba5b1af5302c978b4de1b26d66f3dfdec9fed5.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1581c08f/products/D70010000130609/screenShot/95e9093f061d2255c8cf6fe63204e1ea5567dbe5d29c8100d019121234992cdc.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1ebfad78/products/D70010000130609/screenShot/bdc5eb05e50f82f7a7ce09aa76101af80b4405c871b3411036bf51a7f7ed23f1.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw98f334aa/products/D70010000130609/screenShot/ba9f1093842fae3b1459106391561568640af71d57b03b9b44535ef0a430a716.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw201a209d/products/D70010000130609/screenShot/c569d778ac6a71fc3deabcb252ab76bf7231582841aab8835d3f40379fe95fec.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1b68e0d4/products/D70010000130609/screenShot/3068b00a905000d5fec5c9c393ff14f49dc65e575b3dcd8ec0b8815416749d9e.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb7a16199/products/D70010000130609/screenShot/399d783a5807460e000a4511f250547e9cf96fd642134ada82ed502b25c67e43.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000130609",
+        "updatedAt": "2026-12-29T18:19:11.361Z"
+      }
+    ]
+  }
+}

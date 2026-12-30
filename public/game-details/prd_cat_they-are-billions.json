@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_they-are-billions",
+  "slug": "they-are-billions",
+  "title": "They Are Billions",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:57:37.942Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Numantian Games , BlitWorks",
+    "publisher": "Suncrest Games",
+    "genres": [
+      "Strategy"
+    ],
+    "completionMain": 66.5,
+    "completionExtras": 97.5,
+    "completionAll": 190,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/they-are-billions-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-01-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.5 GB",
+    "downloadSizeGb": 1.5,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "المهمات",
+        "titleEn": "Missions",
+        "description": "تضم اللعبة 48 مهمة.",
+        "descriptionEn": "The game includes 48 missions."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theyarebillions/16x9_TheyAreBillions_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theyarebillions/nswitch2_theyarebillions/TheyAreBillions_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theyarebillions/nswitch2_theyarebillions/TheyAreBillions_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theyarebillions/nswitch2_theyarebillions/TheyAreBillions_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theyarebillions/nswitch2_theyarebillions/TheyAreBillions_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theyarebillions/nswitch2_theyarebillions/TheyAreBillions_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098996/b8ed4bf83ef3d2b28a9b49e8c2caf3fbfdfbf49952d21837d178ff0a2f56777e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098996/00998076a81dfe714336b936f1e50fd14325f67a49fb020194b716fbfb0ba311",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098996/Video/42c2b51ff3c23a932181760c1b6fffc5b464cd95022ec8493ebf71a361d33f19.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098996/Video/42c2b51ff3c23a932181760c1b6fffc5b464cd95022ec8493ebf71a361d33f19.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/They-are-Billions-2999869.html",
+        "updatedAt": "2026-12-29T19:49:32.437Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/they-are-billions-switch-2/",
+        "updatedAt": "2026-12-29T19:49:32.437Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/they-are-billions",
+        "updatedAt": "2026-12-29T19:49:32.437Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theyarebillions/1x1_TheyAreBillions_image500w.jpg"
+  }
+}

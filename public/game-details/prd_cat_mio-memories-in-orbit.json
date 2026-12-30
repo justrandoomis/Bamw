@@ -1,0 +1,97 @@
+{
+  "id": "prd_cat_mio-memories-in-orbit",
+  "slug": "mio-memories-in-orbit",
+  "title": "MIO: Memories in Orbit",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:23:59.795Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Douze Dixièmes",
+    "publisher": "Focus Entertainment",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 15.5,
+    "completionExtras": 22,
+    "completionAll": 28.5,
+    "releaseDate": "2026-01-20",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1",
+    "size": "4.36 GB",
+    "downloadSizeGb": 4.3564453125,
+    "product_code": "BEEPAA8DA",
+    "nintendoGameCode": "BEEPAA8DA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mio-memories-in-orbit-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103259/ecc76728f95b6dae2e6c60fef9a4d6ab860bd86f516fa4617c3cbbad1455f3b4",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103259/479f08fedc64e08e400e3fd56028512635c1516b1bcb015689444126ce079749",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103259/78dae3f7ec9998039a31f138fe9f7f09b8c89aae0f819d076bdf243a7a548e9c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103259/0a1591c24b33ac5cd6c6b4432afdd8d5151cb2e79b3647f38fca36dee73a1a6c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103259/7974dffc4201c46e97c40855372851ac1705969573d37f2cfd7576b9647febb8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103259/dbb1fb399c43f791fd9a5c326e464450dca9dbd17f0b6022aa24884895f5f81c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103259/15a50682f72fe406b39a7fc3c55543ab1983e1e92b65f9f800d6cef926712255",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103259/Video/818c48190f14130e32f6f80faf18ee4a7fc8c391e55b7407fbd18436670ccba9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103259/Video/818c48190f14130e32f6f80faf18ee4a7fc8c391e55b7407fbd18436670ccba9.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mio-memories-in-orbit-switch-2/",
+        "updatedAt": "2026-12-29T19:03:48.880Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mio-memories-in-orbit",
+        "updatedAt": "2026-12-29T19:03:48.880Z"
+      }
+    ]
+  }
+}

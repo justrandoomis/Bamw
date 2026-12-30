@@ -1,0 +1,142 @@
+{
+  "id": "prd_cat_ninja-gaiden-ragebound",
+  "slug": "ninja-gaiden-ragebound",
+  "title": "Ninja Gaiden: Ragebound",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:40:32.258Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Dotemu",
+    "developer": "The Game Kitchen",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ninja-gaiden-ragebound-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-07-31",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.4 GB",
+    "downloadSizeGb": 2.4,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ninjagaidenragebound/2x1_NinjaGaidenRagebound_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ninjagaidenragebound/nswitch_ninjagaidenragebound/NinjaGaidenRagebound_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ninjagaidenragebound/nswitch_ninjagaidenragebound/NinjaGaidenRagebound_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ninjagaidenragebound/nswitch_ninjagaidenragebound/NinjaGaidenRagebound_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ninjagaidenragebound/nswitch_ninjagaidenragebound/NinjaGaidenRagebound_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ninjagaidenragebound/nswitch_ninjagaidenragebound/NinjaGaidenRagebound_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ninjagaidenragebound/nswitch_ninjagaidenragebound/NinjaGaidenRagebound_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086459/36d22bda201f9c1acf5ec1c5a0a381c422a16a86cfd704f16e70a1b386dd3235",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086459/ca6374c8200aaf7d499c997c6344677eea39149f2d0944b203a322b9653b0012",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086459/304cb69cd6190fc2fe89a981188acbee534ad42d3073b5b6c16c5d42d98ab600",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086459/1f6c8b894cfdb14b07c9ff23d755e07f327674ed1634dd57c442df247f673904",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086459/Video/4098fe945753d90ccd9b07ce0a26b5868983250e5525e8cf7eb4681dbc6218ad.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086459/Video/4098fe945753d90ccd9b07ce0a26b5868983250e5525e8cf7eb4681dbc6218ad.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086459/Video/a09c4e93ccbcdc3c4677643d37de15645b168e04a2407be47d01ff79fe055fa6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086459/Video/a09c4e93ccbcdc3c4677643d37de15645b168e04a2407be47d01ff79fe055fa6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/NINJA-GAIDEN-Ragebound-2864535.html",
+        "updatedAt": "2026-12-29T19:20:08.811Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ninja-gaiden-ragebound-switch/",
+        "updatedAt": "2026-12-29T19:20:08.811Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ninjagaidenragebound/1x1_NinjaGaidenRagebound_image500w.jpg"
+  }
+}

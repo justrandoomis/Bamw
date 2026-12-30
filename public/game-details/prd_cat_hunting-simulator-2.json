@@ -1,0 +1,150 @@
+{
+  "id": "prd_cat_hunting-simulator-2",
+  "slug": "hunting-simulator-2",
+  "title": "Hunting Simulator 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:39:40.775Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Neopica",
+    "publisher": "Nacon",
+    "genres": [
+      "Simulation",
+      "Sports",
+      "Shooter"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hunting-simulator-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2020-10-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "6.3 GB",
+    "downloadSizeGb": 6.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_HuntingSimulator2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_huntingsimulator2/NSwitch_HuntingSimulator2_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_huntingsimulator2/NSwitch_HuntingSimulator2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_huntingsimulator2/NSwitch_HuntingSimulator2_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_huntingsimulator2/NSwitch_HuntingSimulator2_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_huntingsimulator2/NSwitch_HuntingSimulator2_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_huntingsimulator2/NSwitch_HuntingSimulator2_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ohmhlilsxswewkdjlbqr.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/bf8li538iuoercfte3z2.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000027424/Video/cc97f01cb028602d507e141c38e22edf6597cc9f1d8c3f926b073ada30311bdb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000027424/Video/cc97f01cb028602d507e141c38e22edf6597cc9f1d8c3f926b073ada30311bdb.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000027424/Video/34aef29d90782773ebe3bc8a02b75e05bc3bd5984b40bed1085761732bd05639.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000027424/Video/34aef29d90782773ebe3bc8a02b75e05bc3bd5984b40bed1085761732bd05639.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Hunting-Simulator-2-1845582.html",
+        "updatedAt": "2026-12-29T19:18:41.671Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hunting-simulator-2-switch/",
+        "updatedAt": "2026-12-29T19:18:41.671Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hunting-simulator-2",
+        "updatedAt": "2026-12-29T19:18:41.671Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Hunting Simulator 2 Bear Hunter Pack"
+      },
+      {
+        "name": "Hunting Simulator 2 Beretta Model 486 by Marc Newson"
+      },
+      {
+        "name": "Hunting Simulator 2 Beretta Weapon Pack"
+      },
+      {
+        "name": "Hunting Simulator 2: A Ranger's Life"
+      }
+    ],
+    "nintendoGameCode": "HACPAW36A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_HuntingSimulator2_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_HuntingSimulator2_image500w.jpg"
+  }
+}

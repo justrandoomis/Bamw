@@ -1,0 +1,175 @@
+{
+  "id": "prd_cat_kingdom-two-crowns",
+  "slug": "kingdom-two-crowns",
+  "title": "Kingdom Two Crowns",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:34.670Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Noio & Licorice",
+    "publisher": "Raw Fury",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 21.5,
+    "completionExtras": 28.5,
+    "completionAll": 61.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kingdom-two-crowns-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2018-12-11",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.5 GB",
+    "downloadSizeGb": 2.5,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "لعب تعاوني",
+        "valueEn": "Cooperative play"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Kingdom Two Crowns: Norse Lands"
+      },
+      {
+        "name": "Kingdom Two Crowns: Call of Olympus"
+      },
+      {
+        "name": "Kingdom Two Crowns: Archon's Royal Wardrobe"
+      },
+      {
+        "name": "Kingdom Two Crowns: Regent's Royal Wardrobe"
+      },
+      {
+        "name": "Kingdom Two Crowns: Decennial Royal Wardrobe"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_KingdomTwoCrowns_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kingdomtwocrowns/NSwitchDS_KingdomTwoCrowns_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kingdomtwocrowns/NSwitchDS_KingdomTwoCrowns_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kingdomtwocrowns/NSwitchDS_KingdomTwoCrowns_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kingdomtwocrowns/NSwitchDS_KingdomTwoCrowns_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kingdomtwocrowns/NSwitchDS_KingdomTwoCrowns_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kingdomtwocrowns/NSwitchDS_KingdomTwoCrowns_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000670/c688bcb66302e25736aaebdfc5744bc5988b7671050f40b55afe4d8f8398594b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000670/7147c5ba725b1a40f6eb39d646ae2f331d72c4e0bc959b3afdb58a2284093fe5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/g646vlpfgsqjc0mllujh.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000670/Video/13342dce7e188b8293f74d6dc78ef4b2839e417c2201ab234ecc9d93086121dc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000670/Video/13342dce7e188b8293f74d6dc78ef4b2839e417c2201ab234ecc9d93086121dc.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000670/Video/1ad0e9872433eead5d3df91bf84e8cbc5397968a5b2c15a9c02f3d7fcc268c27.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000670/Video/1ad0e9872433eead5d3df91bf84e8cbc5397968a5b2c15a9c02f3d7fcc268c27.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000670/Video/d0ecce72cacf4055769140a4902446e79b3870d0029aeeaf596dc0d92c7e67e4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000670/Video/d0ecce72cacf4055769140a4902446e79b3870d0029aeeaf596dc0d92c7e67e4.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000670/Video/0503c5641005558586560a542dd3ffa0209ffffe234998cff177f9c4b17ff20f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000670/Video/0503c5641005558586560a542dd3ffa0209ffffe234998cff177f9c4b17ff20f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Kingdom-Two-Crowns-1484978.html",
+        "updatedAt": "2026-12-29T22:22:09.462Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kingdom-two-crowns-switch/",
+        "updatedAt": "2026-12-29T22:22:09.462Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kingdom-two-crowns",
+        "updatedAt": "2026-12-29T22:22:09.462Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAD8PA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_KingdomTwoCrowns_image500w.jpg"
+  }
+}

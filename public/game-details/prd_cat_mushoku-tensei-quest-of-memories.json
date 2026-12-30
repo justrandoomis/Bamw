@@ -1,0 +1,105 @@
+{
+  "id": "prd_cat_mushoku-tensei-quest-of-memories",
+  "slug": "mushoku-tensei-quest-of-memories",
+  "title": "Mushoku Tensei: Quest of Memories",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:43:09.908Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "LANCARSE Ltd.",
+    "publisher": "Bushiroad",
+    "genres": [
+      "RPG"
+    ],
+    "completionExtras": 28.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mushoku-tensei-jobless-reincarnation-quest-of-memories-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-06-19",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_MushokuTenseiJoblessReincarnationQuestOfMemories_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_mushokutenseijoblessreincarnationquestofmemories/NSwitchDS_MushokuTenseiJoblessReincarnationQuestOfMemories_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_mushokutenseijoblessreincarnationquestofmemories/NSwitchDS_MushokuTenseiJoblessReincarnationQuestOfMemories_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_mushokutenseijoblessreincarnationquestofmemories/NSwitchDS_MushokuTenseiJoblessReincarnationQuestOfMemories_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_mushokutenseijoblessreincarnationquestofmemories/NSwitchDS_MushokuTenseiJoblessReincarnationQuestOfMemories_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_mushokutenseijoblessreincarnationquestofmemories/NSwitchDS_MushokuTenseiJoblessReincarnationQuestOfMemories_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_mushokutenseijoblessreincarnationquestofmemories/NSwitchDS_MushokuTenseiJoblessReincarnationQuestOfMemories_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Mushoku-Tensei-jobless-reincarnation-Quest-of-Memories-2562703.html",
+        "updatedAt": "2026-12-30T13:43:10.314Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mushoku-tensei-jobless-reincarnation-quest-of-memories-switch/",
+        "updatedAt": "2026-12-30T13:43:10.314Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mushoku-tensei-jobless-reincarnation-quest-of-memories",
+        "updatedAt": "2026-12-30T13:43:10.314Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_MushokuTenseiJoblessReincarnationQuestOfMemories_image500w.jpg"
+  }
+}

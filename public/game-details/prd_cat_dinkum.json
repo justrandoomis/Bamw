@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_dinkum",
+  "slug": "dinkum",
+  "title": "Dinkum",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:07:39.321Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "James Bendon",
+    "publisher": "KRAFTON",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 31.5,
+    "completionExtras": 65,
+    "completionAll": 120.5,
+    "numberOfPlayers": "Offline (1), Online (2 - 4)",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional), Thai",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120169/41c1a1a9be223b36f9ea0fe27502202cccda130dc545e5127820feafd863c922",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120169/cb3c8fb5edfb1022131bd4dd133bf938c829cbc312e2a1a2c0cb363ad81f7266",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120169/bad67c09349ec53f03cb56e3cbfe3a42319e495d674e29b567f2d971a0cc028d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120169/6592f35ef0973957f25cc22c24adc387df5131eeaa8c3572d9d74fd1f9e893a2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120169/732217b6ee3c7f828d6a91f32442a4d47c326d6fda721768308c65017491aff6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120169/737edcb23de54b473327bcbf2facf1ecd0aca5305acf82f8c0ee0ca4903c932a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dinkum",
+        "updatedAt": "2026-12-29T20:09:25.392Z"
+      }
+    ]
+  }
+}

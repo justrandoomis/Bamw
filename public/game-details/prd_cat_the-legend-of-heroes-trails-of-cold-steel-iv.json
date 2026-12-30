@@ -1,0 +1,334 @@
+{
+  "id": "prd_cat_the-legend-of-heroes-trails-of-cold-steel-iv",
+  "slug": "the-legend-of-heroes-trails-of-cold-steel-iv",
+  "title": "The Legend of Heroes: Trails of Cold Steel IV",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:57.977Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Falcom",
+    "publisher": "NIS America",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 61,
+    "completionExtras": 103.5,
+    "completionAll": 137.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-legend-of-heroes-trails-of-cold-steel-iv-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-04-09",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "10.7 GB",
+    "downloadSizeGb": 10.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "dlc": [
+      {
+        "name": "Trails of Cold Steel IV: Standard Costume Bundle"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Rebellious Septian Set: Fire"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Rebellious Septian Set: Water"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Rebellious Septian Set: Wind"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Gifts from Eryn"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Free Sample Set A"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Free Sample Set B"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Free Sample Set C"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Useful Accessories Set"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Self-Assertion Panels Vol. 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Sepith Set 1"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Sepith Set 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Sepith Set 3"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Monster Ingredients Set 1"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Monster Ingredients Set 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Advanced Medicine Set 1"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Advanced Medicine Set 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Spirit Incense Set 1"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Spirit Incense Set 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Dragon Incense Set 1"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Dragon Incense Set 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Zeram Powder Set 1"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Zeram Powder Set 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Zeram Capsule Set 1"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Zeram Capsule Set 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: U-Material Set 1"
+      },
+      {
+        "name": "Trails of Cold Steel IV: U-Material Set 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: U-Material Set 3"
+      },
+      {
+        "name": "Trails of Cold Steel IV: U-Material Set 4"
+      },
+      {
+        "name": "Trails of Cold Steel IV: U-Material Set 5"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Droplet Set 1"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Droplet Set 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Shining Pom Droplet Set 1"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Shining Pom Droplet Set 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Shining Pom Droplet Set 3"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Shining Pom Droplet Value Set 1"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Shining Pom Droplet Value Set 2"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Sepith Set 4"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Sepith Set 5"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Monster Ingredients Set 3"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Advanced Medicine Set 3"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Spirit Incense Set 3"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Dragon Incense Set 3"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Zeram Powder Set 3"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Zeram Capsule Set 3"
+      },
+      {
+        "name": "Trails of Cold Steel IV: U-Material Set 6"
+      },
+      {
+        "name": "Trails of Cold Steel IV: U-Material Set 7"
+      },
+      {
+        "name": "Trails of Cold Steel IV: U-Material Set 8"
+      },
+      {
+        "name": "Trails of Cold Steel IV: U-Material Set 9"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Droplet Set 3"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Droplet Set 4"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Droplet Set 5"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Shining Pom Droplet Set 4"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Shining Pom Droplet Set 5"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Shining Pom Droplet Value Set 3"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Shining Pom Droplet Value Set 4"
+      },
+      {
+        "name": "Trails of Cold Steel IV: Shining Pom Droplet Value Set 5"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TheLegendOfHeroesTrailsOfColdSteelIV_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailsofcoldsteeliv/NSwitch_TheLegendOfHeroesTrailsOfColdSteelIV_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailsofcoldsteeliv/NSwitch_TheLegendOfHeroesTrailsOfColdSteelIV_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailsofcoldsteeliv/NSwitch_TheLegendOfHeroesTrailsOfColdSteelIV_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailsofcoldsteeliv/NSwitch_TheLegendOfHeroesTrailsOfColdSteelIV_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailsofcoldsteeliv/NSwitch_TheLegendOfHeroesTrailsOfColdSteelIV_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailsofcoldsteeliv/NSwitch_TheLegendOfHeroesTrailsOfColdSteelIV_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000027604/c9ddfb5a85e7a9c8e747135ff750c190f5652c186aaec810df1c25e949fdb6f4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000027604/cd23f954c264d172d76b753c3aaa4b98ae0c4c2aabf0df00ba2a71b497f4d0cc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000027604/3bcf427eff8ecef086805c53b117eae0b89178609a5e7ef787e20767a4ea7eec",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000027604/9c4a64aa0b9420c4f57365737a8ad2ec869a64addcec94dc36da8b8f7240f9af",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000027604/8421660aa8d965242f56c40564bf375c26f69bd02a206e0118260fa3e4ad0c4f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000027604/Video/5b368cf1ffeffa6d013b72be3a74050b39167ec538c8c82372852d41bc0f4528.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000027604/Video/5b368cf1ffeffa6d013b72be3a74050b39167ec538c8c82372852d41bc0f4528.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Heroes-Trails-of-Cold-Steel-IV-1933903.html",
+        "updatedAt": "2026-12-29T22:37:21.042Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-legend-of-heroes-trails-of-cold-steel-iv-switch/",
+        "updatedAt": "2026-12-29T22:37:21.042Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-legend-of-heroes-trails-of-cold-steel-iv",
+        "updatedAt": "2026-12-29T22:37:21.042Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AW7CA.jpg",
+        "updatedAt": "2026-12-30T13:25:57.977Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAW7CA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_TheLegendOfHeroesTrailsOfColdSteelIV_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheLegendOfHeroesTrailsOfColdSteelIV_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AW7CA-US-bec287914238.jpg"
+  }
+}

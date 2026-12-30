@@ -1,0 +1,130 @@
+{
+  "id": "prd_cat_laika-aged-through-blood",
+  "slug": "laika-aged-through-blood",
+  "title": "LAIKA: Aged Through Blood",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:08:08.361Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Brainwash Gang",
+    "publisher": "Thunderful",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 17.5,
+    "completionExtras": 20.5,
+    "completionAll": 24.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/laika-aged-through-blood-70010000085287-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-01-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.2 GB",
+    "downloadSizeGb": 6.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/laikaagedthroughblood/2x1_LaikaAgedThroughBlood_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/laikaagedthroughblood/nswitch_laikaagedthroughblood/LaikaAgedThroughBlood_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/laikaagedthroughblood/nswitch_laikaagedthroughblood/LaikaAgedThroughBlood_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/laikaagedthroughblood/nswitch_laikaagedthroughblood/LaikaAgedThroughBlood_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/laikaagedthroughblood/nswitch_laikaagedthroughblood/LaikaAgedThroughBlood_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/laikaagedthroughblood/nswitch_laikaagedthroughblood/LaikaAgedThroughBlood_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000085287/1c0d39bba1fa3c0102708cb00596de3b0b7f5f2218eb77734b8dce3adb971e26",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000085287/ec37f2c7fc83cf85cbffc607f99ab9e37d6efec6fa6711cd1fffea42dbd3fe96",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085287/Video/d23569c1679062adb0afadaf4d440cccc5f2a7c8c33c8f192bffedecb152acf2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085287/Video/d23569c1679062adb0afadaf4d440cccc5f2a7c8c33c8f192bffedecb152acf2.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085287/Video/a9308f479229c1dc16696fcbba8dce96b0b383414bba43bd9bd15cda26bacf8d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085287/Video/a9308f479229c1dc16696fcbba8dce96b0b383414bba43bd9bd15cda26bacf8d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Laika-Aged-Through-Blood-2737413.html",
+        "updatedAt": "2026-12-30T00:08:08.581Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/laika-aged-through-blood-70010000085287-switch/",
+        "updatedAt": "2026-12-30T00:08:08.581Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/laika-aged-through-blood",
+        "updatedAt": "2026-12-30T00:08:08.581Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/laikaagedthroughblood/1x1_LaikaAgedThroughBlood_image500w.jpg"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "id": "prd_cat_damon-and-baby",
+  "slug": "damon-and-baby",
+  "title": "Damon and Baby",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:49:43.271Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "ARC SYSTEM WORKS",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/damon-and-baby-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-03-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/damonandbaby/16x9_DamonAndBaby_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/damonandbaby/nswitch_damonandbaby/DamonAndBaby_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/damonandbaby/nswitch_damonandbaby/DamonAndBaby_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/damonandbaby/nswitch_damonandbaby/DamonAndBaby_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/damonandbaby/nswitch_damonandbaby/DamonAndBaby_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/damonandbaby/nswitch_damonandbaby/DamonAndBaby_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/damonandbaby/nswitch_damonandbaby/DamonAndBaby_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000110528/Video/30895a594f6603cec214891ae515b6ca92f86439ba40fbf180834a1c53134fe7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000110528/Video/30895a594f6603cec214891ae515b6ca92f86439ba40fbf180834a1c53134fe7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/DAMON-and-BABY-3015336.html",
+        "updatedAt": "2026-12-29T19:35:21.640Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/damon-and-baby-switch/",
+        "updatedAt": "2026-12-29T19:35:21.640Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "DAMON and BABY Deluxe Contents"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/damonandbaby/1x1_DamonAndBaby_image500w.jpg"
+  }
+}

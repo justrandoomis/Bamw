@@ -1,7 +1,6 @@
 import { useSearchOffer } from "@/components/product-details/searchOfferContext";
 import { tr, trOptionName } from "@/i18n";
-import { useState } from "react";
-import { AnimatePresence, m } from "motion/react";
+import { useId, useState } from "react";
 import {
   Bell,
   ChevronDown,
@@ -27,18 +26,13 @@ import { cdnImage } from "@/lib/img";
 /* FAQ                                                                        */
 /* -------------------------------------------------------------------------- */
 
-/**
- * FAQ accordion.
- *
- * Rendered as real buttons with `aria-expanded` rather than `<details>` so the
- * open state can be animated and, more importantly, so the answers are present
- * in the DOM for the FAQPage structured data to correspond to.
- */
+/** Keep collapsed answers available to structured data and browser tools. */
 export function FaqSection() {
   const { t } = useI18n();
   const { game } = useHub();
-  const [open, setOpen] = useState<string | null>(null);
-  const faq = game.faq ?? [];
+  const [open, setOpen] = useState<number | null>(null);
+  const prefix = useId();
+  const faq = (game.faq ?? []).filter((item) => item.question.trim() && item.answer.trim());
 
   if (faq.length === 0) return null;
 
@@ -47,35 +41,38 @@ export function FaqSection() {
       <Reveal>
         <Panel className="divide-y divide-border/70 overflow-hidden">
           {faq.map((item, index) => {
-            const expanded = open === item.id;
+            const expanded = open === index;
+            const answerId = `${prefix}-${index}`;
             return (
               <div key={`${item.id || item.question}-${index}`}>
                 <button
-                  onClick={() => setOpen(expanded ? null : item.id)}
+                  type="button"
+                  aria-controls={answerId}
+                  onClick={() => setOpen(expanded ? null : index)}
                   aria-expanded={expanded}
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start transition-colors hover:bg-muted/60"
                 >
-                  <span className="text-sm font-bold">{item.question}</span>
+                  <span
+                    dir="auto"
+                    className="min-w-0 text-sm font-bold leading-relaxed wrap-anywhere"
+                  >
+                    {item.question}
+                  </span>
                   <ChevronDown
                     className={cn(
-                      "h-4 w-4 shrink-0 muted transition-transform duration-300",
+                      "size-4 shrink-0 muted motion-safe:transition-transform",
                       expanded && "rotate-180",
                     )}
                   />
                 </button>
-                <AnimatePresence initial={false}>
-                  {expanded && (
-                    <m.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="px-5 pb-4 text-sm leading-[1.75] muted">{item.answer}</p>
-                    </m.div>
-                  )}
-                </AnimatePresence>
+                <p
+                  id={answerId}
+                  hidden={!expanded}
+                  dir="auto"
+                  className="px-5 pb-5 whitespace-pre-line text-sm leading-[1.85] text-foreground/85 wrap-anywhere"
+                >
+                  {item.answer}
+                </p>
               </div>
             );
           })}
@@ -96,6 +93,12 @@ export function PurchaseSection() {
 
   if (!purchase) return null;
 
+  const hasDetails = Boolean(
+    purchase.supportedRegions?.length || purchase.deliveryTime || purchase.accountRegionRequirement,
+  );
+  const hasNotes = Boolean(purchase.warnings?.length || purchase.notes?.length);
+  if (!purchase.steps?.length && !hasDetails && !hasNotes) return null;
+
   return (
     <Section
       id="purchase"
@@ -106,7 +109,7 @@ export function PurchaseSection() {
       {purchase.steps && purchase.steps.length > 0 && (
         <Reveal>
           <Panel className="overflow-hidden p-5 sm:p-6">
-            <ol className="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-x-6 gap-y-5 wrap-anywhere">
               {purchase.steps.map((step, index) => (
                 <li key={`${step.title}-${index}`} className="flex gap-3">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-nin text-xs font-extrabold text-primary-foreground">
@@ -127,63 +130,75 @@ export function PurchaseSection() {
         </Reveal>
       )}
 
-      <Reveal delay={80}>
-        <div className="mt-3 grid gap-3 lg:grid-cols-2">
-          <Panel className="p-5">
-            <dl className="space-y-3 text-xs">
-              {purchase.supportedRegions && purchase.supportedRegions.length > 0 && (
-                <div className="flex items-baseline justify-between gap-4 border-b border-border/70 pb-2.5">
-                  <dt className="muted">{t("purchase.supportedRegions")}</dt>
-                  <dd className="font-bold">{purchase.supportedRegions.join(" · ")}</dd>
-                </div>
-              )}
-              {purchase.deliveryTime && (
-                <div className="flex items-baseline justify-between gap-4 border-b border-border/70 pb-2.5">
-                  <dt className="muted">{t("purchase.delivery")}</dt>
-                  <dd className="font-bold text-good">{purchase.deliveryTime}</dd>
-                </div>
-              )}
-              {purchase.accountRegionRequirement && (
-                <div>
-                  <dt className="mb-1 muted">{t("purchase.accountRegion")}</dt>
-                  <dd className="leading-relaxed">{purchase.accountRegionRequirement}</dd>
-                </div>
-              )}
-            </dl>
-          </Panel>
-
-          <div className="space-y-3">
-            {purchase.warnings?.map((warning, index) => (
-              <div
-                key={`${warning}-${index}`}
-                className="flex items-start gap-3 rounded-panel border border-warn/25 bg-warn/[0.08] p-4"
-              >
-                <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
-                <p className="text-xs leading-relaxed">
-                  <span className="font-extrabold text-warn">{t("purchase.warning")}: </span>
-                  {warning}
-                </p>
-              </div>
-            ))}
-            {purchase.notes && purchase.notes.length > 0 && (
-              <Panel className="p-4">
-                <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider muted">
-                  <Info className="h-3 w-3" />
-                  {t("purchase.notes")}
-                </p>
-                <ul className="space-y-1.5 text-xs leading-relaxed muted">
-                  {purchase.notes.map((note, index) => (
-                    <li key={`${note}-${index}`} className="flex gap-2">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-foreground/25" />
-                      {note}
-                    </li>
-                  ))}
-                </ul>
+      {(hasDetails || hasNotes) && (
+        <Reveal delay={80}>
+          <div
+            className={cn(
+              "grid gap-3 wrap-anywhere",
+              !!purchase.steps?.length && "mt-3",
+              hasDetails && hasNotes && "lg:grid-cols-2",
+            )}
+          >
+            {hasDetails && (
+              <Panel className="p-5">
+                <dl className="space-y-3 text-sm">
+                  {purchase.supportedRegions && purchase.supportedRegions.length > 0 && (
+                    <div className="flex items-baseline justify-between gap-4 border-b border-border/70 pb-2.5">
+                      <dt className="muted">{t("purchase.supportedRegions")}</dt>
+                      <dd className="font-bold">{purchase.supportedRegions.join(" · ")}</dd>
+                    </div>
+                  )}
+                  {purchase.deliveryTime && (
+                    <div className="flex items-baseline justify-between gap-4 border-b border-border/70 pb-2.5">
+                      <dt className="muted">{t("purchase.delivery")}</dt>
+                      <dd className="font-bold text-good">{purchase.deliveryTime}</dd>
+                    </div>
+                  )}
+                  {purchase.accountRegionRequirement && (
+                    <div>
+                      <dt className="mb-1 muted">{t("purchase.accountRegion")}</dt>
+                      <dd className="leading-relaxed">{purchase.accountRegionRequirement}</dd>
+                    </div>
+                  )}
+                </dl>
               </Panel>
             )}
+
+            {hasNotes && (
+              <div className="space-y-3">
+                {purchase.warnings?.map((warning, index) => (
+                  <div
+                    key={`${warning}-${index}`}
+                    className="flex items-start gap-3 rounded-panel border border-warn/25 bg-warn/[0.08] p-4"
+                  >
+                    <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
+                    <p className="text-xs leading-relaxed">
+                      <span className="font-extrabold text-warn">{t("purchase.warning")}: </span>
+                      {warning}
+                    </p>
+                  </div>
+                ))}
+                {purchase.notes && purchase.notes.length > 0 && (
+                  <Panel className="p-4">
+                    <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider muted">
+                      <Info className="h-3 w-3" />
+                      {t("purchase.notes")}
+                    </p>
+                    <ul className="space-y-1.5 text-xs leading-relaxed muted">
+                      {purchase.notes.map((note, index) => (
+                        <li key={`${note}-${index}`} className="flex gap-2">
+                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-foreground/25" />
+                          {note}
+                        </li>
+                      ))}
+                    </ul>
+                  </Panel>
+                )}
+              </div>
+            )}
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      )}
     </Section>
   );
 }
@@ -215,7 +230,10 @@ export function FinalCta() {
 
   return (
     <Reveal>
-      <section className="relative my-10 overflow-hidden rounded-panel border border-nin/25">
+      <section
+        data-final-offer
+        className="relative my-10 overflow-hidden rounded-panel border border-nin/25"
+      >
         <div
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(135deg,rgba(230,0,18,0.22),rgba(230,0,18,0.04)_55%,transparent)]"
@@ -234,35 +252,43 @@ export function FinalCta() {
           <div className="min-w-0">
             <p className="eyebrow mb-2 flex items-center gap-1.5">
               <Sparkles className="h-3.5 w-3.5 text-warn" />
-              {searchOffer ? trOptionName(searchOffer.label) || tr("العرض المطابق") : t("cta.bestPriceNow")}
+              {searchOffer
+                ? trOptionName(searchOffer.label) || tr("العرض المطابق")
+                : t("cta.bestPriceNow")}
             </p>
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t("cta.title")}</h2>
-            {searchOffer ? <p className="mt-3 text-xl font-bold">{formatConverted({amount:searchOffer.price,currency:"IQD"})}</p> : bestOffer && (
-              <div className="mt-3 flex flex-wrap items-baseline gap-3">
-                <span className="num text-3xl font-extrabold text-good">
-                  {formatConverted(bestOffer.offer.price)}
-                </span>
-                {bestOffer.offer.discountPercent != null && (
-                  <span className="num rounded-md bg-good/15 px-2 py-0.5 text-xs font-extrabold text-good">
-                    −{bestOffer.offer.discountPercent}%
+            {searchOffer ? (
+              <p className="mt-3 text-xl font-bold">
+                {formatConverted({ amount: searchOffer.price, currency: "IQD" })}
+              </p>
+            ) : (
+              bestOffer && (
+                <div className="mt-3 flex flex-wrap items-baseline gap-3">
+                  <span className="num text-3xl font-extrabold text-good">
+                    {formatConverted(bestOffer.offer.price)}
                   </span>
-                )}
-                <span className="text-xs muted">
-                  {bestOffer.offer.storeName} · {bestOffer.offer.region}
-                </span>
-                {priceVerdict && (
-                  <span
-                    className={cn(
-                      "text-xs font-bold",
-                      priceVerdict.id === "wait" ? "text-warn" : "text-good",
-                    )}
-                  >
-                    {t(
-                      `history.verdict${priceVerdict.id.charAt(0).toUpperCase()}${priceVerdict.id.slice(1)}` as never,
-                    )}
+                  {bestOffer.offer.discountPercent != null && (
+                    <span className="num rounded-md bg-good/15 px-2 py-0.5 text-xs font-extrabold text-good">
+                      −{bestOffer.offer.discountPercent}%
+                    </span>
+                  )}
+                  <span className="text-xs muted">
+                    {bestOffer.offer.storeName} · {bestOffer.offer.region}
                   </span>
-                )}
-              </div>
+                  {priceVerdict && (
+                    <span
+                      className={cn(
+                        "text-xs font-bold",
+                        priceVerdict.id === "wait" ? "text-warn" : "text-good",
+                      )}
+                    >
+                      {t(
+                        `history.verdict${priceVerdict.id.charAt(0).toUpperCase()}${priceVerdict.id.slice(1)}` as never,
+                      )}
+                    </span>
+                  )}
+                </div>
+              )
             )}
             {offersUpdatedAt && (
               <p className="mt-2 text-[11px] muted">

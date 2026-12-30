@@ -1,0 +1,162 @@
+{
+  "id": "prd_cat_teenage-mutant-ninja-turtles-mutants-unleashed",
+  "slug": "teenage-mutant-ninja-turtles-mutants-unleashed",
+  "title": "Teenage Mutant Ninja Turtles: Mutants Unleashed",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:45:47.965Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "AHEARTFULOFGAMES",
+    "publisher": "Outright Games",
+    "genres": [
+      "Action",
+      "Arcade"
+    ],
+    "completionMain": 11,
+    "completionExtras": 16,
+    "completionAll": 16.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/teenage-mutant-ninja-turtles-mutants-unleashed-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-10-18",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.5 GB",
+    "downloadSizeGb": 3.5,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TeenageMutantNinjaTurtlesMutantsUnleashed_GBen_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesmutantsunleashed/NSwitch_TeenageMutantNinjaTurtlesMutantsUnleashed_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesmutantsunleashed/NSwitch_TeenageMutantNinjaTurtlesMutantsUnleashed_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesmutantsunleashed/NSwitch_TeenageMutantNinjaTurtlesMutantsUnleashed_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesmutantsunleashed/NSwitch_TeenageMutantNinjaTurtlesMutantsUnleashed_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesmutantsunleashed/NSwitch_TeenageMutantNinjaTurtlesMutantsUnleashed_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068855/4c80b0fb9feac10f0e0c32c6ac9d32f93567f6058cffceee6c1a9c9a492b652b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068855/3ad6d0b385d18c267549201a584de3d7148ce257233139689328d64491612673",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068855/e6919bca3ce289a1e13e96c9cecef511584352e5ad62daa2d6e7becac8697149",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068855/e1bae68fac42cc48ab4c92c804dc747efa3ce6ee855f80d59f388c43abfb9648",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068855/55bc17025d3621c4c1a1f138ed36d6d67d3ee90760fd6636ac5df591d089ab35",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/bp5xbtq27b2zjgbb2hml.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068855/Video/9dda1aec761d47ad462b121af6a66fde82d36597a057964586366e68f1fc8430.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068855/Video/9dda1aec761d47ad462b121af6a66fde82d36597a057964586366e68f1fc8430.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068855/Video/ed77da5d52affc5cc097a08b3b1daa78319616e0b3c81ed765615c7fe775e208.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068855/Video/ed77da5d52affc5cc097a08b3b1daa78319616e0b3c81ed765615c7fe775e208.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Teenage-Mutant-Ninja-Turtles-Mutants-Unleashed-2638402.html",
+        "updatedAt": "2026-12-29T19:27:10.543Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/teenage-mutant-ninja-turtles-mutants-unleashed-switch/",
+        "updatedAt": "2026-12-29T19:27:10.543Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/teenage-mutant-ninja-turtles-mutants-unleashed",
+        "updatedAt": "2026-12-29T19:27:10.543Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Teenage Mutant Ninja Turtles: Mutants Unleashed - Season Pass"
+      },
+      {
+        "name": "Teenage Mutant Ninja Turtles: Mutants Unleashed - 1987 Animated Series Pack"
+      },
+      {
+        "name": "Teenage Mutant Ninja Turtles: Mutants Unleashed - 1984 Comic Book Pack"
+      },
+      {
+        "name": "Teenage Mutant Ninja Turtles: Mutants Unleashed - Metalheads Pack"
+      },
+      {
+        "name": "Teenage Mutant Ninja Turtles: Mutants Unleashed - Fresh Meat Mission Pack"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TeenageMutantNinjaTurtlesMutantsUnleashed_GBen_image500w.jpg"
+  }
+}

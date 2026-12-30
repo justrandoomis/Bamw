@@ -1,0 +1,140 @@
+{
+  "id": "prd_9697d218d8874340",
+  "slug": "pokemon-pokopia",
+  "title": "Pokémon Pokopia",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:13:24.024Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 36.5,
+    "completionExtras": 54,
+    "completionAll": 149,
+    "releaseDate": "2026-03-05",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "Single System (1), Local Wireless (2-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "7.75 GB",
+    "downloadSizeGb": 7.74609375,
+    "product_code": "BEEPAAB5A",
+    "nintendoGameCode": "BEEPAAB5A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pokemon-pokopia-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode, 3002, 3003",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107421/36e6e9e2e3ffd0ecbaaf2ad9c2eef47b4ff812453ecb41376ae60c42027a8591",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000107421/3e3442e12f905ca139f79e4a8f2f4fd6549943948a33db05d22074b91c6a6c28",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107421/2045c3f67f865d333b1995562ad6b2894473b8a869e4c8efa01572539ec86019",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107421/ba24cf48fef976afa00230c5005f526c0dc5acaac260c99d378bd7d4d806e68f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107421/3265e8eea231c87a7c9ff87890c235d25f7f21079fab68f3761dbd0bba922b04",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107421/6c8214bd886f2c4c04e511a30a6627c7dc2f4934398707bfd497f61c51d5559c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107421/5ceb12f1763cc8525f4a9092b4e0736287adbf65431934140ba579dbfec26c44",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107421/ccd630dbe73fa9c7c5c1ed471c4e81eda6f4ee4515d3f1a2f88514635941a8b2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107421/Video/c2929e372108f7d78233bd91069b82e9356225081e9006c90ebe04267b95c0a6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107421/Video/c2929e372108f7d78233bd91069b82e9356225081e9006c90ebe04267b95c0a6.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107421/Video/b84626212780e9178615a066936ed37bdf12b1f4d595b216f6a7865a79c22bcf.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107421/Video/b84626212780e9178615a066936ed37bdf12b1f4d595b216f6a7865a79c22bcf.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107421/Video/d2af04d8adb503f88223cf8784d2e9d16cfd239197454ef364a764bdff753b14.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107421/Video/d2af04d8adb503f88223cf8784d2e9d16cfd239197454ef364a764bdff753b14.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107421/Video/98cfbb3e4a846a71ad402049559def0e5342c9ef413dccce28f00aadade816fc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107421/Video/98cfbb3e4a846a71ad402049559def0e5342c9ef413dccce28f00aadade816fc.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pokemon-pokopia-switch-2/",
+        "updatedAt": "2026-12-29T18:54:12.760Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pokemon-pokopia",
+        "updatedAt": "2026-12-29T18:54:12.760Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Pokémon™ Pokopia Expansion Pass"
+      },
+      {
+        "name": "Dynamic Ditto print recipe"
+      },
+      {
+        "name": "Part 1: Bubbly Basin"
+      },
+      {
+        "name": "Part 2: Dazzling Decorations"
+      },
+      {
+        "name": "Part 3"
+      }
+    ]
+  }
+}

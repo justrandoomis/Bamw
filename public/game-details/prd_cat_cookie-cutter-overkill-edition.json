@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_cookie-cutter-overkill-edition",
+  "slug": "cookie-cutter-overkill-edition",
+  "title": "Cookie Cutter: Overkill Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:00:44.159Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Subcult Joint",
+    "publisher": "Rogue Games",
+    "releaseDate": "2025-03-27",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 13.5,
+    "completionExtras": 15.5,
+    "completionAll": 18,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000060867/c233fe5c6e0f492c523e691f7d164b4d9c90247ce18a752dac25007cf7b5a2e4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000060867/5cdab86a9ec51952eb9d02c94c586fb649e8abe864cb74c00bbf347406909ac4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000060867/7df647c46029be9d762b41d9f7664fbaddba710e9067e6105fa319483e156ed6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000060867/0e64e82c16c532adde129e4b94e8cb68cb2a7227217d90957f14072689fcaf64",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000060867/16ff41f5cbfe1b6e8a1d5759bc5376cca5fdb8eccebaba4033c3a5d45d624818",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000060867/d918d5183e5134ed072e081623fb0765c1fb5e273b4cbdafea4f599a8032594a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cookie-cutter",
+        "updatedAt": "2026-12-30T00:00:44.266Z"
+      }
+    ]
+  }
+}

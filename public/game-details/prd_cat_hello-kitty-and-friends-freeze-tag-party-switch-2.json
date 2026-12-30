@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_hello-kitty-and-friends-freeze-tag-party-switch-2",
+  "slug": "hello-kitty-and-friends-freeze-tag-party-switch-2",
+  "title": "HELLO KITTY AND FRIENDS: FREEZE TAG PARTY",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:18.098Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "Single System (1-2), Local Wireless (2)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "genres": [
+      "Action"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw54952162/products/D70010000135657/heroBanner/1592857bda81300db0e9a694eb45f124ea42ade5208a4e98a5be414462cd9149.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw597bf4c7/products/D70010000135657/squareHeroBanner/a2fb8143f6a1616daabd887d91313f4c8aa8e7d8e50356a94a7b4bc6fba1a51e.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1b7f8ea1/products/D70010000135657/screenShot/443849e8f2712e7e55eeef31cfcaf86ad785c2a1af26e921ec834129bc7bcc5a.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb652f864/products/D70010000135657/screenShot/2c0a3ef22147fb604642322b6b0e0a181e3fe3a970b944d6929698ffe5855041.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe3f1fe0d/products/D70010000135657/screenShot/42cb0919d942952a4a0ec81792789b0bc15ca573ec9fffd845cbfe04188bf1b4.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb0490aa9/products/D70010000135657/screenShot/cb2694948b25abca12267170090a564f0b496e24502ed33ed2411bfc6b1bafe8.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw884bed80/products/D70010000135657/screenShot/417b251df518d5b11eee7cf3f86e9202e326a0400b78f0447e7afd0282da5c15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3eb278d7/products/D70010000135657/screenShot/adde6709da428b61f43f6a69fd47b5062530f83ba18cd027605cf7e044dba76d.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000135657",
+        "updatedAt": "2026-12-29T18:19:54.000Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "prd_cat_blazblue-entropy-effect-x",
+  "slug": "blazblue-entropy-effect-x",
+  "title": "BlazBlue Entropy Effect X",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:47:16.401Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "91Act",
+    "publisher": "91Act",
+    "genres": [
+      "Action"
+    ],
+    "numberOfPlayers": "Offline (1 - 2), Online (2)",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Russian, Chinese (Simplified), Chinese (Traditional), Korean",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000129004/fef563278a757368a5601b177612cfd6920d630973dbfc209086be1607d828a3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000129004/090b95f020da003290776c96e7f159ff7b3cb75dde6db68415c81051a5cb0890",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000129004/2188a9a939e027bd25d8e1b9bb1f5513e795cce28414ce83e6de2c344d364895",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000129004/7d5d3f2aa12e477421dce329b361303a950f8fdb84b08ed0053f19c5cb77d2d1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000129004/1d73ed1e46122b703415321fba996e15ecde8f9571a1c8bc5e230130247d3279",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000129004/80c29f2a17845e74899cb07d1c38f3af3329e4232073f800a68e4a20b5815fda",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/blazblue-entropy-effect-x",
+        "updatedAt": "2026-12-29T18:22:44.782Z"
+      }
+    ]
+  }
+}

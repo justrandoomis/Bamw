@@ -1,0 +1,131 @@
+{
+  "id": "prd_cat_empires-shall-fall",
+  "slug": "empires-shall-fall",
+  "title": "Empires Shall Fall",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:47:35.839Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Weird Penguin Games",
+    "publisher": "BD Games",
+    "genres": [
+      "Strategy"
+    ],
+    "completionMain": 12,
+    "completionExtras": 15,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/empires-shall-fall-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-03-14",
+    "supportedLanguages": "Japanese, English, Russian, Chinese",
+    "languages": "Japanese, English, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "514.0 MB",
+    "downloadSizeGb": 0.501953125,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_EmpiresShallFall_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_empiresshallfall/NSwitchDS_EmpiresShallFall_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_empiresshallfall/NSwitchDS_EmpiresShallFall_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_empiresshallfall/NSwitchDS_EmpiresShallFall_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_empiresshallfall/NSwitchDS_EmpiresShallFall_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_empiresshallfall/NSwitchDS_EmpiresShallFall_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_empiresshallfall/NSwitchDS_EmpiresShallFall_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072701/0c7c26b31a3d4fe13fa273b3c24c7c1e662c4c06f03f30a0180a37837758b52d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072701/9f7ee4edb9f83b54422b4c0dbdc73fe2a0760dd26d3a34fe90496a5f41e78b5b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072701/b7cb8bb7b5c832924fececf37185f124db440353e0f3a3c7a8a981bfb59909b1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072701/caac1c4a0603a0e1e2537d7ecfef8e3f44b253ec22f823e54f9add6ee0d24f77",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072701/7bc926f43154f127f566e4ac042721d4de8a7c3db0465cb325cf35add4ad5048",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Empires-Shall-Fall-2540865.html",
+        "updatedAt": "2026-12-29T19:30:44.404Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/empires-shall-fall-switch/",
+        "updatedAt": "2026-12-29T19:30:44.404Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/empires-shall-fall",
+        "updatedAt": "2026-12-29T19:30:44.404Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_EmpiresShallFall_image500w.jpg"
+  }
+}

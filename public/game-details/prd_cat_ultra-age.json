@@ -1,0 +1,145 @@
+{
+  "id": "prd_cat_ultra-age",
+  "slug": "ultra-age",
+  "title": "Ultra Age",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:46:48.706Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Next Stage / Visual Dart",
+    "publisher": "DANGEN Entertainment",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 8,
+    "completionAll": 9,
+    "releaseDate": "2021-09-09",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "5.89 GB",
+    "downloadSizeGb": 5.8896484375,
+    "product_code": "HACPAV9PC",
+    "nintendoGameCode": "HACPAV9PC",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ultra-age-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043327/156303272149d15a0d2186dfad73f63f77620c128ea644357d943a3be3cc5509",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043327/ceae19af973727b2649e7beef84b6e28af5399dce07408a70b491c1a58beb7af",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043327/ddefb2fdcbc38156fa69c56bfee0258caefc8d00b967e72b114d2bd9d92f14d5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043327/c567de1b746a288dc092295d2526d9eb1d5324e5d3b3d53a1b74a076958c979c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043327/d0f9d8d3123261d30c73d9a382f6497d3ee2c06bcea9b97632d7f8bf65db0334",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043327/d07d71a93c15f5423ab52e862ddb06a19f309feff7725163d0816158b4f6b003",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043327/c07183dfac0b3871c3ee176f552278809488fdb4c73e960bc4db231c4aa2d745",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043327/Video/854d33122d065e186649784786d9099e3eca2c076a1c32fff05843e77b07cbf3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043327/Video/854d33122d065e186649784786d9099e3eca2c076a1c32fff05843e77b07cbf3.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043327/Video/579291fb963d095bc0153c686b5a89a380fd3e05450ba710a759dc042f95a658.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043327/Video/579291fb963d095bc0153c686b5a89a380fd3e05450ba710a759dc042f95a658.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043327/Video/b1895b2afb88c3ebe68f3b67030ed4f2b91fea9035c40d12dbfedeb0331cd9da.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043327/Video/b1895b2afb88c3ebe68f3b67030ed4f2b91fea9035c40d12dbfedeb0331cd9da.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ultra-age-switch/",
+        "updatedAt": "2026-12-29T19:29:02.267Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ultra-age",
+        "updatedAt": "2026-12-29T19:29:02.267Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ultra-Age-2028071.html",
+        "updatedAt": "2026-12-29T23:46:48.706Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AV9PC.jpg",
+        "updatedAt": "2026-12-29T23:46:48.706Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Rebirth Project"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_UltraAge_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AV9PC-US-659b804230ed.jpg"
+  }
+}

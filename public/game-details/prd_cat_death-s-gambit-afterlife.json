@@ -1,0 +1,148 @@
+{
+  "id": "prd_cat_death-s-gambit-afterlife",
+  "slug": "death-s-gambit-afterlife",
+  "title": "Death's Gambit: Afterlife",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:52:46.787Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "White Rabbit",
+    "publisher": "Serenity Forge",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 14,
+    "completionExtras": 20,
+    "completionAll": 40,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/deaths-gambit-afterlife-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2021-09-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.4 GB",
+    "downloadSizeGb": 1.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_DeathsGambitAfterlife_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsgambitafterlife/NSwitchDS_DeathsGambitAfterlife_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsgambitafterlife/NSwitchDS_DeathsGambitAfterlife_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsgambitafterlife/NSwitchDS_DeathsGambitAfterlife_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsgambitafterlife/NSwitchDS_DeathsGambitAfterlife_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043149/5cdcbf10031cf916f911b3f2e3353d3d82f048bee61ac4ee22e804e22edec3f8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043149/cd986953b016775488434d858af327a88d726cbbe14e185d786c9f5bbe7eb6d2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043149/35c4990b00cdbe4674da2a51c392b0c847c100824eac5b2390a01fe4073524fb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043149/Video/d9feb78dea8856320dd8560ccad9532d731e2619043e72720470565b909a5a4c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043149/Video/d9feb78dea8856320dd8560ccad9532d731e2619043e72720470565b909a5a4c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Death-s-Gambit-Afterlife-2042925.html",
+        "updatedAt": "2026-12-29T19:41:41.040Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/deaths-gambit-afterlife-switch/",
+        "updatedAt": "2026-12-29T19:41:41.040Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/deaths-gambit-afterlife",
+        "updatedAt": "2026-12-29T19:41:41.040Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A5BVA.jpg",
+        "updatedAt": "2026-12-29T23:52:46.787Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Death's Gambit: Afterlife - Ashes of Vados"
+      }
+    ],
+    "nintendoGameCode": "HACPA5BVA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DeathsGambitAfterlife_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A5BVA-US-a95fc6a52691.jpg"
+  }
+}

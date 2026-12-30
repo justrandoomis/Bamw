@@ -1,0 +1,111 @@
+{
+  "id": "prd_cat_japanese-rural-life-adventure",
+  "slug": "japanese-rural-life-adventure",
+  "title": "Japanese Rural Life Adventure",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:02:26.103Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "G-MODE",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/japanese-rural-life-adventure-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-03-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Thai",
+    "nintendoCloudSaves": true,
+    "size": "334.0 MB",
+    "downloadSizeGb": 0.326171875,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/japaneserurallifeadventure/16x9_JapaneseRuralLifeAdventure_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/japaneserurallifeadventure/nswitch_japaneserurallifeadventure/JapaneseRuralLifeAdventure_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/japaneserurallifeadventure/nswitch_japaneserurallifeadventure/JapaneseRuralLifeAdventure_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/japaneserurallifeadventure/nswitch_japaneserurallifeadventure/JapaneseRuralLifeAdventure_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/japaneserurallifeadventure/nswitch_japaneserurallifeadventure/JapaneseRuralLifeAdventure_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/japaneserurallifeadventure/nswitch_japaneserurallifeadventure/JapaneseRuralLifeAdventure_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/japaneserurallifeadventure/nswitch_japaneserurallifeadventure/JapaneseRuralLifeAdventure_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000118605/d5fa96a54b731a6e29b329f7c12284665b62260044d276e7eb87f14788bd4e5f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000118605/Video/642255206cae3447749c43fd9cc192019bcf8098350f8a8b30604e24eb5187f4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000118605/Video/642255206cae3447749c43fd9cc192019bcf8098350f8a8b30604e24eb5187f4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Japanese-Rural-Life-Adventure-3043993.html",
+        "updatedAt": "2026-12-29T19:59:12.501Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/japanese-rural-life-adventure-switch/",
+        "updatedAt": "2026-12-29T19:59:12.501Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/japaneserurallifeadventure/1x1_JapaneseRuralLifeAdventure_image500w.jpg"
+  }
+}

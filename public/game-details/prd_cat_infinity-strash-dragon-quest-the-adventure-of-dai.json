@@ -1,0 +1,144 @@
+{
+  "id": "prd_cat_infinity-strash-dragon-quest-the-adventure-of-dai",
+  "slug": "infinity-strash-dragon-quest-the-adventure-of-dai",
+  "title": "Infinity Strash: DRAGON QUEST The Adventure of Dai",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:48:17.743Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SQUARE ENIX , GameStudio , KAI GRAPHICS",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "completionMain": 11,
+    "completionExtras": 20,
+    "completionAll": 44,
+    "releaseDate": "2023-09-28",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "7.08 GB",
+    "downloadSizeGb": 7.0751953125,
+    "product_code": "HACPA9K8A",
+    "nintendoGameCode": "HACPA9K8A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/infinity-strash-dragon-quest-the-adventure-of-dai-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Korean, Simplified Chinese, Latin American Spanish, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Korean, Simplified Chinese, Latin American Spanish, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068263/cedea23c12f2f118578231d4426809bc2cbbb37ede6dc84bd031bc0d1f2972bb",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068263/24198b3c466bcead69c4243c61d5d2e81d5e96c1efc5a77f792e358bc2b5a192",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068263/125eea85af5b2d73dafa82f4293f376638450f46228c65a869eed731bd7ddd36",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068263/a99f04114b66ad12fa8685b0804c3db826052f40f71989faf551cbe05a59ec32",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068263/04b56376e0c93c1cdea24e604462584f1cf8e7e6cfcd670dac32179e44421d69",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068263/e51bbe12aeb6d17e9a5abf6c6bea842d0b33e3a28a739069c1a980173c2a9c14",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068263/6368afef946ba054b395c0215d12c5c0929641c5a66af1f034751672d8578a78",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068263/Video/fe917ed38e57355d1a9038f097a30b39bf3768e6e7586f617fa0a1701444e774.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068263/Video/fe917ed38e57355d1a9038f097a30b39bf3768e6e7586f617fa0a1701444e774.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/infinity-strash-dragon-quest-the-adventure-of-dai-switch/",
+        "updatedAt": "2026-12-29T19:32:15.617Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/infinity-strash-dragon-quest-the-adventure-of-dai",
+        "updatedAt": "2026-12-29T19:32:15.617Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (JA)",
+        "nameEn": "GameTDB sleeve (JA)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/JA/A9K8A.jpg",
+        "updatedAt": "2026-12-29T23:48:17.743Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Infinity Strash: DRAGON QUEST The Adventure of Dai - Legendary Mage Outfit"
+      },
+      {
+        "name": "Infinity Strash: DRAGON QUEST The Adventure of Dai - Legendary Priest Outfit"
+      },
+      {
+        "name": "Infinity Strash: DRAGON QUEST The Adventure of Dai - Legendary Martial Artist Outfit"
+      },
+      {
+        "name": "Infinity Strash: DRAGON QUEST The Adventure of Dai - Legendary Swordsman Outfit"
+      },
+      {
+        "name": "Infinity Strash: DRAGON QUEST The Adventure of Dai - Legendary Warrior Outfit"
+      },
+      {
+        "name": "Infinity Strash: DRAGON QUEST The Adventure of Dai Digital Deluxe Upgrade"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A9K8A-JA-b8ea417d94b3.jpg"
+  }
+}

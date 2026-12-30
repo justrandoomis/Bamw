@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_warhammer-survivors-switch-2",
+  "slug": "warhammer-survivors-switch-2",
+  "title": "Warhammer Survivors [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:46.251Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Auroch Digital",
+    "publisher": "Auroch Digital",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 15,
+    "completionExtras": 34.5,
+    "completionAll": 53,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/warhammer-survivors-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-11-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "980.0 MB",
+    "downloadSizeGb": 0.95703125,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/rbuuzs5mx5patmpesxwo",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112389/4155f75346f9c8d8096c04b97ef9a4fa5c96f15ea7d944123f9d9416d136adf0",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/xd0gmjcommzcqesffvu8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/e3irj9yyubhcvgr1dbzo",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/vrls2tippmtkjrvlfgub",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/a69isnriecpnxrbbonpp",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/pcz9pzdfh5ybbyhucyt4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/hkn7os65cl97jblgnqgy",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000112389/Video/79dd4710f2c2804fbf7cc4171a6d012badd58db42684b4ae8bbdd774b3f20c9b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000112389/Video/79dd4710f2c2804fbf7cc4171a6d012badd58db42684b4ae8bbdd774b3f20c9b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Warhammer-Survivors-3219123.html",
+        "updatedAt": "2026-12-29T22:43:50.657Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/warhammer-survivors-switch-2/",
+        "updatedAt": "2026-12-29T22:43:50.657Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/warhammer-survivors",
+        "updatedAt": "2026-12-29T22:43:50.657Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

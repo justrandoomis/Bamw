@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_soma",
+  "slug": "soma",
+  "title": "SOMA",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:00:49.857Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Frictional Games",
+    "publisher": "Abylight",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 9,
+    "completionExtras": 11,
+    "completionAll": 11,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Russian, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132111/b606e16d2b2ff6baa3270886c6ce46bbd679717d9fa7c5de4b12174d34769e11",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132111/eb2ef5ed5c43e9a22c41c5373675d3e2b4314d0e4e5c6e785707149489701c51",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132111/4d21197a7995b17a25ef8df7a6cc5a5eab7312ec41b810e03dea898cbb9d8eb5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132111/445859b4076b6f5823eb0ca754cfcfc943aad0820fc81f0b43c8d077cfb8747f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132111/b7a0544fe18655f85f70fad0ac8bbcb37d92d44dfead89121fa55ffa2656453c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132111/a2aba66bb8afd6df57cd85c3c0e6ed344c8849bb17bfa5546651221586e300f2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/soma",
+        "updatedAt": "2026-12-29T19:56:06.255Z"
+      }
+    ]
+  }
+}

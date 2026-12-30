@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_moshi-kono-sekai-ni-kamisama-ga-iru-to-suru-naraba",
+  "slug": "moshi-kono-sekai-ni-kamisama-ga-iru-to-suru-naraba",
+  "title": "Moshi, Kono Sekai ni Kamisama ga Iru to Suru Naraba.",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:50.270Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0e7ea5c9/products/D70010000090659/heroBanner/678293a6a6930dd22abacc1e9a7f045d7908ae20b81f86408863db05a2784325.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2f565cf2/products/D70010000090659/squareHeroBanner/a64adb863803c822f4a26d792dcdda554c2f922c86c8673b59bb0078376248e3.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd4c87de4/products/D70010000090659/screenShot/5b027696ab964a13f54e18652e4236fc3b9d9a3bf4baec1ba48fa710e02878d1.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw673c5850/products/D70010000090659/screenShot/a6051a3f8bf9b9478cb428c82b3919eec98464443c675e48cfdb845939451c06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd410c7a4/products/D70010000090659/screenShot/8598dcdfad1a86d373906b06eac35e375878467e7b1f3602c5bc1c0db432a3e7.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw84793c4c/products/D70010000090659/screenShot/ea73757c6cf954685b045ff53bb719df663a6710ace12d38e2df65a92bbc89f3.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw7e721d87/products/D70010000090659/screenShot/f1dbd2cc8714b4af3d4d2f5fc8d9224cf69b3177cf184ae4278841713ad35176.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwce76cf09/products/D70010000090659/screenShot/5d26abcd36f395764cce1480dd00ffb70c48f48517af162b04b0a504cac6b462.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000090659",
+        "updatedAt": "2026-12-29T22:26:20.815Z"
+      }
+    ]
+  }
+}

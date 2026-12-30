@@ -1,0 +1,142 @@
+{
+  "id": "prd_cat_once-upon-a-katamari",
+  "slug": "once-upon-a-katamari",
+  "title": "Once Upon A KATAMARI",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:23:19.016Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "RENGAME",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 11.5,
+    "completionAll": 21.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/once-upon-a-katamari-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-10-24",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.4 GB",
+    "downloadSizeGb": 3.4,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Once Upon A KATAMARI - Katamari Damacy Series Songs: Side A + B Bundle"
+      },
+      {
+        "name": "Once Upon A KATAMARI - Katamari Damacy Series Songs: Side A"
+      },
+      {
+        "name": "Once Upon A KATAMARI - Katamari Damacy Series Songs: Side B"
+      },
+      {
+        "name": "Once Upon A KATAMARI - Katamari Damacy Series Dance Dance Remixes"
+      },
+      {
+        "name": "Once Upon A KATAMARI - Katamari Damacy Series Neo Remixes"
+      },
+      {
+        "name": "Once Upon A KATAMARI - Rolling Live Highlights"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponakatamari/16x9_OnceUponAKatamari_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponakatamari/nswitch_onceuponakatamari/OnceUponAKatamari_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponakatamari/nswitch_onceuponakatamari/OnceUponAKatamari_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponakatamari/nswitch_onceuponakatamari/OnceUponAKatamari_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponakatamari/nswitch_onceuponakatamari/OnceUponAKatamari_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponakatamari/nswitch_onceuponakatamari/OnceUponAKatamari_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponakatamari/nswitch_onceuponakatamari/OnceUponAKatamari_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091584/3c8a74714132754891579b5537200eff0de72e3ebd267e7a9962e9627eaa5350",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091584/Video/8767be7320976057d1bff7f496af3f30c36ee26e7c09a57cd5b53fd4730b702e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091584/Video/8767be7320976057d1bff7f496af3f30c36ee26e7c09a57cd5b53fd4730b702e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Once-Upon-A-KATAMARI-2880214.html",
+        "updatedAt": "2026-12-29T22:28:25.025Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/once-upon-a-katamari-switch/",
+        "updatedAt": "2026-12-29T22:28:25.025Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/once-upon-a-katamari",
+        "updatedAt": "2026-12-29T22:28:25.025Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponakatamari/1x1_OnceUponAKatamari_image500w.jpg"
+  }
+}

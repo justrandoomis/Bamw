@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_cavern-adventurers",
+  "slug": "cavern-adventurers",
+  "title": "Cavern Adventurers",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:09:35.275Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Kairosoft",
+    "publisher": "Kairosoft",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Simulation",
+      "Strategy"
+    ],
+    "completionMain": 49,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cavern-adventurers-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-01-15",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "84.0 MB",
+    "downloadSizeGb": 0.08203125,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cavernadventurers/2x1_CavernAdventurers_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cavernadventurers/nswitch_cavernadventurers/CavernAdventurers_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cavernadventurers/nswitch_cavernadventurers/CavernAdventurers_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cavernadventurers/nswitch_cavernadventurers/CavernAdventurers_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cavernadventurers/nswitch_cavernadventurers/CavernAdventurers_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cavernadventurers/nswitch_cavernadventurers/CavernAdventurers_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087252/e84bba1a1909b91d3d43bd905c22f22f1c8f3e87ebcd196a13586abc602fdc1c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087252/a630946676fff19a6016c692baf56e0632bf279279141655112c8b1f2c77679a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087252/4e7d424034d04607536aa6ab5c9953f4452b20c281f00e1ac9a2290a8506cde7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/isuxyrpuozjoxhlhzz9z.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cavern-Adventurers-2737065.html",
+        "updatedAt": "2026-12-29T21:08:21.294Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cavern-adventurers-switch/",
+        "updatedAt": "2026-12-29T21:08:21.294Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cavern-adventurers",
+        "updatedAt": "2026-12-29T21:08:21.294Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cavernadventurers/1x1_CavernAdventurers_image500w.jpg"
+  }
+}

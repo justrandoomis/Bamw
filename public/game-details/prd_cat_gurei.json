@@ -1,0 +1,94 @@
+{
+  "id": "prd_cat_gurei",
+  "slug": "gurei",
+  "title": "GUREI",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:44:27.379Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Astrolabe Games",
+    "developer": "Lobo Sagaz Studio",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/gurei-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-07-23",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gurei/16x9_Gurei_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gurei/nswitch_gurei/Gurei_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gurei/nswitch_gurei/Gurei_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gurei/nswitch_gurei/Gurei_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gurei/nswitch_gurei/Gurei_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gurei/nswitch_gurei/Gurei_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Gurei-3105791.html",
+        "updatedAt": "2026-12-29T19:25:02.923Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/gurei-switch/",
+        "updatedAt": "2026-12-29T19:25:02.923Z"
+      }
+    ],
+    "features": [
+      {
+        "value": "معارك الزعماء",
+        "valueEn": "Boss battles"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gurei/1x1_Gurei_image500w.jpg"
+  }
+}

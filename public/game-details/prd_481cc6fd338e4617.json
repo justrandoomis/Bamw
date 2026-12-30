@@ -1,0 +1,119 @@
+{
+  "id": "prd_481cc6fd338e4617",
+  "slug": "luigis-mansion-3",
+  "title": "Luigi's Mansion 3",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:00:31.455Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Next Level Games",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 13,
+    "completionExtras": 17,
+    "completionAll": 22,
+    "releaseDate": "2019-10-31",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "Single System (1-8), Local Wireless (1-8), Online (1-8)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "7.38 GB",
+    "downloadSizeGb": 7.375,
+    "product_code": "HACPAG3JA",
+    "nintendoGameCode": "HACPAG3JA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/luigis-mansion-3-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001620/2b166fb3197dacfde1d939acd6a976b9fbe3b1a32c54f9f0d2c8d23efb22412d",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001620/4d5437c859c0b77d140eb8e4dadc9a2e9db37fdaf2f26779c38828c2da6e60cf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001620/699b744e3e94cf49d336f5e7d96be966f8f4eb329a5a8277bf940e6271046ea3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001620/95314d2808b22d90b87a55d369d950d5043ab64bcf666dbca72968551fa91009",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001620/ae1b341e5d079e5af490ce5fc007679a21f69db66d85c602bb49db54ce96eb21",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001620/4ed43984dd7de804af55d407df1d96e9c91cfa318d861956d34339ab35dcf214",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001620/2b99781bb3be15319c34d59a45fea821ec71c96cbcc41a3aac882765e482a8ad",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/luigis-mansion-3-switch/",
+        "updatedAt": "2026-12-29T18:46:15.987Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/luigis-mansion-3",
+        "updatedAt": "2026-12-29T18:46:15.987Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AG3JA.jpg",
+        "updatedAt": "2026-12-29T23:00:31.455Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Luigi’s Mansion™ 3 Multiplayer Pack 1"
+      },
+      {
+        "name": "Luigi’s Mansion™ 3 Multiplayer Pack 2"
+      },
+      {
+        "name": "Luigi's Mansion™ 3: Multiplayer Pack"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AG3JA-EN-ebd87a0f0801.jpg"
+  }
+}

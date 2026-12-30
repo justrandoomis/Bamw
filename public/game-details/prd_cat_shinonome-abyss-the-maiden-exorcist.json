@@ -1,0 +1,111 @@
+{
+  "id": "prd_cat_shinonome-abyss-the-maiden-exorcist",
+  "slug": "shinonome-abyss-the-maiden-exorcist",
+  "title": "SHINONOME ABYSS The Maiden Exorcist",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:40.498Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "WODAN",
+    "publisher": "KADOKAWA",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Other",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/shinonome-abyss-the-maiden-exorcist-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-03-26",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1010.0 MB",
+    "downloadSizeGb": 0.986328125,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shinonomeabyssthemaidenexorcist/16x9_ShinonomeAbyssTheMaidenExorcist_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shinonomeabyssthemaidenexorcist/nswitch_shinonomeabyssthemaidenexorcist/ShinonomeAbyssTheMaidenExorcist_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shinonomeabyssthemaidenexorcist/nswitch_shinonomeabyssthemaidenexorcist/ShinonomeAbyssTheMaidenExorcist_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shinonomeabyssthemaidenexorcist/nswitch_shinonomeabyssthemaidenexorcist/ShinonomeAbyssTheMaidenExorcist_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shinonomeabyssthemaidenexorcist/nswitch_shinonomeabyssthemaidenexorcist/ShinonomeAbyssTheMaidenExorcist_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shinonomeabyssthemaidenexorcist/nswitch_shinonomeabyssthemaidenexorcist/ShinonomeAbyssTheMaidenExorcist_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shinonomeabyssthemaidenexorcist/nswitch_shinonomeabyssthemaidenexorcist/ShinonomeAbyssTheMaidenExorcist_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/SHINONOME-ABYSS-The-Maiden-Exorcist-3048286.html",
+        "updatedAt": "2026-12-29T22:33:23.582Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/shinonome-abyss-the-maiden-exorcist-switch/",
+        "updatedAt": "2026-12-29T22:33:23.582Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/shinonome-abyss-the-maiden-exorcist",
+        "updatedAt": "2026-12-29T22:33:23.582Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/shinonomeabyssthemaidenexorcist/1x1_ShinonomeAbyssTheMaidenExorcist_image500w.jpg"
+  }
+}

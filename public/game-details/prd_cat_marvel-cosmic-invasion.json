@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_marvel-cosmic-invasion",
+  "slug": "marvel-cosmic-invasion",
+  "title": "Marvel Cosmic Invasion",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:51:10.600Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Tribute Games",
+    "publisher": "Dotemu",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 5.5,
+    "completionAll": 11.5,
+    "releaseDate": "2025-12-01",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "size": "870.0 MB",
+    "downloadSizeGb": 0.849609375,
+    "product_code": "BEEPAAVEA",
+    "nintendoGameCode": "BEEPAAVEA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/marvel-cosmic-invasion-switch-2/",
+    "supportedLanguages": "French, German, Italian, Spanish, Russian, Brazilian Portuguese, American English",
+    "languages": "French, German, Italian, Spanish, Russian, Brazilian Portuguese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode, 3003",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110541/05f9d45579a6333b3648c280c313552d96b639f02285fc369faa0528b2c3921e",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110541/af932979190c213f219e360c6baa8e612ea6b68f40d5a5769f84f194a7e436b4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110541/a4893f7016598bc6de8451cf0736e94ceb9b4fbde195d97ccf117aaf59891a1a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110541/41c501b451c1af3d635d1831a0b6f5e07de808c3e035abe9b5835b40088856cc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110541/96c7cde1ac81528703f65a670b8c0755c9b36ef16b82ba4a3534721c9c4974cf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110541/d28e54202ec366894c6e992577e8b4fa0eba7b524ae355f610e19846ccce9f75",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110541/4bf7aa1b79ab2517989dd275036d7abd0f3b6c95bfde992b21abb24596621399",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110541/Video/591f9a608810da67ec2bda79bc67ee107b1bcce4450cce887edc0c0df79cc860.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110541/Video/591f9a608810da67ec2bda79bc67ee107b1bcce4450cce887edc0c0df79cc860.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110541/Video/6dc888e2237e16c88d47e3c4ef0f023d5bec003da8774c49a5cec893470fcc53.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110541/Video/6dc888e2237e16c88d47e3c4ef0f023d5bec003da8774c49a5cec893470fcc53.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/marvel-cosmic-invasion-switch-2/",
+        "updatedAt": "2026-12-29T18:30:57.388Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/marvel-cosmic-invasion",
+        "updatedAt": "2026-12-29T18:30:57.388Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "MARVEL Cosmic Invasion - Cyclops & The Thing"
+      },
+      {
+        "name": "MARVEL Cosmic Invasion - The Siege of Castle Doom"
+      }
+    ]
+  }
+}

@@ -27,15 +27,15 @@ interface SectionProps {
 }
 
 const TITLE_SIZE: Record<SectionWeight, string> = {
-  lead: "text-2xl sm:text-3xl lg:text-[2.1rem]",
+  lead: "text-xl sm:text-2xl",
   primary: "text-xl sm:text-2xl",
   support: "text-lg sm:text-xl",
 };
 
 const SPACING: Record<SectionWeight, string> = {
-  lead: "py-12 sm:py-16",
-  primary: "py-10 sm:py-14",
-  support: "py-8 sm:py-10",
+  lead: "py-6 sm:py-8",
+  primary: "py-5 sm:py-6",
+  support: "py-4 sm:py-5",
 };
 
 export function Section({
@@ -49,17 +49,25 @@ export function Section({
   className,
 }: SectionProps) {
   return (
-    <section id={id} className={cn("scroll-mt-28", SPACING[weight], className)}>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      tabIndex={-1}
+      className={cn("scroll-mt-0 outline-none", SPACING[weight], className)}
+    >
       <header
         data-reveal="shown"
-        className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+        className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 sm:mb-5"
       >
         <div className="min-w-0">
           {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-          <h2 className={cn("font-extrabold tracking-tight text-balance", TITLE_SIZE[weight])}>
+          <h2
+            id={`${id}-title`}
+            className={cn("font-extrabold leading-snug text-balance", TITLE_SIZE[weight])}
+          >
             {title}
           </h2>
-          {subtitle && <p className="mt-2 max-w-2xl text-sm leading-relaxed muted">{subtitle}</p>}
+          {subtitle && <p className="mt-1 max-w-2xl text-sm leading-relaxed muted">{subtitle}</p>}
         </div>
         {/*
           The action slot holds filter rails that scroll internally. It must be

@@ -1,0 +1,385 @@
+{
+  "id": "prd_cat_warioware-get-it-together",
+  "slug": "warioware-get-it-together",
+  "title": "WarioWare: Get It Together!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:23:50.754Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Party"
+    ],
+    "completionMain": 2.5,
+    "completionExtras": 5,
+    "completionAll": 30.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/warioware-get-it-together-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2021-09-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2)",
+    "mpLocalPlayers": "2-2",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_WarioWareGetItTogether_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaregetittogether/NSwitch_WarioWareGetItTogether_DontWasteThePaste_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaregetittogether/NSwitch_WarioWareGetItTogether_SuperMarioLand_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaregetittogether/NSwitch_WarioWareGetItTogether_ShooFly_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaregetittogether/NSwitch_WarioWareGetItTogether_TheToothHurts_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaregetittogether/NSwitch_WarioWareGetItTogether_Cracker_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaregetittogether/NSwitch_WarioWareGetItTogether_IceCream_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaregetittogether/NSwitch_WarioWareGetItTogether_WeirdWindmill_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaregetittogether/NSwitch_WarioWareGetItTogether_AppleDrop_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaregetittogether/NSwitch_WarioWareGetItTogether_DropZone_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042929/d759061e0147865131ca3febc084e16cf03bd8ccbf63a319efe250642b1b4842",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042929/155034ee11de7d7cd7069d653e73fdae40a4768634434fd5ce697ed89d8e1d07",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042929/2eeddb84bd303584112c38fe3a13c8ba034072284f0821f3935bb272fbf6838a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042929/2d163623049df2ad3c125875a313f21df8f1c03b08d22bac189c7bdaa8ca316d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042929/ae56a0c7b34e7108c8364ffac6c67055adc9f980f82bc81a7e70252a73a3055e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042929/f6b898a9f358e84fbf2e55a8b0413f5dcf664da0e8f211a14be815c727a69180",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Intro_Wario.png",
+        "category": "art",
+        "width": 320,
+        "height": 331
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_ActFast_Artwork_01.png",
+        "category": "art",
+        "width": 380,
+        "height": 438
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_ActFast_Artwork_02.png",
+        "category": "art",
+        "width": 380,
+        "height": 438
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_01_Wario.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_02_YoungCricket.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_03_18Volt.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_04_Mona.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_06_DribbleSpitz.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_07_DrCrygor.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_05_9Volt.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_08_Mike.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_09_KatAnna.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_10_JimmyT.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_11_Ashley.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_12_Orbulon.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Crew_Carousel_13_5Volt.png",
+        "category": "art",
+        "width": 416,
+        "height": 411
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Spice_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 899,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Spice_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 899,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Spice_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 899,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Spice_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 899,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Spice_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 899,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Spice_Scr_06.jpg",
+        "category": "screenshot",
+        "width": 899,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Spice_Scr_07.jpg",
+        "category": "screenshot",
+        "width": 899,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Spice_Scr_08.jpg",
+        "category": "screenshot",
+        "width": 899,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Spice_Scr_09.jpg",
+        "category": "screenshot",
+        "width": 899,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Spice_Scr_10.jpg",
+        "category": "screenshot",
+        "width": 899,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Mix_scr.png",
+        "category": "screenshot",
+        "width": 439,
+        "height": 253
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Act_Top.png",
+        "category": "art",
+        "width": 1349,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_ActFast_Bottom.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Together_Wario.png",
+        "category": "art",
+        "width": 286,
+        "height": 222
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Spice_Explosion.png",
+        "category": "art",
+        "width": 382,
+        "height": 383
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Mix_Top.png",
+        "category": "art",
+        "width": 1349,
+        "height": 447
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowaregetittogether/WarioWare_GetItTogether_Explosion_Pink.png",
+        "category": "art",
+        "width": 402,
+        "height": 403
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=u1Qk0hgFAtQ",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/u1Qk0hgFAtQ/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=dJV2eOQSo-c",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/dJV2eOQSo-c/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042929/Video/5a37ac6218e1618eec5f01569aa54707c1542bee9085c669b409aab8914745d0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042929/Video/5a37ac6218e1618eec5f01569aa54707c1542bee9085c669b409aab8914745d0.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042929/Video/ec1b41c7ca0457682193872242ae6c14724582ec129f65e78792af797e91ea63.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042929/Video/ec1b41c7ca0457682193872242ae6c14724582ec129f65e78792af797e91ea63.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/WarioWare-Get-It-Together--1987424.html",
+        "updatedAt": "2026-12-29T19:03:32.901Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/warioware-get-it-together-switch/",
+        "updatedAt": "2026-12-29T19:03:32.901Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/warioware-get-it-together",
+        "updatedAt": "2026-12-29T19:03:32.901Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AW7NA.jpg",
+        "updatedAt": "2026-12-29T23:23:50.754Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAW7NA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_WarioWareGetItTogether_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AW7NA-US-9d07ebfbb62b.jpg"
+  }
+}

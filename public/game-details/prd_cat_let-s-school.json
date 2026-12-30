@@ -1,0 +1,124 @@
+{
+  "id": "prd_cat_let-s-school",
+  "slug": "let-s-school",
+  "title": "Let's School",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:04:53.262Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Pathea Games",
+    "publisher": "PM Studios",
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "completionMain": 24,
+    "completionExtras": 53,
+    "completionAll": 92,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/lets-school-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-07-15",
+    "supportedLanguages": "Japanese, English, French, German, Russian, Korean, Chinese",
+    "languages": "Japanese, English, French, German, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "710.0 MB",
+    "downloadSizeGb": 0.693359375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_LetsSchool_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_letsschool/NSwitchDS_LetsSchool_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_letsschool/NSwitchDS_LetsSchool_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_letsschool/NSwitchDS_LetsSchool_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_letsschool/NSwitchDS_LetsSchool_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_letsschool/NSwitchDS_LetsSchool_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_letsschool/NSwitchDS_LetsSchool_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Let-s-School-2582872.html",
+        "updatedAt": "2026-12-29T20:03:51.742Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/lets-school-switch/",
+        "updatedAt": "2026-12-29T20:03:51.742Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lets-school",
+        "updatedAt": "2026-12-29T20:03:51.742Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Water Towns Furniture Pack"
+      },
+      {
+        "name": "Magical Castles Furniture Pack"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_LetsSchool_image500w.jpg"
+  }
+}

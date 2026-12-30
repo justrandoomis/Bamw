@@ -1,0 +1,161 @@
+{
+  "id": "prd_cat_capcom-fighting-collection",
+  "slug": "capcom-fighting-collection",
+  "title": "Capcom Fighting Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:56:30.553Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Puzzle",
+      "Fighting",
+      "Arcade"
+    ],
+    "completionMain": 7,
+    "completionExtras": 12,
+    "completionAll": 33.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/capcom-fighting-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2022-06-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "Single System (1-2), Local Wireless (2-8), Online (1-9)",
+    "mpLocalPlayers": "2-8",
+    "mpOnlinePlayers": "1-9",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_CapcomFightingCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_capcomfightingcollection/NSwitchDS_CapcomFightingCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_capcomfightingcollection/NSwitchDS_CapcomFightingCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_capcomfightingcollection/NSwitchDS_CapcomFightingCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_capcomfightingcollection/NSwitchDS_CapcomFightingCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_capcomfightingcollection/NSwitchDS_CapcomFightingCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_capcomfightingcollection/NSwitchDS_CapcomFightingCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048350/e084e4b4cee6942b677d96f35e5844a735ef61d314ba3f711553dc830ec10622",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048350/411bf8280e4dd2ea9239bb91782ff8852bf00dcffb1a5e70d61eac7ddff614d4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048350/ac1beaabee0482d2a00b3a5ef6c7640aa9c5ea4bdd18375a73b0b1f0e8614bb7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048350/d71a9e2f0706362b2cbfeb20855519bab3a2b50f24520b13402fe5efb957cecd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048350/d1b81c8bd10e342aba7e6959423be2851c48eb32ffd09fb3160321519a446c7e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048350/8a7a710b8190623748a21ee971cec5e953162638f49bb30bc64fb80014228f88",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Capcom-Fighting-Collection-2197876.html",
+        "updatedAt": "2026-12-29T19:47:30.502Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/capcom-fighting-collection-switch/",
+        "updatedAt": "2026-12-29T19:47:30.502Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/capcom-fighting-collection",
+        "updatedAt": "2026-12-29T19:47:30.502Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A6VCB.jpg",
+        "updatedAt": "2026-12-29T23:56:30.553Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA6VCC",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_CapcomFightingCollection_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A6VCB-US-6fa34b65afe6.jpg"
+  }
+}

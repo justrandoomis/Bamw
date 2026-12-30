@@ -1,0 +1,63 @@
+{
+  "id": "prd_cat_nobunaga-s-ambition-awakening-with-power-up-kit",
+  "slug": "nobunaga-s-ambition-awakening-with-power-up-kit",
+  "title": "NOBUNAGA'S AMBITION: Awakening with Power Up Kit",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:23:05.257Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf039c7bc/products/D70010000062660/heroBanner/905379996dd17a817220d9df524e731dd93312508d63bc3cc79e3dd978536bf2.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf21d90e2/products/D70010000062660/squareHeroBanner/e9d5e9f9ce844dadaf2a986e432275b557fcce1f9c77683d3d461393be1f070e.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw369c15ee/products/D70010000062660/screenShot/3e2dc193ef7d5dbb4558cbc7b8c7486966af6186db41f047ecab89f60a4415d7.JPG",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1ffb4f0e/products/D70010000062660/screenShot/44a337b7e3766135e67b0543f498a152f8b4d671a7669c41b92c380d17dfe6de.JPG",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4ba76635/products/D70010000062660/screenShot/fdc0b31ca80e86eb3113b0af49c0bc6f5fd98ce5576a9780bdabaeafe1f7586f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbbaa4afc/products/D70010000062660/screenShot/ddfbe58efa2241157f6dc04ba26b893867928ec53e5ddd6c59089db69dff328e.JPG",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw554cb742/products/D70010000062660/screenShot/dfdd13c4cacec85368c50d5ae4fbcc1c193ed23efc13f8deed47dfd4d5cc92a8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6a88cd39/products/D70010000062660/screenShot/8c03f706f7a6deaa5df438395dd455d03eabcc0f6c4fd98e4f50e7f8d5685233.JPG",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000062660",
+        "updatedAt": "2026-12-29T22:27:53.655Z"
+      }
+    ]
+  }
+}

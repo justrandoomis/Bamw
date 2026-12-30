@@ -1,0 +1,467 @@
+{
+  "id": "prd_cat_nintendo-switch-sports-resort-switch-2",
+  "slug": "nintendo-switch-sports-resort-switch-2",
+  "title": "Nintendo Switch Sports Resort",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:23:00.898Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Party",
+      "Sports"
+    ],
+    "completionMain": 14,
+    "completionExtras": 19.5,
+    "completionAll": 35,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/nintendo-switch-sports-resort-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-10-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "nintendoCloudSaves": true,
+    "size": "10.3 GB",
+    "downloadSizeGb": 10.3,
+    "numberOfPlayers": "Single System (1-4), Online (1-2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/16x9_NSwitch2_NintendoSwitchSportsResort_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000125145/15eecec6bb8d870e68bdb5b0d87e4473886c945b2454a7d179de6a89ddddb23b",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_01.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_02.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_03.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_04.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_05.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_06.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_07.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_08.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_09.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_10.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_11.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_12.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_13.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_14.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/nswitch2_nintendoswitchsportsresort/NintendoSwitchSportsResort_scrn_15.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000125145/7ecd230cdcfb4b058c89270bdd84ee6ece79a18b07063bbc470ab2433def082a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000125145/f4808a077d8fb54d01c340b1da50f110cfed32c3532ab697fc8bc65ad39344eb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000125145/6cec9f1c1ed2a941e87df3fed64b9447e5beaac202174ca7bb15f3df228f40c0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000125145/7d2540874f76a43e36c3d622a9a50e93991ce0518f6c5c96516a3507f60743ca",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000125145/37dd3b5f4900b75529746b2bc02499344642bb095f30bab2b33f47552c065354",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000125145/69469bdc23f91366de3fb457f0e28810d507e3b331b52520f31d5bd7c29feb7e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_More_sideimg.png",
+        "category": "art",
+        "width": 572,
+        "height": 448
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_01.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_02.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_03.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_04.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_05.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_06.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_07.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_08.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_09.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_10.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_11.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Island_carousel_scr_12.png",
+        "category": "screenshot",
+        "width": 625,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_01.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_02.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_03.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_04.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_boxing_02.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_boxing_01.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_rankup_EN.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_tabletennis_01.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_tabletennis_02.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_tabletennis_03.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_tabletennis_04.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_golf_01.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Compete_scr_tennis_01.jpg",
+        "category": "screenshot",
+        "width": 590,
+        "height": 332
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Crown_carousel_char_01.png",
+        "category": "characters",
+        "width": 496,
+        "height": 615
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Crown_carousel_char_02.png",
+        "category": "characters",
+        "width": 496,
+        "height": 615
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Crown_carousel_char_03.png",
+        "category": "characters",
+        "width": 496,
+        "height": 615
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Crown_carousel_char_04.png",
+        "category": "characters",
+        "width": 496,
+        "height": 615
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Crown_carousel_char_05.png",
+        "category": "characters",
+        "width": 496,
+        "height": 615
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Crown_carousel_char_06.png",
+        "category": "characters",
+        "width": 496,
+        "height": 615
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Crown_carousel_char_07.png",
+        "category": "characters",
+        "width": 496,
+        "height": 615
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Crown_carousel_char_08.png",
+        "category": "characters",
+        "width": 496,
+        "height": 615
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Crown_carousel_char_09.png",
+        "category": "characters",
+        "width": 496,
+        "height": 615
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Freshenup_scr_01.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Freshenup_scr_02.jpg",
+        "category": "screenshot",
+        "width": 585,
+        "height": 326
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Freshenup_char_01.png",
+        "category": "characters",
+        "width": 284,
+        "height": 557
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Freshenup_char_02.png",
+        "category": "characters",
+        "width": 284,
+        "height": 557
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Freshenup_char_03.png",
+        "category": "characters",
+        "width": 284,
+        "height": 557
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Freshenup_char_04.png",
+        "category": "characters",
+        "width": 284,
+        "height": 557
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/NintendoSwitchSportsResort_Carousel_Dots_spritesheet.png",
+        "category": "art",
+        "width": 1140,
+        "height": 278
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=2GbVQL3ep_M",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/nintendoswitchsportsresort/16x9_NSwitch2_NintendoSwitchSportsResort_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000125145/Video/659685c2ac0b61fc54fc82d04e498acaab9a01bd4436d4d1cd5320ce0fab1a67.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000125145/Video/659685c2ac0b61fc54fc82d04e498acaab9a01bd4436d4d1cd5320ce0fab1a67.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000125145/Video/720bba6a81ed89aca6ec52bad06026dae1ad9b16289a39144fd076086d2b6647.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000125145/Video/720bba6a81ed89aca6ec52bad06026dae1ad9b16289a39144fd076086d2b6647.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000125145/Video/845164260059b7c42e127d1063b59df7d6d67010a442d224d88f922a2dbbd0ae.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000125145/Video/845164260059b7c42e127d1063b59df7d6d67010a442d224d88f922a2dbbd0ae.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Nintendo-Switch-Sports-Resort-3115652.html",
+        "updatedAt": "2026-12-29T22:27:12.569Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/nintendo-switch-sports-resort-switch-2/",
+        "updatedAt": "2026-12-29T22:27:12.569Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/nintendo-switch-sports-resort",
+        "updatedAt": "2026-12-29T22:27:12.569Z"
+      }
+    ]
+  }
+}

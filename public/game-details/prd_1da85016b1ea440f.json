@@ -1,0 +1,126 @@
+{
+  "id": "prd_1da85016b1ea440f",
+  "slug": "persona-4-arena-ultimax",
+  "title": "Persona 4 Arena Ultimax",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:02:31.796Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SEGA",
+    "developer": "Arc System Works",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/persona-4-arena-ultimax-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Fighting"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-03-17",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "14.7 GB",
+    "downloadSizeGb": 14.7,
+    "numberOfPlayers": "Single System (1-2), Online (2-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-8",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Persona4ArenaUltimax_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4arenaultimax/NSwitchDS_Persona4ArenaUltimax_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4arenaultimax/NSwitchDS_Persona4ArenaUltimax_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4arenaultimax/NSwitchDS_Persona4ArenaUltimax_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4arenaultimax/NSwitchDS_Persona4ArenaUltimax_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4arenaultimax/NSwitchDS_Persona4ArenaUltimax_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4arenaultimax/NSwitchDS_Persona4ArenaUltimax_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047451/b391dddee922b4fb6ecf414e2aff5209095cabfe72d4d4691825388172bc71ad",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047451/43de4d15b8c85b9778890eec8b220c4d048d0916d804263c0f2dfbf2b242494f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047451/660ccaa2d749a007777efe813bb2c69b711f2375d8efe849b1e66ce5d5876d87",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047451/Video/3debd92276f1161ada0b27fc303c3375a294b38274b0f0c552cc01a8937d0b6a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047451/Video/3debd92276f1161ada0b27fc303c3375a294b38274b0f0c552cc01a8937d0b6a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Persona-4-Arena-Ultimax-2183661.html",
+        "updatedAt": "2026-12-29T18:47:41.625Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/persona-4-arena-ultimax-switch/",
+        "updatedAt": "2026-12-29T18:47:41.625Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Persona4ArenaUltimax_image500w.jpg"
+  }
+}

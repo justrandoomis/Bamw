@@ -1,0 +1,109 @@
+{
+  "id": "prd_cat_the-tale-of-bistun",
+  "slug": "the-tale-of-bistun",
+  "title": "The Tale of Bistun",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:26:17.637Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Black Cube Games",
+    "publisher": "IMGN.PRO",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 2.5,
+    "completionExtras": 3,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-tale-of-bistun-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-01-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetaleofbistun/2x1_TheTaleOfBistun_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetaleofbistun/nswitchds_thetaleofbistun/TheTaleOfBistun_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetaleofbistun/nswitchds_thetaleofbistun/TheTaleOfBistun_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetaleofbistun/nswitchds_thetaleofbistun/TheTaleOfBistun_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetaleofbistun/nswitchds_thetaleofbistun/TheTaleOfBistun_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetaleofbistun/nswitchds_thetaleofbistun/TheTaleOfBistun_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087304/4e30ce82ee2d16e36532f3557d9022247854020e228f9743e8f4daae9ac7ddf0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087304/Video/e02986beea454ab4407b5ddb8a2cbd730130226c13fccbbdd676349dcf370ed5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087304/Video/e02986beea454ab4407b5ddb8a2cbd730130226c13fccbbdd676349dcf370ed5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Tale-of-Bistun-2709620.html",
+        "updatedAt": "2026-12-29T22:37:58.854Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-tale-of-bistun-switch/",
+        "updatedAt": "2026-12-29T22:37:58.854Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-tale-of-bistun",
+        "updatedAt": "2026-12-29T22:37:58.854Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBJ2HA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetaleofbistun/1x1_TheTaleOfBistun_image500w.jpg"
+  }
+}

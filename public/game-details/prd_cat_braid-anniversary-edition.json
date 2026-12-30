@@ -1,0 +1,82 @@
+{
+  "id": "prd_cat_braid-anniversary-edition",
+  "slug": "braid-anniversary-edition",
+  "title": "Braid: Anniversary Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:08:44.594Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Thekla",
+    "publisher": "Thekla",
+    "genres": [
+      "Puzzle",
+      "Platformer"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 6,
+    "completionAll": 9,
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-05-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.2 GB",
+    "downloadSizeGb": 2.2,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_BraidAnniversaryEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_braidanniversaryedition/NSwitchDS_BraidAnniversaryEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_braidanniversaryedition/NSwitchDS_BraidAnniversaryEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_braidanniversaryedition/NSwitchDS_BraidAnniversaryEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_braidanniversaryedition/NSwitchDS_BraidAnniversaryEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_braidanniversaryedition/NSwitchDS_BraidAnniversaryEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117064/8c50071a68049b893d852b5d67279c057ad5cda999983945c2737853d4b20d0a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Braid-Anniversary-Edition-2479777.html",
+        "updatedAt": "2026-12-29T20:11:43.359Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/braid-anniversary-edition",
+        "updatedAt": "2026-12-29T20:11:43.359Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_BraidAnniversaryEdition_image500w.jpg"
+  }
+}

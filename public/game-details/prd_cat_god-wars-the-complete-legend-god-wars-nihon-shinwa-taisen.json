@@ -1,0 +1,55 @@
+{
+  "id": "prd_cat_god-wars-the-complete-legend-god-wars-nihon-shinwa-taisen",
+  "slug": "god-wars-the-complete-legend-god-wars-nihon-shinwa-taisen",
+  "title": "God Wars: The Complete Legend (GOD WARS Nihon Shinwa Taisen)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:20:00.347Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Role playing",
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe2e34f8a/products/D70010000007551/heroBanner/be517926ff3c541e51b8aae6001446d6966ebc95a008328d427d126b7afe693e.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe229beab/products/D70010000007551/squareHeroBanner/618c43f3f0a8ccfd9770efcc6d46f38012fffb77170ed898bdcf9af993614c15.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw748a2d73/products/D70010000007551/screenShot/a949bfcd8db738d38254e992c76052f7a433e0540898d54bc71a29ce50e71734.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw70a234d9/products/D70010000007551/screenShot/803bf7c5bafb67a5b74d8a20d2f4935b7524beed402853bf2297ef8dc8edcf05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4017babf/products/D70010000007551/screenShot/f0011778505f1dcfa59d26fa3c1da7f68fb4c28af6b03ce29063ea6d2feaec9d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb15f2d7b/products/D70010000007551/screenShot/b054c7ce7b7d7698fc18908533dfcbd0a18d7ca3652fbd52f74e80e9c8ea41b4.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000007551",
+        "updatedAt": "2026-12-30T13:20:02.798Z"
+      }
+    ]
+  }
+}

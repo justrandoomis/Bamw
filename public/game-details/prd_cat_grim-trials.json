@@ -1,0 +1,99 @@
+{
+  "id": "prd_cat_grim-trials",
+  "slug": "grim-trials",
+  "title": "Grim Trials",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:22:41.075Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Rolling Glory Jam",
+    "publisher": "SOFT SOURCE",
+    "genres": [
+      "Action"
+    ],
+    "completionExtras": 9,
+    "releaseDate": "2026-08-20",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "1.18 GB",
+    "downloadSizeGb": 1.1767578125,
+    "product_code": "BEEPAB3KA",
+    "nintendoGameCode": "BEEPAB3KA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/grim-trials-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120229/e7de3ad0a81739f1dca28e2cf46aca0f5d7ac695e15985618eda8fe1f04e1b5e",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120229/009bf9119fa0256c6a65406c0529914bd0396b7a17f162c2825c811ea882ec80",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120229/b9bd8a327eae57b955251fb4c559249910b33a662f0aced40fa72a21dfc4d551",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120229/b911e1414b7f82e6e6ac9034115b5c48221f9903c25bf7d8b8119267c9d29f56",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120229/3ea4991ea8057332d78880a38cbb3aa4f6fe67099b27c8628017dde5f3c5fd7e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120229/b1eb9ad073d9ca8587879cc5afd0d20ee175d133cebed71359b9d71a966030da",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120229/468ec4acc757de55063ba1344038fbc8e0d4702871d4a9559d2e5aaf1c19f16f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000120229/Video/5cd2cbcaf01909d26869201e5cb17f65bed18a616df05e030cd563f636cd8cf5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000120229/Video/5cd2cbcaf01909d26869201e5cb17f65bed18a616df05e030cd563f636cd8cf5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/grim-trials-switch-2/",
+        "updatedAt": "2026-12-29T19:02:13.181Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/grim-trials",
+        "updatedAt": "2026-12-29T19:02:13.181Z"
+      }
+    ]
+  }
+}

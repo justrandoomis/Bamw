@@ -1,0 +1,113 @@
+{
+  "id": "prd_cat_once-upon-a-puppet",
+  "slug": "once-upon-a-puppet",
+  "title": "Once Upon a Puppet",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:35:33.294Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Daedalic Entertainment",
+    "developer": "Flatter Than Earth",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/once-upon-a-puppet-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-06-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.7 GB",
+    "downloadSizeGb": 4.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponapuppet/2x1_OnceUponAPuppet_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponapuppet/nswitchds_onceuponapuppet/OnceUponAPuppet_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponapuppet/nswitchds_onceuponapuppet/OnceUponAPuppet_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponapuppet/nswitchds_onceuponapuppet/OnceUponAPuppet_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponapuppet/nswitchds_onceuponapuppet/OnceUponAPuppet_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponapuppet/nswitchds_onceuponapuppet/OnceUponAPuppet_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponapuppet/nswitchds_onceuponapuppet/OnceUponAPuppet_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ttrgzrepidmifagr6kkv.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000088928/Video/291a51c40a752d33c82e0811545407a71b2bff570a05c98e16f84467c45ebbbb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000088928/Video/291a51c40a752d33c82e0811545407a71b2bff570a05c98e16f84467c45ebbbb.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Once-Upon-a-Puppet-2840374.html",
+        "updatedAt": "2026-12-29T19:14:50.189Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/once-upon-a-puppet-switch/",
+        "updatedAt": "2026-12-29T19:14:50.189Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/onceuponapuppet/1x1_OnceUponAPuppet_image500w.jpg"
+  }
+}

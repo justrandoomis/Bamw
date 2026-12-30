@@ -1,0 +1,135 @@
+{
+  "id": "prd_cat_door-kickers-action-squad",
+  "slug": "door-kickers-action-squad",
+  "title": "Door Kickers: Action Squad",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:20:39.698Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Killhouse Games",
+    "developer": "Killhouse Games and PixelShard",
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/door-kickers-action-squad-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-10-27",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "113.0 MB",
+    "downloadSizeGb": 0.1103515625,
+    "numberOfPlayers": "Single System (1-2), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": "2-2",
+    "mpOnlinePlayers": "2-2",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "الأسلحة",
+        "titleEn": "Weapons",
+        "description": "تضم اللعبة 60 سلاحًا.",
+        "descriptionEn": "The game includes 60 weapons."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DoorKickersActionSquad_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_doorkickersactionsquad/NSwitch_DoorKickersActionSquad_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_doorkickersactionsquad/NSwitch_DoorKickersActionSquad_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_doorkickersactionsquad/NSwitch_DoorKickersActionSquad_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000015863/07471049a192170d9bfcc402592fe17358ede5219fa31fd7a592fa97fe263f84",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000015863/80a009f4c8be432cb5b5c3405400f4706bcc0c4ece9f6c775d376b63b236d1e9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000015863/b0c02adc0468bda7373bb184c6fd50c83e4b8c776b1e414261a9b7a4147f4284",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000015863/cb69eab587e773385da9856da7c32ff1778b3f8f79f98abf0849116bf5d1bf01",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Door-Kickers-Action-Squad-1664852.html",
+        "updatedAt": "2026-12-29T19:00:04.580Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/door-kickers-action-squad-switch/",
+        "updatedAt": "2026-12-29T19:00:04.580Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/ASLGA.jpg",
+        "updatedAt": "2026-12-29T23:20:39.698Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Professionals Abroad"
+      }
+    ],
+    "nintendoGameCode": "HACPASLGA",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DoorKickersActionSquad_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ASLGA-EN-ffc82e5c1f60.jpg"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "prd_cat_pac-man-world-re-pac",
+  "slug": "pac-man-world-re-pac",
+  "title": "PAC-MAN WORLD Re-Pac",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:03:58.187Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Bandai Namco Entertainment",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pac-man-world-re-pac-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-08-26",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Russian",
+    "languages": "English, Spanish, French, German, Italian, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.5 GB",
+    "downloadSizeGb": 3.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_PacManWorldRePac_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pacmanworldrepac/NSwitch_PacManWorldRePac_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pacmanworldrepac/NSwitch_PacManWorldRePac_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pacmanworldrepac/NSwitch_PacManWorldRePac_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pacmanworldrepac/NSwitch_PacManWorldRePac_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pacmanworldrepac/NSwitch_PacManWorldRePac_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pacmanworldrepac/NSwitch_PacManWorldRePac_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042729/c8b2936ba7cc444d9e6399a4d931c750a620fc4d15666d7e562ade2e581ced1e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042729/c27dc6483dbbaca973af51cbcbfe45bba777213d28621d66725a4522712b8e35",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042729/d2a247f5cf655f86a958f0d0a9565d3730c2579726c0d171425c993ae3a97d72",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042729/208478c518661eb10569dcd05612c87e830ee92effc1df409d268e4e0e211570",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042729/d7b2e2c8ebd1c799ef736444797781c3a5a5f997931740b6d289e0244df67111",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042729/b78cddca8b5bd0dc58cb56ce9286bca90e958cec63e2ea95cc040b1b24a84215",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042729/Video/aea762f7eaeebdc6348bb95ef4272f3b1b963cf49ec2a3b58ca01c1830ad2005.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042729/Video/aea762f7eaeebdc6348bb95ef4272f3b1b963cf49ec2a3b58ca01c1830ad2005.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042729/Video/6867e1397bd263f290511e3f5cb29e2ab43c7ba549cd98ddde4459e7d9232681.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042729/Video/6867e1397bd263f290511e3f5cb29e2ab43c7ba549cd98ddde4459e7d9232681.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/PAC-MAN-WORLD-Re-PAC-2233046.html",
+        "updatedAt": "2026-12-29T20:01:29.021Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pac-man-world-re-pac-switch/",
+        "updatedAt": "2026-12-29T20:01:29.021Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A46TC.jpg",
+        "updatedAt": "2026-12-30T00:03:58.187Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "PAC-MAN WORLD Re-PAC Chrome Noir Chogokin skin"
+      },
+      {
+        "name": "PAC-MAN WORLD Re-PAC - Jukebox"
+      }
+    ],
+    "nintendoGameCode": "HACPA46TC",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_PacManWorldRePac_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PacManWorldRePac_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A46TC-US-30ba88ba3b67.jpg"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "prd_cat_yohane-the-parhelion-numazu-in-the-mirage",
+  "slug": "yohane-the-parhelion-numazu-in-the-mirage",
+  "title": "Yohane the Parhelion - NUMAZU in the MIRAGE -",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:27:54.651Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "BeXide",
+    "publisher": "BeXide",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 8,
+    "completionExtras": 13.5,
+    "completionAll": 31.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/yohane-the-parhelion-numazu-in-the-mirage-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-02-22",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.1 GB",
+    "downloadSizeGb": 1.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Costume \"Fledgling\""
+      },
+      {
+        "name": "Costume \"Forever U & I\""
+      },
+      {
+        "name": "Costume \"Lucky Outfit\""
+      },
+      {
+        "name": "Costume \"Far far away\""
+      },
+      {
+        "name": "Costume \"Trendy Schoolgirl\""
+      },
+      {
+        "name": "Additional character pack  Vol.1 \"Dia & Hanamaru & Kanan\""
+      },
+      {
+        "name": "Change set \"Nightwicked Night\""
+      },
+      {
+        "name": "Costume \"Delta Replica\""
+      },
+      {
+        "name": "Additional character pack  Vol.2 \"Chika & Ruby & You\""
+      },
+      {
+        "name": "Costume \"Million Dollar Kitty\""
+      },
+      {
+        "name": "Costume \"Summer Vacation\""
+      },
+      {
+        "name": "Costume \"Holy Knight\""
+      },
+      {
+        "name": "Change set \"Beach! in  Numazu!!\""
+      },
+      {
+        "name": "Additional character pack  Vol.3 \"Riko & Mari + Yohane\""
+      },
+      {
+        "name": "Costume \"Fluffy Lailaps\""
+      },
+      {
+        "name": "Costume \"Twinkle☆Christmas!!\""
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_YohaneTheParhelionNumazuInTheMirage_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionnumazuinthemirage/NSwitchDS_YohaneTheParhelionNumazuInTheMirage_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionnumazuinthemirage/NSwitchDS_YohaneTheParhelionNumazuInTheMirage_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionnumazuinthemirage/NSwitchDS_YohaneTheParhelionNumazuInTheMirage_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionnumazuinthemirage/NSwitchDS_YohaneTheParhelionNumazuInTheMirage_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionnumazuinthemirage/NSwitchDS_YohaneTheParhelionNumazuInTheMirage_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yohanetheparhelionnumazuinthemirage/NSwitchDS_YohaneTheParhelionNumazuInTheMirage_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000071163/f31483aa1858b1f717d51749bc6bc4b1a6b7c2f9e23f0b51cfe779839c7d8b18",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000071163/bcab15bbd8ca7b41f8d3e6cc8b5a6739b5b30de9351e5f7b75a3e6c7aaf74566",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Yohane-the-Parhelion-NUMAZU-in-the-MIRAGE-2498420.html",
+        "updatedAt": "2026-12-29T22:41:31.760Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/yohane-the-parhelion-numazu-in-the-mirage-switch/",
+        "updatedAt": "2026-12-29T22:41:31.760Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/yohane-the-parhelion-numazu-in-the-mirage",
+        "updatedAt": "2026-12-29T22:41:31.760Z"
+      }
+    ]
+  }
+}

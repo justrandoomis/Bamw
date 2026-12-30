@@ -1,0 +1,166 @@
+{
+  "id": "prd_cat_sword-art-online-hollow-realization-deluxe-edition",
+  "slug": "sword-art-online-hollow-realization-deluxe-edition",
+  "title": "Sword Art Online: Hollow Realization – Deluxe Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:55:55.864Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "AQURIA",
+    "publisher": "BANDAI NAMCO Entertainment",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 33.5,
+    "completionExtras": 54,
+    "completionAll": 196,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sword-art-online-hollow-realization-deluxe-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2019-05-24",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "14.2 GB",
+    "downloadSizeGb": 14.2,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": "1-4",
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_SwordArtOnlineHollowRealizationDeluxeEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinehollowrealizationdeluxeedition/NSwitch_SwordArtOnlineHollowRealizationDeluxeEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinehollowrealizationdeluxeedition/NSwitch_SwordArtOnlineHollowRealizationDeluxeEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinehollowrealizationdeluxeedition/NSwitch_SwordArtOnlineHollowRealizationDeluxeEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinehollowrealizationdeluxeedition/NSwitch_SwordArtOnlineHollowRealizationDeluxeEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017127/f7f3c6f68c76885144ac391e273b8be9de28c72de47a13690b53360140c35850",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017127/670d18eb112100e0cb642dbcfc2dff4bcfee80c05246f3627585b55a11ea2899",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017127/582dd804406f5579a4d14a8a1aa74309226c155121c867e7cbfdff70a465c0d3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017127/9532bb5b971fe6a632cf7f6a9ee883b8414ae61a622f35f8c7e68132ef86d4d0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017127/61c7225f8ec0ce9d42aef38c952de39d11389880d289134112857974b2f87c5b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017127/83d06082c68a5c3776789b38e931dbad024c618ad7d2f4357e16e2a83e162da1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/a2isgymnqfb1tmejzvcf.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SWORD-ART-ONLINE-Hollow-Realization-Deluxe-Edition-1565442.html",
+        "updatedAt": "2026-12-29T19:46:19.986Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sword-art-online-hollow-realization-deluxe-edition-switch/",
+        "updatedAt": "2026-12-29T19:46:19.986Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sword-art-online-hollow-realization-deluxe-edition",
+        "updatedAt": "2026-12-29T19:46:19.986Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AQTHB.jpg",
+        "updatedAt": "2026-12-29T23:55:55.864Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAQTHB",
+    "nintendoOnlineRequired": true,
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_SwordArtOnlineHollowRealizationDeluxeEdition_PEGI_USK_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SwordArtOnlineHollowRealizationDeluxeEdition_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AQTHB-EN-9952c2f6727a.jpg"
+  }
+}

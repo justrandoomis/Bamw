@@ -1,0 +1,149 @@
+{
+  "id": "prd_cat_heave-ho",
+  "slug": "heave-ho",
+  "title": "Heave Ho",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:58:12.370Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Devolver Digital",
+    "developer": "Le Cartel Studio",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/heave-ho-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Platformer",
+      "Strategy",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2019-08-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "819.0 MB",
+    "downloadSizeGb": 0.7998046875,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_HeaveHo_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_heaveho/NSwitchDS_HeaveHo_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_heaveho/NSwitchDS_HeaveHo_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_heaveho/NSwitchDS_HeaveHo_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_heaveho/NSwitchDS_HeaveHo_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_heaveho/NSwitchDS_HeaveHo_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_heaveho/NSwitchDS_HeaveHo_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019634/7c5bb7a881928859e6ca5bd4fe0588e25feb244b31d01b6f8389b5a1469618c6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jiusl3njjisfxoql6qp8.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019634/Video/42f695fbc6597d30350901ffb5d3bfd8a7bc7ab64b2d92a462d446ccd3a5d338.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019634/Video/42f695fbc6597d30350901ffb5d3bfd8a7bc7ab64b2d92a462d446ccd3a5d338.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019634/Video/aa00613dfccdd27bfc72b1eda51c6a289d9f8798a9f3156b65c2b619c4ffac36.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019634/Video/aa00613dfccdd27bfc72b1eda51c6a289d9f8798a9f3156b65c2b619c4ffac36.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019634/Video/63d3ac0550e77144f8400fcd5714def03f45a017f6b79a245534959f3a9792e8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019634/Video/63d3ac0550e77144f8400fcd5714def03f45a017f6b79a245534959f3a9792e8.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019634/Video/135c9f4c7c57116567a16e7233cb0039db0a102e2c961aaacac812bc0974d1cc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019634/Video/135c9f4c7c57116567a16e7233cb0039db0a102e2c961aaacac812bc0974d1cc.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Heave-Ho-1619877.html",
+        "updatedAt": "2026-12-29T19:50:48.671Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/heave-ho-switch/",
+        "updatedAt": "2026-12-29T19:50:48.671Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AT7DA.jpg",
+        "updatedAt": "2026-12-29T23:58:12.370Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAT7DA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_HeaveHo_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AT7DA-US-5030d950c94f.jpg"
+  }
+}

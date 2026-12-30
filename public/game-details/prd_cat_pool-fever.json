@@ -1,0 +1,128 @@
+{
+  "id": "prd_cat_pool-fever",
+  "slug": "pool-fever",
+  "title": "Pool Fever",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:56:52.925Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Baltoro Minis",
+    "genres": [
+      "Party",
+      "Simulation",
+      "Sports",
+      "Arcade"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pool-fever-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-11-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "973.0 MB",
+    "downloadSizeGb": 0.9501953125,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/poolfever/2x1_PoolFever_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/poolfever/nswitchds_poolfever/PoolFever_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/poolfever/nswitchds_poolfever/PoolFever_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/poolfever/nswitchds_poolfever/PoolFever_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/poolfever/nswitchds_poolfever/PoolFever_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/poolfever/nswitchds_poolfever/PoolFever_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/poolfever/nswitchds_poolfever/PoolFever_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ag7krhik07sl4rjcm8vo.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000089208/Video/0066211c669b7f0476dc0fb78a72b541c1d0954d77ea99328d80c0ae3bd2b9b1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000089208/Video/0066211c669b7f0476dc0fb78a72b541c1d0954d77ea99328d80c0ae3bd2b9b1.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Pool-Fever-2705350.html",
+        "updatedAt": "2026-12-29T19:48:09.870Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pool-fever-switch/",
+        "updatedAt": "2026-12-29T19:48:09.870Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pool-fever",
+        "updatedAt": "2026-12-29T19:48:09.870Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Pool Fever: Expansion Pack #1"
+      },
+      {
+        "name": "Pool Fever: Expansion Pack #2"
+      },
+      {
+        "name": "Pool Fever: Expansion Pack #3"
+      },
+      {
+        "name": "Pool Fever: Expansion Pack #4"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/poolfever/1x1_PoolFever_image500w.jpg"
+  }
+}

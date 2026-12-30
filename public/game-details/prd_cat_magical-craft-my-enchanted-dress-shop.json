@@ -1,0 +1,99 @@
+{
+  "id": "prd_cat_magical-craft-my-enchanted-dress-shop",
+  "slug": "magical-craft-my-enchanted-dress-shop",
+  "title": "Magical Craft - My Enchanted Dress Shop",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:02.459Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Imagineer",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/magical-craft-my-enchanted-dress-shop-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Communication",
+      "Adventure",
+      "Simulation"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-10-21",
+    "supportedLanguages": "Japanese, English, French, German, Korean, Chinese",
+    "languages": "Japanese, English, French, German, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.3 GB",
+    "downloadSizeGb": 3.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/a6fr0ahq0rzzhlrgfqyj",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000122519/ab4174f2781624595d59947f7db2250fc0c893623294449ca7f88f0615542f7f",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/huejdqpqgb7bxlzsnkmk",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/cpgqt8noke4zi7al1bwe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/wk6ygcsolxvxnkcnykro",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dcgszw0lr6sthc8te8qb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/niwvart9f14evhppygrb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/xjspaxfwihheft0ey6mg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Magical-Craft-My-Enchanted-Dress-Shop-3225506.html",
+        "updatedAt": "2026-12-29T22:23:21.530Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/magical-craft-my-enchanted-dress-shop-switch/",
+        "updatedAt": "2026-12-29T22:23:21.530Z"
+      }
+    ]
+  }
+}

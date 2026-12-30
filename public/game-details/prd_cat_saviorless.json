@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_saviorless",
+  "slug": "saviorless",
+  "title": "Saviorless",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:17:33.015Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "EMPTY HEAD GAMES",
+    "publisher": "Plug In Digital",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 4,
+    "completionAll": 4.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/saviorless-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-04-02",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_Saviorless_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049911/38aeef6446e3b6897434529a79d88012fb37714dbb641274c2c8989aa89d36d5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049911/025ce258a5cff79f8f0f11377f5627b870175e3d8fdd435b3dbef7c6f02e19f3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049911/5a95091aebd452e1d62176e3515d8ef1f4afde9e9b6e6619622a977696538ce4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049911/a580ddb04e17ce32f8cafcf12d404c41a67edf0038a4930af05b72ae88b61044",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049911/e8bcec2f9d32c6c03bcbc5871afd459a0be9af4f9a7a0c484bb53c0df86573fb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049911/2542fdb13e1291e1082e00d8c2dc28f58f7fe6ce36598ea935b3ca606f128bf9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049911/Video/23806bec61520574384f9392cc0300687b4141b52fe9f8b38ebceb9e6a1ac4e6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049911/Video/23806bec61520574384f9392cc0300687b4141b52fe9f8b38ebceb9e6a1ac4e6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Saviorless-2542097.html",
+        "updatedAt": "2026-12-29T21:05:03.931Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/saviorless-switch/",
+        "updatedAt": "2026-12-29T21:05:03.931Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/saviorless",
+        "updatedAt": "2026-12-29T21:05:03.931Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_Saviorless_image500w.jpg"
+  }
+}

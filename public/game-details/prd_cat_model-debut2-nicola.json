@@ -1,0 +1,73 @@
+{
+  "id": "prd_cat_model-debut2-nicola",
+  "slug": "model-debut2-nicola",
+  "title": "MODEL Debut2 #nicola",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:30.587Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2cda0c1e/products/D70010000037142/heroBanner/340f49fe971e60b48437b726b171f15769eaafc4020f22d11872597264c02dbc.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw116dff76/products/D70010000037142/squareHeroBanner/f2c8b0956957377b3db5d8c14479532a2435ab119adfd9f8b52e2f144dcdb7be.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwca1c7a8f/products/D70010000037142/screenShot/e8b969eed376262601086805acc6c1a56c43b239013d7458c1435230e843dfc0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe36b05db/products/D70010000037142/screenShot/897f0315f61ffff59d75ced8c18ef9d49997aa15d704bb57008bc4fdbb6187ef.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc0ad2f81/products/D70010000037142/screenShot/25227d2c4b0e8b3d7ac4609bc0277a3f0760f50dce98c2d04138253793ef5147.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf471305e/products/D70010000037142/screenShot/3dd77b60e3e17cc565dc2ccff154705cfc8b6a367fa9bd11d5806be2e38bc1ad.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw829c0a5a/products/D70010000037142/screenShot/112f813f77b068a0e7778ef64dd942a3df3847f2b321ae13bcdb4f99527df1d0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa160433a/products/D70010000037142/screenShot/6f556e689b920969ec0de3e3f1cfbcfacd9f9dab5feb989c9b3b2340fc08676e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000037142",
+        "updatedAt": "2026-12-29T22:25:20.973Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/model-debut2-nicola",
+        "updatedAt": "2026-12-29T22:25:20.973Z"
+      }
+    ]
+  }
+}

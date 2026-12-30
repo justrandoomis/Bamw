@@ -1,0 +1,535 @@
+{
+  "id": "prd_cat_mario-luigi-brothership",
+  "slug": "mario-luigi-brothership",
+  "title": "Mario & Luigi: Brothership",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:21:08.814Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 41.5,
+    "completionExtras": 49,
+    "completionAll": 58.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mario-and-luigi-brothership-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-11-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "10.0 GB",
+    "downloadSizeGb": 10,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MarioLuigiBrothership_GB_en_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_17.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_marioluigibrothership/NSwitch_MarioLuigiBrothership_25.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084613/e1046d2c324f3594394ff3879124d993764eb2140fce3502d6da5e41efd27950",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084613/df43e1220b9f8feff20df481eac734a2a23a64e394e56d7de66b218245b598a8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/HACP_A8E6_item01_01_R_ad_0_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 1079
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/HACP_A8E6_charST01_07_R_ad_0.png",
+        "category": "art",
+        "width": 988,
+        "height": 962
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_scrn_01_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_scrn_02_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_scrn_07_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_scrn_22_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_scrn_24_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_scrn_25_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/HACP_A8E6_charST01_06_R_ad_0.png",
+        "category": "art",
+        "width": 1018,
+        "height": 1072
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/HACP_A8E6_elemIC01_02_R_ad_0_2_05_rumbla.png",
+        "category": "art",
+        "width": 725,
+        "height": 725
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/HACP_A8E6_elemIC01_02_R_ad_0_2_11_floral.png",
+        "category": "art",
+        "width": 725,
+        "height": 725
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/HACP_A8E6_elemIC01_02_R_ad_0_2_12_twistee.png",
+        "category": "art",
+        "width": 725,
+        "height": 725
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/HACP_A8E6_elemIC01_02_R_ad_0_2_07_merrygo.png",
+        "category": "art",
+        "width": 725,
+        "height": 725
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/HACP_A8E6_elemIC01_02_R_ad_0_2_04_skorcheen.png",
+        "category": "art",
+        "width": 726,
+        "height": 725
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/HACP_A8E6_elemIC01_02_R_ad_0_2_03_slippenglide.png",
+        "category": "art",
+        "width": 725,
+        "height": 725
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_Rumbla.png",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_Floral.png",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_Twistee.png",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_Merrygo.png",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_Skorsheen.png",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_Slippenglide.png",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/Controller_mobile.png",
+        "category": "art",
+        "width": 546,
+        "height": 1195
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/Controller_desktop.png",
+        "category": "art",
+        "width": 392,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/Mario_controller.png",
+        "category": "art",
+        "width": 252,
+        "height": 415
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MARIO.png",
+        "category": "art",
+        "width": 1280,
+        "height": 1280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/LUIGI.png",
+        "category": "art",
+        "width": 1280,
+        "height": 1280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/CONNIE.png",
+        "category": "art",
+        "width": 1280,
+        "height": 1280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/pig.png",
+        "category": "art",
+        "width": 1280,
+        "height": 1280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/ENEMIES.png",
+        "category": "art",
+        "width": 1280,
+        "height": 1280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/bowser_peach.png",
+        "category": "art",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/HACP_A8E6_charST01_05_R_ad_0.png",
+        "category": "art",
+        "width": 1436,
+        "height": 1524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/HACP_A8E6_charST01_01_R_ad_0_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_BrosMove_Ball_01_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_BrosMove_Ball_02_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_BrosMove_FireIce_01_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_BrosMove_FireIce_02_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_BrosMove_Ufo_01_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/MarioLuigiBrothership_BrosMove_Ufo_02_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_marioluigibrothership/2x1_supermariohub_1.png",
+        "category": "art",
+        "width": 1204,
+        "height": 602
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=R1gebTZUQKM",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/R1gebTZUQKM/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=cusruEulZX4",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MarioLuigiBrothership_GB_en_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5YCCrXbzMRY",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/5YCCrXbzMRY/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=7yxblgceTLU",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/7yxblgceTLU/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Uf1rdo5ivlE",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/Uf1rdo5ivlE/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=j2hYqB6XG4w",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/j2hYqB6XG4w/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=yIDsrprFFE8",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/yIDsrprFFE8/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YUr4ftYDQmI",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/YUr4ftYDQmI/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084613/Video/9ac6a7fb1aadcd1cc38b3dabafae6dc133c5ecef7552260af5fd6c57fb8c6c96.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084613/Video/9ac6a7fb1aadcd1cc38b3dabafae6dc133c5ecef7552260af5fd6c57fb8c6c96.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084613/Video/1caf757afeb1973e28cc3640264fabe6fd10c92ae31098e0c8ad4924ece6029d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084613/Video/1caf757afeb1973e28cc3640264fabe6fd10c92ae31098e0c8ad4924ece6029d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084613/Video/9f5c3f057c033687447d018b2e8c85bb0761d8cac3d9ab8510e6442b4746e9c9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084613/Video/9f5c3f057c033687447d018b2e8c85bb0761d8cac3d9ab8510e6442b4746e9c9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084613/Video/87b589f8633e5186615eda7b611af08f53b297efb5f995e1fdd1d2e9015c4070.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084613/Video/87b589f8633e5186615eda7b611af08f53b297efb5f995e1fdd1d2e9015c4070.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mario-Luigi-Brothership-2590264.html",
+        "updatedAt": "2026-12-29T23:21:09.007Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mario-and-luigi-brothership-switch/",
+        "updatedAt": "2026-12-29T23:21:09.007Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mario-and-luigi-brothership",
+        "updatedAt": "2026-12-29T23:21:09.007Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/A8E6A.jpg",
+        "updatedAt": "2026-12-29T23:21:08.814Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A8E6A-EN-f337e1209ca9.jpg"
+  }
+}

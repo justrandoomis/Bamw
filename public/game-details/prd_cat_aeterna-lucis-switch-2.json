@@ -1,0 +1,228 @@
+{
+  "id": "prd_cat_aeterna-lucis-switch-2",
+  "slug": "aeterna-lucis-switch-2",
+  "title": "Aeterna Lucis",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T18:15:34.471Z",
+  "patch": {
+    "developer": "Aeternum Game Studios",
+    "publisher": "Aeternum Game Studios",
+    "releaseDate": "2026-12-14",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 10,
+    "completionExtras": 18,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "ageRating": "PEGI 16",
+    "size": "7.5 GB",
+    "downloadSizeGb": 7.5,
+    "product_code": "BEEPADGKA",
+    "nintendoGameCode": "BEEPADGKA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/aeterna-lucis-switch-2/",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "arabicSupport": false,
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ci3rg4unfqki5o7tnb6e",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000143129/79f2d03010f954aaae8a79db9d2c5411f3e8940c0857f1eb584c05480c41d6f4",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/rgusdiklmmswxyey4oiu",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/zfum7byk7zsyyc2tietd",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/vd4hs8qczf6qytvg2epa",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/rdqdvljokyzku5as93yn",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/nxq8n05f3unfp2nhsblh",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/zd27ckhthlsseoelklsr",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=cFzF_gR58MA",
+        "thumbnailUrl": "https://i.ytimg.com/vi/cFzF_gR58MA/hqdefault.jpg",
+        "kind": "launch-trailer",
+        "title": "عرض الإطلاق",
+        "titleEn": "Launch trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ACrxcF2UgRg",
+        "thumbnailUrl": "https://i.ytimg.com/vi/ACrxcF2UgRg/hqdefault.jpg",
+        "kind": "trailer",
+        "title": "موعد الإصدار ومشاهد اللعب",
+        "titleEn": "Release date and gameplay"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=MDjIQ89JEGE",
+        "thumbnailUrl": "https://i.ytimg.com/vi/MDjIQ89JEGE/hqdefault.jpg",
+        "kind": "announcement",
+        "title": "الكشف الأول عن أسلوب اللعب",
+        "titleEn": "First gameplay reveal"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000143129/Video/fb5c8cf6e126bfbff3d1f309cb577044a29908801fa64cd537c79c1f027567e3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000143129/Video/fb5c8cf6e126bfbff3d1f309cb577044a29908801fa64cd537c79c1f027567e3.jpg",
+        "kind": "gameplay",
+        "title": "مقطع من متجر نينتندو",
+        "titleEn": "Nintendo eShop video"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Aeterna-Lucis-3249731.html",
+        "updatedAt": "2026-12-29T18:15:34.471Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/aeterna-lucis-switch-2/",
+        "updatedAt": "2026-12-29T18:15:34.471Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/aeterna-lucis",
+        "updatedAt": "2026-12-29T18:15:34.471Z"
+      },
+      {
+        "name": "استوديو التطوير · البطلة وتواريخ الإصدار",
+        "nameEn": "Developer · story and regional releases",
+        "url": "https://aeternathegame.com/en/games/aeterna-lucis/",
+        "updatedAt": "2026-12-29T18:15:34.471Z"
+      },
+      {
+        "name": "إعلان المطوّر عن أداء Switch 2",
+        "nameEn": "Developer · announced Switch 2 performance",
+        "url": "https://www.reddit.com/r/IndieDev/comments/1xugui9/after_a_long_road_our_handdrawn_metroidvania_now/",
+        "updatedAt": "2026-12-29T18:15:34.471Z"
+      }
+    ],
+    "description": "تؤدي دور ملكة النور في مغامرة ثنائية الأبعاد، تتصل فيها البيئات المرسومة يدويًا بممرات لا تنفتح كلها في الزيارة الأولى. تعود إلى طرق سبق أن قطعتها بقدرات جديدة، وتحلّ الألغاز وتقاتل زعماء يتطلب التفوّق عليهم حركة دقيقة.\n\nيغيّر اختيار الطور تفاصيل الرحلة. يوازن طور Aeterna بين الاستكشاف والقتال، بينما يضيف طور Lucis عقبات وأشواكًا تتطلّب توقيتًا أدق للقفز.",
+    "descriptionEn": "As the Queen of Light, explore a connected, hand-drawn 2D world. New abilities let you return to earlier paths, solve puzzles and find a way past the next boss.\n\nThe mode you choose changes the journey. Aeterna balances exploration and combat, while Lucis adds obstacles and spikes that demand more precise jumps.",
+    "tagline": "قدرات ملكة النور تفتح طرقًا جديدة في عالم مترابط مرسوم يدويًا.",
+    "taglineEn": "Open new paths through a hand-drawn world as the Queen of Light.",
+    "worldSummary": "تنقل تتمّة Aeterna Noctis منظور الحكاية إلى ملكة النور، الخصم القديم لملك الظلام. تتعرّف إلى العالم من خلال رحلتها الخاصة ومواجهاتها مع آلهته.",
+    "worldSummaryEn": "The sequel to Aeterna Noctis follows the Queen of Light, the King of Darkness’s longtime rival, as she faces the gods of Aeterna.",
+    "gameplayPillars": [
+      {
+        "title": "الاستكشاف",
+        "titleEn": "Exploration",
+        "description": "تذكّر الممرات المغلقة. بعض القدرات التي تكتسبها لاحقًا تفتح طريقًا في مناطق سبق أن زرتها.",
+        "descriptionEn": "Remember blocked passages. Return with new abilities to reach more of the map."
+      },
+      {
+        "title": "القتال والحركة",
+        "titleEn": "Combat and movement",
+        "description": "استخدم أسلحة الملكة وقدراتها معًا وغيّر موقعك أثناء المعركة لتفادي هجمات الزعماء.",
+        "descriptionEn": "Combine the Queen’s weapons with new abilities and reposition to dodge boss attacks."
+      },
+      {
+        "title": "تحدّي المنصات",
+        "titleEn": "Precision platforming",
+        "description": "يضيف طور Lucis فخاخًا وألغازًا وقفزات أصعب إلى مسارات الاستكشاف.",
+        "descriptionEn": "Lucis mode adds traps, puzzles and more demanding jumps along the route."
+      }
+    ],
+    "fitFor": [
+      {
+        "value": "تحب العودة إلى المناطق القديمة بقدرات جديدة",
+        "valueEn": "You enjoy revisiting familiar places with new powers"
+      },
+      {
+        "value": "تفضّل تحديات القفز الدقيقة",
+        "valueEn": "You enjoy precision platforming"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى لعب Aeterna Noctis أولًا؟",
+        "qEn": "Do I need to finish Aeterna Noctis first?",
+        "a": "تواصل اللعبة أحداث الجزء السابق، وتذكر نينتندو أن بإمكانك بدء السلسلة بهذا الجزء.",
+        "aEn": "The story continues from Noctis, and Nintendo also lists Lucis as a suitable starting point."
+      },
+      {
+        "q": "أي طور أختار في البداية؟",
+        "qEn": "Which mode should I start with?",
+        "a": "ابدأ بطور Aeterna إذا كنت تفضّل الاستكشاف والقتال. اختر Lucis إن أردت قفزات أدق وفخاخًا إضافية.",
+        "aEn": "Start with Aeterna for exploration and combat. Choose Lucis for extra traps and more precise jumps."
+      },
+      {
+        "q": "لماذا يظهر تاريخان للإصدار؟",
+        "qEn": "Why are there two release dates?",
+        "a": "صدرت نسخة Switch 2 في أمريكا يوم 3 ديسمبر 2026، ثم في أوروبا وأستراليا يوم 14 ديسمبر.",
+        "aEn": "The Switch 2 release reached the US on December 3, 2026 and Europe and Australia on December 14."
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2026-12-03",
+        "kind": "release",
+        "title": "إصدار Switch 2 في أمريكا",
+        "titleEn": "US Switch 2 release",
+        "sourceUrl": "https://aeternathegame.com/en/games/aeterna-lucis/"
+      },
+      {
+        "date": "2026-12-14",
+        "kind": "release",
+        "title": "إصدار Switch 2 في أوروبا وأستراليا",
+        "titleEn": "Switch 2 release in Europe and Australia",
+        "sourceUrl": "https://aeternathegame.com/en/games/aeterna-lucis/"
+      }
+    ],
+    "devicePerformance": [
+      {
+        "device": "Nintendo Switch 2",
+        "deviceSlug": "nintendo-switch-2",
+        "informationStatus": "available",
+        "verificationStatus": "official",
+        "handheld": {
+          "supported": true,
+          "fps": "60"
+        },
+        "tv": {
+          "supported": true,
+          "fps": "60"
+        },
+        "sourceName": "Aeternum Game Studios",
+        "sourceUrl": "https://www.reddit.com/r/IndieDev/comments/1xugui9/after_a_long_road_our_handdrawn_metroidvania_now/"
+      }
+    ]
+  },
+  "origin": "editorial"
+}

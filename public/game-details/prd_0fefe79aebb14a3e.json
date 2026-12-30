@@ -1,0 +1,69 @@
+{
+  "id": "prd_0fefe79aebb14a3e",
+  "slug": "trails-in-the-sky-2nd-chapter",
+  "title": "Trails in the Sky 2nd Chapter",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:01.380Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nihon Falcom",
+    "publisher": "GungHo America",
+    "releaseDate": "2026-09-17",
+    "genres": [
+      "Action",
+      "Role-Playing"
+    ],
+    "completionMain": 50,
+    "completionExtras": 76,
+    "completionAll": 97,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "English, Spanish, French, German",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133406/7c8f7d8e80377377defbfa3310d6b9c431f3cdf5406fbf2b1100c57bbb064186",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133406/795004d211c567c334e8a764ecee3dc04630eb545248589e841635ded7f5f986",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133406/20b49f489e510f5d688384ef4cc0062a7cf0b15cc4a30f7683312c0f99f111b3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133406/f7e68621673102cd0f340356b384733382bbef5cc662218f7cce1d25de06b1b6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133406/5f01a7883d89024ef4c5b109d4679e92724a27deb67ce366b05db7123b25921c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000133406/597ccbdaa02be2eab407448455ab1d4dcc93abde5a75d5886dd0570317272181",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/trails-in-the-sky-2nd-chapter",
+        "updatedAt": "2026-12-29T18:38:11.167Z"
+      }
+    ]
+  }
+}

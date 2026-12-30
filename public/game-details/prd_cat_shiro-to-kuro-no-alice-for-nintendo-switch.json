@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_shiro-to-kuro-no-alice-for-nintendo-switch",
+  "slug": "shiro-to-kuro-no-alice-for-nintendo-switch",
+  "title": "Shiro to Kuro no Alice for Nintendo Switch",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:42.747Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw68bd5130/products/D70010000038035/heroBanner/7ae73fe7e35faa9a94f5c8ae6da96dd6994ae1aa7d193279acf3adde784d1a56.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6cd78a88/products/D70010000038035/squareHeroBanner/22501520abfd799ee79d1f94c462aa5567b442296ed4b6e3e4c8b287c259f9d0.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb54b7d6c/products/D70010000038035/screenShot/ecdd7773c777938452825bd943951be75306c7601c761e5786ea852543228b3d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwad399cc1/products/D70010000038035/screenShot/aec07f3dec15a6f691f85d0bc1ee1bbee9fbd4b16b4fb226542b30706c997b51.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe685776f/products/D70010000038035/screenShot/188d5adb63dbe618dfff5d4b428bc6d1a2847af94a7272386d029c1313718803.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw46dad2f5/products/D70010000038035/screenShot/e2c25a31eff1c689f70588990c6f776446e6a76783540e9ea39ebd43641f329f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe886962c/products/D70010000038035/screenShot/25f6a8a9e7dbcc7649b6e3abf53404fa3009955879ea0c7c3cb2b4e533e45f29.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw90b0744d/products/D70010000038035/screenShot/56916a0d33d8622c38dc737f5d465fa42c355c9eeafbeecc15492e631b85194a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000038035",
+        "updatedAt": "2026-12-29T22:33:29.830Z"
+      }
+    ]
+  }
+}

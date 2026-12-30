@@ -1,0 +1,136 @@
+{
+  "id": "prd_cat_moonlighter-2-the-endless-vault-switch-2",
+  "slug": "moonlighter-2-the-endless-vault-switch-2",
+  "title": "Moonlighter 2: The Endless Vault",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:22:45.566Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Digital Sun",
+    "publisher": "11 bit studios",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 21,
+    "completionExtras": 27.5,
+    "completionAll": 43.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/moonlighter-2-the-endless-vault-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-09-02",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "11.1 GB",
+    "downloadSizeGb": 11.1,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Moonlighter 2: The Endless Vault - Zen Patio Pack"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/moonlighter2theendlessvault/16x9_Moonlighter2TheEndlessVault_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000118041/80fc017785f12d9643b7312b24911741e0061912824c87365027297539aee039",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/moonlighter2theendlessvault/nswitch2_moonlighter2theendlessvault/Moonlighter2TheEndlessVault_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/moonlighter2theendlessvault/nswitch2_moonlighter2theendlessvault/Moonlighter2TheEndlessVault_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/moonlighter2theendlessvault/nswitch2_moonlighter2theendlessvault/Moonlighter2TheEndlessVault_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/moonlighter2theendlessvault/nswitch2_moonlighter2theendlessvault/Moonlighter2TheEndlessVault_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/moonlighter2theendlessvault/nswitch2_moonlighter2theendlessvault/Moonlighter2TheEndlessVault_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/moonlighter2theendlessvault/nswitch2_moonlighter2theendlessvault/Moonlighter2TheEndlessVault_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118041/df39a9e456bf59f628d3e38c65c69719dbf918604dc58c13c71b9961f69bfe27",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118041/a87e6ae4c434e3e76b68a1d90815aacc88eedf6cc05d209ec659cc9ad2ceeefe",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/vt7e3l8gervirpom1ia3.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118041/Video/4d0a7c9dda0cbe7aeb17a42d44a3dd70795778841c9e49f9d5a6ca16c7ffc3d3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118041/Video/4d0a7c9dda0cbe7aeb17a42d44a3dd70795778841c9e49f9d5a6ca16c7ffc3d3.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118041/Video/c250b8d49d8e084a897046ea34056d2f2fb5242d10ab15d2b029d25fa3f922ee.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118041/Video/c250b8d49d8e084a897046ea34056d2f2fb5242d10ab15d2b029d25fa3f922ee.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Moonlighter-2-The-Endless-Vault-3155792.html",
+        "updatedAt": "2026-12-29T22:26:04.629Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/moonlighter-2-the-endless-vault-switch-2/",
+        "updatedAt": "2026-12-29T22:26:04.629Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/moonlighter-2-the-endless-vault",
+        "updatedAt": "2026-12-29T22:26:04.629Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

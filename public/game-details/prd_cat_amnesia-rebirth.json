@@ -1,0 +1,95 @@
+{
+  "id": "prd_cat_amnesia-rebirth",
+  "slug": "amnesia-rebirth",
+  "title": "Amnesia: Rebirth",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:39:06.415Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Frictional Games",
+    "publisher": "Abylight",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 9,
+    "completionExtras": 10.5,
+    "completionAll": 15,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/amnesia-rebirth-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-04-30",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "19.9 GB",
+    "downloadSizeGb": 19.9,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/amnesiarebirth/16x9_AmnesiaRebirth_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000121559/b044855d75c5e59d73471ecea7740eb33bc883690a51d9ba80d4a71f435f4160",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/amnesiarebirth/nswitch2_amnesiarebirth/AmnesiaRebirth_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/amnesiarebirth/nswitch2_amnesiarebirth/AmnesiaRebirth_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/amnesiarebirth/nswitch2_amnesiarebirth/AmnesiaRebirth_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/amnesiarebirth/nswitch2_amnesiarebirth/AmnesiaRebirth_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121559/c43d08dc527eca2d6eedd6ff42d6a1a3c2aa45308dd030c45098dfa68505b3c7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121559/214e6c6fa69facb60b8a95918ee3e0d87c18653a0f44d7b33ad76a849a648924",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000121559/Video/1a79b46487d1407b81f6c7b2dab525f1d7b64c059e344c9b90de32b926063972.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000121559/Video/1a79b46487d1407b81f6c7b2dab525f1d7b64c059e344c9b90de32b926063972.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Amnesia-Rebirth-3074955.html",
+        "updatedAt": "2026-12-29T19:17:17.979Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/amnesia-rebirth-switch-2/",
+        "updatedAt": "2026-12-29T19:17:17.979Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/amnesia-rebirth",
+        "updatedAt": "2026-12-29T19:17:17.979Z"
+      }
+    ]
+  }
+}

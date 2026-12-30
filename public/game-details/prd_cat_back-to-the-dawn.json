@@ -1,0 +1,142 @@
+{
+  "id": "prd_cat_back-to-the-dawn",
+  "slug": "back-to-the-dawn",
+  "title": "Back to the Dawn",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:53.666Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Metal Head Games",
+    "publisher": "Clouded Leopard Entertainment",
+    "genres": [
+      "Role playing"
+    ],
+    "completionMain": 18.5,
+    "completionExtras": 33,
+    "completionAll": 61.5,
+    "releaseDate": "2026-03-05",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "2.08 GB",
+    "downloadSizeGb": 2.0771484375,
+    "product_code": "BEEPABLJA",
+    "nintendoGameCode": "BEEPABLJA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/back-to-the-dawn-switch-2/",
+    "supportedLanguages": "Japanese, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111534/5318ec49b14c508169ae60a708a800cfe8fa23a4bbb14d7c43dfce82f5c5ef5e",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111534/55ac8e6ca62404d17d05c5cd0a1b8e664e5e98103721e04fda3103419866581e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111534/9ebcc062b806ef355534ca24b6f9901e0ff657d3061102dcc444b8d9e93c97b4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111534/9c24f172be65b36c66f24cf07260b4ca489d295f7670d208a64451d205f094f9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111534/a5ee0e0d7d059a7a2efe360d06fe310450ef385ad728a9a8765b3b4b5e5c6c84",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111534/1c7859b35af5ca5b6f4ec9f1f6a1b34a34bc65ab094e4e2816b1192f45a778c7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111534/ae336ed409a70189dba47dd069b420f57fde2830f78876c141d3c0a06ecbe9fe",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000110581/1f8dca8b8161113a9df08d605c317d7789056f13f4f9e3d9245c38a5b1fb1d14",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000110581/cc81f3b3c2cdfd410c4e2e4a92fb3122749de6530c89d331849b918831604f50",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000110581/d39a18999b5624088104d0d5d9de2b93a99159cb4356e30177e04605c66a41c7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000110581/a616d81d15441117cb29360820a48a8c31c116fe3a3384a646fb5ccd2eff55ed",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000110581/f8c4310abf8c4ea43cffacd114a2f8fe4d9f12f44a6e80dfe73aed52df1fef57",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000110581/c286bc4c52f9750307d02c2e20df5f1c665f099bfeb8bbffd42da04ff11c33eb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000111534/Video/dd136a94854c19652c0745c9242f6c7187e2c65569db5aa6ca15fa0a0b1303c7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000111534/Video/dd136a94854c19652c0745c9242f6c7187e2c65569db5aa6ca15fa0a0b1303c7.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000111534/Video/b72a3584c67b653824524d8f6a6e57ce849c3632ebd6cc726a3c646f5928c4ff.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000111534/Video/b72a3584c67b653824524d8f6a6e57ce849c3632ebd6cc726a3c646f5928c4ff.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/back-to-the-dawn-switch-2/",
+        "updatedAt": "2026-12-29T18:22:16.289Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/back-to-the-dawn",
+        "updatedAt": "2026-12-29T18:22:16.289Z"
+      }
+    ]
+  }
+}

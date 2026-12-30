@@ -1,0 +1,108 @@
+{
+  "id": "prd_950ae4b861754153",
+  "slug": "layers-of-fear-the-final-masterpiece-edition",
+  "title": "Layers of Fear: The Final Masterpiece Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:04:53.011Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Bloober Team",
+    "genres": [
+      "Adventure",
+      "Other"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/layers-of-fear-the-final-masterpiece-edition-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-12-19",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "22.9 GB",
+    "downloadSizeGb": 22.9,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/layersoffearthefinalmasterpieceedition/16x9_LayersOfFearTheFinalMasterpieceEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/layersoffearthefinalmasterpieceedition/nswitch2_layersoffearthefinalmasterpieceedition/LayersOfFearTheFinalMasterpieceEdition_01.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/layersoffearthefinalmasterpieceedition/nswitch2_layersoffearthefinalmasterpieceedition/LayersOfFearTheFinalMasterpieceEdition_03.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/layersoffearthefinalmasterpieceedition/nswitch2_layersoffearthefinalmasterpieceedition/LayersOfFearTheFinalMasterpieceEdition_04.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/layersoffearthefinalmasterpieceedition/nswitch2_layersoffearthefinalmasterpieceedition/LayersOfFearTheFinalMasterpieceEdition_05.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/layersoffearthefinalmasterpieceedition/nswitch2_layersoffearthefinalmasterpieceedition/LayersOfFearTheFinalMasterpieceEdition_06.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110574/7537e65af206a51f4610967b3834a6b62f4b9cb335876bc976d6ec83778bb9b0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/o7fr0kcxtja50nsnkxmy.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110574/Video/8f1a0d2feac5ea753adb8ad41d47bf234e7af3071c10ff4b8191e345d2082aed.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110574/Video/8f1a0d2feac5ea753adb8ad41d47bf234e7af3071c10ff4b8191e345d2082aed.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Layers-of-Fear-The-Final-Masterpiece-Edition-2992862.html",
+        "updatedAt": "2026-12-29T18:50:27.942Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/layers-of-fear-the-final-masterpiece-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:50:27.942Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/layers-of-fear-the-final-masterpiece-edition",
+        "updatedAt": "2026-12-29T18:50:27.942Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/layersoffearthefinalmasterpieceedition/1x1_LayersOfFearTheFinalMasterpieceEdition_image500w.jpg"
+  }
+}

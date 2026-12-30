@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_kenka-bancho-otome-double-pack",
+  "slug": "kenka-bancho-otome-double-pack",
+  "title": "Kenka Bancho Otome Double Pack",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:30.563Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw842a1692/products/D70010000084281/heroBanner/5749a7db46a2433f973f6e2c7848fddd79f9398ab9ae8e82d8ffc4dff2562295.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9b685572/products/D70010000084281/squareHeroBanner/f14c993c2f9d574e9f7e610b5beebd983dbceadc368cd37ed551efc9ce2ea58b.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8a59bdd5/products/D70010000084281/screenShot/d28a3b07b18386f9d573b05546ff196399028074386ba06f89304a10c4312f2c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1d962085/products/D70010000084281/screenShot/7701e6b7d0581a7309abe8e902c63c066ac7150a98c28a546684bae2638d9005.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9c74c0e0/products/D70010000084281/screenShot/fa3b9f0a0f03d5336baa999c4b9d87843198312f0432394855bcb8a0da96f779.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwadc745c8/products/D70010000084281/screenShot/695f32aa2db77adf93aa85a1294acd9914b3ba80c35f42dc0501012ab63d2ec9.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw90264de2/products/D70010000084281/screenShot/ad9be3ffb3694df7e46b6f47a3acd4a86941d9bc4ccd7374ebcfb08ab54e3e14.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw90aad7c0/products/D70010000084281/screenShot/8f25f0d3ce3d04523b455a35a25d8829379551d800028d179e84a2171b32646b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000084281",
+        "updatedAt": "2026-12-29T22:21:50.440Z"
+      }
+    ]
+  }
+}

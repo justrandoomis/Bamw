@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_the-friends-of-ringo-ishikawa",
+  "slug": "the-friends-of-ringo-ishikawa",
+  "title": "The Friends of Ringo Ishikawa",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:22:23.752Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "yeo",
+    "publisher": "CIRCLE Ent.",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 11.5,
+    "completionAll": 16,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-friends-of-ringo-ishikawa-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-04-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "194.0 MB",
+    "downloadSizeGb": 0.189453125,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_TheFriendsOfRingoIshikawa_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thefriendsofringoishikawa/NSwitchDS_TheFriendsOfRingoIshikawa_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thefriendsofringoishikawa/NSwitchDS_TheFriendsOfRingoIshikawa_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thefriendsofringoishikawa/NSwitchDS_TheFriendsOfRingoIshikawa_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thefriendsofringoishikawa/NSwitchDS_TheFriendsOfRingoIshikawa_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thefriendsofringoishikawa/NSwitchDS_TheFriendsOfRingoIshikawa_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000015815/49b3d0e095bea8ac1694dccf5b0aa8bcdd634056d3fc80b002399a279ef2c5c5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000015815/0cf3f3ca3f567e52a8258f9fb8bbf2304154999038f63827354f4f3dfbafe36a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000015815/Video/a41404eb2fc19907dec79f6063e2175db4e80d0a4def6f0470542f9af72453b7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000015815/Video/a41404eb2fc19907dec79f6063e2175db4e80d0a4def6f0470542f9af72453b7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-friends-of-Ringo-Ishikawa-1537111.html",
+        "updatedAt": "2026-12-29T19:01:32.571Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-friends-of-ringo-ishikawa-switch/",
+        "updatedAt": "2026-12-29T19:01:32.571Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-friends-of-ringo-ishikawa",
+        "updatedAt": "2026-12-29T19:01:32.571Z"
+      }
+    ],
+    "nintendoGameCode": "HACPASK2A",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_TheFriendsOfRingoIshikawa_image500w.jpg"
+  }
+}

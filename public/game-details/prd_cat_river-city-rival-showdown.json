@@ -1,0 +1,161 @@
+{
+  "id": "prd_cat_river-city-rival-showdown",
+  "slug": "river-city-rival-showdown",
+  "title": "River City: Rival Showdown",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:14.198Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ARC SYSTEM WORKS",
+    "publisher": "ARC SYSTEM WORKS",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 10.5,
+    "completionAll": 30.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/river-city-rival-showdown-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-10-11",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "856.0 MB",
+    "downloadSizeGb": 0.8359375,
+    "numberOfPlayers": "Single System (1-2), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": "2-2",
+    "mpOnlinePlayers": "2-2",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_RiverCityRivalShowdown_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rivercityrivalshowdown/NSwitchDS_RiverCityRivalShowdown_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rivercityrivalshowdown/NSwitchDS_RiverCityRivalShowdown_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rivercityrivalshowdown/NSwitchDS_RiverCityRivalShowdown_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rivercityrivalshowdown/NSwitchDS_RiverCityRivalShowdown_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rivercityrivalshowdown/NSwitchDS_RiverCityRivalShowdown_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rivercityrivalshowdown/NSwitchDS_RiverCityRivalShowdown_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070159/d7d5300a4d96bbd45d99b57f651bc77c06bc79b4e83f0e2c3077bb9d248a232b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070159/8f10f616c25ee59e58c1ace09a81dcc0cbb6087b8f4a0f21b36ba88bd4f773cc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070159/ab4f144ed522e1a79db1fbb3ba62482c50b69112d1017f9c6b4e061b10a4761b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070159/a2c9b6a9d241add0fe6c884fd290305e1139fcc07e8c830f1b8dc82309e61e50",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070159/3f42771b205feb2f3cc0527778eec7d826636b8cd57de55a3ecad27b4a32cde4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070159/Video/cdf537b616a76b2e3797199498196bcf21d058bfa35651fa8c1ba71bda1b248c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070159/Video/cdf537b616a76b2e3797199498196bcf21d058bfa35651fa8c1ba71bda1b248c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070159/Video/0c218b737a7572985f972912669c1298b01fe4113fa99091519c6a221bfbe031.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070159/Video/0c218b737a7572985f972912669c1298b01fe4113fa99091519c6a221bfbe031.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/River-City-Rival-Showdown-2456796.html",
+        "updatedAt": "2026-12-29T22:31:52.858Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/river-city-rival-showdown-switch/",
+        "updatedAt": "2026-12-29T22:31:52.858Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/river-city-rival-showdown",
+        "updatedAt": "2026-12-29T22:31:52.858Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (JA)",
+        "nameEn": "GameTDB sleeve (JA)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/JA/A9ZLA.jpg",
+        "updatedAt": "2026-12-30T13:24:14.198Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_RiverCityRivalShowdown_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A9ZLA-JA-37249c8b543b.jpg"
+  }
+}

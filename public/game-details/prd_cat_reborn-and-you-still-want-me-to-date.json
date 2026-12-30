@@ -1,0 +1,129 @@
+{
+  "id": "prd_cat_reborn-and-you-still-want-me-to-date",
+  "slug": "reborn-and-you-still-want-me-to-date",
+  "title": "Reborn, and You Still Want Me to Date?",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:46:33.863Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Kunyu Studio",
+    "genres": [
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/reborn-and-you-still-want-me-to-date-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Korean, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, English, Korean, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0ac1e540/products/D70010000133571/heroBanner/1a21acb5d340eb3e086468264a12b18a3d5d7a21ce12619ecf927f8108909195.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6dd87d55/products/D70010000133571/squareHeroBanner/56662c577a3753fc746004c9c41adc39f419a89f5bf2d71270a6cb8c5cff4cd0.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000133569/67836b0d3f13a1ccdadc13876e04ee201af426505a26a321b6e5b5e04ef75db5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000133569/15918d33e0169fd3532823954e77439565dff05d57f95ef0ede9e0756510e0bb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000133569/fb78c3199254b68cd1f066411f91791ab497599e1f0f2e9545b0f4bde5fce243",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000133569/43d5cab781b158b65bea3c6cef7f2ff7cfcf76b766acd9e716076aac1e066858",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000133569/f1007fc3cb36d8c117fd88be490f9bac09c077d7caf610f2de6c194257b5d391",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000133569/468c84bd1838039b314b357e371a745ab11e81a579b26688de57592e2992fe45",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb5205def/products/D70010000133571/screenShot/b8536df5e50389e8bc4e80d9c4cd406ac60b786d9b995f0a5e969536730c7d0d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw17a9db31/products/D70010000133571/screenShot/16ff016a866906b72714f6f707a8c94a1e22fdcfbb35faaeb61415a69559e54a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5af68337/products/D70010000133571/screenShot/db3ef62ebb132c79d68efe2d30fbd07a8cdaee166d6de2213b4091989abd9abe.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwab1b68f9/products/D70010000133571/screenShot/96c41f17b28b4e93ca3358be5da2e040188f307a9aad820c6e5b7eb1d50c5b6c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4b82028e/products/D70010000133571/screenShot/10a841b7700264c20f6a14025c7975c27366798c6ff0cc5f4a1ad34f38fb4944.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw96a5c38c/products/D70010000133571/screenShot/bd5f43c05dd36223f05846ba523be5a234df8386d284a188ad910f4f94e76381.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/reborn-and-you-still-want-me-to-date-switch/",
+        "updatedAt": "2026-12-29T18:20:39.956Z"
+      },
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000133571",
+        "updatedAt": "2026-12-29T18:20:39.956Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/reborn-and-you-still-want-me-to-date",
+        "updatedAt": "2026-12-29T18:20:39.956Z"
+      }
+    ]
+  }
+}

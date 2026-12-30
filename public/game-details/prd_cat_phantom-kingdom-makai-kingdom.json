@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_phantom-kingdom-makai-kingdom",
+  "slug": "phantom-kingdom-makai-kingdom",
+  "title": "Phantom Kingdom (Makai Kingdom)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:59:10.914Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Role playing",
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw46a88653/products/D70010000044277/heroBanner/d38b34f85eca38c535623f48cf044f8d606cb9ff16b493a21ac45bff39bfe32d.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw54aeb47e/products/D70010000044277/squareHeroBanner/ff5f5d8a880f5ee2617baac1c38b169e065192e1ea1d72af9b70ffb136b2a670.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd9a8d62f/products/D70010000044277/screenShot/0fe54360e6a881ee6fba68bef63358ad30d4df029d3060902ca20908ebe734cb.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa3a1a062/products/D70010000044277/screenShot/f5974fe686aee591787fbaade2ac4a96d4839e867c69d0b54fd27eb9b25e3876.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw63ca3a80/products/D70010000044277/screenShot/c66d8a91d27854b07fa293cef2717ff7143c4e4f657c65467a842237ff06047e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6a083473/products/D70010000044277/screenShot/6128b33b5637529112f1341c9e44391f5ba3358c8e2e97ceab43c71dd94047e6.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1d09bfe1/products/D70010000044277/screenShot/ff910ec2ccda9972557a4148198d735e91d2b45286c6974f677518b6e1815255.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw605f65d1/products/D70010000044277/screenShot/c78f96dba296b4deb0ac5aa03dcfec24d1d999b918a0b3c46597653c9fff29f0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000044277",
+        "updatedAt": "2026-12-29T19:53:14.609Z"
+      }
+    ]
+  }
+}

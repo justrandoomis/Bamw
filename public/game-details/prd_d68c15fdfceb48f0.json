@@ -1,0 +1,114 @@
+{
+  "id": "prd_d68c15fdfceb48f0",
+  "slug": "the-adventures-of-elliot-the-millennium-tales",
+  "title": "The Adventures of Elliot: The Millennium Tales",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:56:06.276Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Claytechworks Co. Ltd.",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "completionMain": 18.5,
+    "completionExtras": 27,
+    "completionAll": 34.5,
+    "releaseDate": "2026-06-18",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "size": "14.52 GB",
+    "downloadSizeGb": 14.5244140625,
+    "product_code": "BEEPAAMJA",
+    "nintendoGameCode": "BEEPAAMJA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-adventures-of-elliot-the-millennium-tales-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116884/585f6d8f18cbeb7a7e12aa90061cebc80b18a34cdbc860ba005cb6ff7999a72c",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000116884/92db9e8397161aa90889e090c0d0b2de9878959812ab0461c5547d69d9a92a94",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116884/84c9aeb2f293313ddaa4c987c6336a1f17bb01e65956475e4b5c39250b290851",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116884/01954c2e0100c9a1644e14c4486e96fa91d77d63ed7d94801200f4c3800e210a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116884/d2485df69f1c320e008bcfec0cf30b19e8e8a1ccbe47cdd3beee438bced6f66c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116884/100451cd746259f0bcaaaa096e4835c3f3fba7993bcf7048a4cd9d66133cf4ac",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116884/f5f811c63d7058ef67101c9362873f3f0fe0b551e8b9512b6deed912cfa877bc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116884/2f3d1121378164948059d58601b8794299083f0a34637571441ea1e5536cd710",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116884/Video/56b72745dd8db53c42baca67519888a49703776a0aab6e8a8f231975ae77caab.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116884/Video/56b72745dd8db53c42baca67519888a49703776a0aab6e8a8f231975ae77caab.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116884/Video/0b7ab8f1682a63593e88d6e0ab92c2bb4a5dc6e5f479c9bb928b05bcedfd352b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116884/Video/0b7ab8f1682a63593e88d6e0ab92c2bb4a5dc6e5f479c9bb928b05bcedfd352b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-adventures-of-elliot-the-millennium-tales-switch-2/",
+        "updatedAt": "2026-12-29T18:39:58.278Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-adventures-of-elliot-the-millennium-tales",
+        "updatedAt": "2026-12-29T18:39:58.278Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "The Adventures of Elliot: The Millennium Tales Digital Deluxe Upgrade"
+      }
+    ]
+  }
+}

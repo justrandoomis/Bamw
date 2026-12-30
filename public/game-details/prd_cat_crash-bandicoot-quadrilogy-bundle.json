@@ -1,0 +1,94 @@
+{
+  "id": "prd_cat_crash-bandicoot-quadrilogy-bundle",
+  "slug": "crash-bandicoot-quadrilogy-bundle",
+  "title": "Crash Bandicoot - Quadrilogy Bundle",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:14:42.180Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Toys For Bob",
+    "publisher": "Activision",
+    "genres": [
+      "Action",
+      "Platformer"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/crash-bandicoot-quadrilogy-bundle-switch/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-07-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_CrashBandicootQuadrilogyBundle_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_crashbandicootquadrilogybundle/NSwitchDS_CrashBandicootQuadrilogyBundle_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_crashbandicootquadrilogybundle/NSwitchDS_CrashBandicootQuadrilogyBundle_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_crashbandicootquadrilogybundle/NSwitchDS_CrashBandicootQuadrilogyBundle_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_crashbandicootquadrilogybundle/NSwitchDS_CrashBandicootQuadrilogyBundle_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_crashbandicootquadrilogybundle/NSwitchDS_CrashBandicootQuadrilogyBundle_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_crashbandicootquadrilogybundle/NSwitchDS_CrashBandicootQuadrilogyBundle_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70070000012571/Video/0cae543cc38c802228c0b511570ce45db0513965d92347bd4327595e4d9034fa.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70070000012571/Video/0cae543cc38c802228c0b511570ce45db0513965d92347bd4327595e4d9034fa.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Crash-Bandicoot-Quadrilogy-Bundle-2014002.html",
+        "updatedAt": "2026-12-29T21:14:05.059Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/crash-bandicoot-quadrilogy-bundle-switch/",
+        "updatedAt": "2026-12-29T21:14:05.059Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/crash-bandicoot-quadrilogy-bundle",
+        "updatedAt": "2026-12-29T21:14:05.059Z"
+      }
+    ]
+  }
+}

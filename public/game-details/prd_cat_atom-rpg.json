@@ -1,0 +1,121 @@
+{
+  "id": "prd_cat_atom-rpg",
+  "slug": "atom-rpg",
+  "title": "ATOM RPG",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:43:25.495Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "ATENT GAMES",
+    "developer": "Atom Team",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/atom-rpg-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "Strategy",
+      "Other",
+      "RPG"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2020-09-04",
+    "supportedLanguages": "English, Spanish, French, Italian, Russian, Chinese",
+    "languages": "English, Spanish, French, Italian, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.2 GB",
+    "downloadSizeGb": 4.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_AtomRpg_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_atomrpg_en/NSwitchDS_AtomRpg_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_atomrpg_en/NSwitchDS_AtomRpg_02_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_atomrpg_en/NSwitchDS_AtomRpg_03_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_atomrpg_en/NSwitchDS_AtomRpg_04_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_atomrpg_en/NSwitchDS_AtomRpg_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_atomrpg_en/NSwitchDS_AtomRpg_06_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000030533/Video/67848ceb78d52fd948958c851fb373de291ae2ea193061ad69dfc0575ae10a0c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000030533/Video/67848ceb78d52fd948958c851fb373de291ae2ea193061ad69dfc0575ae10a0c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/ATOM-RPG-1837206.html",
+        "updatedAt": "2026-12-29T19:23:13.486Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/atom-rpg-switch/",
+        "updatedAt": "2026-12-29T19:23:13.486Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Supporter Pack"
+      }
+    ],
+    "nintendoGameCode": "HACPAX83A",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_AtomRpg_image500w.jpg"
+  }
+}

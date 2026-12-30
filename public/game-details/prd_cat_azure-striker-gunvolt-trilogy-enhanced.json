@@ -1,0 +1,97 @@
+{
+  "id": "prd_cat_azure-striker-gunvolt-trilogy-enhanced",
+  "slug": "azure-striker-gunvolt-trilogy-enhanced",
+  "title": "Azure Striker Gunvolt Trilogy Enhanced",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:09:51.937Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "INTI CREATES",
+    "publisher": "Inti Creates",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-07-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "7.1 GB",
+    "downloadSizeGb": 7.1,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/azurestrikergunvolttrilogyenhanced/16x9_AzureStrikerGunvoltTrilogyEnhanced_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000135981/7daadd27ec49c5221c7ef6be78c72b33bc6133718dc1fa90e4db34a9c7e0aa86",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000135981/89f59013b72218058d7d91cfdaf4dada15535db72ce7ce62322afc5ef12aa852",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/azurestrikergunvolttrilogyenhanced/nswitch_azurestrikergunvolttrilogyenhanced/AzureStrikerGunvoltTrilogyEnhanced_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/azurestrikergunvolttrilogyenhanced/nswitch_azurestrikergunvolttrilogyenhanced/AzureStrikerGunvoltTrilogyEnhanced_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000135981/b67e4adc1421b07071b3f63c374605e3f4309c258686d4697aade61e1dc17132",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/azurestrikergunvolttrilogyenhanced/nswitch_azurestrikergunvolttrilogyenhanced/AzureStrikerGunvoltTrilogyEnhanced_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000135981/307e97b98ad140b3e612e8c5ef78c04874f48b167f42c441d503b3b387e90583",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000135981/c8264cea2767f10a4b324e333707effe1a29719800a7fe20b8df93bda5f9b311",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000135981/33a426ec656248af4f6bae49958e0708c944e21a529f0934cb566b3618da0c8b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Azure-Striker-Gunvolt-Trilogy-Enhanced-2879733.html",
+        "updatedAt": "2026-12-29T20:14:20.370Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/azure-striker-gunvolt-trilogy-enhanced",
+        "updatedAt": "2026-12-29T20:14:20.370Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/azurestrikergunvolttrilogyenhanced/1x1_AzureStrikerGunvoltTrilogyEnhanced_image500w.jpg"
+  }
+}

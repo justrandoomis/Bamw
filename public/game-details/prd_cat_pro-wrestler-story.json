@@ -1,0 +1,143 @@
+{
+  "id": "prd_cat_pro-wrestler-story",
+  "slug": "pro-wrestler-story",
+  "title": "Pro Wrestler Story",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:10:11.650Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Kairosoft",
+    "publisher": "Kairosoft",
+    "genres": [
+      "Fighting",
+      "Simulation",
+      "Sports",
+      "Other"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pro-wrestler-story-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-02-19",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "164.0 MB",
+    "downloadSizeGb": 0.16015625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/prowrestlerstory/2x1_ProWrestlerStory_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/prowrestlerstory/nswitch_prowrestlerstory/ProWrestlerStory_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/prowrestlerstory/nswitch_prowrestlerstory/ProWrestlerStory_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/prowrestlerstory/nswitch_prowrestlerstory/ProWrestlerStory_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/prowrestlerstory/nswitch_prowrestlerstory/ProWrestlerStory_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/prowrestlerstory/nswitch_prowrestlerstory/ProWrestlerStory_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088836/ffcc78abc0dcdb8a95214c8b368eb44a698fb1f8d405cf9c36b832f0d611b562",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088836/02eee55979d8169aafc9b407da4de627a174ab66fc7a4f06ff6c8ec02577ec30",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088836/0fde307d685a11bf7743689772adb397d85901b2a458456b9ad39be6f0c6dbe3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088836/b6f30fd3a6030e81887d933b2a841c3cb86211ae07c5819b70ba5ccf09d40106",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088836/308db9b866510bc9fcf6b1a0057ac8fb97c8f623acb2f52edbdf6cbe616f23be",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/zlk1dsc9tfiq4ct8hruz.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/zlk1dsc9tfiq4ct8hruz.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Pro-Wrestler-Story-2746268.html",
+        "updatedAt": "2026-12-29T20:15:06.123Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pro-wrestler-story-switch/",
+        "updatedAt": "2026-12-29T20:15:06.123Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pro-wrestler-story",
+        "updatedAt": "2026-12-29T20:15:06.123Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/prowrestlerstory/1x1_ProWrestlerStory_image500w.jpg"
+  }
+}

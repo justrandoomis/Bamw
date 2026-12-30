@@ -1,0 +1,239 @@
+{
+  "id": "prd_cat_wingspan",
+  "slug": "wingspan",
+  "title": "Wingspan",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:56:42.574Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Monster Couch",
+    "publisher": "Monster Couch",
+    "completionMain": 2,
+    "completionExtras": 11.5,
+    "completionAll": 76.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/wingspan-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Board Game",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2020-12-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.3 GB",
+    "downloadSizeGb": 2.3,
+    "numberOfPlayers": "Single System (1-5), Online (2-5)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-5",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Wingspan_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_wingspan/NSwitchDS_Wingspan_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_wingspan/NSwitchDS_Wingspan_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_wingspan/NSwitchDS_Wingspan_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_wingspan/NSwitchDS_Wingspan_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_wingspan/NSwitchDS_Wingspan_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028355/ff0eb0569210abf6f05dafc0fe1197f8910fbdd17294f7f0036ea3b53042eb73",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028355/eb2ed1f744313a35ec6820c9ac7e11ae146cae284299fab4788fc289ba3032cc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028355/e3150d590b125c00df013330feb259f88ec5a88b40c45d36ed9714834683aa21",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028355/205efa3b209a5ba188672eb631e0bd93d76f647519b71f63199f57da0eff18a3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/auyoe0ujz2riyneiyaww.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/q2irgtpcilhtxggartma.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/vpmezbheb9vs5nl6xkae.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/6153730fb939d63b7536ae4062c56b69d9439f619032d4b77d26bf2f7c532aad.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/6153730fb939d63b7536ae4062c56b69d9439f619032d4b77d26bf2f7c532aad.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/3fc6e1276a71aa89450dd2ca73598dfc539f5d3148ca70ea3fbea73abc34b32e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/3fc6e1276a71aa89450dd2ca73598dfc539f5d3148ca70ea3fbea73abc34b32e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/9e21833db5e834ef34b1f83a6d03991440fdca928e0128964b9ae9f3f73ff814.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/9e21833db5e834ef34b1f83a6d03991440fdca928e0128964b9ae9f3f73ff814.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/815f8a99bbc3ccd68ad7353a5cfdfe3ee4ac9ab898492b4e6b92343929ef684f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/815f8a99bbc3ccd68ad7353a5cfdfe3ee4ac9ab898492b4e6b92343929ef684f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/c4bde82d94e435f2bf11861e36557fe8de5aa50370823123b0c0e94cd453bf0d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/c4bde82d94e435f2bf11861e36557fe8de5aa50370823123b0c0e94cd453bf0d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/7983f4327ad1f640579627d015731344cec24fbc809a861cdcdd0cbc073bd1df.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/7983f4327ad1f640579627d015731344cec24fbc809a861cdcdd0cbc073bd1df.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/a5944c840564456ca057e7edcbb16c0e9bcef30b2fddc86ea2bae4b9e643f893.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/a5944c840564456ca057e7edcbb16c0e9bcef30b2fddc86ea2bae4b9e643f893.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/83e0e0f148607dc6b088ccd95a00d96739c8a008ce6f3f0d186e9e13d7fe3624.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/83e0e0f148607dc6b088ccd95a00d96739c8a008ce6f3f0d186e9e13d7fe3624.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/5a74ab7ee0561f3fc66d6966f0a14c2d5c8901f3e19691100dbb896a6301ca75.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028355/Video/5a74ab7ee0561f3fc66d6966f0a14c2d5c8901f3e19691100dbb896a6301ca75.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/WINGSPAN-1742947.html",
+        "updatedAt": "2026-12-29T19:47:48.689Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/wingspan-switch/",
+        "updatedAt": "2026-12-29T19:47:48.689Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/wingspan",
+        "updatedAt": "2026-12-29T19:47:48.689Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Wingspan: European Expansion"
+      },
+      {
+        "name": "WINGSPAN: Oceania Expansion"
+      },
+      {
+        "name": "Seasonal Decorative Pack"
+      },
+      {
+        "name": "Woodland Wonders Decorative Pack"
+      },
+      {
+        "name": "Seasonal Decorative Pack 2"
+      },
+      {
+        "name": "Wingspan: Asia Expansion"
+      },
+      {
+        "name": "Wingspan: European Expansion + Wingspan: Oceania Expansion + Wingspan: Asia Expansion"
+      },
+      {
+        "name": "European + Oceania + Asia + Decorative Packs"
+      },
+      {
+        "name": "WINGSPAN: Decorative Packs Bundle"
+      },
+      {
+        "name": "Wingspan Bird Pack: British Birds"
+      },
+      {
+        "name": "Wingspan: Bird Packs Season Pass"
+      },
+      {
+        "name": "Wingspan Bird Pack: Additional Asian Avians"
+      },
+      {
+        "name": "Wingspan Bird Pack: Birds of Continental Europe"
+      },
+      {
+        "name": "Wingspan Bird Pack: Birds of the U.S.A."
+      },
+      {
+        "name": "Wingspan Bird Pack: Birds of Canada"
+      },
+      {
+        "name": "Wingspan Bird Pack: Birds of New Zealand"
+      }
+    ],
+    "nintendoGameCode": "HACPAXJUA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Wingspan_image500w.jpg"
+  }
+}

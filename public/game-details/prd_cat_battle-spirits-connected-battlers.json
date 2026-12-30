@@ -1,0 +1,24 @@
+{
+  "id": "prd_cat_battle-spirits-connected-battlers",
+  "slug": "battle-spirits-connected-battlers",
+  "title": "Battle Spirits: Connected Battlers",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:48:33.667Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "フリュー株式会社",
+    "releaseDate": "2022-04-14",
+    "genres": [
+      "Simulation"
+    ],
+    "numberOfPlayers": "Offline (1), Online (2)",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/battle-spirits-connected-battlers",
+        "updatedAt": "2026-12-29T19:48:33.667Z"
+      }
+    ]
+  }
+}

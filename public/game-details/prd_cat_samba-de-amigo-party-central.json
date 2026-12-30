@@ -1,0 +1,234 @@
+{
+  "id": "prd_cat_samba-de-amigo-party-central",
+  "slug": "samba-de-amigo-party-central",
+  "title": "Samba de Amigo: Party Central",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:44:32.184Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SEGA",
+    "publisher": "SEGA",
+    "genres": [
+      "Music"
+    ],
+    "completionMain": 4,
+    "completionExtras": 7.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/samba-de-amigo-party-central-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-08-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "numberOfPlayers": "Single System (1-2), Online (1-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_SambaDeAmigoPartyCentral_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sambadeamigopartycentral/NSwitch_SambaDeAmigoPartyCentral_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sambadeamigopartycentral/NSwitch_SambaDeAmigoPartyCentral_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sambadeamigopartycentral/NSwitch_SambaDeAmigoPartyCentral_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sambadeamigopartycentral/NSwitch_SambaDeAmigoPartyCentral_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sambadeamigopartycentral/NSwitch_SambaDeAmigoPartyCentral_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sambadeamigopartycentral/NSwitch_SambaDeAmigoPartyCentral_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053751/d60337d668cd94eec6432be15c251536143eaee0245b398e01fccf0bcbd9a515",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053751/a4a87bf99ef416330d0887e4d32499181190b2d637cb3a7adf929be1c8330a15",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053751/b411834153fa3481d8dab574d9dbe84289f32d31e5d564810637841df19d4d97",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Samba-de-Amigo-Party-Central-2337690.html",
+        "updatedAt": "2026-12-29T19:25:14.599Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/samba-de-amigo-party-central-switch/",
+        "updatedAt": "2026-12-29T19:25:14.599Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/samba-de-amigo-party-central",
+        "updatedAt": "2026-12-29T19:25:14.599Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A8WLA.jpg",
+        "updatedAt": "2026-12-29T23:44:32.184Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "\"Open your heart\" from Sonic Adventure"
+      },
+      {
+        "name": "\"I'm Here\" from Sonic Frontiers"
+      },
+      {
+        "name": "\"Reach for the Stars (Re-Colors)\" from Sonic Colors: Ultimate"
+      },
+      {
+        "name": "Sonic the Hedgehog Costume"
+      },
+      {
+        "name": "Tails Costume"
+      },
+      {
+        "name": "Morolian Costume"
+      },
+      {
+        "name": "Ai Ai Costume"
+      },
+      {
+        "name": "Ai Ai Accessory"
+      },
+      {
+        "name": "Green Puyo Accessory"
+      },
+      {
+        "name": "Blue Puyo Accessory"
+      },
+      {
+        "name": "Red Puyo Accessory"
+      },
+      {
+        "name": "Eggman Maracas"
+      },
+      {
+        "name": "Puyo Puyo Maracas"
+      },
+      {
+        "name": "Sonic the Hedgehog Ring Sound Effect"
+      },
+      {
+        "name": "Ai Ai Icon"
+      },
+      {
+        "name": "Puyo Puyo Icon"
+      },
+      {
+        "name": "Sonic the Hedgehog Icon"
+      },
+      {
+        "name": "Tails Icons"
+      },
+      {
+        "name": "Space Channel 5 Icon"
+      },
+      {
+        "name": "\"Go Go Cheer Girl!\" from Space Channel 5"
+      },
+      {
+        "name": "\"Baka Mitai (Taxi Driver Edition)\" from Ryu Ga Gotoku Studio"
+      },
+      {
+        "name": "\"Theme of Phantom R\" from Rhythm Thief & The Emperor's Treasure"
+      },
+      {
+        "name": "Samba de Amigo: Party Central Deluxe Upgrade Pack"
+      },
+      {
+        "name": "Sonic the Hedgehog Music Pack"
+      },
+      {
+        "name": "K-Pop Music Pack"
+      },
+      {
+        "name": "SEGA Music Pack"
+      },
+      {
+        "name": "MATSUKENSAMBAII Style Costume"
+      },
+      {
+        "name": "Joker & Morgana Costume and Accessories Pack"
+      },
+      {
+        "name": "Phantom Thieves of Hearts Music Pack"
+      },
+      {
+        "name": "Virtual Singer Music Pack"
+      },
+      {
+        "name": "Amigo's Favorites Music Pack"
+      },
+      {
+        "name": "Party Music Pack"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A8WLA-US-d9fce615d843.jpg"
+  }
+}

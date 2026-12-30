@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_ritual-of-raven",
+  "slug": "ritual-of-raven",
+  "title": "Ritual of Raven",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:11:07.657Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Team17",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ritual-of-raven-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "RPG"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-08-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "589.0 MB",
+    "downloadSizeGb": 0.5751953125,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ritualofraven/2x1_RitualOfRaven_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ritualofraven/nswitch_ritualofraven/RitualOfRaven_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ritualofraven/nswitch_ritualofraven/RitualOfRaven_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ritualofraven/nswitch_ritualofraven/RitualOfRaven_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ritualofraven/nswitch_ritualofraven/RitualOfRaven_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ritualofraven/nswitch_ritualofraven/RitualOfRaven_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ritualofraven/nswitch_ritualofraven/RitualOfRaven_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095661/de53645d9342cad749b42c78dd405feeb40e5ff23719dd0de79773ea70c5386e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095661/0b0a6280c06f9e37393a779d3b0c7aa29bb3c220b5c94b36f865b6a94dc55763",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095661/713b935b5c866e8cc0dbce8e177d9adb13bf3f412d25350fa013138ce5358707",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ritual-of-Raven-2880890.html",
+        "updatedAt": "2026-12-29T20:16:36.530Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ritual-of-raven-switch/",
+        "updatedAt": "2026-12-29T20:16:36.530Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ritualofraven/1x1_RitualOfRaven_image500w.jpg"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "prd_17105a2338f648ee",
+  "slug": "final-fantasy-xii-the-zodiac-age",
+  "title": "FINAL FANTASY XII THE ZODIAC AGE",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:56:20.831Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SQUARE ENIX",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 40.5,
+    "completionExtras": 62.5,
+    "completionAll": 105.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/final-fantasy-xii-the-zodiac-age-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-04-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "12.7 GB",
+    "downloadSizeGb": 12.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_FinalFantasyXIITheZodiacAge_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_finalfantasyxiithezodiacage/NSwitch_FinalFantasyXIITheZodiacAge_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_finalfantasyxiithezodiacage/NSwitch_FinalFantasyXIITheZodiacAge_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_finalfantasyxiithezodiacage/NSwitch_FinalFantasyXIITheZodiacAge_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_finalfantasyxiithezodiacage/NSwitch_FinalFantasyXIITheZodiacAge_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_finalfantasyxiithezodiacage/NSwitch_FinalFantasyXIITheZodiacAge_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_finalfantasyxiithezodiacage/NSwitch_FinalFantasyXIITheZodiacAge_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000009746/Video/a26299329c3136426122082e09a5e8c653fed39f01dfe9541c95febfbbeacbf5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000009746/Video/a26299329c3136426122082e09a5e8c653fed39f01dfe9541c95febfbbeacbf5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/FINAL-FANTASY-XII-THE-ZODIAC-AGE-1438870.html",
+        "updatedAt": "2026-12-29T18:40:29.566Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/final-fantasy-xii-the-zodiac-age-switch/",
+        "updatedAt": "2026-12-29T18:40:29.566Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/final-fantasy-xii-the-zodiac-age",
+        "updatedAt": "2026-12-29T18:40:29.566Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/APSWA.jpg",
+        "updatedAt": "2026-12-29T22:56:20.831Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAPSWA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_FinalFantasyXIITheZodiacAge_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/APSWA-US-6adba5fe5918.jpg"
+  }
+}

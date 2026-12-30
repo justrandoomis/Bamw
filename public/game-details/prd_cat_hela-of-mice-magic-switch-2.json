@@ -1,0 +1,105 @@
+{
+  "id": "prd_cat_hela-of-mice-magic-switch-2",
+  "slug": "hela-of-mice-magic-switch-2",
+  "title": "Hela: of Mice & Magic",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:29:00.918Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "MY.GAMES",
+    "developer": "Windup",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hela-of-mice-and-magic-switch-2/",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-12-01",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "5.4 GB",
+    "downloadSizeGb": 5.4,
+    "numberOfPlayers": "Single System (1-2), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-4",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/uuw3lhbx9qbe3fmnvinw",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000100021/c5872eacb580d7b231d5ab895f49842a18cfaaa99e95448191b7f313d0e53996",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/rouxr63y0zch6bjv1dal",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/nkyexewidy3oavlzb2ol",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/tgyx1pbctctkcfq5kgpv",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/vflnxh0dmibhazdrp10t",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/twru3kds77wsul7fe0cq",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/coreuplp2owftzzxa8u3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100021/Video/abbe9362a4a23f97bf6939a46429225c88933f7cf5c7f8519c94572faf210008.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100021/Video/abbe9362a4a23f97bf6939a46429225c88933f7cf5c7f8519c94572faf210008.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100021/Video/ec91aee3946e6e5cbabb42d3f2e4776b9207d371659b7519602e2c1a6add25a2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100021/Video/ec91aee3946e6e5cbabb42d3f2e4776b9207d371659b7519602e2c1a6add25a2.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Hela-of-Mice-Magic-3211796.html",
+        "updatedAt": "2026-12-30T13:29:01.008Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hela-of-mice-and-magic-switch-2/",
+        "updatedAt": "2026-12-30T13:29:01.008Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true
+  }
+}

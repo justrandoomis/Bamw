@@ -1,0 +1,75 @@
+{
+  "id": "prd_cat_piofiore-episodio1926",
+  "slug": "piofiore-episodio1926",
+  "title": "Piofiore: Episodio1926",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:22:35.261Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Aksys Games",
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2022-09-22",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "6.5 GB",
+    "downloadSizeGb": 6.5,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_PiofioreEpisodio1926_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_piofioreepisodio1926/NSwitch_PiofioreEpisodio1926_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_piofioreepisodio1926/NSwitch_PiofioreEpisodio1926_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_piofioreepisodio1926/NSwitch_PiofioreEpisodio1926_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_piofioreepisodio1926/NSwitch_PiofioreEpisodio1926_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_piofioreepisodio1926/NSwitch_PiofioreEpisodio1926_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_piofioreepisodio1926/NSwitch_PiofioreEpisodio1926_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/m2gxyicocu5jxeqpdqy7.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Piofiore-Episodio-1926-2256954.html",
+        "updatedAt": "2026-12-29T19:01:56.976Z"
+      }
+    ]
+  }
+}

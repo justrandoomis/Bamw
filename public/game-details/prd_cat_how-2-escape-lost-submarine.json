@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_how-2-escape-lost-submarine",
+  "slug": "how-2-escape-lost-submarine",
+  "title": "How 2 Escape: Lost Submarine",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:16:56.321Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "MAXIMUM ENT FRANCE",
+    "developer": "Breakfirst Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/how-2-escape-lost-submarine-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-06-24",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.8 GB",
+    "downloadSizeGb": 3.8,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/how2escapelostsubmarine/2x1_How2EscapeLostSubmarine_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/how2escapelostsubmarine/nswitchds_how2escapelostsubmarine/How2EscapeLostSubmarine_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/how2escapelostsubmarine/nswitchds_how2escapelostsubmarine/How2EscapeLostSubmarine_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/how2escapelostsubmarine/nswitchds_how2escapelostsubmarine/How2EscapeLostSubmarine_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/how2escapelostsubmarine/nswitchds_how2escapelostsubmarine/How2EscapeLostSubmarine_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/how2escapelostsubmarine/nswitchds_how2escapelostsubmarine/How2EscapeLostSubmarine_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/how2escapelostsubmarine/nswitchds_how2escapelostsubmarine/How2EscapeLostSubmarine_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095745/fca1530e6c89a606edc2028ce5e188f7d2646b0627dbb48c38047b32d1d1a7a6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095745/fdd7effb494f54748d3c32b1aed5358c4be4e404918bfb839271c61d938e40d5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/ftv3mhundg04j2iyejhp.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ftv3mhundg04j2iyejhp.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000095745/Video/5e49c48ecd69388a44e0063aec5672aa58eacf4c51c564c69dd7aae4c846705f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000095745/Video/5e49c48ecd69388a44e0063aec5672aa58eacf4c51c564c69dd7aae4c846705f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/How-2-Escape-Lost-Submarine-2828620.html",
+        "updatedAt": "2026-12-29T18:57:15.358Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/how-2-escape-lost-submarine-switch/",
+        "updatedAt": "2026-12-29T18:57:15.358Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/how2escapelostsubmarine/1x1_How2EscapeLostSubmarine_image500w.jpg"
+  }
+}

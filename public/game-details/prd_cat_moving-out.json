@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_moving-out",
+  "slug": "moving-out",
+  "title": "Moving Out",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:07:40.449Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SMG Studio",
+    "publisher": "Team17",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 5.5,
+    "completionExtras": 9.5,
+    "completionAll": 19.5,
+    "releaseDate": "2020-04-28",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "size": "1.10 GB",
+    "downloadSizeGb": 1.099609375,
+    "product_code": "HACPAUMSA",
+    "nintendoGameCode": "HACPAUMSA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/moving-out-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020400/ae27a33ed8382443f119942e08f8a0c13ee68f755431338b9677ca48857e25ea",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020400/168bf363103f7ee37aa05513b380b76c1fa94724bf28846bc3e16deb290cf2af",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020400/7658c955d0b1f70341a2a4165e78813f258586c50a308bcb3a45e5eff649abcd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020400/7058aefad54efb872ee9e354b2a081975696814a8fa42c7c2f68cb3a1f2daede",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020400/5ee44c59f55c865f2a01c4433224dcd65b4a4958cefa8a9f1e2885ca52d523f7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020400/9326b4f8a769a9db785e7bc76acfc100ad63f36aafb45f9bcd0079d36b64995d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020400/e8d1fc9195cb0bbedec96c54327bdef83f37ae28961865c3e9df0a3402c48082",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020400/Video/780e617b7275ec78f406c31f55e04854e1ebfea4e6abcebeb73f87f90bfc89a0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020400/Video/780e617b7275ec78f406c31f55e04854e1ebfea4e6abcebeb73f87f90bfc89a0.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/moving-out-switch/",
+        "updatedAt": "2026-12-29T20:09:33.104Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/moving-out",
+        "updatedAt": "2026-12-29T20:09:33.104Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AUMSA.jpg",
+        "updatedAt": "2026-12-30T00:07:40.449Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Moving Out - The Employees of the Month Pack"
+      },
+      {
+        "name": "Moving Out - Movers in Paradise"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AUMSA-US-f46f1428ceb2.jpg"
+  }
+}

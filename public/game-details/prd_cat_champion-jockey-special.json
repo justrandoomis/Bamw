@@ -1,0 +1,22 @@
+{
+  "id": "prd_cat_champion-jockey-special",
+  "slug": "champion-jockey-special",
+  "title": "Champion Jockey Special",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:29:54.151Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "コーエーテクモゲームス",
+    "releaseDate": "2017-09-14",
+    "numberOfPlayers": "1 - 2",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/champion-jockey-special",
+        "updatedAt": "2026-12-29T19:29:54.151Z"
+      }
+    ]
+  }
+}

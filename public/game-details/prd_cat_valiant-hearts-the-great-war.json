@@ -1,0 +1,128 @@
+{
+  "id": "prd_cat_valiant-hearts-the-great-war",
+  "slug": "valiant-hearts-the-great-war",
+  "title": "Valiant Hearts: The Great War",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:59:35.759Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft Montpellier",
+    "publisher": "Ubisoft",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 7.5,
+    "completionAll": 9,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/valiant-hearts-the-great-war-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2018-11-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.4 GB",
+    "downloadSizeGb": 1.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_ValiantHeartsTheGreatWar_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_valiantheartsthegreatwar/NSwitchDS_ValiantHeartsTheGreatWar_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_valiantheartsthegreatwar/NSwitchDS_ValiantHeartsTheGreatWar_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_valiantheartsthegreatwar/NSwitchDS_ValiantHeartsTheGreatWar_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_valiantheartsthegreatwar/NSwitchDS_ValiantHeartsTheGreatWar_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_valiantheartsthegreatwar/NSwitchDS_ValiantHeartsTheGreatWar_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000010488/aa294bd6d466b46194f570930ac7413fbcae24889f31d147effd7ca217d2bc11",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000010488/14f7e87b509ee5eff6df08d5e6819a31cd39021e426cfc77610c51b2720ef548",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000010488/cba8d318b7ff81d85e49755f7bb0f0c64774dc78a015368c2eb35fe1dda8a82a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/js99o0lfckwotvxbe9kc.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000010488/Video/4586c97ac98b0bbe45a85fba5e0c95649499d4b32dcdc4ce3132b9ac20b2f0c6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000010488/Video/4586c97ac98b0bbe45a85fba5e0c95649499d4b32dcdc4ce3132b9ac20b2f0c6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Valiant-Hearts-The-Great-War--1466140.html",
+        "updatedAt": "2026-12-29T19:54:16.781Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/valiant-hearts-the-great-war-switch/",
+        "updatedAt": "2026-12-29T19:54:16.781Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/valiant-hearts-the-great-war",
+        "updatedAt": "2026-12-29T19:54:16.781Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAP7GA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_ValiantHeartsTheGreatWar_enGB_image500w.jpg"
+  }
+}

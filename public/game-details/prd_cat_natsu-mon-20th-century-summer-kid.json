@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_natsu-mon-20th-century-summer-kid",
+  "slug": "natsu-mon-20th-century-summer-kid",
+  "title": "Natsu-Mon: 20th Century Summer Kid",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:54.165Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "TOYBOX Inc./Millennium Kitchen Co., Ltd.",
+    "publisher": "Spike Chunsoft US",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 16,
+    "completionExtras": 31.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/natsu-mon-20th-century-summer-kid-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-08-05",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.3 GB",
+    "downloadSizeGb": 3.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Natsu-Mon: 20th Century Summer Kid: Broadcast Over Sunset"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_NatsuMon20thCenturySummerKid_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_natsumon20thcenturysummerkid/NSwitchDS_NatsuMon20thCenturySummerKid_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_natsumon20thcenturysummerkid/NSwitchDS_NatsuMon20thCenturySummerKid_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_natsumon20thcenturysummerkid/NSwitchDS_NatsuMon20thCenturySummerKid_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_natsumon20thcenturysummerkid/NSwitchDS_NatsuMon20thCenturySummerKid_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_natsumon20thcenturysummerkid/NSwitchDS_NatsuMon20thCenturySummerKid_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_natsumon20thcenturysummerkid/NSwitchDS_NatsuMon20thCenturySummerKid_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000080587/Video/7386e3e5a71336f6009a8f266ef4736349f9821488d678745f6cd7f16508f1b6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000080587/Video/7386e3e5a71336f6009a8f266ef4736349f9821488d678745f6cd7f16508f1b6.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000080587/Video/02f55bc623e974c8073e358af92c354c129480da6735efde80dfce2bd9cbc426.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000080587/Video/02f55bc623e974c8073e358af92c354c129480da6735efde80dfce2bd9cbc426.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Natsu-Mon-20th-Century-Summer-Kid-2619538.html",
+        "updatedAt": "2026-12-29T22:26:46.527Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/natsu-mon-20th-century-summer-kid-switch/",
+        "updatedAt": "2026-12-29T22:26:46.527Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/natsu-mon-20th-century-summer-kid",
+        "updatedAt": "2026-12-29T22:26:46.527Z"
+      }
+    ]
+  }
+}

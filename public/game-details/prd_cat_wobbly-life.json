@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_wobbly-life",
+  "slug": "wobbly-life",
+  "title": "Wobbly Life",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:46:23.087Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "RubberBandGames",
+    "publisher": "Curve Digital",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 13.5,
+    "completionExtras": 35,
+    "completionAll": 36,
+    "numberOfPlayers": "Offline (1 - 4), Online (1 - 4)",
+    "supportedLanguages": "Portuguese, English, Spanish, French, German, Russian, Korean, Chinese (Simplified), Chinese (Traditional), Japanese, Polish",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131308/41f2b93cba2023c7abed29475c62372d8a9cc7b3e056581356995ac64b033d75",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131308/06f088f15feec2a96e85f906bb831e68f9ff31d93e3c900ddecb649da6abaaac",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131308/3c70a1ac2cbed3c4cc7bb3f510f7b0908127f89df2af00a195faedb0efa5c368",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131308/5da9fe0699461eb2897ad363b412e6ecff28b851a432d0286604e526906c1ab4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131308/3d4ecf57b479aaad051b2d23b6f66763fc114e59b4749426a198781560e842e8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131308/48685be90df4c6a6368cf92f3c060f28728c46f19f8440d9704c9d93e011372d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/wobbly-life",
+        "updatedAt": "2026-12-29T19:28:19.911Z"
+      }
+    ]
+  }
+}

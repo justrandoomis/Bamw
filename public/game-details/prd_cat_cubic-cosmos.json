@@ -1,0 +1,128 @@
+{
+  "id": "prd_cat_cubic-cosmos",
+  "slug": "cubic-cosmos",
+  "title": "Cubic Cosmos",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:14:48.597Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Happy Player",
+    "publisher": "Happy Player",
+    "genres": [
+      "Adventure",
+      "Board Game",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 4,
+    "completionAll": 15,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cubic-cosmos-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-10-15",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.1 GB",
+    "downloadSizeGb": 1.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ngvys1hccktlhxknicvs",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000132786/9303463f1428b497d3ec8096d3f4a266331ab561329b0cd79ef9bedce651c5d8",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fjti6th33e4dfqqvkfbr",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/xdwum1ddfuacqakvwiig",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ykxfk24qztd6d9jb1t9p",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/uo5krpuxryuz1q5dtg5v",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dyhrcdfbxn6z22qfvefw",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/onnp1lqznfxlhnn02zpp",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000132786/abde018451aee076dd3440ba90158013f98f6582a6ff9de06cd939e3b8cc51b0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/uhaycnyqq9baixf3zudi.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/uhaycnyqq9baixf3zudi.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000132786/Video/b337b89057974867c1b6c86a86d224e3caf1c9b861200ac2b6a529df71d515ac.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000132786/Video/b337b89057974867c1b6c86a86d224e3caf1c9b861200ac2b6a529df71d515ac.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cubic-Cosmos-3207439.html",
+        "updatedAt": "2026-12-29T21:14:26.636Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cubic-cosmos-switch/",
+        "updatedAt": "2026-12-29T21:14:26.636Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cubic-cosmos",
+        "updatedAt": "2026-12-29T21:14:26.636Z"
+      }
+    ]
+  }
+}

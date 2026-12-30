@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_suikoden-i-ii-hd-remaster-for-nintendo-switch-2-gate-rune-and-dunan-unification-wars",
+  "slug": "suikoden-i-ii-hd-remaster-for-nintendo-switch-2-gate-rune-and-dunan-unification-wars",
+  "title": "Suikoden I&II HD Remaster for Nintendo Switch 2 Gate Rune and Dunan Unification Wars",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:25:16.617Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KONAMI",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/suikoden-i-and-ii-hd-remaster-for-nintendo-switch-2-gate-rune-and-dunan-unification-wars-switch-2/",
+    "genres": [
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "10.9 GB",
+    "downloadSizeGb": 10.9,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/suikoden1and2hdremasterfornintendoswtich2/2x1_Suikoden1And2HDRemasterforNintendoSwtich2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/suikoden1and2hdremasterfornintendoswtich2/nswitch2_suikoden1and2hdremasterfornintendoswtich2/Suikoden1And2HDRemasterforNintendoSwtich2_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/suikoden1and2hdremasterfornintendoswtich2/nswitch2_suikoden1and2hdremasterfornintendoswtich2/Suikoden1And2HDRemasterforNintendoSwtich2_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/suikoden1and2hdremasterfornintendoswtich2/nswitch2_suikoden1and2hdremasterfornintendoswtich2/Suikoden1And2HDRemasterforNintendoSwtich2_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/suikoden1and2hdremasterfornintendoswtich2/nswitch2_suikoden1and2hdremasterfornintendoswtich2/Suikoden1And2HDRemasterforNintendoSwtich2_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/suikoden1and2hdremasterfornintendoswtich2/nswitch2_suikoden1and2hdremasterfornintendoswtich2/Suikoden1And2HDRemasterforNintendoSwtich2_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/suikoden1and2hdremasterfornintendoswtich2/nswitch2_suikoden1and2hdremasterfornintendoswtich2/Suikoden1And2HDRemasterforNintendoSwtich2_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095288/875b4dc482a348643c9cf2898cd03ab4034fdeb55568772cb3a38b122fd47e64",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095288/Video/fc74c7ef0448c1ce37e43ee86aac48a8816dff1ae003268a8c505c28f7d6c232.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095288/Video/fc74c7ef0448c1ce37e43ee86aac48a8816dff1ae003268a8c505c28f7d6c232.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Suikoden-I-II-HD-Remaster-for-Nintendo-Switch-2-Gate-Rune-and-Dunan-Unification-Wars-2808569.html",
+        "updatedAt": "2026-12-30T13:25:16.696Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/suikoden-i-and-ii-hd-remaster-for-nintendo-switch-2-gate-rune-and-dunan-unification-wars-switch-2/",
+        "updatedAt": "2026-12-30T13:25:16.696Z"
+      }
+    ]
+  }
+}

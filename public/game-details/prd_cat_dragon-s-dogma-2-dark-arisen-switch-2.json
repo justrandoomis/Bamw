@@ -1,0 +1,145 @@
+{
+  "id": "prd_cat_dragon-s-dogma-2-dark-arisen-switch-2",
+  "slug": "dragon-s-dogma-2-dark-arisen-switch-2",
+  "title": "Dragon's Dogma 2: Dark Arisen",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:16:51.117Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM CO., LTD.",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 25,
+    "completionExtras": 35,
+    "completionAll": 66,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dragons-dogma-2-dark-arisen-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-10-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "49.6 GB",
+    "downloadSizeGb": 49.6,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonsdogma2darkarisen/16x9_DragonsDogma2DarkArisen_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000118031/6800d14992005a8a4e1861877cc514a6ff0932d41e150c35e3ec6c423ec85aef",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonsdogma2darkarisen/nswitch2_dragonsdogma2darkarisen/DragonsDogma2DarkArisen_01.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonsdogma2darkarisen/nswitch2_dragonsdogma2darkarisen/DragonsDogma2DarkArisen_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonsdogma2darkarisen/nswitch2_dragonsdogma2darkarisen/DragonsDogma2DarkArisen_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonsdogma2darkarisen/nswitch2_dragonsdogma2darkarisen/DragonsDogma2DarkArisen_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonsdogma2darkarisen/nswitch2_dragonsdogma2darkarisen/DragonsDogma2DarkArisen_05.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonsdogma2darkarisen/nswitch2_dragonsdogma2darkarisen/DragonsDogma2DarkArisen_06_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/znuoegunpaicuklizt3v.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118031/e755db74c780858a67bdf46aafbb53856d47b9ca867aa68f1360189f36f9fb6a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118031/9bb2548fbcaf96bc136a7c4b1ec930e60dc0a397bdc94474faee8541fed73f46",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118031/a7cc956f253c449239a1f52c168be93807dd7fb4b82b3aaf6fdf10a466f6a532",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118031/22ec21a4e0dc41f038d0710fbda0d6f231bd9c6ceb2c72f47c8299665c15933e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118031/Video/894ab6576c5ff05478a517515392334736dfe61c9551d80d8ac8170a47d7ff9a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118031/Video/894ab6576c5ff05478a517515392334736dfe61c9551d80d8ac8170a47d7ff9a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Dragon-s-Dogma-2-Dark-Arisen-3110779.html",
+        "updatedAt": "2026-12-29T21:32:06.096Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dragons-dogma-2-dark-arisen-switch-2/",
+        "updatedAt": "2026-12-29T21:32:06.096Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dragons-dogma-2-dark-arisen",
+        "updatedAt": "2026-12-29T21:32:06.096Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

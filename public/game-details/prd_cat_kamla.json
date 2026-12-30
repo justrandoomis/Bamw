@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_kamla",
+  "slug": "kamla",
+  "title": "KAMLA",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:23:38.500Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SOFT SOURCE",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kamla-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-10-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamla/16x9_Kamla_LogoOnly_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamla/nswitch_kamla/Kamla_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamla/nswitch_kamla/Kamla_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamla/nswitch_kamla/Kamla_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamla/nswitch_kamla/Kamla_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000097901/b83f51f404ccb163b6f9b327581e921d799cda39917e9e93fbe1d75939da11d3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000097901/91373c223d120697ad558e6ac2be32450ab2a94188d3b7a2db2ea212b01cf4c5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000097901/Video/f9d526e12fcc0fc74c093da36f562cdc804aea5dbdc735d7a45bd71e5d81c147.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000097901/Video/f9d526e12fcc0fc74c093da36f562cdc804aea5dbdc735d7a45bd71e5d81c147.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Kamla-2934313.html",
+        "updatedAt": "2026-12-29T19:03:24.498Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kamla-switch/",
+        "updatedAt": "2026-12-29T19:03:24.498Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamla/1x1_Kamla_LogoOnly_image500w.jpg"
+  }
+}

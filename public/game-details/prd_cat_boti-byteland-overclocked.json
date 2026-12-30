@@ -1,0 +1,135 @@
+{
+  "id": "prd_cat_boti-byteland-overclocked",
+  "slug": "boti-byteland-overclocked",
+  "title": "BOTI: Byteland Overclocked",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:03:56.856Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Purple Ray Studio",
+    "publisher": "Untold Tales",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Adventure",
+      "Arcade"
+    ],
+    "completionMain": 4,
+    "completionExtras": 6.5,
+    "completionAll": 13,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/boti-byteland-overclocked-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-01-09",
+    "supportedLanguages": "Japanese, English, Spanish, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, German, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.6 GB",
+    "downloadSizeGb": 2.6,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-2), Online (1-2)",
+    "mpLocalPlayers": "1-2",
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": "1-2",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/botibytelandoverclocked/2x1_BotiBytelandOverclocked_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/botibytelandoverclocked/nswitchds_botibytelandoverclocked/BotiBytelandOverclocked_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/botibytelandoverclocked/nswitchds_botibytelandoverclocked/BotiBytelandOverclocked_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/botibytelandoverclocked/nswitchds_botibytelandoverclocked/BotiBytelandOverclocked_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/botibytelandoverclocked/nswitchds_botibytelandoverclocked/BotiBytelandOverclocked_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/botibytelandoverclocked/nswitchds_botibytelandoverclocked/BotiBytelandOverclocked_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/botibytelandoverclocked/nswitchds_botibytelandoverclocked/BotiBytelandOverclocked_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000073810/Video/22d2aa4d2798239df929cd4d14904743be8abbbe4b9e5d685f1742fcc615a063.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000073810/Video/22d2aa4d2798239df929cd4d14904743be8abbbe4b9e5d685f1742fcc615a063.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Boti-Byteland-Overclocked-2729686.html",
+        "updatedAt": "2026-12-29T20:01:24.449Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/boti-byteland-overclocked-switch/",
+        "updatedAt": "2026-12-29T20:01:24.449Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/boti-byteland-overclocked",
+        "updatedAt": "2026-12-29T20:01:24.449Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Boti: Byteland Overclocked Soundtrack"
+      },
+      {
+        "name": "Boti: Byteland Overclocked Artbook"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/botibytelandoverclocked/1x1_BotiBytelandOverclocked_image500w.jpg"
+  }
+}

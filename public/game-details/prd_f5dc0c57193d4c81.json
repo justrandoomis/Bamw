@@ -1,0 +1,106 @@
+{
+  "id": "prd_f5dc0c57193d4c81",
+  "slug": "split-fiction",
+  "title": "Split Fiction",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:13:08.805Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Hazelight Studios",
+    "publisher": "Electronic Arts",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Shooting"
+    ],
+    "completionMain": 14,
+    "completionExtras": 15,
+    "completionAll": 16,
+    "releaseDate": "2025-06-05",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "Single System (2), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "69.23 GB",
+    "downloadSizeGb": 69.23046875,
+    "product_code": "BEEPAAFNA",
+    "nintendoGameCode": "BEEPAAFNA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/split-fiction-switch-2/",
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Simplified Chinese, Brazilian Portuguese, Traditional Chinese",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Simplified Chinese, Brazilian Portuguese, Traditional Chinese",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode, 3003",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097434/6de085f1efb6c90b754e383fe810f3cb0e847105bb584c706f4cd3b5c66491f4",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097434/e532c0dbc188e84af7288a8101e94dc9942c506dfcc286b2272773fc665efec1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097434/be249cd6be25b898fbbc76fbe4b825dd4b349242fcbf17d58e3c285ff11ac4dd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097434/93235aacc0a0b6832ac84dc51c234064e0fd858cccd7ef247c765c155df14ce6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097434/412e83b7bb3645076ccfb8d8d52b69b0f88708094d4bd9aa5f874b212d206066",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097434/315f8e5eecf3249963ab13a9ec3771118ae93e1cbf00ec406d62d00d106464bf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097434/d5406e9f7519ef49b00f8a532b8fe4632ca3609a432786f22930b380b620d0ee",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097434/Video/e8d58fbc87ef0f147216f91dadc7eb5afbff3518b4543713f8411128d1530737.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097434/Video/e8d58fbc87ef0f147216f91dadc7eb5afbff3518b4543713f8411128d1530737.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/split-fiction-switch-2/",
+        "updatedAt": "2026-12-29T18:53:47.570Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/split-fiction",
+        "updatedAt": "2026-12-29T18:53:47.570Z"
+      }
+    ]
+  }
+}

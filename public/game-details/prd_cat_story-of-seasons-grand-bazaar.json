@@ -1,0 +1,70 @@
+{
+  "id": "prd_cat_story-of-seasons-grand-bazaar",
+  "slug": "story-of-seasons-grand-bazaar",
+  "title": "STORY OF SEASONS: Grand Bazaar",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:53:28.945Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Marvelous",
+    "publisher": "Marvelous",
+    "releaseDate": "2025-08-27",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 57.5,
+    "completionExtras": 81,
+    "completionAll": 136.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097148/bb4e3167b83c18ca37b4cea0276546d509f6f1b6c33f0c3a567eb2100ba1900c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097148/e51a31cf80e9a83a1ed57cb418f022fd61e5c3aa2ba39d0488488629aff7260f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097148/c2510da7f4d365a92aa11b117e55f2880e3be788fa055b377117e6cd3297c954",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097148/e591d23e9a5742a2a3222160b88b0828c1c429ccc1ba0b287e257305e0dc099c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097148/6b8631d299b619dbca08035a4e74852f2f991189b181788f2c0479d32a560ae0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097148/1a39a0ad15323e8c488660551c1479eea3dd7a470629c111a3ac4ee5183ae006",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/story-of-seasons-grand-bazaar",
+        "updatedAt": "2026-12-29T18:35:53.369Z"
+      }
+    ]
+  }
+}

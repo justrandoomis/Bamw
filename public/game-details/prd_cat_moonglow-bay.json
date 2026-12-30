@@ -1,0 +1,128 @@
+{
+  "id": "prd_cat_moonglow-bay",
+  "slug": "moonglow-bay",
+  "title": "Moonglow Bay",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:17:03.297Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bunnyhug",
+    "publisher": "Coatsink Software",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 19,
+    "completionExtras": 23.5,
+    "completionAll": 29.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/moonglow-bay-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-04-11",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_MoonglowBay_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonglowbay/NSwitchDS_MoonglowBay_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonglowbay/NSwitchDS_MoonglowBay_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonglowbay/NSwitchDS_MoonglowBay_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonglowbay/NSwitchDS_MoonglowBay_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonglowbay/NSwitchDS_MoonglowBay_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonglowbay/NSwitchDS_MoonglowBay_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000054838/938daa3bb2585ea69b5ca0e799f5d6fea0c48b5305b2531d77de84d1b99657a4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000054838/d2a17b6979405b92210e9d1adaf76568ead766edc2568bfcf4856c023700621e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/v5phpjrfhqy1pzkpujmd.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054838/Video/df55478302516cbb9a6a5290468e910ad08f709a32f2408d315529b560324bf7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054838/Video/df55478302516cbb9a6a5290468e910ad08f709a32f2408d315529b560324bf7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Moonglow-Bay-2541218.html",
+        "updatedAt": "2026-12-29T21:04:03.552Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/moonglow-bay-switch/",
+        "updatedAt": "2026-12-29T21:04:03.552Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/moonglow-bay",
+        "updatedAt": "2026-12-29T21:04:03.552Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_MoonglowBay_image500w.jpg"
+  }
+}

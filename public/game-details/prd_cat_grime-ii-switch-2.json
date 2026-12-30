@@ -1,0 +1,102 @@
+{
+  "id": "prd_cat_grime-ii-switch-2",
+  "slug": "grime-ii-switch-2",
+  "title": "GRIME II [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:02.598Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Clover Bite",
+    "publisher": "Kwalee",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 27,
+    "completionExtras": 33.5,
+    "completionAll": 35.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/grime-ii-switch-2/",
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, French, German, Spanish, Portuguese, Russian, Korean, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, English, French, German, Spanish, Portuguese, Russian, Korean, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "الأسلحة",
+        "titleEn": "Weapons",
+        "description": "تضم اللعبة أكثر من 30 سلاحًا.",
+        "descriptionEn": "The game includes more than 30 weapons."
+      }
+    ],
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwdc1dd0ce/products/D70010000132276/heroBanner/23c7593019b44b1bf0864a1a0debef8e620db59218289664ad57bd2ff6f236c0.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw272c7238/products/D70010000132276/squareHeroBanner/9becddf8a3aa25908f7630e5b7a3678b9ad98159f6e09831d22b254c35846576.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4b7df8a9/products/D70010000132276/screenShot/9b34a88a026851a9636263cce2a8f0c2a648cdf81a41f92dbccf8e1f7fb10197.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0ad94bbf/products/D70010000132276/screenShot/8217eb9395aceb65be59fa0f81fbe543d113e17eb4599975b0e10861cf1b4a2c.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb3cb0b96/products/D70010000132276/screenShot/309c12df09c7b71cc03a7d36b1f0c047345c7cfc659fd00899918d128e0ccfbe.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw68bd3738/products/D70010000132276/screenShot/65598468e7073545aee9998730843ca9db1de5991b25b2be6dd6bffad52d0619.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9b0dece0/products/D70010000132276/screenShot/a186d2a09445b3183d72b0e0853788e9663cf156847cba2f82a2848bd3818a1a.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw85666ea8/products/D70010000132276/screenShot/1d28c863475b428c35bd736299e24cffe7fbf8838f10fb7d8fef6448a01115b7.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/grime-ii-switch-2/",
+        "updatedAt": "2026-12-29T22:42:33.472Z"
+      },
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000132276",
+        "updatedAt": "2026-12-29T22:42:33.472Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/grime-ii",
+        "updatedAt": "2026-12-29T22:42:33.472Z"
+      }
+    ]
+  }
+}

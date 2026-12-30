@@ -1,0 +1,281 @@
+{
+  "id": "prd_cat_ys-ix-monstrum-nox",
+  "slug": "ys-ix-monstrum-nox",
+  "title": "Ys IX: Monstrum Nox",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:45:31.506Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nihon Falcom",
+    "publisher": "NIS America",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 28,
+    "completionExtras": 40,
+    "completionAll": 53.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ys-ix-monstrum-nox-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-07-09",
+    "supportedLanguages": "English, French",
+    "languages": "English, French",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_YsIXMonstrumNox_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysixmonstrumnox/NSwitch_YsIXMonstrumNox_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysixmonstrumnox/NSwitch_YsIXMonstrumNox_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysixmonstrumnox/NSwitch_YsIXMonstrumNox_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysixmonstrumnox/NSwitch_YsIXMonstrumNox_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysixmonstrumnox/NSwitch_YsIXMonstrumNox_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysixmonstrumnox/NSwitch_YsIXMonstrumNox_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/mwyimyhskkxgwrkupio6.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032086/Video/0b68c1fd8ac16d0dc7fd98be619832334fde5bc3f41652cdd2331d0903093e07.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000032086/Video/0b68c1fd8ac16d0dc7fd98be619832334fde5bc3f41652cdd2331d0903093e07.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Ys-IX-Monstrum-Nox-1988338.html",
+        "updatedAt": "2026-12-29T19:26:57.731Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ys-ix-monstrum-nox-switch/",
+        "updatedAt": "2026-12-29T19:26:57.731Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ys-ix-monstrum-nox",
+        "updatedAt": "2026-12-29T19:26:57.731Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AYQCA.jpg",
+        "updatedAt": "2026-12-29T23:45:31.506Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Ys IX: Monstrum Nox Crimson King's \"Monstrum Troupe\" Costume"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox White Cat's \"Monstrum Troupe\" Costume"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Hawk's \"Monstrum Troupe\" Costume"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Doll's \"Monstrum Troupe\" Costume"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Raging Bull's \"Monstrum Troupe\" Costume"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Renegade's \"Monstrum Troupe\" Costume"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Free Sample Set 1"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Free Sample Set 2"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Ride-Along Aprilis"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Ride-Along Morbihan"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Ride-Along Geis"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Ride-Along White Cat"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Ride-Along Raging Bull"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Monstrum Musings Set"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Eyewear Set A"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Eyewear Set B"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Unique Mask Set"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Variety Mask Set"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Haute Cuisine Weapon Set"
+      },
+      {
+        "name": "Bottled Potion Set"
+      },
+      {
+        "name": "Preserved Food Set"
+      },
+      {
+        "name": "Status Recovery Set"
+      },
+      {
+        "name": "Elixir Set 1"
+      },
+      {
+        "name": "Elixir Set 2"
+      },
+      {
+        "name": "Elixir Set 3"
+      },
+      {
+        "name": "Elixir Set 4"
+      },
+      {
+        "name": "Elixir Set 5"
+      },
+      {
+        "name": "Tempest Elixir Set 1"
+      },
+      {
+        "name": "Tempest Elixir Set 2"
+      },
+      {
+        "name": "Tempest Elixir Set 3"
+      },
+      {
+        "name": "Tempest Elixir Set 4"
+      },
+      {
+        "name": "Tempest Elixir Set 5"
+      },
+      {
+        "name": "Twilight Shard Set 1"
+      },
+      {
+        "name": "Twilight Shard Set 2"
+      },
+      {
+        "name": "Twilight Shard Set 3"
+      },
+      {
+        "name": "Value Ingredients Set"
+      },
+      {
+        "name": "Advanced Accessory Set"
+      },
+      {
+        "name": "Useful Accessory Set"
+      },
+      {
+        "name": "Start Dash Set"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Doll's \"Erdlingen Gothic\" Costume"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Raging Bull's \"Holstein Ranch\" Costume"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Item Set: \"Monstrum Box A\""
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Item Set: \"Monstrum Box B\""
+      },
+      {
+        "name": "Ys IX: Monstrum Nox White Cat's \"Eternian Blue\" Costume"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Crimson King's \"Ecliptic Errant\" Costume"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Attachments Bundle"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Free Sample Bundle"
+      },
+      {
+        "name": "Ys IX: Monstrum Nox Monstrum Troupe Costume Bundle"
+      }
+    ],
+    "nintendoGameCode": "HACPA2FLA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_YsIXMonstrumNox_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AYQCA-US-29a08dbbefd7.jpg"
+  }
+}

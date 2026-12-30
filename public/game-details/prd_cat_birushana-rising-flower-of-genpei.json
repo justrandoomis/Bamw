@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_birushana-rising-flower-of-genpei",
+  "slug": "birushana-rising-flower-of-genpei",
+  "title": "Birushana: Rising Flower of Genpei",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:12:50.620Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Idea Factory",
+    "publisher": "Reef Entertainment",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 31,
+    "completionAll": 50.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/birushana-rising-flower-of-genpei-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-07-01",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "6.3 GB",
+    "downloadSizeGb": 6.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_BirushanaRisingFlowerOfGenpei_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_birushanarisingflowerofgenpei/NSwitch_BirushanaRisingFlowerOfGenpei_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_birushanarisingflowerofgenpei/NSwitch_BirushanaRisingFlowerOfGenpei_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_birushanarisingflowerofgenpei/NSwitch_BirushanaRisingFlowerOfGenpei_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_birushanarisingflowerofgenpei/NSwitch_BirushanaRisingFlowerOfGenpei_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047537/3e335a3475d251934b7dac995f2e69589d4f11c9598fb97ce8d9b673eaece2ff",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/gu83ymnjwr02f75bvjgq.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/gu83ymnjwr02f75bvjgq.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Birushana-Rising-Flower-of-Genpei-2192260.html",
+        "updatedAt": "2026-12-29T21:11:58.857Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/birushana-rising-flower-of-genpei-switch/",
+        "updatedAt": "2026-12-29T21:11:58.857Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/birushana-rising-flower-of-genpei",
+        "updatedAt": "2026-12-29T21:11:58.857Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ASTEC.jpg",
+        "updatedAt": "2026-12-30T13:12:50.620Z"
+      }
+    ],
+    "nintendoGameCode": "HACPASTED",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_BirushanaRisingFlowerOfGenpei_image500w.png",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_BirushanaRisingFlowerOfGenpei_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ASTEC-US-4d1c0d16a338.jpg"
+  }
+}

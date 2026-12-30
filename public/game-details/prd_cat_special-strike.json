@@ -1,0 +1,108 @@
+{
+  "id": "prd_cat_special-strike",
+  "slug": "special-strike",
+  "title": "Special Strike",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:53:15.104Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "TROOOZE",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/special-strike-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "First-Person Shooter",
+      "Arcade",
+      "Shooter"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-05-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.8 GB",
+    "downloadSizeGb": 4.8,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/specialstrike/2x1_SpecialStrike_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/specialstrike/nswitchds_specialstrike/SpecialStrike_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/specialstrike/nswitchds_specialstrike/SpecialStrike_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/specialstrike/nswitchds_specialstrike/SpecialStrike_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/specialstrike/nswitchds_specialstrike/SpecialStrike_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/specialstrike/nswitchds_specialstrike/SpecialStrike_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/specialstrike/nswitchds_specialstrike/SpecialStrike_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000098275/Video/c077b405f4106a8deb30b47dac6bac911b4d657b55147c8acc14343df2624f21.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000098275/Video/c077b405f4106a8deb30b47dac6bac911b4d657b55147c8acc14343df2624f21.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Special-Strike-2840375.html",
+        "updatedAt": "2026-12-29T18:35:28.154Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/special-strike-switch/",
+        "updatedAt": "2026-12-29T18:35:28.154Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/specialstrike/1x1_SpecialStrike_image500w.jpg"
+  }
+}

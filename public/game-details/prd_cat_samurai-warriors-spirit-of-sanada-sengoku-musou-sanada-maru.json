@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_samurai-warriors-spirit-of-sanada-sengoku-musou-sanada-maru",
+  "slug": "samurai-warriors-spirit-of-sanada-sengoku-musou-sanada-maru",
+  "title": "Samurai Warriors: Spirit of Sanada (Sengoku Musou Sanada Maru)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:29.204Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfc34bada/products/D70010000001572/heroBanner/2881b008c51a47735805edce228cabd3a5862f2d54f8c3a0b23b7ad9edb1513e.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5b81d087/products/D70010000001572/squareHeroBanner/928947caf5665d2bd02aa776ec0df60557ab92ec940c079d31fba4dbc9c4e6d4.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2ff80ae8/products/D70010000001572/screenShot/c6b9d5b550d9b6bd7bda1c48aa6306026beef5a51ad125d144815e1eeaafa651.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0dac41dd/products/D70010000001572/screenShot/5770d00e66ff6b41d552a99ac6aa8ae6c7dea22c56dd5b15a16beff7043bef7c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6736b2a7/products/D70010000001572/screenShot/934246fa8acd909240a3955b073be2c7ecb121eabe993d0381648a39da891951.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0b27c539/products/D70010000001572/screenShot/ff278e735dea1951a316df61c35f22cfcb5a72a95946ae051ce61872666c6281.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw496211bc/products/D70010000001572/screenShot/b07607c0a3b60a6f08fdd1082e54c8e1854d4187d97f86f137aeff3e3b75cec0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa7b94247/products/D70010000001572/screenShot/bf37bd74afdb05369b5fed9a5a4ef50a7786193ae6f29da08de12a0e5dcd67a9.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000001572",
+        "updatedAt": "2026-12-29T22:32:29.945Z"
+      }
+    ]
+  }
+}

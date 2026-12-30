@@ -1,0 +1,70 @@
+{
+  "id": "prd_cat_doom-eternal",
+  "slug": "doom-eternal",
+  "title": "DOOM Eternal",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:27:10.999Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "id Software",
+    "publisher": "Bethesda",
+    "releaseDate": "2020-12-08",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Strategy"
+    ],
+    "completionMain": 14.5,
+    "completionExtras": 20.5,
+    "completionAll": 30,
+    "numberOfPlayers": "Offline (1), Online (2 - 3)",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000011025/3369fd0d77e2859b085ec197b55d169a0313611306605db4dd9dbb652d2c9c24",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000011025/d1ea64e3f09548e5148c3cc165a6b27b22a44f30fd9a7fb455d2e37b65509cbf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000011025/3bc43f02601c55714bc5f62260c2fedda63ec6c089bf52f163ef9289e5aa5744",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000011025/17dbf4726676a7dec8a5362f95a692222b1b4e68a2a851a6c1e7c705fe080077",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000011025/6edcf1c1ef3fbe458140bbb2e91cce8f02f40c500ef746726f2740b57819bc00",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000011025/500f18b19b7c68260eb18a0443bb1c5016188c50460eb821afe5113ab33f6198",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/doom-eternal",
+        "updatedAt": "2026-12-29T19:07:04.926Z"
+      }
+    ]
+  }
+}

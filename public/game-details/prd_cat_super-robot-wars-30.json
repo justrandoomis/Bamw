@@ -1,0 +1,30 @@
+{
+  "id": "prd_cat_super-robot-wars-30",
+  "slug": "super-robot-wars-30",
+  "title": "Super Robot Wars 30",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:44:39.892Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bandai Namco Forge Digitals",
+    "publisher": "Bandai Namco Entertainment",
+    "releaseDate": "2021-10-27",
+    "genres": [
+      "Role-Playing",
+      "Strategy",
+      "Simulation"
+    ],
+    "completionMain": 57.5,
+    "completionExtras": 112,
+    "completionAll": 165,
+    "numberOfPlayers": "1",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-robot-wars-30",
+        "updatedAt": "2026-12-29T23:44:39.996Z"
+      }
+    ]
+  }
+}

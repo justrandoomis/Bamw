@@ -1,0 +1,142 @@
+{
+  "id": "prd_cat_bluey-the-videogame",
+  "slug": "bluey-the-videogame",
+  "title": "Bluey: The Videogame",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:39:15.660Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Outright Games",
+    "developer": "Artax Games.",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bluey-the-videogame-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-11-17",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_BlueyTheVideogame_GBen_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_blueythevideogame/NSwitch_BlueyTheVideogame_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_blueythevideogame/NSwitch_BlueyTheVideogame_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_blueythevideogame/NSwitch_BlueyTheVideogame_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_blueythevideogame/NSwitch_BlueyTheVideogame_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_blueythevideogame/NSwitch_BlueyTheVideogame_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058316/40e40b39e7befb5708cfbd89583e26fb783ec6fad4666d4d37c476db5ca45a99",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058316/358e50cb55e6c10ca33e27af61236cbbcef58973341bc66c0bc786a6d29c1a97",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058316/a0c7320972f3adac67623e6b9baaafe879b62d63e92a98d789a8b647e8eda808",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058316/3086c46146b128f32cd5e91dc6530bd5248749f2eecf4fbb466be8211ba080f0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058316/29a79d0f0cfc6241f7b14118df0a046a6c117d86fc2ec2f46087c82478340a05",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ph9kkpkwx9xiuwussrjw.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058316/Video/b1c39b7d68c57137462cfa63860bec00986bcfff516938180cb576f43f389952.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058316/Video/b1c39b7d68c57137462cfa63860bec00986bcfff516938180cb576f43f389952.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058316/Video/4e8722ca93744ca92edfbfed6a551845fcb4cd637ac2e4b30e80518f0b975c7d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058316/Video/4e8722ca93744ca92edfbfed6a551845fcb4cd637ac2e4b30e80518f0b975c7d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058316/Video/2a82b6823d000aed872aea2624711ff6ea0f083f9c73a0083905dd700ab97350.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058316/Video/2a82b6823d000aed872aea2624711ff6ea0f083f9c73a0083905dd700ab97350.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Bluey-The-Videogame-2461776.html",
+        "updatedAt": "2026-12-29T19:17:35.242Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bluey-the-videogame-switch/",
+        "updatedAt": "2026-12-29T19:17:35.242Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_BlueyTheVideogame_GBen_image500w.jpg"
+  }
+}

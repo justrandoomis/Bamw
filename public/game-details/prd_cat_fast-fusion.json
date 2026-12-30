@@ -1,0 +1,116 @@
+{
+  "id": "prd_cat_fast-fusion",
+  "slug": "fast-fusion",
+  "title": "FAST Fusion",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:22:23.101Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Shin'en",
+    "publisher": "Shin’en Multimedia",
+    "genres": [
+      "Racing"
+    ],
+    "completionMain": 2.5,
+    "completionExtras": 6,
+    "completionAll": 15.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fast-fusion-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English, French, German",
+    "languages": "Japanese, English, French, German",
+    "nintendoCloudSaves": true,
+    "size": "3.8 GB",
+    "downloadSizeGb": 3.8,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": "2-2",
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": "2-2",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fastfusion/2x1_FastFusion_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fastfusion/nswitch2_fastfusion/FastFusion_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fastfusion/nswitch2_fastfusion/FastFusion_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fastfusion/nswitch2_fastfusion/FastFusion_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fastfusion/nswitch2_fastfusion/FastFusion_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fastfusion/nswitch2_fastfusion/FastFusion_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fastfusion/nswitch2_fastfusion/FastFusion_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096904/981ef6674d5ab70c8cb252923c01b1ae9505d8271b216c8d24ab9d6257df1b4e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096904/89ea59768e0bd48af3c8cd5a6860b387fee834cb6cc84eef8a0941654dc1fd65",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000096904/Video/3f9a1bc867b4d39136cedd5121f3d35ec6be4991b442b34e600130fa6c276d87.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000096904/Video/3f9a1bc867b4d39136cedd5121f3d35ec6be4991b442b34e600130fa6c276d87.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Fast-Fusion-2807412.html",
+        "updatedAt": "2026-12-29T19:01:28.049Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fast-fusion-switch-2/",
+        "updatedAt": "2026-12-29T19:01:28.049Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fast-fusion",
+        "updatedAt": "2026-12-29T19:01:28.049Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fastfusion/1x1_FastFusion_image500w.jpg"
+  }
+}

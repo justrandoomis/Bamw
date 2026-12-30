@@ -1,0 +1,275 @@
+{
+  "id": "prd_cat_granblue-fantasy-versus-rising-legendary-edition-switch-2",
+  "slug": "granblue-fantasy-versus-rising-legendary-edition-switch-2",
+  "title": "Granblue Fantasy Versus: Rising Legendary Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:20:17.133Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Arc System Works , Cygames",
+    "publisher": "Cygames",
+    "genres": [
+      "Action",
+      "Party",
+      "Fighting",
+      "RPG"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/granblue-fantasy-versus-rising-legendary-edition-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-09-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "36.9 GB",
+    "downloadSizeGb": 36.9,
+    "numberOfPlayers": "Single System (1-2), Local Wireless (2), Online (1-30)",
+    "mpLocalPlayers": "2-2",
+    "mpOnlinePlayers": "1-30",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "GBVSR - Character Costume: Lady Serenity (Katalina)"
+      },
+      {
+        "name": "GBVSR - Character Costume: The Black Butterfly (Narmaya)"
+      },
+      {
+        "name": "GBVSR - Character Costume: Crimson Bomber (Zeta)"
+      },
+      {
+        "name": "GBVSR - Character Costume: M.M. L∞k Up! (Meg)"
+      },
+      {
+        "name": "GBVSR - Character Costume: Knight of Passion (Percival)"
+      },
+      {
+        "name": "GBVSR - Character Costume: Diamond Heart (Charlotta)"
+      },
+      {
+        "name": "GBVSR - Character Costume: Life's Compassionate Observer (Galleon)"
+      },
+      {
+        "name": "GBVSR - Character Costume: No Fear, No Pain (Vaseraga)"
+      },
+      {
+        "name": "GBVSR - Character Costume: Arbitrator of the Shore (Zooey)"
+      },
+      {
+        "name": "GBVSR - Character Costume: Spooky Vicky (Vikala)"
+      },
+      {
+        "name": "GBVSR - Character Costume: Unadulterated Amour (Belial)"
+      },
+      {
+        "name": "GBVSR - Character Costume: Indigo Witch (Beatrix)"
+      },
+      {
+        "name": "GBVSR - Character Costume: Sinborne Redeemer (Seox)"
+      },
+      {
+        "name": "GBVSR - Character Costume: Conqueror's Carapace (Beelzebub)"
+      },
+      {
+        "name": "GBVSR - Character Costume: Knight's Finery (Lancelot)"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 1"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 2"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 3"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 4"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 5"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 6"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 7"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 8"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 9"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 10"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 11"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Battle Pass Pack 12"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Additional Pack 1"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Additional Pack 2"
+      },
+      {
+        "name": "GBVSR - Weapon Skin Set: Additional Pack 3"
+      },
+      {
+        "name": "GBVSR - Character Color Set 1"
+      },
+      {
+        "name": "GBVSR - Character Color Set 2"
+      },
+      {
+        "name": "GBVSR - Character Color Set 3"
+      },
+      {
+        "name": "GBVSR - Character Color Set 4"
+      },
+      {
+        "name": "GBVSR - Character Color Set 5"
+      },
+      {
+        "name": "GBVSR - Character Color Set 6"
+      },
+      {
+        "name": "GBVSR - Color Set: Battle Pass Pack 1"
+      },
+      {
+        "name": "GBVSR - Color Set: Battle Pass Pack 2"
+      },
+      {
+        "name": "GBVSR - Color Set: Battle Pass Pack 3"
+      },
+      {
+        "name": "GBVSR - Color Set: Battle Pass Pack 4"
+      },
+      {
+        "name": "GBVSR - Color Set: Battle Pass Pack 5"
+      },
+      {
+        "name": "GBVSR - Color Set: Battle Pass Pack 6"
+      },
+      {
+        "name": "GBVSR - Color Set: Battle Pass Pack 7"
+      },
+      {
+        "name": "GBVSR - Color Set: Battle Pass Pack 8"
+      },
+      {
+        "name": "GBVSR - Color Set: Battle Pass Pack 9"
+      },
+      {
+        "name": "GBVSR - Special Color Pack"
+      },
+      {
+        "name": "GBVSR - Premium Avatar Set (Zombie Land Saga Movie)"
+      },
+      {
+        "name": "GBVSR - Premium Avatar Set (Pop Team Epic)"
+      },
+      {
+        "name": "GBVSR - Premium Avatar Set (Umamusume: Pretty Derby)"
+      },
+      {
+        "name": "GBVSR - Premium Avatar Set (Princess Connect! Re: Dive)"
+      },
+      {
+        "name": "GBVSR - Premium Avatar Set (Shadowverse)"
+      },
+      {
+        "name": "GBVSR - System Voice Set"
+      },
+      {
+        "name": "GBVSR - System Voice Set 2"
+      },
+      {
+        "name": "GBVSR - System Voice Set 3"
+      },
+      {
+        "name": "GBVSR - Figure Studio Set 1"
+      },
+      {
+        "name": "GBVSR - Figure Studio Set 2"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/mr2whsvtp70rrwyze7iu",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/gqmdcdf6uk8qdahqowox",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/tl7sax36m8y5vmk46sy6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fhpvcqrbbtd9vpz4ti3q",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/mffah3q86uooljmolgdh",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/uspm73tjc9ppg0whdkkl",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/mzahkmkuol58sabu8uds",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110989/Video/1a7e86ab844cc331d017387e35d3b6d536f650205a88dee23f7ce22dfc02901e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000110989/Video/1a7e86ab844cc331d017387e35d3b6d536f650205a88dee23f7ce22dfc02901e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Granblue-Fantasy-Versus-Rising-Legendary-Edition-3182066.html",
+        "updatedAt": "2026-12-29T22:17:54.719Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/granblue-fantasy-versus-rising-legendary-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:17:54.719Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/granblue-fantasy-versus-rising-legendary-edition",
+        "updatedAt": "2026-12-29T22:17:54.719Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/umsvkrtdwbhbcl63es9i"
+  }
+}

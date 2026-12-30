@@ -1,0 +1,113 @@
+{
+  "id": "prd_cat_rayman-legends-definitive-edition",
+  "slug": "rayman-legends-definitive-edition",
+  "title": "Rayman Legends: Definitive Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:37:14.941Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft Montpellier",
+    "publisher": "Ubisoft",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 10,
+    "completionExtras": 16.5,
+    "completionAll": 31.5,
+    "releaseDate": "2017-09-12",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2), Online (1)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "size": "2.95 GB",
+    "downloadSizeGb": 2.951171875,
+    "product_code": "HACPACVKA",
+    "nintendoGameCode": "HACPACVKA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/rayman-legends-definitive-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "British English, French, German, Italian, Spanish, Dutch, Portuguese, Russian, Latin American Spanish, Canadian French, American English",
+    "languages": "British English, French, German, Italian, Spanish, Dutch, Portuguese, Russian, Latin American Spanish, Canadian French, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001017/7075b9de20b7c835325dd28d4a9dd9e4e1cf58d3aa9339ced81100933902ee31",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001017/286d3c85aa4d652aa97c771ed3c3201addfe049886dee920c2d5e57a85983511",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001017/18b2ec45f40c27c891e9dd3b04a97e7585c2924954475738029c00278a69e005",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001017/07e70b3b6f948893ca2292d0b094f0f330f5fb3b8991e934835857478e48c442",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001017/d0076414e3633a989cc9563e8e68df72026dc6ded7e5549e9292b760a8e409ae",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001017/f4046f07dd50bfc08eedbc68cf5a71e3392cff1d6a91da858493a5227798a309",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001017/2f5163413e4a41c5457ff9925a84235171c13b7a340bf2530bce88826f56544c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/rayman-legends-definitive-edition-switch/",
+        "updatedAt": "2026-12-29T19:15:33.294Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rayman-legends-definitive-edition",
+        "updatedAt": "2026-12-29T19:15:33.294Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Rayman-Legends-Definitive-Edition-1176776.html",
+        "updatedAt": "2026-12-29T23:37:14.941Z"
+      }
+    ],
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_RaymanLegendsDefinitiveEdition_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_RaymanLegendsDefinitiveEdition_image500w.jpg"
+  }
+}

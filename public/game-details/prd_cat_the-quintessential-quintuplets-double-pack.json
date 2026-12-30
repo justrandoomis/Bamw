@@ -1,0 +1,108 @@
+{
+  "id": "prd_cat_the-quintessential-quintuplets-double-pack",
+  "slug": "the-quintessential-quintuplets-double-pack",
+  "title": "The Quintessential Quintuplets Double Pack",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:26:04.744Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MAGES.",
+    "publisher": "Spike Chunsoft US",
+    "genres": [
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-quintessential-quintuplets-double-pack-switch/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-05-23",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_TheQuintessentialQuintupletsDouble_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thequintessentialquintupletsdouble/NSwitchDS_TheQuintessentialQuintupletsDouble_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thequintessentialquintupletsdouble/NSwitchDS_TheQuintessentialQuintupletsDouble_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thequintessentialquintupletsdouble/NSwitchDS_TheQuintessentialQuintupletsDouble_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thequintessentialquintupletsdouble/NSwitchDS_TheQuintessentialQuintupletsDouble_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thequintessentialquintupletsdouble/NSwitchDS_TheQuintessentialQuintupletsDouble_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thequintessentialquintupletsdouble/NSwitchDS_TheQuintessentialQuintupletsDouble_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000021608/e1b63dea27726c65f1f9d6573b86012775dea09e6234e97ad5daa4879f67e6a8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000021608/b9ebb07c8af1a0e7e366d470ff4ee974220814c23d72575ea6c6adea2ea9490d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70070000021608/Video/5e94234da6a5eb6ddfec5610f0fd48f2208f390b9954ab87ceafb437dc1d6dce.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70070000021608/Video/5e94234da6a5eb6ddfec5610f0fd48f2208f390b9954ab87ceafb437dc1d6dce.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70070000021608/Video/538623b2fe479f585982e13e0967d90744605b0309d465768c52e3e861a17752.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70070000021608/Video/538623b2fe479f585982e13e0967d90744605b0309d465768c52e3e861a17752.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Quintessential-Quintuplets-Double-Pack-2580026.html",
+        "updatedAt": "2026-12-29T22:37:35.598Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-quintessential-quintuplets-double-pack-switch/",
+        "updatedAt": "2026-12-29T22:37:35.598Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-quintessential-quintuplets-double-pack",
+        "updatedAt": "2026-12-29T22:37:35.598Z"
+      }
+    ],
+    "nintendoGameCode": "HACYBJA3A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TheQuintessentialQuintupletsDouble_image500w.jpg"
+  }
+}

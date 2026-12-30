@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_utakata-no-uchronia-trail-glazed-immortal-dream-trail",
+  "slug": "utakata-no-uchronia-trail-glazed-immortal-dream-trail",
+  "title": "Utakata no Uchronia -trail- (Glazed Immortal Dream -trail-)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:27:11.375Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf2e247b6/products/D70010000088842/heroBanner/f41a209008ec1b7368983edad271f2fd538a97577c1f458f4d6ff2e2806b0121.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd2c97d2b/products/D70010000088842/squareHeroBanner/d3796152a4fea33f7e44cfe8ca1eacd74c3b28232cee35493e549bca45a2d0da.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw854df248/products/D70010000088842/screenShot/fceeb1c5e80f3d423e1dab3cc2e094e092a949cf343ada7b9336a47a659aa59a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6df8eea5/products/D70010000088842/screenShot/6ed35415ad6855d3dfa8ca3d5256a11913877fa6263606bdf00cd1c1f84a27c0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf81b7791/products/D70010000088842/screenShot/22f18a7ad5cc003a8f8c82e68b96bd213aa5acc495e9de4d55ca86821db48945.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4c7e1b29/products/D70010000088842/screenShot/fb8e3d44b6020d42ac7ccc69efecb26f86d79d791a97f7371f92d8ea2f078cbb.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9319b393/products/D70010000088842/screenShot/6623bcfb850cc3f53486ea2167b56478fb89d088b680bb20f0194287832efb33.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfa378eb7/products/D70010000088842/screenShot/b2aa4674e607f8b238292bd4bd32e79c107a01903f86ada849e5b6061fd0ad03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000088842",
+        "updatedAt": "2026-12-29T22:39:45.110Z"
+      }
+    ]
+  }
+}

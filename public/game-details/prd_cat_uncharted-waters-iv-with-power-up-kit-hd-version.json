@@ -1,0 +1,27 @@
+{
+  "id": "prd_cat_uncharted-waters-iv-with-power-up-kit-hd-version",
+  "slug": "uncharted-waters-iv-with-power-up-kit-hd-version",
+  "title": "Uncharted Waters IV with Power-Up Kit HD Version",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:36:07.412Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO GAMES",
+    "releaseDate": "2021-05-19",
+    "genres": [
+      "Simulation",
+      "Role-Playing",
+      "Strategy",
+      "Action"
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/uncharted-waters-iv-with-power-up-kit-hd-version",
+        "updatedAt": "2026-12-29T19:36:07.412Z"
+      }
+    ]
+  }
+}

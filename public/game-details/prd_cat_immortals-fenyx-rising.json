@@ -1,0 +1,171 @@
+{
+  "id": "prd_cat_immortals-fenyx-rising",
+  "slug": "immortals-fenyx-rising",
+  "title": "Immortals Fenyx Rising",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:26:50.987Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft Quebec",
+    "publisher": "Ubisoft",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 25.5,
+    "completionExtras": 41,
+    "completionAll": 62.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/immortals-fenyx-rising-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2020-12-03",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "nintendoCloudSaves": true,
+    "size": "16.4 GB",
+    "downloadSizeGb": 16.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "استكشاف عالم مفتوح",
+        "valueEn": "Open-world exploration"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_ImmortalisFenixRising_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_immortalisfenixrising/NSwitch_ImmortalisFenixRising_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_immortalisfenixrising/NSwitch_ImmortalisFenixRising_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_immortalisfenixrising/NSwitch_ImmortalisFenixRising_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_immortalisfenixrising/NSwitch_ImmortalisFenixRising_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_immortalisfenixrising/NSwitch_ImmortalisFenixRising_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000021933/6b098446d060de81a585f2be3b1037e802dcce4646546593d989d8b94d8e640e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000021933/39d00170f5c00e973d33ad6e449cb1b17624d6374f6e59287b3eb8aef3993b4d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000021933/4fb755ba557cf13e1743e1d54bea4c9f03c1ca7da9d3e1424d0e27657117ebbc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000021933/03ae6f7ab7ba8ee7c3f6be65d79f4d2e8095971831292348ec7032797f3fb2e1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000021933/db2d7c416c6b696a86c89a146f8e81647bab92047fbacac7d296bb9db10a7952",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/IMMORTALS-FENYX-RISING-1864799.html",
+        "updatedAt": "2026-12-29T19:06:35.387Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/immortals-fenyx-rising-switch/",
+        "updatedAt": "2026-12-29T19:06:35.387Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/immortals-fenyx-rising",
+        "updatedAt": "2026-12-29T19:06:35.387Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AU84A.jpg",
+        "updatedAt": "2026-12-29T23:26:50.987Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Immortals Fenyx Rising™ Season Pass"
+      },
+      {
+        "name": "Immortals Fenyx Rising™ - DLC 2: Myths of the Eastern Realm"
+      },
+      {
+        "name": "IMMORTALS FENYX RISING - The Lost gods"
+      },
+      {
+        "name": "IMMORTALS FENYX RISING - A New god"
+      },
+      {
+        "name": "Immortals Fenyx Rising™ Gold Edition"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AU84A-US-c0a08fc8b0a7.jpg"
+  }
+}

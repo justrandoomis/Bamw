@@ -1,0 +1,113 @@
+{
+  "id": "prd_cat_darwin-s-paradox",
+  "slug": "darwin-s-paradox",
+  "title": "Darwin's Paradox!",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:40:56.027Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ZDT Studio",
+    "publisher": "KONAMI",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 5,
+    "completionExtras": 5,
+    "completionAll": 6.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/darwins-paradox-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-04-02",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.2 GB",
+    "downloadSizeGb": 6.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/darwinsparadox/16x9_DarwinsParadox_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/darwinsparadox/nswitch2_darwinsparadox/DarwinsParadox_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/darwinsparadox/nswitch2_darwinsparadox/DarwinsParadox_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/darwinsparadox/nswitch2_darwinsparadox/DarwinsParadox_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/darwinsparadox/nswitch2_darwinsparadox/DarwinsParadox_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/darwinsparadox/nswitch2_darwinsparadox/DarwinsParadox_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/darwinsparadox/nswitch2_darwinsparadox/DarwinsParadox_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104256/Video/adb4b0e7e4cf1ca80585d13570002cf81553240d4b19677137ccd25b1ea363e3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104256/Video/adb4b0e7e4cf1ca80585d13570002cf81553240d4b19677137ccd25b1ea363e3.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104256/Video/f74684dddfb96c06cdb16f2d287d6671a5716b47b22b6d633e6d1b366be2faae.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104256/Video/f74684dddfb96c06cdb16f2d287d6671a5716b47b22b6d633e6d1b366be2faae.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Darwin-s-Paradox--3027230.html",
+        "updatedAt": "2026-12-29T19:20:57.237Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/darwins-paradox-switch-2/",
+        "updatedAt": "2026-12-29T19:20:57.237Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/darwins-paradox",
+        "updatedAt": "2026-12-29T19:20:57.237Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/darwinsparadox/1x1_DarwinsParadox_image500w.jpg"
+  }
+}

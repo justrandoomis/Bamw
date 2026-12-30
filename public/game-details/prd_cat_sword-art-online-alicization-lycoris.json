@@ -1,0 +1,181 @@
+{
+  "id": "prd_cat_sword-art-online-alicization-lycoris",
+  "slug": "sword-art-online-alicization-lycoris",
+  "title": "Sword Art Online: Alicization Lycoris",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:50:11.381Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "AQURIA",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 63,
+    "completionExtras": 104,
+    "completionAll": 205.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sword-art-online-alicization-lycoris-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-09-30",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Russian",
+    "languages": "English, Spanish, French, German, Italian, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "17.0 GB",
+    "downloadSizeGb": 17,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_SwordArtOnlineAlicizationLycoris_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinealicizationlycoris/NSwitch_SwordArtOnlineAlicizationLycoris_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinealicizationlycoris/NSwitch_SwordArtOnlineAlicizationLycoris_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinealicizationlycoris/NSwitch_SwordArtOnlineAlicizationLycoris_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinealicizationlycoris/NSwitch_SwordArtOnlineAlicizationLycoris_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinealicizationlycoris/NSwitch_SwordArtOnlineAlicizationLycoris_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000031531/6549137b0614734e2a0628eb6b6e69b87c1a9ce0c2efdc1aafc171aac8738e56",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000031531/b44d0f52cd19ede53e4a4b3754a8af801769a76ef1755313b464969a243ec868",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000031531/bdb439c87ab58cf7dcadf121430411cf2ee364393681dd636e29eb44015c408f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000031531/abc68d7b22fdcb2f84de80449e101baa21cf419abd55c082b12be14a3e444812",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000031531/9205887890f8d0a59c69a8da37081b930c2432893e85d45284e109bc157722cd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000031531/5812054d49bdfa012e5c2e612cc5222df2dd40b7c22fba855df6a4735dc4a38b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/inbztuafdzdu0nbimdr8.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000031531/Video/7c9557c93d73f61b13befd6eab7dad5f35eced7a56e3819f3d641bf4cf060eba.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000031531/Video/7c9557c93d73f61b13befd6eab7dad5f35eced7a56e3819f3d641bf4cf060eba.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000031531/Video/71a2689c40659f07088922d7602ed99755a2ba398b29259bcf75a51d7c787aec.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000031531/Video/71a2689c40659f07088922d7602ed99755a2ba398b29259bcf75a51d7c787aec.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SWORD-ART-ONLINE-Alicization-Lycoris-2269868.html",
+        "updatedAt": "2026-12-29T19:36:38.691Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sword-art-online-alicization-lycoris-switch/",
+        "updatedAt": "2026-12-29T19:36:38.691Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sword-art-online-alicization-lycoris",
+        "updatedAt": "2026-12-29T19:36:38.691Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AYJAB.jpg",
+        "updatedAt": "2026-12-29T23:50:11.381Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "SWORD ART ONLINE Alicization Lycoris Premium Pass"
+      },
+      {
+        "name": "SWORD ART ONLINE Alicization Lycoris - Blooming of Forget-me-not"
+      },
+      {
+        "name": "SWORD ART ONLINE Alicization Lycoris - Blooming of Matricaria"
+      },
+      {
+        "name": "SWORD ART ONLINE Alicization Lycoris Premium Pass Costume"
+      }
+    ],
+    "nintendoGameCode": "HACPAYJAB",
+    "nintendoOnlineRequired": true,
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_SwordArtOnlineAlicizationLycoris_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_SwordArtOnlineAlicizationLycoris_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AYJAB-EN-53dec64acb55.jpg"
+  }
+}

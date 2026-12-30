@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_harvest-moon-echoes-of-teradea-nintendo-switch-2-edition",
+  "slug": "harvest-moon-echoes-of-teradea-nintendo-switch-2-edition",
+  "title": "Harvest Moon: Echoes of Teradea - Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:20:41.055Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Natsume Inc.",
+    "developer": "Natsume Inc. / IMAGICA GEEQ Inc.",
+    "releaseDate": "2026-10-15",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1",
+    "size": "8.82 GB",
+    "downloadSizeGb": 8.8173828125,
+    "product_code": "HACPBNUEA",
+    "nintendoGameCode": "HACPBNUEA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/harvest-moon-echoes-of-teradea-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese, French, German, Spanish, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Spanish, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Harvest Moon®: Echoes of Teradea Season Pass"
+      },
+      {
+        "name": "Merus's Dilemma"
+      },
+      {
+        "name": "Gorgan's Family Dispute"
+      },
+      {
+        "name": "Nera's Rescue Operation"
+      },
+      {
+        "name": "Mooberry Cow Pack"
+      },
+      {
+        "name": "Moonana Cow Pack"
+      },
+      {
+        "name": "Lupo Wants to Explore"
+      },
+      {
+        "name": "Gaston the Gourmet"
+      },
+      {
+        "name": "Sweet & Smart Home Pack"
+      },
+      {
+        "name": "Harvest Moon 30th Anniversary Pack"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134284/2a935ce1d94241dfe168df9f46a27fec37fab5e2d5bbdf54bdd57a04ad1d872e",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134284/f3509e011820de466c557edfa73d6ad9793fff18bbb2b91deecb77fc434dcd20",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134284/f6bb9f63a2de2e5217cc1629f3c3597d422a963bab05962cb0db2aa64fb4d756",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134284/7dee4f1f4d9eea6506c0524434895c00461c38d001f1b2ce984aa83a5c4f60c9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134284/6db44ee84190c6a89ef81e39b0bee8bd832bb89933d97cbb1d206b16d00b8f69",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134284/0f6bb4cd6155b544feeb5e2337d452dfed0d02bd59d16c8be39a9e34e06ef0a7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134284/5c66381b163473eee648f71532f032012bad2ae59463aa9ff7ca745596d8d2d0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134284/9570ebc9d40b1e8bed3637ef3b9ab544a958b44b4cb4ed23caeade9e79e5dd90",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000134284/Video/e150f9097eecf83b8e5b1c4dc6ac2f29b9a79dbc64cc78f77adc232e0e94d0a5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000134284/Video/e150f9097eecf83b8e5b1c4dc6ac2f29b9a79dbc64cc78f77adc232e0e94d0a5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/harvest-moon-echoes-of-teradea-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:19:14.356Z"
+      }
+    ]
+  }
+}

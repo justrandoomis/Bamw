@@ -1,0 +1,75 @@
+{
+  "id": "prd_cat_nikoderiko-the-magical-world",
+  "slug": "nikoderiko-the-magical-world",
+  "title": "Nikoderiko: The Magical World",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:11:04.495Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "MY.GAMES",
+    "genres": [
+      "Party",
+      "Platformer",
+      "Adventure",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-10-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "6.9 GB",
+    "downloadSizeGb": 6.9,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nikoderikothemagicalworld/2x1_NikoderikoTheMagicalWorld_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nikoderikothemagicalworld/nswitchds_nikoderikothemagicalworld/NikoderikoTheMagicalWorld_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nikoderikothemagicalworld/nswitchds_nikoderikothemagicalworld/NikoderikoTheMagicalWorld_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nikoderikothemagicalworld/nswitchds_nikoderikothemagicalworld/NikoderikoTheMagicalWorld_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nikoderikothemagicalworld/nswitchds_nikoderikothemagicalworld/NikoderikoTheMagicalWorld_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nikoderikothemagicalworld/nswitchds_nikoderikothemagicalworld/NikoderikoTheMagicalWorld_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nikoderikothemagicalworld/nswitchds_nikoderikothemagicalworld/NikoderikoTheMagicalWorld_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Nikoderiko-The-Magical-World-2670536.html",
+        "updatedAt": "2026-12-29T20:16:29.615Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/nikoderikothemagicalworld/1x1_NikoderikoTheMagicalWorld_image500w.jpg"
+  }
+}

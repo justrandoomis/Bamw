@@ -1,0 +1,139 @@
+{
+  "id": "prd_cat_variable-barricade",
+  "slug": "variable-barricade",
+  "title": "Variable Barricade",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:27:14.384Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Aksys Games",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 32,
+    "completionExtras": 36,
+    "completionAll": 56.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/variable-barricade-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-02-24",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "5.0 GB",
+    "downloadSizeGb": 5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_VariableBarricade_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_variablebarricade/NSwitch_VariableBarricade_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_variablebarricade/NSwitch_VariableBarricade_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_variablebarricade/NSwitch_VariableBarricade_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_variablebarricade/NSwitch_VariableBarricade_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_variablebarricade/NSwitch_VariableBarricade_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038410/b0a376fb812e777c99db37ce74ad5212ced867843efb07e881ae519146be6990",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038410/e54bc22945134d0747f205d782968a843e401e650377b3da517569fe568464cc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038410/d950fde5a361bf2f97f50039a81e67c1656f88025d53498ef4812cc40d333855",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038410/7151c79daffe63b382eb9c3fdf33359e3051bd54608e50724c5c6640475455bf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ugoxsnvpqlozcgtrg9od.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038410/Video/8fcae19e7aca833b419cc06e8c02070e298784813c743a1107ccffb644831a45.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038410/Video/8fcae19e7aca833b419cc06e8c02070e298784813c743a1107ccffb644831a45.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Variable-Barricade-2162088.html",
+        "updatedAt": "2026-12-29T22:39:52.742Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/variable-barricade-switch/",
+        "updatedAt": "2026-12-29T22:39:52.742Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/variable-barricade",
+        "updatedAt": "2026-12-29T22:39:52.742Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A3JCA.jpg",
+        "updatedAt": "2026-12-30T13:27:14.384Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA3JCB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_VariableBarricade_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A3JCA-US-85c43aa7e829.jpg"
+  }
+}

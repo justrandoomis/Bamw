@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_beholder-2",
+  "slug": "beholder-2",
+  "title": "Beholder 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:00:52.415Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Warm Lamp Games",
+    "publisher": "Alawar Premium",
+    "genres": [
+      "Adventure",
+      "Strategy"
+    ],
+    "completionMain": 13,
+    "completionExtras": 14.5,
+    "completionAll": 23.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/beholder-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-08-15",
+    "supportedLanguages": "English, Spanish, German, Russian, Korean, Chinese",
+    "languages": "English, Spanish, German, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.8 GB",
+    "downloadSizeGb": 2.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Beholder2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_beholder2/NSwitchDS_Beholder2_01_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_beholder2/NSwitchDS_Beholder2_03_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_beholder2/NSwitchDS_Beholder2_04_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_beholder2/NSwitchDS_Beholder2_05_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_beholder2/NSwitchDS_Beholder2_06_ALL.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000021358/c64fab0c53bf2a7611923b81381a8cc78b66ec72c6d84325912571236270d823",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000021358/Video/9340bedffd4958cc38dfed221a832a30a176c3e73ad5de6ee6add829d9e4576a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000021358/Video/9340bedffd4958cc38dfed221a832a30a176c3e73ad5de6ee6add829d9e4576a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Beholder-2-1618953.html",
+        "updatedAt": "2026-12-29T19:56:10.077Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/beholder-2-switch/",
+        "updatedAt": "2026-12-29T19:56:10.077Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/beholder-2",
+        "updatedAt": "2026-12-29T19:56:10.077Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AUZDA.jpg",
+        "updatedAt": "2026-12-30T00:00:52.415Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAUZDA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Beholder2_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AUZDA-EN-6e9b869df04e.jpg"
+  }
+}

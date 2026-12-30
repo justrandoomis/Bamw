@@ -1,0 +1,236 @@
+{
+  "id": "prd_cat_advance-wars-1-2-re-boot-camp",
+  "slug": "advance-wars-1-2-re-boot-camp",
+  "title": "Advance Wars 1+2: Re-Boot Camp",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:03:49.625Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "WayForward",
+    "publisher": "Nintendo",
+    "genres": [
+      "Strategy"
+    ],
+    "completionMain": 39,
+    "completionExtras": 62.5,
+    "completionAll": 79.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/advance-wars-1-plus-2-re-boot-camp-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-04-21",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch",
+    "languages": "English, Spanish, French, German, Italian, Dutch",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.7 GB",
+    "downloadSizeGb": 6.7,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (1-2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_AdvanceWarsRebootCamp_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_advance_wars_1_2__re_boot_camp/CI_NSwitch_AdvanceWarsRebootCamp_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_advancewarsrebootcamp/NSwitch_AdvanceWarsReBootCamp_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_advancewarsrebootcamp/NSwitch_AdvanceWarsReBootCamp_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_advancewarsrebootcamp/NSwitch_AdvanceWarsReBootCamp_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_advancewarsrebootcamp/NSwitch_AdvanceWarsReBootCamp_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_advancewarsrebootcamp/NSwitch_AdvanceWarsReBootCamp_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_advancewarsrebootcamp/NSwitch_AdvanceWarsReBootCamp_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_advancewarsrebootcamp/NSwitch_AdvanceWarsReBootCamp_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_advancewarsrebootcamp/NSwitch_AdvanceWarsReBootCamp_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_advance_wars_1_2__re_boot_camp/CI_NSwitch_AdvanceWarsRebootCamp_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_advance_wars_1_2__re_boot_camp/CI_NSwitch_AdvanceWarsRebootCamp_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064132/eb4aa590f27cf8dc2606c0cd5e64be2a5e2f84d14347337ab03f2bea2aea4175",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064132/dec00c1715b116a428b65bf6c5e7d0a329cdc2437d951182f419c28b0e80cca2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064132/69d8562cda3a8eef81a9c5bbd2195776e2023784d8a45098bc32fce3997e6500",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064132/cd86ad92c9b98e3533de12dd683331e44d13fdd6aac235545a23df55923cf98a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_advance_wars_1_2__re_boot_camp/CI_NSwitch_AvanceWarsReboot_CommandersShot_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 538
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_advancewarsrebootcamp/NSwitch_AdvanceWarsReBootCamp_04_image600w.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_advance_wars_1_2__re_boot_camp/CI_NSwitch_AdvanceWarsRebootCamp_01_image600w.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_advancewarsrebootcamp/NSwitch_AdvanceWarsReBootCamp_07_image600w.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_advance_wars_1_2__re_boot_camp/CI_NSwitch_AdvanceWarsRebootCamp_12_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_advance_wars_1_2__re_boot_camp/CI_NSwitch_AdvanceWarsRebootCamp_06_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_advance_wars_1_2__re_boot_camp/CI_NSwitch_AdvanceWarsRebootCamp_08_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_advance_wars_1_2__re_boot_camp/CI_NSwitch_AdvanceWarsRebootCamp_Unit_12_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 238
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_advance_wars_1_2__re_boot_camp/CI_NSwitch_AdvanceWarsRebootCamp_04_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_advance_wars_1_2__re_boot_camp/CI_NSwitch_AdvanceWarsRebootCamp_Editor_03_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000064132/Video/43b4481cc18522db2716a80a8ba70a55452edb5e7624e941c19040195e25596b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000064132/Video/43b4481cc18522db2716a80a8ba70a55452edb5e7624e941c19040195e25596b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000064132/Video/5285b2498a84f60d103d80bac3dfad78ad92953f0240ba823f98f46d5edb3676.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000064132/Video/5285b2498a84f60d103d80bac3dfad78ad92953f0240ba823f98f46d5edb3676.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Advance-Wars-1-2-Re-Boot-Camp-1987406.html",
+        "updatedAt": "2026-12-30T00:03:49.731Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/advance-wars-1-plus-2-re-boot-camp-switch/",
+        "updatedAt": "2026-12-30T00:03:49.731Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/advance-wars-1-plus-2-re-boot-camp",
+        "updatedAt": "2026-12-30T00:03:49.731Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AZRMA.jpg",
+        "updatedAt": "2026-12-30T00:03:49.625Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AZRMA-US-7b164cbe671b.jpg"
+  }
+}

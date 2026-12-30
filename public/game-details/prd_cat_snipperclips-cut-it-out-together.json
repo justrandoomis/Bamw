@@ -1,0 +1,208 @@
+{
+  "id": "prd_cat_snipperclips-cut-it-out-together",
+  "slug": "snipperclips-cut-it-out-together",
+  "title": "Snipperclips – Cut it out, together!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:45:19.478Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/snipperclips-cut-it-out-together-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Puzzle"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2017-03-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.5 GB",
+    "downloadSizeGb": 1.5,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Snipperclips™ – Cut it out, together! DLC"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Snipperclips_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitch_Snipperclips_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitch_Snipperclips_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitch_Snipperclips_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitch_Snipperclips_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitch_Snipperclips_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitch_Snipperclips_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000142/aebb1693c3ca60c746c15ae52538ca5ce3fb0009b0dbc8f8a0e63588000f5eeb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000142/f7b3fa158c1c2064a3e63e7df85725642dd2551c8f54fba762502d56180e29c3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_snipperclips/CI_NSwitchDS_SnipperClips_char01_CMM_big.jpg",
+        "category": "characters",
+        "width": 265,
+        "height": 201
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_snipperclips/CI_NSwitchDS_SnipperClips_AlleyHoop_GIF1.gif",
+        "category": "art",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_snipperclips/CI_NSwitchDS_SnipperClips__AlleyHoop_GIF2.gif",
+        "category": "art",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_snipperclips/CI_NSwitchDS_SnipperClips_char04_CMM_big.jpg",
+        "category": "characters",
+        "width": 265,
+        "height": 185
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitchDS_SnipperClips_Screenshot_AlleyHoop_NoFail2.bmp",
+        "category": "screenshot",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitchDS_SnipperClips_Screenshot_AlleyHoop2.bmp",
+        "category": "screenshot",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitchDS_SnipperClips_Screenshot_ShapeMatch.bmp",
+        "category": "screenshot",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitchDS_SnipperClips_Screenshot_Tutorial.bmp",
+        "category": "screenshot",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitchDS_SnipperClips_Screenshot_AlleyHoop.bmp",
+        "category": "screenshot",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitchDS_SnipperClips_Screenshot_HamsterHelper_RECAP.bmp",
+        "category": "screenshot",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitchDS_SnipperClips_Screenshot_BalloonBuster.bmp",
+        "category": "screenshot",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_snipperclips/NSwitchDS_SnipperClips_Screenshot_SharpenUp.bmp",
+        "category": "screenshot",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=aW6m2da-pHA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/aW6m2da-pHA/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000142/Video/8cdafdb2ed14997d58c13153a70160e699f64301e8b84f2972d492c992564ec5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000142/Video/8cdafdb2ed14997d58c13153a70160e699f64301e8b84f2972d492c992564ec5.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000142/Video/52022f319eab2ba5566dd3ddda126a05b4071454722d49a875e4eb967523177c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000142/Video/52022f319eab2ba5566dd3ddda126a05b4071454722d49a875e4eb967523177c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000142/Video/084608caf433e27571e7f9c5750b3908909437903a29d96d2005447c051465f0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000142/Video/084608caf433e27571e7f9c5750b3908909437903a29d96d2005447c051465f0.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000142/Video/c590f263574eaa7322f15b27cf199bd225b3373a9a8f7b1c92b36c1907c6a3d5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000142/Video/c590f263574eaa7322f15b27cf199bd225b3373a9a8f7b1c92b36c1907c6a3d5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Snipperclips-Cut-it-out-together--1173331.html",
+        "updatedAt": "2026-12-29T19:26:37.967Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/snipperclips-cut-it-out-together-switch/",
+        "updatedAt": "2026-12-29T19:26:37.967Z"
+      }
+    ]
+  }
+}

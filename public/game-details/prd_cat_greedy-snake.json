@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_greedy-snake",
+  "slug": "greedy-snake",
+  "title": "Greedy Snake",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:05:11.353Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MAX INTERACTIVE STUDIO",
+    "publisher": "Max Interactive Studio",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation",
+      "Arcade"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/greedy-snake-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-06-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "327.0 MB",
+    "downloadSizeGb": 0.3193359375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_GreedySnake_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_greedysnake/NSwitchDS_GreedySnake_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_greedysnake/NSwitchDS_GreedySnake_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_greedysnake/NSwitchDS_GreedySnake_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_greedysnake/NSwitchDS_GreedySnake_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_greedysnake/NSwitchDS_GreedySnake_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081051/dedd0e94bddcd1ea3fcbcd559272bc592793fedc69926a6a82b696bed317231c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081051/657ab422ce18235931f65e8a35aaf7999e2c8a7faef31966e77e439889d5b7ad",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081051/Video/6a03ce952a0e4e93e7afa83232b42dc1691ad3e5042ba0e6a87f96ede619b31d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081051/Video/6a03ce952a0e4e93e7afa83232b42dc1691ad3e5042ba0e6a87f96ede619b31d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081051/Video/f82d176987c3c5d8c47bf07db657d98f8645ed5faceb94271a6b872f30538ba4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081051/Video/f82d176987c3c5d8c47bf07db657d98f8645ed5faceb94271a6b872f30538ba4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Greedy-Snake-2571148.html",
+        "updatedAt": "2026-12-29T20:04:35.673Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/greedy-snake-switch/",
+        "updatedAt": "2026-12-29T20:04:35.673Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/greedy-snake",
+        "updatedAt": "2026-12-29T20:04:35.673Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBJBYA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_GreedySnake_image500w.jpg"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "id": "prd_cat_pocky-rocky-reshrined",
+  "slug": "pocky-rocky-reshrined",
+  "title": "Pocky & Rocky Reshrined",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:10:12.547Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "NatsumeAtari Inc.",
+    "publisher": "Natsume Inc.",
+    "genres": [
+      "Action",
+      "Arcade",
+      "Shooter"
+    ],
+    "completionMain": 2.5,
+    "completionExtras": 4,
+    "completionAll": 7,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pocky-and-rocky-reshrined-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-06-24",
+    "supportedLanguages": "Japanese, English, French, German, Korean, Chinese",
+    "languages": "Japanese, English, French, German, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.0 GB",
+    "downloadSizeGb": 1,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_PockyAndRockyReshrined_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pockyandrockyreshrined/NSwitch_PockyAndRockyReshrined_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pockyandrockyreshrined/NSwitch_PockyAndRockyReshrined_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pockyandrockyreshrined/NSwitch_PockyAndRockyReshrined_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pockyandrockyreshrined/NSwitch_PockyAndRockyReshrined_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pockyandrockyreshrined/NSwitch_PockyAndRockyReshrined_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pockyandrockyreshrined/NSwitch_PockyAndRockyReshrined_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042556/ffa0a86bd8208bf1f9e9d4b5919c9d9dae7231e96d93ef3491a98925a71c7688",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042556/ad88f6f37b6d87babf19524ee9938559d24374ed8e8699d6b5cfe7d72b3bc57b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000042556/a23bbdb440909ace195a98e8729803b8d455191e38f2cf235cfa8810c6bb930b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/oghnnj3opayystxrofxv.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Pocky-Rocky-Reshrined-2223124.html",
+        "updatedAt": "2026-12-30T00:10:12.652Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pocky-and-rocky-reshrined-switch/",
+        "updatedAt": "2026-12-30T00:10:12.652Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pocky-rocky-reshrined",
+        "updatedAt": "2026-12-30T00:10:12.652Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A43XB.jpg",
+        "updatedAt": "2026-12-30T00:10:12.547Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PockyAndRockyReshrined_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A43XB-US-5c2a860e0332.jpg"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_utakata-no-uchronia",
+  "slug": "utakata-no-uchronia",
+  "title": "Utakata no Uchronia",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:22:34.891Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf1eae57d/products/D70010000061992/heroBanner/956906994c87fcc7cec61fd1a8a6cd262de2505c44a2855114e73130b6761d44.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4a30e2ec/products/D70010000061992/squareHeroBanner/e6f12a3b338d109c03010a8583361f46730809823ce8094736e6aa58efa3e7d6.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd1a95ed3/products/D70010000061992/screenShot/e1f41e9da82eb721b44f8c53bdf06a93479c1d669b0289f7a431242bc4b5de85.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3cf4fbc7/products/D70010000061992/screenShot/768143755b791bf242edfad39dc33672328b428b29c9b12148ff8ee69b51c61e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4f598fdc/products/D70010000061992/screenShot/43922e92ed209b178147215477ae632ed9bd7e41fc2bcfa5478945ab1c015a39.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9bea2f05/products/D70010000061992/screenShot/f4f0b2c85b331df0541ec27790445d7f2ece14277c32df280724af0eceaf4f2f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw84d9880a/products/D70010000061992/screenShot/1684966466dac792670e0b993f5c3f764716bbebcd0e9dd597786bfa38731057.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf11ad947/products/D70010000061992/screenShot/9bd489dfb2f39f6aa49b73d09524d4f4bbd5efa449fef03b1bf8ac75dcb1b8b6.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000061992",
+        "updatedAt": "2026-12-29T19:01:53.450Z"
+      }
+    ]
+  }
+}

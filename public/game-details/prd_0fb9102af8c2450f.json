@@ -1,0 +1,152 @@
+{
+  "id": "prd_0fb9102af8c2450f",
+  "slug": "cyberpunk-2077-ultimate-edition-nintendo-switch-2",
+  "title": "Cyberpunk 2077: Ultimate Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:13:27.365Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CD PROJEKT RED",
+    "publisher": "CD PROJEKT RED",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 40.5,
+    "completionExtras": 83,
+    "completionAll": 128.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cyberpunk-2077-ultimate-edition-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "65.2 GB",
+    "downloadSizeGb": 65.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cyberpunk2077ultimateedition/2x1_NSwitch2_Cyberpunk2077UE_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cyberpunk2077ultimateedition/nswitch2_cyberpunk2077ultimateedition/Cyberpunk2077UltimateEdition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cyberpunk2077ultimateedition/nswitch2_cyberpunk2077ultimateedition/Cyberpunk2077UltimateEdition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cyberpunk2077ultimateedition/nswitch2_cyberpunk2077ultimateedition/Cyberpunk2077UltimateEdition_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cyberpunk2077ultimateedition/nswitch2_cyberpunk2077ultimateedition/Cyberpunk2077UltimateEdition_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cyberpunk2077ultimateedition/nswitch2_cyberpunk2077ultimateedition/Cyberpunk2077UltimateEdition_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=iz19gmDQNQ4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/iz19gmDQNQ4/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095547/Video/27037f506ba62f8babe57b3d52e22997249341af35a48d1a4ac50511b5d2a412.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095547/Video/27037f506ba62f8babe57b3d52e22997249341af35a48d1a4ac50511b5d2a412.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Cyberpunk-2077-Ultimate-Edition-2791954.html",
+        "updatedAt": "2026-12-29T18:54:35.756Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cyberpunk-2077-ultimate-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:54:35.756Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cyberpunk-2077-phantom-liberty-bundle",
+        "updatedAt": "2026-12-29T18:54:35.756Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Cyberpunk 2077: Ultimate Edition Chinese (Simplified) Voiceover Pack"
+      },
+      {
+        "name": "Cyberpunk 2077 Russian Voiceover Pack (Base game)"
+      },
+      {
+        "name": "Cyberpunk 2077: Ultimate Edition Portuguese (Brazil) Voiceover Pack"
+      },
+      {
+        "name": "Cyberpunk 2077: Ultimate Edition Polish Voiceover Pack"
+      },
+      {
+        "name": "Cyberpunk 2077: Ultimate Edition Korean Voiceover Pack"
+      },
+      {
+        "name": "Cyberpunk 2077: Ultimate Edition Italian Voiceover Pack"
+      },
+      {
+        "name": "Cyberpunk 2077: Ultimate Edition French Voiceover Pack"
+      },
+      {
+        "name": "Cyberpunk 2077: Ultimate Edition German Voiceover Pack"
+      },
+      {
+        "name": "Cyberpunk 2077: Ultimate Edition Spanish (Spain) Voiceover Pack"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cyberpunk2077ultimateedition/1x1_NSwitch2_Cyberpunk2077UE_image500w.jpg"
+  }
+}

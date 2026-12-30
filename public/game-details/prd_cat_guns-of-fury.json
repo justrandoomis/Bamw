@@ -1,0 +1,135 @@
+{
+  "id": "prd_cat_guns-of-fury",
+  "slug": "guns-of-fury",
+  "title": "Guns of Fury",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:53:30.478Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Gelato Games Ltd",
+    "publisher": "Gelato Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "Shooter"
+    ],
+    "completionMain": 8,
+    "completionExtras": 12.5,
+    "completionAll": 24.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/guns-of-fury-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-02-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "219.0 MB",
+    "downloadSizeGb": 0.2138671875,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "الزعماء",
+        "titleEn": "Bosses",
+        "description": "تضم اللعبة 10 زعماء على الأقل.",
+        "descriptionEn": "The game includes at least 10 bosses."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunsoffury/2x1_GunsOfFury_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunsoffury/nswitchds_gunsoffury/GunsOfFury_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunsoffury/nswitchds_gunsoffury/GunsOfFury_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunsoffury/nswitchds_gunsoffury/GunsOfFury_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunsoffury/nswitchds_gunsoffury/GunsOfFury_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunsoffury/nswitchds_gunsoffury/GunsOfFury_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunsoffury/nswitchds_gunsoffury/GunsOfFury_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/drt41blbo1rdsblduyxs.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091386/Video/67ae9eaf976371f528f446462fe1b10f696cc0a5fdf111bb359c6181bb9947ee.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091386/Video/67ae9eaf976371f528f446462fe1b10f696cc0a5fdf111bb359c6181bb9947ee.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Guns-of-Fury-2743080.html",
+        "updatedAt": "2026-12-29T19:42:49.171Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/guns-of-fury-switch/",
+        "updatedAt": "2026-12-29T19:42:49.171Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/guns-of-fury",
+        "updatedAt": "2026-12-29T19:42:49.171Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunsoffury/1x1_GunsOfFury_image500w.jpg"
+  }
+}

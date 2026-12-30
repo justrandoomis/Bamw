@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_promise-mascot-agency",
+  "slug": "promise-mascot-agency",
+  "title": "Promise Mascot Agency",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:08:52.270Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Kaizen Game Works",
+    "publisher": "Kaizen Game Works",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 14.5,
+    "completionExtras": 18.5,
+    "completionAll": 22.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/promise-mascot-agency-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-04-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.4 GB",
+    "downloadSizeGb": 2.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/promisemascotagency/2x1_PromiseMascotAgency_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/promisemascotagency/nswitchds_promisemascotagency/PromiseMascotAgency_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/promisemascotagency/nswitchds_promisemascotagency/PromiseMascotAgency_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/promisemascotagency/nswitchds_promisemascotagency/PromiseMascotAgency_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/promisemascotagency/nswitchds_promisemascotagency/PromiseMascotAgency_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/promisemascotagency/nswitchds_promisemascotagency/PromiseMascotAgency_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/promisemascotagency/nswitchds_promisemascotagency/PromiseMascotAgency_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000078641/5f5ab63aa389fdabeee1beec53743ad0f722db1a38a16610ace1fcb540e74041",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000078641/59a6e94b74de413fab4750877d741faf55c7d275cad4b088abf0ba1748e71b9e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000078641/caea84092c1fcba99310c74b5ae8d0696847dcdf894386226a92a1b50e8f2383",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Promise-Mascot-Agency-2769305.html",
+        "updatedAt": "2026-12-29T21:07:38.456Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/promise-mascot-agency-switch/",
+        "updatedAt": "2026-12-29T21:07:38.456Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/promise-mascot-agency",
+        "updatedAt": "2026-12-29T21:07:38.456Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/promisemascotagency/1x1_PromiseMascotAgency_image500w.jpg"
+  }
+}

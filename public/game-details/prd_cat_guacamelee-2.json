@@ -1,0 +1,137 @@
+{
+  "id": "prd_cat_guacamelee-2",
+  "slug": "guacamelee-2",
+  "title": "Guacamelee! 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:57:12.006Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Drinkbox Studios",
+    "publisher": "DrinkBox Studios",
+    "genres": [
+      "Action",
+      "Platformer"
+    ],
+    "completionMain": 9,
+    "completionExtras": 11.5,
+    "completionAll": 15.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/guacamelee-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2018-12-10",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.2 GB",
+    "downloadSizeGb": 2.2,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Guacamelee2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_guacamelee2/NSwitchDS_Guacamelee2_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_guacamelee2/NSwitchDS_Guacamelee2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_guacamelee2/NSwitchDS_Guacamelee2_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_guacamelee2/NSwitchDS_Guacamelee2_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_guacamelee2/NSwitchDS_Guacamelee2_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_guacamelee2/NSwitchDS_Guacamelee2_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000886/f71d3d9a0d3bcef8027e48acf7be0194410544a17938f5f3b10bf2a44156b147",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000886/ab25ac925387a82f9486ed2f43cbecf4dc8da4a16cd0c47e95fe0c11476460ea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/odjqa3uq2rgv8o5r5gep.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000886/Video/591b433150a1b52250fd1f3cbf78776ed83331a1011c56be261de1deac71b3ad.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000886/Video/591b433150a1b52250fd1f3cbf78776ed83331a1011c56be261de1deac71b3ad.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Guacamelee-2-1475565.html",
+        "updatedAt": "2026-12-29T19:48:56.043Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/guacamelee-2-switch/",
+        "updatedAt": "2026-12-29T19:48:56.043Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/guacamelee-2",
+        "updatedAt": "2026-12-29T19:48:56.043Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Guacamelee! 2 - Three Enemigos Character Pack"
+      },
+      {
+        "name": "Guacamelee! 2 - The Proving Grounds (Challenge Level)"
+      }
+    ],
+    "nintendoGameCode": "HACPAEQPA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Guacamelee2_image500w.jpg"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "prd_cat_restaurant-tycoon-my-cooking-empire",
+  "slug": "restaurant-tycoon-my-cooking-empire",
+  "title": "Restaurant Tycoon: My Cooking Empire",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:15:24.749Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Baltoro Games",
+    "publisher": "Baltoro Games",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Simulation",
+      "Arcade"
+    ],
+    "completionMain": 14,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/restaurant-tycoon-my-cooking-empire-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-12-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "4.6 GB",
+    "downloadSizeGb": 4.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/restauranttycoonmycookingempire/2x1_RestaurantTycoonMyCookingEmpire_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/restauranttycoonmycookingempire/nswitchds_restauranttycoonmycookingempire/RestaurantTycoonMyCookingEmpire_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/restauranttycoonmycookingempire/nswitchds_restauranttycoonmycookingempire/RestaurantTycoonMyCookingEmpire_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/restauranttycoonmycookingempire/nswitchds_restauranttycoonmycookingempire/RestaurantTycoonMyCookingEmpire_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/restauranttycoonmycookingempire/nswitchds_restauranttycoonmycookingempire/RestaurantTycoonMyCookingEmpire_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/restauranttycoonmycookingempire/nswitchds_restauranttycoonmycookingempire/RestaurantTycoonMyCookingEmpire_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/restauranttycoonmycookingempire/nswitchds_restauranttycoonmycookingempire/RestaurantTycoonMyCookingEmpire_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000045868/82cd46b518bd3d71a7b5d874d4e62b100defe5088b58a8bc5d01fab25f8a2bcc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000045868/5163bbdfe70c59943edc7401d596afec2f26905a5ee3d27415280b647cddd455",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000045868/dd10ced5ea550218c3257d2c3adbf4ae4f8834537a0aeb8fb174224ae6a90716",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000045868/2273019aba448ab1a703cdb300f8976a3daa8eab133d7c52979800db42e4286f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/dqxrr1sphbs1ibac0iet.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/dqxrr1sphbs1ibac0iet.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045868/Video/75dfb64c499d5e525e215dab0f4d55a3f21a997c3f77cc009fde188cde9b2f0e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045868/Video/75dfb64c499d5e525e215dab0f4d55a3f21a997c3f77cc009fde188cde9b2f0e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Restaurant-Tycoon-My-Cooking-Empire-2718749.html",
+        "updatedAt": "2026-12-29T21:01:20.604Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/restaurant-tycoon-my-cooking-empire-switch/",
+        "updatedAt": "2026-12-29T21:01:20.604Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/restaurant-tycoon-my-cooking-empire",
+        "updatedAt": "2026-12-29T21:01:20.604Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Restaurant Tycoon: My Cooking Empire - Kebab Bar Tycoon"
+      },
+      {
+        "name": "Restaurant Tycoon: My Cooking Empire - Creative Desk"
+      },
+      {
+        "name": "Restaurant Tycoon: My Cooking Empire - Cozy Living"
+      },
+      {
+        "name": "Restaurant Tycoon: My Cooking Empire - Seasons Pack"
+      }
+    ],
+    "nintendoGameCode": "HACPA6DEA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/restauranttycoonmycookingempire/1x1_RestaurantTycoonMyCookingEmpire_image500w.jpg"
+  }
+}

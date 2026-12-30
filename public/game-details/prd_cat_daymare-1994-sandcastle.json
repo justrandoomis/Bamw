@@ -1,0 +1,29 @@
+{
+  "id": "prd_cat_daymare-1994-sandcastle",
+  "slug": "daymare-1994-sandcastle",
+  "title": "Daymare: 1994 Sandcastle",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:24:10.367Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Invader Studios",
+    "publisher": "INVADER STUDIOS",
+    "releaseDate": "2023-08-30",
+    "genres": [
+      "Horror",
+      "Action"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 9.5,
+    "completionAll": 10.5,
+    "numberOfPlayers": "1",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/daymare-1994-sandcastle",
+        "updatedAt": "2026-12-29T19:24:10.367Z"
+      }
+    ]
+  }
+}

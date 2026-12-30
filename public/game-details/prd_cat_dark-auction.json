@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_dark-auction",
+  "slug": "dark-auction",
+  "title": "Dark Auction",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:33:36.328Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "IzanagiGames",
+    "publisher": "IzanagiGames",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 14.5,
+    "completionAll": 20,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122315/d6fa9f6c712b4b88abefe441d245d02da5b6d03101cc27bb57a7e1b509691bac",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122315/c985ca26523db3a94a2adbca213f26eb2d80d731121630e59f476c943b288137",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122315/22818756494797e0ac3c0285ff9e35bf8caaf6fc660b52354de830cbc027f61a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122315/b3f312db8a9a8e152a85a7eefe466e8f0caf7037271d6c5b0ea374ff976012ba",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122315/08957f990e8f3a20aaa830f5066a6f444d8cd2972eaa317d6d8d4f9cff14165c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122315/e0721ea39d6d9a52bafcd0ebe5431abd3002c71b849a67bddc4adafe59d71d54",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dark-auction",
+        "updatedAt": "2026-12-29T19:12:17.816Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "prd_cat_call-of-juarez-gunslinger",
+  "slug": "call-of-juarez-gunslinger",
+  "title": "Call of Juarez: Gunslinger",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:54:19.098Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Techland",
+    "publisher": "Techland",
+    "genres": [
+      "Action",
+      "First-Person Shooter",
+      "Arcade"
+    ],
+    "completionMain": 5,
+    "completionExtras": 7,
+    "completionAll": 14,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/call-of-juarez-gunslinger-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-12-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoCloudSaves": true,
+    "size": "2.7 GB",
+    "downloadSizeGb": 2.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_CallOfJuarez_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_callofjuarez/NSwitchDS_CallOfJuarez_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_callofjuarez/NSwitchDS_CallOfJuarez_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000014168/715ccb3985f336184f0e1f689aaadeec09de962283318aa81bf62c924ca2f55d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000014168/162939d0299c240c9a09533d1e76b323d8220d3cbcfddd339c52e501601faa80",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000014168/13ada38d3d42eb1b94cc44352a2cb7624ac6107dc5dbc52029f7dc9f2b6aa3c5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000014168/Video/8bdaeffc55a0722b4a8ad4328b76046c5c9d3ac946258c958253c303a0e260fa.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000014168/Video/8bdaeffc55a0722b4a8ad4328b76046c5c9d3ac946258c958253c303a0e260fa.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000014168/Video/1c0415148b68979d1085de6f4581a659273a4a544a5a97bee29392f72f70bc7f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000014168/Video/1c0415148b68979d1085de6f4581a659273a4a544a5a97bee29392f72f70bc7f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Call-Of-Juarez-Gunslinger-1685153.html",
+        "updatedAt": "2026-12-29T19:44:16.701Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/call-of-juarez-gunslinger-switch/",
+        "updatedAt": "2026-12-29T19:44:16.701Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/call-of-juarez-gunslinger",
+        "updatedAt": "2026-12-29T19:44:16.701Z"
+      }
+    ],
+    "nintendoGameCode": "HACPART4A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_CallOfJuarez_image500w.jpg"
+  }
+}

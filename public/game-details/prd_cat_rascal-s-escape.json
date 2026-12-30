@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_rascal-s-escape",
+  "slug": "rascal-s-escape",
+  "title": "Rascal's Escape",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:08:22.077Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "the Good Evil GmbH",
+    "publisher": "the Good Evil",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Education"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/rascals-escape-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-12-11",
+    "supportedLanguages": "English, Spanish, German",
+    "languages": "English, Spanish, German",
+    "nintendoCloudSaves": true,
+    "size": "1.5 GB",
+    "downloadSizeGb": 1.5,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "features": [
+      {
+        "value": "لعب تعاوني محلي",
+        "valueEn": "Local co-op"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rascalsescape/2x1_RascalsEscape_EN_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rascalsescape/nswitchds_rascalsescape/RascalsEscape_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rascalsescape/nswitchds_rascalsescape/RascalsEscape_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rascalsescape/nswitchds_rascalsescape/RascalsEscape_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rascalsescape/nswitchds_rascalsescape/RascalsEscape_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rascalsescape/nswitchds_rascalsescape/RascalsEscape_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rascalsescape/nswitchds_rascalsescape/RascalsEscape_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/b5yie1wp2dpzbpajtn49.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041468/Video/d38c38befcc62eb006087bf70f41b82425911772425fce4efeab15eef8d23324.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041468/Video/d38c38befcc62eb006087bf70f41b82425911772425fce4efeab15eef8d23324.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Rascal-s-Escape-2700356.html",
+        "updatedAt": "2026-12-29T21:06:55.307Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/rascals-escape-switch/",
+        "updatedAt": "2026-12-29T21:06:55.307Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rascals-escape",
+        "updatedAt": "2026-12-29T21:06:55.307Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rascalsescape/1x1_RascalsEscape_EN_image500w.jpg"
+  }
+}

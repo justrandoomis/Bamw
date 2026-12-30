@@ -1,0 +1,144 @@
+{
+  "id": "prd_87ae580ce1e54856",
+  "slug": "ea-sports-fc-27",
+  "title": "EA SPORTS FC 27 switch 1",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:58:54.985Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "EA",
+    "publisher": "Electronic Arts",
+    "genres": [
+      "Sports"
+    ],
+    "completionMain": 11,
+    "completionExtras": 42.5,
+    "completionAll": 45,
+    "releaseDate": "2026-09-25",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2), Online (2-8)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "37.27 GB",
+    "downloadSizeGb": 37.2724609375,
+    "product_code": "HACPBSYBA",
+    "nintendoGameCode": "HACPBSYBA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ea-sports-fc-27-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, Polish",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, Polish",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - Italian"
+      },
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - German"
+      },
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - Spanish"
+      },
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - Dutch"
+      },
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - Polish"
+      },
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - Turkish"
+      },
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - Brazilian Portuguese"
+      },
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - Latin American Spanish"
+      },
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - Japanese"
+      },
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - Korean"
+      },
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - Simplified Chinese"
+      },
+      {
+        "name": "EA SPORTS FC™ 27 In-Game Commentary - Arabic"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110117/9c0bf199f3618ac6c79c6cdff06d3662a7d89d46621e5ef05c100891e95a4a97",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000110117/d9bb1d0ba4c80d2c291c2ec1ab8fd07a51ab8f819a911b1e74442be0cd8ef023",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110117/7e57f9cbb07268844c28954c329b0d5b85cf9b081042507cb755cd11c27b3132",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110117/9dba8d033568e6ba6e649e30a20df213dddcabbd5766d0d6c50117b5aafb5491",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110117/38b3cb9a419551a74e60d92763f136ad1e3ce55c36bfcc7c42f25eb6f0572a90",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110117/48a43c5d6540cba02e74967865ea337b9e927b42601e262dadd18a86876ac65f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110117/484ea4ded43af41c850b3fa2b7dc4d0dcdf03ce0dd2f30ddb6af3979cc740a10",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110117/e84e48ae79812a6ba3db3467263255da5fb0fb5c95656cb2aff448ea1ede9f72",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ea-sports-fc-27-switch/",
+        "updatedAt": "2026-12-29T22:58:55.109Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ea-sports-fc-27",
+        "updatedAt": "2026-12-29T22:58:55.109Z"
+      }
+    ]
+  }
+}

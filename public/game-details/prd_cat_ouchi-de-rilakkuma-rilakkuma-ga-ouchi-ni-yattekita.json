@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_ouchi-de-rilakkuma-rilakkuma-ga-ouchi-ni-yattekita",
+  "slug": "ouchi-de-rilakkuma-rilakkuma-ga-ouchi-ni-yattekita",
+  "title": "Ouchi de Rilakkuma: Rilakkuma ga Ouchi ni Yattekita",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:23:31.419Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Communication"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd2bdba09/products/D70010000031994/heroBanner/60033d2d557774cf2e9550f53e19ecf090347d679d0d97d8ba318937d79546b3.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5fde4c84/products/D70010000031994/squareHeroBanner/0e44ab2f42dcca8e8fd4b21117d62de28381b95a32cc9d7d96113f3b2c9e242d.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw229e0206/products/D70010000031994/screenShot/ecde6279e8d70959849473d8f5da7f074f0cbb386886d5b7731b7ff5ee62ed64.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc0808ad6/products/D70010000031994/screenShot/8510cb097574c00adcfc3df50a6939f29ec5d0de082e6f4131ec139a87856926.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe20d696b/products/D70010000031994/screenShot/695affef77bdba49ea97fe098efab11fa794c5b5f8e1b13ac1d335956812cbcf.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw74255ae6/products/D70010000031994/screenShot/0b07c679e50486a15184a0b382e5601335150edabeef80f883be5713a252f8cc.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb1e3cae7/products/D70010000031994/screenShot/2c030f088541f6205c012d02ac9735da5b9c766880cd2625303218ef0cbcfb9a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2010437d/products/D70010000031994/screenShot/e0111822f60b71c4452262919114cf2913a2df10c78eec11b11f7ba904dabfcc.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000031994",
+        "updatedAt": "2026-12-29T22:29:11.829Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "id": "prd_cat_snowrunner",
+  "slug": "snowrunner",
+  "title": "SnowRunner",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:15:06.959Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Saber Interactive",
+    "publisher": "Focus Entertainment",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 82.5,
+    "completionExtras": 149.5,
+    "completionAll": 243.5,
+    "releaseDate": "2026-06-09",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "Single System (1), Local Wireless (2-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "48.88 GB",
+    "downloadSizeGb": 48.884765625,
+    "product_code": "BEEPABUQA",
+    "nintendoGameCode": "BEEPABUQA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/snowrunner-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "faq": [
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116152/9ba1caeb9e9e8aaee648826e68eef6f8b876ef213db346d8f402cd159d34308d",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116152/4d888dae6d5d4397cc7eb0d5314211b7fa48502ee075973ef88fe82a9c2b1241",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116152/190763451c79604cee3af04346044f6e517f607e11aa42161c54466ed9e242b8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116152/74ab84721dc4c1e26f55118ce3a074d882c060ee2364d4d5df5e8091b60fdee4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116152/412de0cfb3d89e92e62e5696260dbdf958b999f8cbce93d2bc5e4dd3f647a3e1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116152/9ff928af9f70c628e181f66a348afa097e65b3199be8669a1d9cb81b33d74ec4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116152/4b10ce747dc71207780750643990fd050ec58684fd269c6852e67f24512009a3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116152/Video/3896e4e0345fa067f6d5b85a11d10e4fe806342b93f0bcc13a53757af3377886.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116152/Video/3896e4e0345fa067f6d5b85a11d10e4fe806342b93f0bcc13a53757af3377886.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116152/Video/635be05132d39086fd5ede74c2f8b3a523b5e5835647c6f01e3e6f7bb4282c27.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116152/Video/635be05132d39086fd5ede74c2f8b3a523b5e5835647c6f01e3e6f7bb4282c27.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/snowrunner-switch-2/",
+        "updatedAt": "2026-12-29T18:56:24.286Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/snowrunner",
+        "updatedAt": "2026-12-29T18:56:24.286Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "SnowRunner - Years 1 to 5 Pass"
+      },
+      {
+        "name": "SnowRunner – Year 5 Pass"
+      },
+      {
+        "name": "SnowRunner – Year 4 Pass"
+      },
+      {
+        "name": "SnowRunner – Year 3 Pass"
+      },
+      {
+        "name": "SnowRunner - Year 2 Pass"
+      },
+      {
+        "name": "SnowRunner - Year 1 Pass"
+      },
+      {
+        "name": "SnowRunner - GMC Brigadier"
+      },
+      {
+        "name": "SnowRunner - Jeep Dual Pack"
+      },
+      {
+        "name": "SnowRunner - Land Rover Dual Pack"
+      },
+      {
+        "name": "SnowRunner - Crocodile Pack"
+      },
+      {
+        "name": "SnowRunner - Rezvani Hercules"
+      },
+      {
+        "name": "SnowRunner - Western Star Wolf Pack"
+      },
+      {
+        "name": "SnowRunner - Save the Day Vinyl Wrap Pack"
+      },
+      {
+        "name": "SnowRunner - Season 9: Renew & Rebuild"
+      },
+      {
+        "name": "SnowRunner - Season 10: Fix & Connect"
+      },
+      {
+        "name": "SnowRunner - Season 11: Lights & Cameras"
+      },
+      {
+        "name": "SnowRunner - Season 12: Public Energy"
+      },
+      {
+        "name": "SnowRunner – Salt of the Earth Vinyl Wrap Pack"
+      },
+      {
+        "name": "SnowRunner - Season 13: Dig & Drill"
+      },
+      {
+        "name": "SnowRunner - Navistar 5000-MV Tractor"
+      },
+      {
+        "name": "SnowRunner - High Roller Pack"
+      },
+      {
+        "name": "SnowRunner - Season 14: Reap & Sow"
+      },
+      {
+        "name": "SnowRunner - Loaded Dice Vinyl Wrap"
+      },
+      {
+        "name": "SnowRunner - Season 15: Oil & Dirt"
+      },
+      {
+        "name": "SnowRunner - Scorched Vinyl Wrap"
+      },
+      {
+        "name": "SnowRunner - True Colors Vinyl Wrap"
+      },
+      {
+        "name": "SnowRunner - Season 16: High Voltage"
+      },
+      {
+        "name": "SnowRunner - Season 1: Search & Recover"
+      },
+      {
+        "name": "SnowRunner - Season 2: Explore & Expand"
+      },
+      {
+        "name": "SnowRunner - Season 17: Repair & Rescue"
+      },
+      {
+        "name": "SnowRunner - Season 3: Locate & Deliver"
+      },
+      {
+        "name": "SnowRunner - Season 4: New Frontiers"
+      },
+      {
+        "name": "SnowRunner - Western Star 49X"
+      },
+      {
+        "name": "SnowRunner - Clasico Pack"
+      },
+      {
+        "name": "SnowRunner - Anniversary DLC"
+      },
+      {
+        "name": "SnowRunner - TATRA Dual Pack"
+      },
+      {
+        "name": "SnowRunner - Season 5: Build & Dispatch"
+      },
+      {
+        "name": "SnowRunner - Season 6: Haul & Hustle"
+      },
+      {
+        "name": "SnowRunner - Season 7: Compete & Conquer"
+      },
+      {
+        "name": "SnowRunner - Season 8: Grand Harvest"
+      },
+      {
+        "name": "SnowRunner - Burning Bright Vinyl Wrap Pack"
+      },
+      {
+        "name": "SnowRunner - The Mastodon"
+      },
+      {
+        "name": "SnowRunner - Kenworth W990"
+      },
+      {
+        "name": "SnowRunner - Jack of All Treads Tire Pack"
+      },
+      {
+        "name": "SnowRunner - Kenworth Dual Pack"
+      },
+      {
+        "name": "SnowRunner - The Atom"
+      },
+      {
+        "name": "SnowRunner - Mack Dual Pack"
+      },
+      {
+        "name": "SnowRunner - Freightliner and Western Star Dual Pack"
+      },
+      {
+        "name": "SnowRunner - Rezvani Tank"
+      },
+      {
+        "name": "SnowRunner - Dragon Wagons Dual Pack"
+      },
+      {
+        "name": "SnowRunner - Pathfinders Vinyl Wrap Pack"
+      },
+      {
+        "name": "SnowRunner - Derry Longhorn 4520 Sabertooth Livery"
+      },
+      {
+        "name": "SnowRunner - Season 18: Patch & Power"
+      },
+      {
+        "name": "SnowRunner - Season 19: Research & Restore"
+      },
+      {
+        "name": "SnowRunner - Season 20: Expansion 5"
+      },
+      {
+        "name": "SnowRunner - Mercedes-Benz Trucks Dual Pack 1"
+      },
+      {
+        "name": "SnowRunner - Mercedes-Benz Trucks Dual Pack 2"
+      }
+    ]
+  }
+}

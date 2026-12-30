@@ -1,0 +1,134 @@
+{
+  "id": "prd_cat_demonschool",
+  "slug": "demonschool",
+  "title": "Demonschool",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:06:36.491Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Ysbryd Games",
+    "developer": "Necrosoft Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/demonschool-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-11-19",
+    "supportedLanguages": "Japanese, English, Spanish, French, Chinese",
+    "languages": "Japanese, English, Spanish, French, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/demonschool/16x9_Demonschool_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/demonschool/nswitch_demonschool/Demonschool_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/demonschool/nswitch_demonschool/Demonschool_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/demonschool/nswitch_demonschool/Demonschool_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/demonschool/nswitch_demonschool/Demonschool_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/demonschool/nswitch_demonschool/Demonschool_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/demonschool/nswitch_demonschool/Demonschool_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064551/e3819de102b5a426c62525f06e23a88c1cc303078e201df72108f1d53a29445c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064551/d54cdfc28f028a1d7ee9ba232e1020d5d5b84465e37b1cc3e126a25357e0be9c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064551/aad760ef0f09126b168b2d7b0a218d927bd7f765ea6d015bd2014945044c269f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000064551/Video/041cec6dfc71c0d1129798aa737da06d680f55fe771413ec336613250c0ee81d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000064551/Video/041cec6dfc71c0d1129798aa737da06d680f55fe771413ec336613250c0ee81d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Demonschool-2889967.html",
+        "updatedAt": "2026-12-29T20:07:00.742Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/demonschool-switch/",
+        "updatedAt": "2026-12-29T20:07:00.742Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "The Art of Demonschool"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/demonschool/1x1_Demonschool_image500w.jpg"
+  }
+}

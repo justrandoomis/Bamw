@@ -1,0 +1,1239 @@
+{
+  "id": "prd_f2f7233a58f94d1c",
+  "slug": "kirby-air-riders",
+  "title": "Kirby Air Riders",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:09:27.573Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kirby-air-riders-switch-2/",
+    "genres": [
+      "Action",
+      "Racing"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-11-20",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "21.9 GB",
+    "downloadSizeGb": 21.9,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-8), Online (1-16)",
+    "mpLocalPlayers": "2-8",
+    "mpOnlinePlayers": "1-16",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/16x9_NSwitch2_KirbyAirRiders_02_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_AirRide_scrn_02.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_scrn_15.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_Riders_scrn_12.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_CityTrial_scrn_03.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/nswitch2_kirbyairriders/NSwitch2_KirbyAirRiders_07.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/nswitch2_kirbyairriders/NSwitch2_KirbyAirRiders_10.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/nswitch2_kirbyairriders/NSwitch2_KirbyAirRiders_19.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_ReadySetBattle_scr10.webp",
+        "width": 1200,
+        "height": 676,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_ReadySetBattle_scr7.webp",
+        "width": 1200,
+        "height": 676,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103775/4f647898656deeede484a491afee6dd97da93b48fab3eb0636932cab07c309fb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103775/23e7a16efe6b022a2e7b3922dc9648759ca6d2a47fbc4ee8c65b4b396564524a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103775/e8180c3dd23888e9bd4b1fde2425e5d910207c0faba3de8c03f42e1a5573d67e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103775/c89f59d8b1050622415049f6345fde16dc686bbd8b544caebc3c33ef126affe8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103775/ed9e8fa142123e6d4a76e733049e5b2fd44071447db7178b8d337cbec5d3dfae",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_ReadySetBattle_scr9.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 676
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_ReadySetBattle_scr8.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 676
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_ReadySetBattle_scr6.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 676
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_ReadySetBattle_scr5.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 676
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_ReadySetBattle_scr4.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 676
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_ReadySetBattle_scr3.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 676
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_ReadySetBattle_scr1.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 676
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_ReadySetBattle_scr2.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 676
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Char1.webp",
+        "category": "characters",
+        "width": 1366,
+        "height": 1344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Char2.webp",
+        "category": "characters",
+        "width": 1366,
+        "height": 1344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Char3.webp",
+        "category": "characters",
+        "width": 1366,
+        "height": 1344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Char4_image950w.webp",
+        "category": "characters",
+        "width": 950,
+        "height": 935
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Char5.webp",
+        "category": "characters",
+        "width": 1366,
+        "height": 1344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Machine1.webp",
+        "category": "art",
+        "width": 1390,
+        "height": 1094
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Machine2.webp",
+        "category": "art",
+        "width": 1390,
+        "height": 1094
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Machine4.webp",
+        "category": "art",
+        "width": 1390,
+        "height": 1094
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Machine3.webp",
+        "category": "art",
+        "width": 1390,
+        "height": 1094
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Machine5.webp",
+        "category": "art",
+        "width": 1390,
+        "height": 1094
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_WayToPlayCrsl1.webp",
+        "category": "art",
+        "width": 2720,
+        "height": 1530
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_WayToPlayCrsl2.webp",
+        "category": "art",
+        "width": 2720,
+        "height": 1530
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_WayToPlayCrsl3.webp",
+        "category": "art",
+        "width": 2720,
+        "height": 1530
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_WayToPlayCrsl4.webp",
+        "category": "art",
+        "width": 2720,
+        "height": 1530
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_WayToPlaySCR1.webp",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_WayToPlaySCR2.webp",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_WayToPlaySCR3.webp",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Multiplayer_char1.webp",
+        "category": "characters",
+        "width": 860,
+        "height": 932
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Multiplayer_scr1.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Multiplayer_scr2.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Multiplayer_scr3.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Multiplayer_scr4.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Multiplayer_scr5.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Multiplayer_char2.webp",
+        "category": "characters",
+        "width": 1240,
+        "height": 1094
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Multiplayer_char3.webp",
+        "category": "characters",
+        "width": 1100,
+        "height": 810
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Multiplayer_char3a.webp",
+        "category": "characters",
+        "width": 588,
+        "height": 810
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_amiibo_crsl1_char1.webp",
+        "category": "characters",
+        "width": 1160,
+        "height": 1014
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_amiibo_crsl1_char2.webp",
+        "category": "characters",
+        "width": 1160,
+        "height": 1014
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_amiibo_crsl2_char1.webp",
+        "category": "characters",
+        "width": 1160,
+        "height": 1014
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_amiibo_crsl2_char2.webp",
+        "category": "characters",
+        "width": 1160,
+        "height": 1014
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/CI_Smartdevice_KirbyAirRiders_UK_en_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 1887
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_hub_char.webp",
+        "category": "characters",
+        "width": 778,
+        "height": 764
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_tabtop_purple.webp",
+        "category": "art",
+        "width": 1400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_purple_diamond.webp",
+        "category": "art",
+        "width": 1400,
+        "height": 1400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_blue_diamond.webp",
+        "category": "art",
+        "width": 1400,
+        "height": 1400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_green_diamond.webp",
+        "category": "art",
+        "width": 1400,
+        "height": 1400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_red_diamond.webp",
+        "category": "art",
+        "width": 1400,
+        "height": 1400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_white_diamond.webp",
+        "category": "art",
+        "width": 1400,
+        "height": 1400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_yellow_diamond.webp",
+        "category": "art",
+        "width": 1400,
+        "height": 1400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_black_diamond.webp",
+        "category": "art",
+        "width": 1400,
+        "height": 1400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Modes_RoadTripBG.webp",
+        "category": "art",
+        "width": 1380,
+        "height": 1497
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Modes_topbg.webp",
+        "category": "art",
+        "width": 1380,
+        "height": 1770
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Modes_bottombg.webp",
+        "category": "art",
+        "width": 1385,
+        "height": 1873
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_char_Kirby.webp",
+        "category": "characters",
+        "width": 1455,
+        "height": 1469
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_testride_kirby.webp",
+        "category": "art",
+        "width": 800,
+        "height": 738
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr01_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr01_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr01_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr01_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr02_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr02_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr02_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr02_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr03_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr03_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr03_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr03_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr04_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr04_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr04_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr04_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr05_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr05_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr05_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr05_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr06_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr06_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr06_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr06_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr07_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr07_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr07_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr07_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr08_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr08_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr08_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr08_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr09_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr09_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr09_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr09_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr10_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/css_1/NSwitch2_KirbyAirRiders_Riders_scr10_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr10_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr10_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr11_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr11_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr11_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr11_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr12_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr12_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr12_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr12_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr13_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr13_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr13_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr13_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 423
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr14_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr14_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr14_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr14_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr15_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr15_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr16_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr16_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 423
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr16_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 423
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr17_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr17_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr17_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr18_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr18_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr18_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr19_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr19_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr19_04.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr19_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr20_01.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr20_02.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Riders_scr20_03.webp",
+        "category": "screenshot",
+        "width": 750,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities01_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities01_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities02_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities02_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities03_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities03_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities04_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities05_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities05_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities06_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities06_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities07_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities07_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities08_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities09_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities09_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities10_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities10_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities11_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities11_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities12_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities12_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities13_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities13_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities14_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities14_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities15_01.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/NSwitch2_KirbyAirRiders_Basics_CopyAbilities15_02.webp",
+        "category": "art",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/nswitch2_kirbyairriders/NSwitch2_KirbyAirRiders_03.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/nswitch2_kirbyairriders/NSwitch2_KirbyAirRiders_26.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/nswitch2_kirbyairriders/NSwitch2_KirbyAirRiders_02.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_AirRide_scrn_05.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_CopyAbilities_scrn_06.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_Riders_scrn_01.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_CopyAbilities_scrn_09.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_CityTrial_scrn_04.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/nswitch2_kirbyairriders/NSwitch2_KirbyAirRiders_11.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/nswitch2_kirbyairriders/NSwitch2_KirbyAirRiders_12.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_TopRide_scrn_04.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_TopRide_scrn_01.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_Riders_scrn_03.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_RoadTrip_scrn_01.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_RoadTrip_scrn_05.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_RoadTrip_scrn_06.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_RoadTrip_scrn_09.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_RoadTrip_scrn_07.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_scrn_06.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_scrn_08.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_scrn_09.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/kirbyairriders/Switch2_KirbyAirRiders_scrn_11.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=y5iu4lOM37w",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/16x9_NSwitch2_KirbyAirRiders_02_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103775/Video/2b739bb3e681e0f47d93f0c505c0b74f11fc8af18504aac5bce6374e2bc1f7a8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103775/Video/2b739bb3e681e0f47d93f0c505c0b74f11fc8af18504aac5bce6374e2bc1f7a8.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103775/Video/bc4c8aace69be7d97aab2cff1e17e2598a2d0a3d071b794d60ffde2e180e177b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103775/Video/bc4c8aace69be7d97aab2cff1e17e2598a2d0a3d071b794d60ffde2e180e177b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103775/Video/73ea3eab196f83a71cf19419c953f7e45238145cccb2ba9799eb2d68e3da539e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103775/Video/73ea3eab196f83a71cf19419c953f7e45238145cccb2ba9799eb2d68e3da539e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103775/Video/82ad9ccbb6c846d2ba672afe2cd7460663a1385e9a616d4e572e210f0188f741.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103775/Video/82ad9ccbb6c846d2ba672afe2cd7460663a1385e9a616d4e572e210f0188f741.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Kirby-Air-Riders-2785805.html",
+        "updatedAt": "2026-12-29T18:53:02.958Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kirby-air-riders-switch-2/",
+        "updatedAt": "2026-12-29T18:53:02.958Z"
+      }
+    ],
+    "nintendoGameCode": "BEEPAAABA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kirby_air_riders/1x1_NSwitch2_KirbyAirRiders_02_image500w.jpg"
+  }
+}

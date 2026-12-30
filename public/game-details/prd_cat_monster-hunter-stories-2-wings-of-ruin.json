@@ -1,0 +1,655 @@
+{
+  "id": "prd_cat_monster-hunter-stories-2-wings-of-ruin",
+  "slug": "monster-hunter-stories-2-wings-of-ruin",
+  "title": "Monster Hunter Stories 2: Wings of Ruin",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:41.050Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM CO., LTD.",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 41.5,
+    "completionExtras": 60,
+    "completionAll": 139,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/monster-hunter-stories-2-wings-of-ruin-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2021-07-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "14.3 GB",
+    "downloadSizeGb": 14.3,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Monster Hunter Stories 2: Wings of Ruin Deluxe Kit"
+      },
+      {
+        "name": "All-In Extra Content Pack"
+      },
+      {
+        "name": "Ena Outfit Bundle"
+      },
+      {
+        "name": "Navirou Outfit Bundle"
+      },
+      {
+        "name": "Rider Hairstyle Bundle"
+      },
+      {
+        "name": "Ena's Outfit: Tropical Dress"
+      },
+      {
+        "name": "Ena's Outfit: Ancient Raiment"
+      },
+      {
+        "name": "Ena's Outfit: Felyne Shelter Garb"
+      },
+      {
+        "name": "Ena's Outfits: Cheerleader Three-Pack (Blue/Orange/Pink)"
+      },
+      {
+        "name": "Rider's Layered Armor: Hakum Rider Outfit"
+      },
+      {
+        "name": "Navirou's Outfit: Downy Duds"
+      },
+      {
+        "name": "Navirou's Outfit: Kulu-Ya-Ku Costume"
+      },
+      {
+        "name": "Navirou's Outfit: Legiana Costume"
+      },
+      {
+        "name": "Navirou's Outfit: Paolumu Costume"
+      },
+      {
+        "name": "Navirou's Outfit: Anjanath Costume"
+      },
+      {
+        "name": "Navirou's Outfit: Fulgur Anja Costume"
+      },
+      {
+        "name": "Navirou's Outfit: Velkhana Costume"
+      },
+      {
+        "name": "Rider's Hairstyle: Shaggy Legiana"
+      },
+      {
+        "name": "Rider's Hairstyle: Lumu Afro"
+      },
+      {
+        "name": "Rider's Hairstyle: Mizutsune Braid"
+      },
+      {
+        "name": "Rider's Hairstyle: Mohawk Kulu"
+      },
+      {
+        "name": "Character Edit Ticket One-Pack"
+      },
+      {
+        "name": "Character Edit Ticket Two-Pack"
+      },
+      {
+        "name": "Character Edit Ticket Three-Pack"
+      },
+      {
+        "name": "Launch Starter Pack"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MonsterHunterStories2WingsOfRuin_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_monsterhunterstories2wingsofruin/NSwitch_MonsterHunterStories2WingsOfRuin_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_monsterhunterstories2wingsofruin/NSwitch_MonsterHunterStories2WingsOfRuin_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_monsterhunterstories2wingsofruin/NSwitch_MonsterHunterStories2WingsOfRuin_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_monsterhunterstories2wingsofruin/NSwitch_MonsterHunterStories2WingsOfRuin_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_monsterhunterstories2wingsofruin/NSwitch_MonsterHunterStories2WingsOfRuin_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_monsterhunterstories2wingsofruin/NSwitch_MonsterHunterStories2WingsOfRuin_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img01a.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img01b.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img01c.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img01d.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img02a.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img02b.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img02c.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img02d.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img03a.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img03b.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img03c.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img03d.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img04a.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img04b.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img04c.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/img04d.jpg",
+        "category": "art",
+        "width": 668,
+        "height": 376
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/trial_square.jpg",
+        "category": "art",
+        "width": 414,
+        "height": 412
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/intro_scenery.jpg",
+        "category": "art",
+        "width": 1754,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/intro_monstie.png",
+        "category": "art",
+        "width": 562,
+        "height": 584
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_slider_01.png",
+        "category": "art",
+        "width": 920,
+        "height": 774
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/character_slider_01.png",
+        "category": "characters",
+        "width": 700,
+        "height": 524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/character_slider_02.png",
+        "category": "characters",
+        "width": 700,
+        "height": 524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/character_slider_03.png",
+        "category": "characters",
+        "width": 700,
+        "height": 524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/character_slider_04.png",
+        "category": "characters",
+        "width": 700,
+        "height": 524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/character_slider_05.png",
+        "category": "characters",
+        "width": 700,
+        "height": 524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/character_slider_06.png",
+        "category": "characters",
+        "width": 700,
+        "height": 524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/character_slider_07.png",
+        "category": "characters",
+        "width": 700,
+        "height": 524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/character_slider_08.png",
+        "category": "characters",
+        "width": 700,
+        "height": 524
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monstie_monstie.png",
+        "category": "art",
+        "width": 746,
+        "height": 661
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_slider_02.png",
+        "category": "art",
+        "width": 920,
+        "height": 774
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_slider_03.png",
+        "category": "art",
+        "width": 920,
+        "height": 774
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_slider_04.png",
+        "category": "art",
+        "width": 920,
+        "height": 774
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_slider_05.png",
+        "category": "art",
+        "width": 920,
+        "height": 774
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_slider_06.png",
+        "category": "art",
+        "width": 920,
+        "height": 774
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_slider_07.png",
+        "category": "art",
+        "width": 920,
+        "height": 774
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_01a.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_01b.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_01c.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_02a.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_02b.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_02c.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_03a.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_03b.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_03c.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_04a.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_04b.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_04c.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_05a.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_05b.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_05c.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_06a.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_06b.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_06c.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_07a.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_07b.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/monsties_scr_07c.jpg",
+        "category": "screenshot",
+        "width": 500,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/battles_scr01_en_image912w.jpg",
+        "category": "screenshot",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/battles_scr02_en_image912w.jpg",
+        "category": "screenshot",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/battles_scr03_en_image912w.jpg",
+        "category": "screenshot",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/allies_rider1.png",
+        "category": "characters",
+        "width": 767,
+        "height": 662
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/allies_rider2.png",
+        "category": "characters",
+        "width": 629,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/allies_rider3.png",
+        "category": "characters",
+        "width": 591,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/allies_screenshot_image912w.jpg",
+        "category": "screenshot",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/amiibo_ratha.png",
+        "category": "art",
+        "width": 305,
+        "height": 378
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/amiibo_ena.png",
+        "category": "art",
+        "width": 305,
+        "height": 378
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/amiibo_tsukino.png",
+        "category": "art",
+        "width": 305,
+        "height": 378
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/sunset_egg.jpg",
+        "category": "art",
+        "width": 1353,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/element_swung.png",
+        "category": "art",
+        "width": 1400,
+        "height": 569
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_monsterhunterstories2wingsofruin/element_stucco.png",
+        "category": "art",
+        "width": 746,
+        "height": 238
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=HiNeevuNVPY",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/HiNeevuNVPY/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=rmBqDofkj24",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MonsterHunterStories2WingsOfRuin_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/76b4aa00e73d148acfbbfc6d39fe5417becd760f1f0c98428618bf4505dc3505.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/76b4aa00e73d148acfbbfc6d39fe5417becd760f1f0c98428618bf4505dc3505.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/26308934692c13ea93b4de9ca4ac189de4ab61338c4595ada4768abec4fa65e1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/26308934692c13ea93b4de9ca4ac189de4ab61338c4595ada4768abec4fa65e1.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/32caa7f5521c984589fb24f379326eb8944a18d0ff82fae3b3d23a23d5e55930.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/32caa7f5521c984589fb24f379326eb8944a18d0ff82fae3b3d23a23d5e55930.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/2003a106fd428968ff72a4b9c1ae6b5d6601a512dbfdb16f0c5d9a2c6bc61771.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/2003a106fd428968ff72a4b9c1ae6b5d6601a512dbfdb16f0c5d9a2c6bc61771.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/88e3f6c3f5a9625831ed05441e9b54541ab29b2d093efc19fd8188a252affd7d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/88e3f6c3f5a9625831ed05441e9b54541ab29b2d093efc19fd8188a252affd7d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/bd9b33392fc5673c3b399c725fb1a48bab5c75bd644d60c88bc8b831b89b5d62.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028503/Video/bd9b33392fc5673c3b399c725fb1a48bab5c75bd644d60c88bc8b831b89b5d62.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Monster-Hunter-Stories-2-Wings-of-Ruin-1946088.html",
+        "updatedAt": "2026-12-29T22:25:49.130Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/monster-hunter-stories-2-wings-of-ruin-switch/",
+        "updatedAt": "2026-12-29T22:25:49.130Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/monster-hunter-stories-2-wings-of-ruin",
+        "updatedAt": "2026-12-29T22:25:49.130Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AS44B.jpg",
+        "updatedAt": "2026-12-30T13:22:41.050Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AS44B-US-6a364f1ecf7f.jpg"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "prd_cat_echoes-of-the-plum-grove",
+  "slug": "echoes-of-the-plum-grove",
+  "title": "Echoes of the Plum Grove",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:17:16.042Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Unwound Games",
+    "publisher": "indie.io",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 40,
+    "completionExtras": 61,
+    "completionAll": 119.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/echoes-of-the-plum-grove-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-02-13",
+    "supportedLanguages": "Japanese, English, Spanish, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, German, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.6 GB",
+    "downloadSizeGb": 2.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "features": [
+      {
+        "value": "إعداد الأطباق",
+        "valueEn": "Cooking"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/echoesoftheplumgrove/2x1_EchoesOfThePlumGrove_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/echoesoftheplumgrove/nswitchds_echoesoftheplumgrove/EchoesOfThePlumGrove_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/echoesoftheplumgrove/nswitchds_echoesoftheplumgrove/EchoesOfThePlumGrove_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/echoesoftheplumgrove/nswitchds_echoesoftheplumgrove/EchoesOfThePlumGrove_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/echoesoftheplumgrove/nswitchds_echoesoftheplumgrove/EchoesOfThePlumGrove_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/echoesoftheplumgrove/nswitchds_echoesoftheplumgrove/EchoesOfThePlumGrove_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/echoesoftheplumgrove/nswitchds_echoesoftheplumgrove/EchoesOfThePlumGrove_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088170/302d593a16fa7502eba9762bfbd8778d9ce373d1707a955522eb13c1f2a5eda1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/oaekpbgjaxp6oujsha19.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000088170/Video/feb4676cf1e173b49a3be942b9fa42b5869f0e9b6fb26e6c7b969502551b1d0f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000088170/Video/feb4676cf1e173b49a3be942b9fa42b5869f0e9b6fb26e6c7b969502551b1d0f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Echoes-of-the-Plum-Grove-2734025.html",
+        "updatedAt": "2026-12-29T21:04:26.746Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/echoes-of-the-plum-grove-switch/",
+        "updatedAt": "2026-12-29T21:04:26.746Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/echoes-of-the-plum-grove",
+        "updatedAt": "2026-12-29T21:04:26.746Z"
+      }
+    ]
+  }
+}

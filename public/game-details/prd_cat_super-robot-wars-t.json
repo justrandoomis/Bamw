@@ -1,0 +1,77 @@
+{
+  "id": "prd_cat_super-robot-wars-t",
+  "slug": "super-robot-wars-t",
+  "title": "Super Robot Wars T",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:27.308Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Role playing",
+      "Simulation"
+    ],
+    "completionMain": 62,
+    "completionExtras": 87.5,
+    "completionAll": 151,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwca18bdf2/products/D70010000015662/heroBanner/b98865b1d102dd1a94095632d9d7bcd782022a6b31d8692c38fb25117866f296.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw74fceabd/products/D70010000015662/squareHeroBanner/089cea8d2de9577c5268b0ac23fd01f3ae1d98ec585f65279870272d4425bc23.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw70fdbd7a/products/D70010000015662/screenShot/674f41ccc3e65335f206d4a004e567df86193cdcb24b20fd631451ff8f8bdc39.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw394b0440/products/D70010000015662/screenShot/1073b440e23823798dada06107f55fecda1a177fa918b91f9196086474e88749.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw00871cd9/products/D70010000015662/screenShot/8ac85e386829dc58c07ac06a1d6f69b6385f327aff7c30942936abe23c853296.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw763e7d73/products/D70010000015662/screenShot/810983399282707a003d1852ef5c9c24830054497b2d96c24f1626987df090b8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwccefa3ce/products/D70010000015662/screenShot/64fedec791d5bc129325c9f128d7a02c0a77f8cc66882cf778f978248d9c325b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3415905e/products/D70010000015662/screenShot/95242f8d59cbec87700b8078d5db2c84f658cd0a10c0f0c57b7751660b62585e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000015662",
+        "updatedAt": "2026-12-29T22:35:36.868Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-robot-wars-t",
+        "updatedAt": "2026-12-29T22:35:36.868Z"
+      }
+    ]
+  }
+}

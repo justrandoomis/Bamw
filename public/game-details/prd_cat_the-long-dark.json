@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_the-long-dark",
+  "slug": "the-long-dark",
+  "title": "The Long Dark",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:41:49.414Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Hinterland Studio Inc.",
+    "publisher": "Hinterland Studio",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 24,
+    "completionExtras": 55.5,
+    "completionAll": 247.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-long-dark-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2020-09-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "15.1 GB",
+    "downloadSizeGb": 15.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_TheLongDark_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000011602/618964827ed4e197be796f44eedcfac63b16cc3cc767addbfb6caf36043886c8",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thelongdark/NSwitchDS_TheLongDark_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thelongdark/NSwitchDS_TheLongDark_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thelongdark/NSwitchDS_TheLongDark_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thelongdark/NSwitchDS_TheLongDark_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thelongdark/NSwitchDS_TheLongDark_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/br6cx37vrffb6k54fypc.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000011602/Video/f78ac803c5909a13e589ef399493262b32744c0aec02670cf39ddfeae9a5d6b2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000011602/Video/f78ac803c5909a13e589ef399493262b32744c0aec02670cf39ddfeae9a5d6b2.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000011602/Video/41db0a063bff90b5a8eedff113d16617a260e76b1fe9eec83afd4d5d23ef80ea.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000011602/Video/41db0a063bff90b5a8eedff113d16617a260e76b1fe9eec83afd4d5d23ef80ea.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Long-Dark-1842746.html",
+        "updatedAt": "2026-12-29T19:22:34.595Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-long-dark-switch/",
+        "updatedAt": "2026-12-29T19:22:34.595Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-long-dark",
+        "updatedAt": "2026-12-29T19:22:34.595Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "The Long Dark: Tales from the Far Territory"
+      }
+    ],
+    "nintendoGameCode": "HACPAQT2A"
+  }
+}

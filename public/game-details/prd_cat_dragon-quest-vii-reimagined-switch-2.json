@@ -1,0 +1,116 @@
+{
+  "id": "prd_cat_dragon-quest-vii-reimagined-switch-2",
+  "slug": "dragon-quest-vii-reimagined-switch-2",
+  "title": "DRAGON QUEST VII Reimagined [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:01.449Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "HEXADRIVE",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "Role playing"
+    ],
+    "completionMain": 43,
+    "completionExtras": 57,
+    "completionAll": 77,
+    "releaseDate": "2026-02-05",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1",
+    "size": "5.96 GB",
+    "downloadSizeGb": 5.9609375,
+    "product_code": "BEEPAASVA",
+    "nintendoGameCode": "BEEPAASVA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dragon-quest-vii-reimagined-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Latin American Spanish, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Latin American Spanish, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "The Road of Regal Wretches"
+      },
+      {
+        "name": "Luminary's Livery"
+      },
+      {
+        "name": "Jam-Packed Swag Bag"
+      },
+      {
+        "name": "White Wolf Costume"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098990/78759e8c3ad458d67d31fae6519a364ef6eb6eda9d9dcebb19b72e7aa48290e0",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098990/a90948e38c198761c4ac2dccb24bb6807c7b2bdd92f48a407d81fd62cece44af",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098990/d1c4e4cad274d5759cf75a05908cd3b47f77768bfdc812c9aa6c5ae08f63b379",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098990/e4f2e1975a9a0cbd8f390d7c8995fb87ad8ab5dbfc9d112e2346da676f82dcac",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098990/84f3e675b7cbfb49020bc455de5ee5ece0b6bd06e19766673295c55b144b513f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098990/8f43066cc38f41e10681aed37b677d4ab48726baf2aac94dc64af158c140b1b0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098990/c5e48d56f5b666e17be3f9d4b777ea875b0abd128a788f41aee79ac0eeddfae9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098990/Video/f0c29294630c2d311d4493006ec1229477dc545761c73af612f73c8e54050a41.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098990/Video/f0c29294630c2d311d4493006ec1229477dc545761c73af612f73c8e54050a41.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098990/Video/ebc6e55ad3653979504d329284cd10f49c6e4ce19a217e8c50ec630c09e3c5c8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098990/Video/ebc6e55ad3653979504d329284cd10f49c6e4ce19a217e8c50ec630c09e3c5c8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dragon-quest-vii-reimagined-switch-2/",
+        "updatedAt": "2026-12-29T22:42:15.172Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dragon-quest-vii-reimagined",
+        "updatedAt": "2026-12-29T22:42:15.172Z"
+      }
+    ]
+  }
+}

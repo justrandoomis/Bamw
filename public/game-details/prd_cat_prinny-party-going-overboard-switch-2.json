@@ -1,0 +1,65 @@
+{
+  "id": "prd_cat_prinny-party-going-overboard-switch-2",
+  "slug": "prinny-party-going-overboard-switch-2",
+  "title": "Prinny Party: Going Overboard! [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:37.669Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nippon Ichi Software",
+    "publisher": "NIS America",
+    "releaseDate": "2026-11-11",
+    "genres": [
+      "Party"
+    ],
+    "numberOfPlayers": "1 - 4",
+    "supportedLanguages": "English",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138432/edabaa5e63f6dc7714d86608a4ad7c553baf6b522a2e825110f639109105f943",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138432/9c81e51237cafda006fdb1bab3cb88c1d5adf018d27f50b2c065502ea8dddfc5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138432/1a22c24021df6e826a5fd562d9350b0fa91e936d76c545fb41b9502cb5b57990",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138432/f555d22eb4ead28ce6c89505c28cc9424ba249dde498219a0e14c4858e2bb120",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138432/f77dd29f87f83d6be4e30c0c3ad3b384a35b1035cd0026a390f74539a0fe98f8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138432/5bf645a7b52e8fd7d86a91702bef06b42806cc5ee8224ac8293d73f754443a93",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/prinny-party-going-overboard",
+        "updatedAt": "2026-12-29T22:43:15.774Z"
+      }
+    ]
+  }
+}

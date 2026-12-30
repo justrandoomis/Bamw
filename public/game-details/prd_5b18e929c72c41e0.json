@@ -1,0 +1,415 @@
+{
+  "id": "prd_5b18e929c72c41e0",
+  "slug": "the-legend-of-zelda-skyward-sword-hd-switch",
+  "title": "The Legend of Zelda: Skyward Sword HD",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:57:23.348Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 31,
+    "completionExtras": 38.5,
+    "completionAll": 42,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-skyward-sword-hd-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-07-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "7.1 GB",
+    "downloadSizeGb": 7.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TheLegendOfZeldaSkywardSwordHD_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaskywardswordhd/NSwitch_TheLegendOfZeldaSkywardSwordHD_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaskywardswordhd/NSwitch_TheLegendOfZeldaSkywardSwordHD_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaskywardswordhd/NSwitch_TheLegendOfZeldaSkywardSwordHD_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaskywardswordhd/NSwitch_TheLegendOfZeldaSkywardSwordHD_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaskywardswordhd/NSwitch_TheLegendOfZeldaSkywardSwordHD_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaskywardswordhd/NSwitch_TheLegendOfZeldaSkywardSwordHD_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaskywardswordhd/NSwitch_TheLegendOfZeldaSkywardSwordHD_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaskywardswordhd/NSwitch_TheLegendOfZeldaSkywardSwordHD_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaskywardswordhd/NSwitch_TheLegendOfZeldaSkywardSwordHD_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldaskywardswordhd/NSwitch_TheLegendOfZeldaSkywardSwordHD_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038612/f2225747f45191a16c08304e34afdcdf6330f8c7ee414f3bd59134c247742b95",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038612/1e975f34d626a32be8ac27b1852d62f5f36eb027b3b0e22f25da9f34c3d1d1a7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038612/c8e35dbc00b64f07d307163e213fe9f4145f6e92e9c22b78882d8d842354ce3f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038612/b32f3358c60fd83314954e442e64dc656c14def36929ca50a1b0d386a4360b59",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038612/43227f3422232ad8b1efc6342fbcecb22e5b31b8e34c048bb7b627a233f245aa",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038612/7a0542834732fbef398a8ed17167aff447e95dc768f59ddb323ea94a75aa73ad",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Char_Link.png",
+        "category": "characters",
+        "width": 545,
+        "height": 558
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Char_Zelda.png",
+        "category": "characters",
+        "width": 545,
+        "height": 558
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Char_Fi.png",
+        "category": "characters",
+        "width": 545,
+        "height": 558
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Char_Ghirahim.png",
+        "category": "characters",
+        "width": 545,
+        "height": 558
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Char_Impa.png",
+        "category": "characters",
+        "width": 545,
+        "height": 558
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Char_Groose.png",
+        "category": "characters",
+        "width": 545,
+        "height": 558
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Play_Scr_01_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 521
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Play_Scr_02_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 521
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Play_Scr_03_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 521
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Play_Scr_04_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 521
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_AboveBelow_Scr_01_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 519
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_AboveBelow_Scr_02_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 519
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_AboveBelow_Scr_03_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 519
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_AboveBelow_Scr_04_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 519
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Unknown_Scr_01_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 521
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Unknown_Scr_02_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 521
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Unknown_Scr_03_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 521
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Unknown_Scr_04_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 521
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Tools_Bow.png",
+        "category": "art",
+        "width": 556,
+        "height": 372
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Tools_Bombs.png",
+        "category": "art",
+        "width": 556,
+        "height": 372
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Tools_Beetle.png",
+        "category": "art",
+        "width": 556,
+        "height": 372
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Tools_BugNet.png",
+        "category": "art",
+        "width": 556,
+        "height": 372
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Tools_Clawshots.png",
+        "category": "art",
+        "width": 556,
+        "height": 372
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Tools_DiggingMitts.png",
+        "category": "art",
+        "width": 556,
+        "height": 372
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Tools_GustBellows.png",
+        "category": "art",
+        "width": 556,
+        "height": 372
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Tools_Sailcloth.png",
+        "category": "art",
+        "width": 556,
+        "height": 372
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Carousel_Tools_Whip.png",
+        "category": "art",
+        "width": 556,
+        "height": 372
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Tools_Scr_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 519
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Tools_Scr_02_image912w.png",
+        "category": "screenshot",
+        "width": 912,
+        "height": 519
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Discover_SideImg.png",
+        "category": "art",
+        "width": 265,
+        "height": 287
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_AboveBelow_Ornament.png",
+        "category": "art",
+        "width": 692,
+        "height": 477
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Unknown_SideImg_01.png",
+        "category": "art",
+        "width": 345,
+        "height": 318
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldaskywardswordhd/Zelda_SkywardSwordHD_Unknown_SideImg_02.png",
+        "category": "art",
+        "width": 282,
+        "height": 318
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=r7qozxgX4c8",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TheLegendOfZeldaSkywardSwordHD_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=6hVz9q-uMto",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/6hVz9q-uMto/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ACkmnf5q4Qw",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/ACkmnf5q4Qw/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038612/Video/0c2828053688bc28c8772543b007b349d2c0a0d62452806c384eb9e9d8f02a10.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038612/Video/0c2828053688bc28c8772543b007b349d2c0a0d62452806c384eb9e9d8f02a10.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038612/Video/a0089fc26b3c1617f1cca8e230e85402f18e754b0af6e166e5f1ad65d8239e93.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038612/Video/a0089fc26b3c1617f1cca8e230e85402f18e754b0af6e166e5f1ad65d8239e93.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038612/Video/0c3867eccc4ba064cfd7af00318557d2da356341c2aab9930507a50a963b264d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038612/Video/0c3867eccc4ba064cfd7af00318557d2da356341c2aab9930507a50a963b264d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038612/Video/e79c7f8af0b8e31d0b4a327b59ad7eb46ab58edf9a9dc51225ec4f20fdffb10c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038612/Video/e79c7f8af0b8e31d0b4a327b59ad7eb46ab58edf9a9dc51225ec4f20fdffb10c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038612/Video/7925011cd361dc95e262e32c7e6ad2bca38910be40c22e364b0dc6c4720a4f96.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038612/Video/7925011cd361dc95e262e32c7e6ad2bca38910be40c22e364b0dc6c4720a4f96.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Zelda-Skyward-Sword-HD-1923575.html",
+        "updatedAt": "2026-12-29T18:42:56.344Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-skyward-sword-hd-switch/",
+        "updatedAt": "2026-12-29T18:42:56.344Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-legend-of-zelda-skyward-sword-hd",
+        "updatedAt": "2026-12-29T18:42:56.344Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AZ89A.jpg",
+        "updatedAt": "2026-12-29T22:57:23.348Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAZ89A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TheLegendOfZeldaSkywardSwordHD_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AZ89A-EN-ee6e7cf283ce.jpg"
+  }
+}

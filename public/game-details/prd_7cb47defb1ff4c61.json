@@ -1,0 +1,121 @@
+{
+  "id": "prd_7cb47defb1ff4c61",
+  "slug": "cuphead-switch",
+  "title": "Cuphead",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:58:53.129Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Studio MDHR",
+    "publisher": "StudioMDHR",
+    "genres": [
+      "Action",
+      "Shooting"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 16,
+    "completionAll": 28,
+    "releaseDate": "2019-04-18",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "size": "3.55 GB",
+    "downloadSizeGb": 3.552734375,
+    "product_code": "HACPASVUA",
+    "nintendoGameCode": "HACPASVUA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cuphead-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016330/d94d2186ef03c930392253c83c84af0c73b7e57cd902a526b09b4155a25930fe",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016330/28b61e16dfaa8dc0fbaa1f4777a3db884d6be95e653c4d4a79038b7860d063de",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016330/4723f0435692d3f39b85be5a89c63b7ca03851887928e14e0e2fcbe8b922a904",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016330/a478c29325f14b5bdae8402b0fd0f6be8de7af5e2337fd9dadb3d6cdfc9d2f7c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016330/670082604c93146cd94e427756772337cc42c6f2fe13ecc4813e265e457694cf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016330/0b9fc014405cb5d814349e429f0b832671bac319f629b70d91a3d3f6a540b408",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016330/c7a66066dacc849b6ed5cb800befb356c5866b0d3492098f39ce16dbad8018c2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000016330/Video/1a83285179a8f033bf750b133a1d9d2517259428b89e359199b96221aadbcdb8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000016330/Video/1a83285179a8f033bf750b133a1d9d2517259428b89e359199b96221aadbcdb8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cuphead-switch/",
+        "updatedAt": "2026-12-29T18:44:06.048Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cuphead",
+        "updatedAt": "2026-12-29T18:44:06.048Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Cuphead - The Delicious Last Course"
+      }
+    ]
+  }
+}

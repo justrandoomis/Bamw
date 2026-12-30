@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_katamari-damacy-reroll",
+  "slug": "katamari-damacy-reroll",
+  "title": "Katamari Damacy REROLL",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:24.284Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MONKEYCRAFT",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action",
+      "Arcade"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 5.5,
+    "completionAll": 24.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/katamari-damacy-reroll-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2018-12-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.0 GB",
+    "downloadSizeGb": 3,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_KatamariDamacyReroll_v2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_katamaridamacyreroll/NSwitchDS_KatamariDamacyReroll_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_katamaridamacyreroll/NSwitchDS_KatamariDamacyReroll_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_katamaridamacyreroll/NSwitchDS_KatamariDamacyReroll_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_katamaridamacyreroll/NSwitchDS_KatamariDamacyReroll_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_katamaridamacyreroll/NSwitchDS_KatamariDamacyReroll_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013947/398f0e3b82e96a7a254e5c326d126bd6fbf83f015967d7f7c3248c61a671fa72",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Katamari-Damacy-REROLL-1483609.html",
+        "updatedAt": "2026-12-29T22:21:29.613Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/katamari-damacy-reroll-switch/",
+        "updatedAt": "2026-12-29T22:21:29.613Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/katamari-damacy-reroll",
+        "updatedAt": "2026-12-29T22:21:29.613Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ARRKA.jpg",
+        "updatedAt": "2026-12-30T13:21:24.284Z"
+      }
+    ],
+    "nintendoGameCode": "HACPARRKB",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_KatamariDamacyReroll_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ARRKA-US-2cb7d08d3304.jpg"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "prd_4966d6abd0da4509",
+  "slug": "hollow-knight-switch-1",
+  "title": "Hollow Knight switch 1",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:57:16.463Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Team Cherry",
+    "developer": "Team Cherry",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2018-06-12",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/wiiu_download_software_5/H2x1_WiiUDS_HollowKnight_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_u_download_software/wiiuds_hollowknight/WiiUDS_HollowKnight_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_u_download_software/wiiuds_hollowknight/WiiUDS_HollowKnight_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_u_download_software/wiiuds_hollowknight/WiiUDS_HollowKnight_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_u_download_software/wiiuds_hollowknight/WiiUDS_HollowKnight_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_u_download_software/wiiuds_hollowknight/WiiUDS_HollowKnight_05.jpg",
+        "width": 2560,
+        "height": 1440,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_u_download_software/wiiuds_hollowknight/WiiUDS_HollowKnight_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_u_download_software/wiiuds_hollowknight/WiiUDS_HollowKnight_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_u_download_software/wiiuds_hollowknight/WiiUDS_HollowKnight_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_u_download_software/wiiuds_hollowknight/WiiUDS_HollowKnight_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/wii_u_download_software/wiiuds_hollowknight/WiiUDS_HollowKnight_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/wiiu_download_software_4/wiiuds_hollowknight/CI_WiiUDS_HollowKnight_ExploreAUniqueUndergroundKingdom.gif",
+        "category": "art",
+        "width": 912,
+        "height": 321
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/wiiu_download_software_4/wiiuds_hollowknight/CI_WiiUDS_HollowKnight_HollowKnight_CMM_big.jpg",
+        "category": "art",
+        "width": 265,
+        "height": 249
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/wiiu_download_software_4/wiiuds_hollowknight/CI_WiiUDS_HollowKnight_FightFerociousFoes.gif",
+        "category": "art",
+        "width": 912,
+        "height": 325
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/wiiu_download_software_4/wiiuds_hollowknight/CI_WiiUDS_HollowKnight_BlackKnight_CMM_big.jpg",
+        "category": "art",
+        "width": 265,
+        "height": 249
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/wiiu_download_software_4/wiiuds_hollowknight/CI_WiiUDS_HollowKnight_SymphonyOfTheKnight.gif",
+        "category": "art",
+        "width": 912,
+        "height": 440
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/qd1kanvl6qlrflw76wdl.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/acjbllshgzxprfoz9ako.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hollow-Knight-1125772.html",
+        "updatedAt": "2026-12-29T18:42:46.720Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AKLHA.jpg",
+        "updatedAt": "2026-12-29T22:57:16.463Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAKLHA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/wii_u_download_software_3/SQ_WiiUDS_HollowKnight_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AKLHA-US-1dd919020935.jpg"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "prd_a0ebf86595844ef1",
+  "slug": "dragon-ball-z-kakarot-a-new-power-awakens-set",
+  "title": "Dragon Ball Z: Kakarot + A New Power Awakens Set",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:52.012Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CyberConnect2 Co. Ltd.",
+    "publisher": "BANDAI NAMCO Entertainment",
+    "genres": [
+      "Action",
+      "Role playing",
+      "Tabletop"
+    ],
+    "releaseDate": "2021-09-24",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "27.20 GB",
+    "downloadSizeGb": 27.1982421875,
+    "product_code": "HACPA2APB",
+    "nintendoGameCode": "HACPA2APB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dragon-ball-z-kakarot-plus-a-new-power-awakens-set-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "British English, French, German, Italian, Spanish, Portuguese, Russian, Latin American Spanish, Canadian French, Brazilian Portuguese, American English",
+    "languages": "British English, French, German, Italian, Spanish, Portuguese, Russian, Latin American Spanish, Canadian French, Brazilian Portuguese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035337/447a139b5d83fc16fa14e43144af3339663d064070b4af5661a04c2ce5b5aec4",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035337/ff2c86e755f1e0f013df16f55b7bbf4519570e7c34b172fc24775706ed4f8e0a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035337/3e67cfd4c7eac4d21f86ab006c1c979fb4b1a26a88732dbd432d0791c5fcf98d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035337/c68f15da70c5830687a17509f2737a13e620f88b146b6bc9905a583f09b7ec73",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035337/329883bf9f25aa885c920a59dab74aec178cf9029cde5811bf07ef5fdc3b74fd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035337/9d65ba705919cc7d73d4312053d0f6cb760fbf9dba7361e6987e24bf62647a2e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035337/c3d3175b006fb2285c123681afffb2f76d993e8b5a6af524d440dd3eb65a87d6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000035337/Video/64858f1530011ccc121df924296d23ebcdbfeeab72226f1219e000d1fda1a0d8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000035337/Video/64858f1530011ccc121df924296d23ebcdbfeeab72226f1219e000d1fda1a0d8.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000035337/Video/04c1e1dc0bdf53f9f5c89d355b494953177623de42cbe54dd124e2e4dbaa4237.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000035337/Video/04c1e1dc0bdf53f9f5c89d355b494953177623de42cbe54dd124e2e4dbaa4237.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dragon-ball-z-kakarot-plus-a-new-power-awakens-set-switch/",
+        "updatedAt": "2026-12-29T18:39:24.526Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dragon-ball-z-kakarot-plus-a-new-power-awakens-set",
+        "updatedAt": "2026-12-29T18:39:24.526Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A2APB.jpg",
+        "updatedAt": "2026-12-29T22:55:52.012Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET - TRUNKS - THE WARRIOR OF HOPE"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET - MUSIC COMPILATION PACK"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET - Tao Pai Pai Pillar"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET - D Medal (x10)"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET Smiling Ultra Mega Roast"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET A Competitive Party with Friends"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET The Mystical Member of the Ginyu Force"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET Aged Wild Steak"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET Dragon Palace Bowl"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET - Sea Monster Soup"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS - Bonus Items Pack"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET - BARDOCK - Alone Against Fate"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET - 23rd World Tournament"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET - Goku's Next Journey"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT + A NEW POWER AWAKENS SET Season Pass 2"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT - DAIMA - Adventure Through The Demon Realm PART 1"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT - DAIMA - Adventure Through The Demon Realm PART 2"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT - DAIMA - Adventure Through The Demon Realm Pack Bonus"
+      },
+      {
+        "name": "DRAGON BALL Z: KAKAROT - DAIMA - Adventure Through The Demon Realm PACK"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A2APB-US-f4f77c6b61e8.jpg"
+  }
+}

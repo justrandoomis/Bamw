@@ -1,0 +1,134 @@
+{
+  "id": "prd_cat_monster-train-2",
+  "slug": "monster-train-2",
+  "title": "Monster Train 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:00:32.110Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Shiny Shoe",
+    "publisher": "Good Shepherd",
+    "completionMain": 6,
+    "completionExtras": 37.5,
+    "completionAll": 134.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/monster-train-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-05-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monstertrain2/2x1_MonsterTrain2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monstertrain2/nswitch_monstertrain2/MonsterTrain2_01_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monstertrain2/nswitch_monstertrain2/MonsterTrain2_02_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monstertrain2/nswitch_monstertrain2/MonsterTrain2_03_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monstertrain2/nswitch_monstertrain2/MonsterTrain2_04_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monstertrain2/nswitch_monstertrain2/MonsterTrain2_05_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monstertrain2/nswitch_monstertrain2/MonsterTrain2_06_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087394/bd5ef8881803031284c8eab522f6cba5d08f7536149fc3de23af07026a31b66c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087394/4e420a127a94f3c315c40d11b592092f6530978c2cdcf2cad8e397a18e506530",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/dz6mjvhwysylsyzzejzz.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087394/Video/6ad28bdc8521d663096425a3ea68239f0f998b24da4bdf60edab47b925b75b07.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087394/Video/6ad28bdc8521d663096425a3ea68239f0f998b24da4bdf60edab47b925b75b07.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Monster-Train-2-2832180.html",
+        "updatedAt": "2026-12-29T19:55:49.232Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/monster-train-2-switch/",
+        "updatedAt": "2026-12-29T19:55:49.232Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/monster-train-2",
+        "updatedAt": "2026-12-29T19:55:49.232Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Monster Train 2: Destiny of the Railforged"
+      },
+      {
+        "name": "Monster Train 2: The Punished DLC"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monstertrain2/1x1_MonsterTrain2_image500w.jpg"
+  }
+}

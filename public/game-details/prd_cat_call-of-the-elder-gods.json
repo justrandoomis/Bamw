@@ -1,0 +1,98 @@
+{
+  "id": "prd_cat_call-of-the-elder-gods",
+  "slug": "call-of-the-elder-gods",
+  "title": "Call of the Elder Gods",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:02:14.578Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Out of the Blue Games",
+    "publisher": "Kwalee",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 7.5,
+    "completionAll": 8,
+    "releaseDate": "2026-05-12",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "15.86 GB",
+    "downloadSizeGb": 15.85546875,
+    "product_code": "BEEPAA2LA",
+    "nintendoGameCode": "BEEPAA2LA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/call-of-the-elder-gods-switch-2/",
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099884/c6081f9b2e194f0458e6355b392f1ee37e03ac586756e77a904f99394d2ee1ce",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000099884/f6d881a5aaa2cb58e3f30ed9c5eae0acdd0482f68fabe48aa35a028fa360d8dc",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099884/6972cb03995d28efbe05eb079268feeb606854393a63b53bcf08277e2c5b2d34",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099884/930aa5fe10f67e53d6608a0013bec83ffc607423a7d0d31dd8213c7057b787b7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099884/e87a9406e1185e2911f102624c561c3009b782e8d6ce70869b7df804d3ca3393",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099884/0eea7548257640c08e7e5efe1c779e72665aac601e8db3591fe609bc90f1f2ce",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099884/0a31a1564b969ba4141c3f9124bd509a5339507723729c90fc6609021e7336de",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099884/d1bff8787a418209ff74edf402ee489563c779f449d770d4388e3eeb6526d8fb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099884/Video/46153f5e5f58ca1a8b8aab0efea09dfdc89710f83b53ae33d0e8ce5284f73ab0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099884/Video/46153f5e5f58ca1a8b8aab0efea09dfdc89710f83b53ae33d0e8ce5284f73ab0.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/call-of-the-elder-gods-switch-2/",
+        "updatedAt": "2026-12-29T19:58:59.128Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/call-of-the-elder-gods",
+        "updatedAt": "2026-12-29T19:58:59.128Z"
+      }
+    ]
+  }
+}

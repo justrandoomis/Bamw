@@ -1,0 +1,119 @@
+{
+  "id": "prd_cat_voice-love-on-air",
+  "slug": "voice-love-on-air",
+  "title": "Voice Love on Air",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:01:30.395Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SOFTSTAR ENTERTAINMENT , Noisy Fish",
+    "publisher": "Game Source Entertainment",
+    "genres": [
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 14,
+    "completionAll": 37,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/voice-love-on-air-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-12-30",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.8 GB",
+    "downloadSizeGb": 5.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voiceloveonair/2x1_VoiceLoveonAir_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voiceloveonair/nswitch_voiceloveonair/VoiceLoveonAir_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voiceloveonair/nswitch_voiceloveonair/VoiceLoveonAir_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voiceloveonair/nswitch_voiceloveonair/VoiceLoveonAir_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voiceloveonair/nswitch_voiceloveonair/VoiceLoveonAir_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voiceloveonair/nswitch_voiceloveonair/VoiceLoveonAir_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voiceloveonair/nswitch_voiceloveonair/VoiceLoveonAir_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084937/10bf66f14171d33022e7f86e019f4a8a7f4a3dec479350acf0f911f6b5ef7f21",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084937/f9e9b48bb03cd2ae2fa50096da59ff3904857967bc03b29d90bbaf5961bf9265",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084937/b0e566339f0a9617d6ddc2aa82b110d2965153f6fe8c4d040dc2059296c3e072",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Voice-Love-on-Air-2716864.html",
+        "updatedAt": "2026-12-29T19:57:31.847Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/voice-love-on-air-switch/",
+        "updatedAt": "2026-12-29T19:57:31.847Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/voice-love-on-air",
+        "updatedAt": "2026-12-29T19:57:31.847Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voiceloveonair/1x1_VoiceLoveonAir_image500w.jpg"
+  }
+}

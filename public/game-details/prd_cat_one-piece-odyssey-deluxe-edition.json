@@ -1,0 +1,138 @@
+{
+  "id": "prd_cat_one-piece-odyssey-deluxe-edition",
+  "slug": "one-piece-odyssey-deluxe-edition",
+  "title": "ONE PIECE ODYSSEY – Deluxe Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:48:06.518Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ILCA",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/one-piece-odyssey-deluxe-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-07-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "11.8 GB",
+    "downloadSizeGb": 11.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_OnePieceOdysseyDeluxeEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_onepieceodysseydeluxeedition/NSwitch_OnePieceOdysseyDeluxeEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_onepieceodysseydeluxeedition/NSwitch_OnePieceOdysseyDeluxeEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_onepieceodysseydeluxeedition/NSwitch_OnePieceOdysseyDeluxeEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_onepieceodysseydeluxeedition/NSwitch_OnePieceOdysseyDeluxeEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_onepieceodysseydeluxeedition/NSwitch_OnePieceOdysseyDeluxeEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_onepieceodysseydeluxeedition/NSwitch_OnePieceOdysseyDeluxeEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072498/e61d5f8e220708c7203915034bfc50222fc721b997b108847bb9d6a6e62db136",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072498/6b6bb2f7b00f1c3cfbc7294a70c9907cd155c8ccdbaa89f1ad216f3e71235cf6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072498/Video/0b052f5005134eb53e0bb52e1b3655a45f33b70cd871f231b25a7fc7541ecf98.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072498/Video/0b052f5005134eb53e0bb52e1b3655a45f33b70cd871f231b25a7fc7541ecf98.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/ONE-PIECE-ODYSSEY-DELUXE-EDITION-2618635.html",
+        "updatedAt": "2026-12-29T19:31:48.712Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/one-piece-odyssey-deluxe-edition-switch/",
+        "updatedAt": "2026-12-29T19:31:48.712Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/one-piece-odyssey-deluxe-edition",
+        "updatedAt": "2026-12-29T19:31:48.712Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BBZUA.jpg",
+        "updatedAt": "2026-12-29T23:48:06.518Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "ONE PIECE ODYSSEY Jewelry Pack"
+      },
+      {
+        "name": "ONE PIECE ODYSSEY Drop Rate Up Petite Jewelry"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_OnePieceOdysseyDeluxeEdition_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BBZUA-US-fb890a96d3c0.jpg"
+  }
+}

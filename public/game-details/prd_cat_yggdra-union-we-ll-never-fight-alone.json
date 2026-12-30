@@ -1,0 +1,158 @@
+{
+  "id": "prd_cat_yggdra-union-we-ll-never-fight-alone",
+  "slug": "yggdra-union-we-ll-never-fight-alone",
+  "title": "Yggdra Union: We'll Never Fight Alone",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:15:16.171Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "STING",
+    "publisher": "Sting",
+    "genres": [
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 26,
+    "completionExtras": 43.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/yggdra-union-well-never-fight-alone-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-07-26",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoCloudSaves": true,
+    "size": "997.0 MB",
+    "downloadSizeGb": 0.9736328125,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_YggdraUnionWellNeverFightAlone_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yggdraunionwellneverfightalone/NSwitchDS_YggdraUnionWellNeverFightAlone_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yggdraunionwellneverfightalone/NSwitchDS_YggdraUnionWellNeverFightAlone_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yggdraunionwellneverfightalone/NSwitchDS_YggdraUnionWellNeverFightAlone_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yggdraunionwellneverfightalone/NSwitchDS_YggdraUnionWellNeverFightAlone_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yggdraunionwellneverfightalone/NSwitchDS_YggdraUnionWellNeverFightAlone_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yggdraunionwellneverfightalone/NSwitchDS_YggdraUnionWellNeverFightAlone_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060795/de39aae03d651adbcccf59c153932abcf28e5c23f95b2413e4b7558badb49804",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060795/d7420c23f8ea66469caaf86f15c3e47d8bb6b680bbf33e10ce9cb382e2d9f8da",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060795/5d2bc6ca8b242a82236e602c5bafa6b0dce9ef26305b50286eb09de0c0372844",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060795/fbd4ee366afbe6160987731375306ecedda8912e5bf9544659e30c5ac7ce3aa0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060795/81590444cdda9e0216fcf9fe45c91de949a583daed0c5b01b02cf73825aad8f0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/yljokrrv6czbrdxzt2fu.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/yljokrrv6czbrdxzt2fu.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000060795/Video/79dfba0752ad5d85d1ed85305a41f0b0ed08867b1a5a6eba6acf07bb666a6ac4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000060795/Video/79dfba0752ad5d85d1ed85305a41f0b0ed08867b1a5a6eba6acf07bb666a6ac4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/YGGDRA-UNION-WE-LL-NEVER-FIGHT-ALONE--2417754.html",
+        "updatedAt": "2026-12-29T21:00:59.175Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/yggdra-union-well-never-fight-alone-switch/",
+        "updatedAt": "2026-12-29T21:00:59.175Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/yggdra-union-well-never-fight-alone",
+        "updatedAt": "2026-12-29T21:00:59.175Z"
+      }
+    ]
+  }
+}

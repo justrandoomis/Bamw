@@ -1,0 +1,27 @@
+{
+  "id": "prd_cat_nobunaga-s-ambition-taishi",
+  "slug": "nobunaga-s-ambition-taishi",
+  "title": "Nobunaga's Ambition: Taishi",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:55:47.098Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO America",
+    "genres": [
+      "Strategy"
+    ],
+    "completionMain": 23,
+    "completionExtras": 80,
+    "numberOfPlayers": "1",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/nobunagas-ambition-taishi",
+        "updatedAt": "2026-12-29T19:55:47.098Z"
+      }
+    ]
+  }
+}

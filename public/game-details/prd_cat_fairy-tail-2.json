@@ -1,0 +1,210 @@
+{
+  "id": "prd_cat_fairy-tail-2",
+  "slug": "fairy-tail-2",
+  "title": "FAIRY TAIL 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:43:57.166Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO EUROPE",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 15,
+    "completionExtras": 23,
+    "completionAll": 28,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fairy-tail-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-12-13",
+    "supportedLanguages": "Japanese, English, French",
+    "languages": "Japanese, English, French",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.7 GB",
+    "downloadSizeGb": 4.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytail2/2x1_FairyTail2_EN_IT_ES_NL_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytail2/nswitch_fairytail2/FairyTail2_GBen_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytail2/nswitch_fairytail2/FairyTail2_GBen_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytail2/nswitch_fairytail2/FairyTail2_GBen_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytail2/nswitch_fairytail2/FairyTail2_GBen_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytail2/nswitch_fairytail2/FairyTail2_GBen_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fairytail2/nswitch_fairytail2/FairyTail2_GBen_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jogjdybupprsroxjo3ih.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/y3cwocyq7kcld1ttfueo.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ia98y0lf7wrjiyvkgamp.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082891/Video/73f5ddcf8fd913e40042c7bf8ed5ae67ef5f6cb4edf68487b43dd6854fe439a0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082891/Video/73f5ddcf8fd913e40042c7bf8ed5ae67ef5f6cb4edf68487b43dd6854fe439a0.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082891/Video/c75045ec7df3891e1626f5a7b0bbb0bb4cd3fb80c687b1ab467d5fddbfec2fc5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082891/Video/c75045ec7df3891e1626f5a7b0bbb0bb4cd3fb80c687b1ab467d5fddbfec2fc5.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082891/Video/f7f87f4d8e390d22169629141af8ea7850fa501a438e4e3c58c9689763abcd15.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082891/Video/f7f87f4d8e390d22169629141af8ea7850fa501a438e4e3c58c9689763abcd15.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082891/Video/d459341b760551b5a18153360eb7cda154206db92b3ae21d781f96a7cc8eb41d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082891/Video/d459341b760551b5a18153360eb7cda154206db92b3ae21d781f96a7cc8eb41d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/FAIRY-TAIL-2-2684870.html",
+        "updatedAt": "2026-12-29T19:24:20.061Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fairy-tail-2-switch/",
+        "updatedAt": "2026-12-29T19:24:20.061Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fairy-tail-2",
+        "updatedAt": "2026-12-29T19:24:20.061Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BJ4GB.jpg",
+        "updatedAt": "2026-12-29T23:43:57.166Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Outfit Set: \"Swimsuit\""
+      },
+      {
+        "name": "Erza Outfit: \"Miss FAIRY TAIL Contest\""
+      },
+      {
+        "name": "FAIRY TAIL 2 Digital Deluxe Upgrade Pack"
+      },
+      {
+        "name": "FAIRY TAIL 2 Season Pass"
+      },
+      {
+        "name": "Erza Outfit: \"Sky Dragon Slayer Wendy\""
+      },
+      {
+        "name": "Wendy Outfit: \"Fairy Queen Erza\""
+      },
+      {
+        "name": "Bonus Scenario: \"FAIRY TAIL Hot Springs\""
+      },
+      {
+        "name": "Bonus Feature: \"Arena\""
+      },
+      {
+        "name": "New Party Member: \"Jellal\""
+      },
+      {
+        "name": "New Party Member: \"Mavis\""
+      },
+      {
+        "name": "New Party Member: \"Zeref\""
+      },
+      {
+        "name": "Special Outfit: Complete Set"
+      },
+      {
+        "name": "Special Frame for Photo Mode (Set of 2)"
+      },
+      {
+        "name": "Special Outfit Set: \"Luxury Restaurant\""
+      },
+      {
+        "name": "Special Outfit Set: \"Happy Wedding\""
+      },
+      {
+        "name": "Special Outfit Set: \"Fairy School\""
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BJ4GB-US-65e7625756e9.jpg"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "prd_cat_another-eden-begins",
+  "slug": "another-eden-begins",
+  "title": "Another Eden Begins",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:11:14.607Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "WRIGHT FLYER STUDIOS",
+    "publisher": "WRIGHT FLYER STUDIOS",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 25,
+    "completionExtras": 73,
+    "completionAll": 96.5,
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-09-16",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.0 GB",
+    "downloadSizeGb": 4,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/wmmps9njdyy3t9n11bzl",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/vsqr0b8xhauv7y3fxmsk",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/r1mbl9jbhikwprpbzx2l",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/evju4y5vl86r7fulaqrw",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/jh6v0kowgkhvfutpqrgr",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/yt23o45juqszwuzalqae",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/trxsc3pa9qmpoz66fhiy",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Another-Eden-Begins-3150388.html",
+        "updatedAt": "2026-12-29T21:10:14.025Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/another-eden-begins",
+        "updatedAt": "2026-12-29T21:10:14.025Z"
+      }
+    ],
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/pnikpcs0uhydw9lw8672"
+  }
+}

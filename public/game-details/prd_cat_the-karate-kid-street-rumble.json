@@ -1,0 +1,150 @@
+{
+  "id": "prd_cat_the-karate-kid-street-rumble",
+  "slug": "the-karate-kid-street-rumble",
+  "title": "The Karate Kid: Street Rumble",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:07:42.215Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Odaclick Game Studio",
+    "publisher": "Game Mill",
+    "genres": [
+      "Action",
+      "Fighting",
+      "Arcade"
+    ],
+    "completionMain": 2.5,
+    "completionExtras": 3.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-karate-kid-street-rumble-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-09-20",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.3 GB",
+    "downloadSizeGb": 2.3,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TheKarateKidStreetRumble_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thekaratekidstreetrumble/NSwitch_TheKarateKidStreetRumble_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thekaratekidstreetrumble/NSwitch_TheKarateKidStreetRumble_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thekaratekidstreetrumble/NSwitch_TheKarateKidStreetRumble_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thekaratekidstreetrumble/NSwitch_TheKarateKidStreetRumble_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thekaratekidstreetrumble/NSwitch_TheKarateKidStreetRumble_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thekaratekidstreetrumble/NSwitch_TheKarateKidStreetRumble_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077734/a79a0fc88f9eac3007f5d2f03cf3c779deb6aa615496e59397f15d31332ed161",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077734/cb4594ed58aeae307d8e0c050768bf34eb7ebdbe4341c34010452eac56260a4a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000077734/4abccbc6fd54b074a39797fbda9bb4c961a48c575ac15f9aa9ad6769aa80dc85",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/rt1dlfbm69orqc7xq6qj.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077734/Video/61a79f1af579634f3e1b959c5d73c5b5c4d4a2facec63375f728afb3f325859c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077734/Video/61a79f1af579634f3e1b959c5d73c5b5c4d4a2facec63375f728afb3f325859c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Karate-Kid-Street-Rumble-2630982.html",
+        "updatedAt": "2026-12-29T21:06:07.321Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-karate-kid-street-rumble-switch/",
+        "updatedAt": "2026-12-29T21:06:07.321Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-karate-kid-street-rumble",
+        "updatedAt": "2026-12-29T21:06:07.321Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TheKarateKidStreetRumble_image500w.jpg"
+  }
+}

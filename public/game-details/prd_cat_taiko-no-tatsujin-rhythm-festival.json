@@ -1,0 +1,362 @@
+{
+  "id": "prd_cat_taiko-no-tatsujin-rhythm-festival",
+  "slug": "taiko-no-tatsujin-rhythm-festival",
+  "title": "Taiko no Tatsujin: Rhythm Festival",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:14:27.343Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bandai Namco Amusement Lab",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Party",
+      "Music",
+      "Other"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 32.5,
+    "completionAll": 33.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/taiko-no-tatsujin-rhythm-festival-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2022-10-14",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoCloudSaves": true,
+    "size": "4.3 GB",
+    "downloadSizeGb": 4.3,
+    "numberOfPlayers": "Single System (1-4), Online (1-2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-2",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TaikoNoTutsjinRhytmnFesitval_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_taikonotutsjinrhytmnfesitval/NSwitch_TaikoNoTutsjinRhytmnFesitval_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_taikonotutsjinrhytmnfesitval/NSwitch_TaikoNoTutsjinRhytmnFesitval_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_taikonotutsjinrhytmnfesitval/NSwitch_TaikoNoTutsjinRhytmnFesitval_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_taikonotutsjinrhytmnfesitval/NSwitch_TaikoNoTutsjinRhytmnFesitval_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_taikonotutsjinrhytmnfesitval/NSwitch_TaikoNoTutsjinRhytmnFesitval_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047561/b8b90cabd9b3e77bfc5b553e23617d29ee3005956ec9decc60397c10c467d887",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047561/68b3c7e61a33a09d68c08553b3399356f515995ef40b70cf46f35650037c92cb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047561/4d6b01840d60ef7c508d84a030bcc1242497608655d8338b58221e4747fd8451",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047561/4a67369b658e1c1f3c8900ab7d86088b3edae4961f88f4cbd4a903e1bbf63e9b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047561/da3124d3844395894b0d4af2d43b91de85161094c5c0a68b8bbca7816d9720c1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047561/c5df76c4a38dfc5c1408d75be5fccbc2e7997bff4da112db311a72c4c6cf7549",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047561/Video/d603599d606b0a04afd5da131914ec4152bd876ddd8fcec382f9d8b01de8bc49.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000047561/Video/d603599d606b0a04afd5da131914ec4152bd876ddd8fcec382f9d8b01de8bc49.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Taiko-no-Tatsujin-Rhythm-Festival-2170788.html",
+        "updatedAt": "2026-12-29T18:55:30.304Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/taiko-no-tatsujin-rhythm-festival-switch/",
+        "updatedAt": "2026-12-29T18:55:30.304Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/taiko-no-tatsujin-rhythm-festival",
+        "updatedAt": "2026-12-29T18:55:30.304Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival DRAGON BALL Anime Song Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival STUDIO GHIBLI Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival Anime Pack Vol. 1"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival ONE PIECE Anime Songs Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival HATSUNE MIKU Pack Vol. 1"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival HATSUNE MIKU Pack Vol. 2"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival HATSUNE MIKU Pack Vol. 3"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival Anime Pack Vol. 2"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival Kids' Pack Vol. 1"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival Kids' Pack Vol. 2"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival HATSUNE MIKU Pack Vol. 4"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Mixed nuts"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Usseewa"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - bad guy"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Dai Zero Kan"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Odo"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - A Tale of Six Trillion Years and a Night"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - New Genesis"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Habit"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - phony"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Anime Pack Vol. 3"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - STUDIO GHIBLI Pack Vol. 2"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - 2000s Pops Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - One Piece Anime 25th Anniversary Collab. Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - HATSUNE MIKU Pack Vol. 5"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - KAMEN RIDER Opening Theme Songs Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - SPY×FAMILY Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Anime Songs Collection"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Anime Pack Vol. 4"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Vocaloid™ Songs Collection"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Star mine"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - TT"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - OTONABLUE"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Kawaikute Gomen"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Haru wo Tsugeru"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Dance Hall"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - PLASTIC LOVE"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - MAYONAKANO DOA-STAY WITH ME"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - S’il vous President"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - 【OSHI NO KO】Collab. Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Pops Collection"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Kids' Pack Vol. 3"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Touhou Project Arrangements Pack Vol. 1"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Crayon Shin-chan Theme Songs Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Anime Pack Vol. 5"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - KASANE TETO Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Touhou Project Arrangements Pack Vol. 2"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Timeless Hits Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - KAGAMINE RIN, KAGAMINE LEN Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - 2020s Pops Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - KAWAII Pop Idol Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Classical Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Kids' Pack Vol. 4"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Tamagotchi Collab Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Anime Pack Vol. 6"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - 2020s Pops Pack Vol. 2"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - 2000 Series Pack Vol. 1"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - HATSUNE MIKU Pack Vol. 6"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - 2000s Pops Pack Vol. 2"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Kids' Pack Vol. 5"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - [Chiikawa Anime] Collab. Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - HATSUNE MIKU Pack Vol. 7"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Anime Pack Vol. 7"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - 90s Pops Pack"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - 2000 Series Pack Vol. 2"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - KASANE TETO Pack Vol. 2"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - 2020s Pops Pack Vol. 3"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Anime Songs Collection Vol. 3"
+      },
+      {
+        "name": "Taiko no Tatsujin: Rhythm Festival - Anime Songs Collection Vol. 2"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TaikoNoTutsjinRhytmnFesitval_image500w.jpg"
+  }
+}

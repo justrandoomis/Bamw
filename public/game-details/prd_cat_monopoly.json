@@ -1,0 +1,82 @@
+{
+  "id": "prd_cat_monopoly",
+  "slug": "monopoly",
+  "title": "MONOPOLY",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:17:14.309Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Ubisoft",
+    "genres": [
+      "Party",
+      "Board Game"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-09-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "Single System (1-6), Online (1-6)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-6",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monopoly/2x1_Monopoly_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monopoly/nswitch_monopoly/Monopoly_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monopoly/nswitch_monopoly/Monopoly_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monopoly/nswitch_monopoly/Monopoly_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monopoly/nswitch_monopoly/Monopoly_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monopoly/nswitch_monopoly/Monopoly_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monopoly/nswitch_monopoly/Monopoly_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/MONOPOLY--2660027.html",
+        "updatedAt": "2026-12-29T18:57:22.258Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBDLNA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monopoly/1x1_Monopoly_image500w.jpg"
+  }
+}

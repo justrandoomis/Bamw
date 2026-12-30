@@ -1,0 +1,61 @@
+{
+  "id": "prd_cat_sonic-racing-crossworlds",
+  "slug": "sonic-racing-crossworlds",
+  "title": "Sonic Racing: CrossWorlds",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:53:13.744Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SONIC TEAM",
+    "publisher": "SEGA",
+    "genres": [
+      "Racing"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 18.5,
+    "completionAll": 67,
+    "numberOfPlayers": "Offline (1 - 4), Online (1 - 12)",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104137/ec9867d0d683082bc60ebc1df575bc990601e18620433a83ac94a3643db70b28",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104137/04bd69cb1e46c9b969a7f0aa3f3e13ef944abba981ec07fc1a5a9020319b2397",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104137/518fb8ade9f158a3bcd5f4e2ddfc6c26e6fbb7744e436829d8ab8d16fa3b6b99",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104137/2c235e38f1fb00dd53f441c9a24c513c0199f8e338ee79ae11b711451b4acb06",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104137/073c73d6b304b848627a7c04bdee0ef2ef54c96806e88daf19d4947df8f7e875",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sonic-racing-crossworlds",
+        "updatedAt": "2026-12-29T18:35:17.315Z"
+      }
+    ]
+  }
+}

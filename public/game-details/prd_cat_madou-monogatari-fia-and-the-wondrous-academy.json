@@ -1,0 +1,116 @@
+{
+  "id": "prd_cat_madou-monogatari-fia-and-the-wondrous-academy",
+  "slug": "madou-monogatari-fia-and-the-wondrous-academy",
+  "title": "Madou Monogatari: Fia and the Wondrous Academy",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:38:16.780Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Reef Entertainment",
+    "developer": "Idea Factory/Compile Heart/STING",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mado-monogatari-fia-and-the-wondrous-academy-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-07-28",
+    "supportedLanguages": "English, French",
+    "languages": "English, French",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "dlc": [
+      {
+        "name": "Apprentice Mage Enrollment Set"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/madomonogatarifiaandthewondrousacademy/16x9_MadoMonogatariFiaAndTheWondrousAcademy_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/madomonogatarifiaandthewondrousacademy/nswitch_madomonogatarifiaandthewondrousacademy/MadoMonogatariFiaAndTheWondrousAcademy_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/madomonogatarifiaandthewondrousacademy/nswitch_madomonogatarifiaandthewondrousacademy/MadoMonogatariFiaAndTheWondrousAcademy_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/madomonogatarifiaandthewondrousacademy/nswitch_madomonogatarifiaandthewondrousacademy/MadoMonogatariFiaAndTheWondrousAcademy_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/madomonogatarifiaandthewondrousacademy/nswitch_madomonogatarifiaandthewondrousacademy/MadoMonogatariFiaAndTheWondrousAcademy_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/madomonogatarifiaandthewondrousacademy/nswitch_madomonogatarifiaandthewondrousacademy/MadoMonogatariFiaAndTheWondrousAcademy_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/madomonogatarifiaandthewondrousacademy/nswitch_madomonogatarifiaandthewondrousacademy/MadoMonogatariFiaAndTheWondrousAcademy_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000093204/Video/72deeddd95e6f57f85a4db43c961279e0bca1b66174f0224168afd009623ab6e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000093204/Video/72deeddd95e6f57f85a4db43c961279e0bca1b66174f0224168afd009623ab6e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/MADO-MONOGATARI-Fia-and-the-Wondrous-Academy-2879193.html",
+        "updatedAt": "2026-12-30T13:38:26.632Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mado-monogatari-fia-and-the-wondrous-academy-switch/",
+        "updatedAt": "2026-12-30T13:38:26.632Z"
+      }
+    ]
+  }
+}

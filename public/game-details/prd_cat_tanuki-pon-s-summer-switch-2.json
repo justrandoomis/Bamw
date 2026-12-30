@@ -1,0 +1,139 @@
+{
+  "id": "prd_cat_tanuki-pon-s-summer-switch-2",
+  "slug": "tanuki-pon-s-summer-switch-2",
+  "title": "TANUKI: Pon's Summer [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:43.548Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Denkiworks",
+    "publisher": "Critical Reflex",
+    "genres": [
+      "Platformer",
+      "Adventure",
+      "Simulation",
+      "Arcade"
+    ],
+    "completionMain": 10,
+    "completionExtras": 16.5,
+    "completionAll": 24.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tanuki-pons-summer-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-11-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "1.0 GB",
+    "downloadSizeGb": 1,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tanukiponssummer/16x9_TanukiPonsSummer_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000134017/a142be516440d53b660beb19263b48c33f01bf38f9f9fcdb9cc3b02aa0c048a2",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tanukiponssummer/nswitch2_tanukiponssummer/TanukiPonsSummer_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tanukiponssummer/nswitch2_tanukiponssummer/TanukiPonsSummer_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tanukiponssummer/nswitch2_tanukiponssummer/TanukiPonsSummer_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tanukiponssummer/nswitch2_tanukiponssummer/TanukiPonsSummer_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tanukiponssummer/nswitch2_tanukiponssummer/TanukiPonsSummer_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tanukiponssummer/nswitch2_tanukiponssummer/TanukiPonsSummer_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134017/3da9cf216497fe27e5f5e4bae4889fcc213be3dc694cdccf6ea71776c70a91e4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134017/63064a141679eff075c52f4917c6c1e0f80b98235789443b00472ec85a1c1265",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134017/b0982eb486466d1609e8c91d2419b4084107c3772c696a46cad78907fd72c53d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134017/d2e5b51afa1ca21a224dc831e9855f140bfbbe8d98b9f747c51178c0eb879828",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134017/efa2f61b1e8dcfa38a11755acbe356dc1a89b73ca9f7d8254af387b794a9a48f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000134017/a18c8d620fb196f16eb6f8c42928606b5cbf6bb45f26815a2866d23562b9c051",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000134017/Video/f7f4044be9a8369f6016486bc475789f23f746ca9b999dc91440064bd68add65.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000134017/Video/f7f4044be9a8369f6016486bc475789f23f746ca9b999dc91440064bd68add65.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000134017/Video/27c527b1161770596f14dd929b9aae7329dc8a59d005f539f42e236634a3372e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000134017/Video/27c527b1161770596f14dd929b9aae7329dc8a59d005f539f42e236634a3372e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/TANUKI-Pon-s-Summer-3227441.html",
+        "updatedAt": "2026-12-29T22:43:37.154Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tanuki-pons-summer-switch-2/",
+        "updatedAt": "2026-12-29T22:43:37.154Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tanuki-pons-summer",
+        "updatedAt": "2026-12-29T22:43:37.154Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

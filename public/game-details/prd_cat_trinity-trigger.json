@@ -1,0 +1,187 @@
+{
+  "id": "prd_cat_trinity-trigger",
+  "slug": "trinity-trigger",
+  "title": "Trinity Trigger",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:57:50.156Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "FURYU Corporation",
+    "publisher": "Marvelous Europe",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 17.5,
+    "completionExtras": 22,
+    "completionAll": 36,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/trinity-trigger-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-05-15",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "1-3",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TrinityTrigger_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_trinitytrigger/NSwitch_TrinityTrigger_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_trinitytrigger/NSwitch_TrinityTrigger_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_trinitytrigger/NSwitch_TrinityTrigger_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_trinitytrigger/NSwitch_TrinityTrigger_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_trinitytrigger/NSwitch_TrinityTrigger_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_trinitytrigger/NSwitch_TrinityTrigger_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058952/Video/45f001028042d4dd8923f10cb2c0adc5e94b4bb49ebe4c58104de3328edc8dbc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058952/Video/45f001028042d4dd8923f10cb2c0adc5e94b4bb49ebe4c58104de3328edc8dbc.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Trinity-Trigger-2361693.html",
+        "updatedAt": "2026-12-29T19:50:07.052Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/trinity-trigger-switch/",
+        "updatedAt": "2026-12-29T19:50:07.052Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/trinity-trigger",
+        "updatedAt": "2026-12-29T19:50:07.052Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AWYVE.jpg",
+        "updatedAt": "2026-12-29T23:57:50.156Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Extra Episode: Cyan"
+      },
+      {
+        "name": "Extra Episode: Elise"
+      },
+      {
+        "name": "Extra Episode: Zantis"
+      },
+      {
+        "name": "Extra Episode: Violet"
+      },
+      {
+        "name": "Azure Dragon Sword (Cyan)"
+      },
+      {
+        "name": "Crimson Lotus Bow (Elise)"
+      },
+      {
+        "name": "White Tiger Axe (Zantis)"
+      },
+      {
+        "name": "Crystal Set"
+      },
+      {
+        "name": "Pill Set"
+      },
+      {
+        "name": "Novice Scavenger Set"
+      },
+      {
+        "name": "All-in-One Item Set"
+      },
+      {
+        "name": "Weapon Set"
+      },
+      {
+        "name": "Extra Episode Set"
+      },
+      {
+        "name": "Booster Item Set 2"
+      },
+      {
+        "name": "Booster Item Set 1"
+      },
+      {
+        "name": "Purchase Permit: Mega Potion"
+      },
+      {
+        "name": "Advanced Crafting Set"
+      },
+      {
+        "name": "Intermediate Crafting Set"
+      },
+      {
+        "name": "Novice Crafting Set"
+      },
+      {
+        "name": "Expert Scavenger Set"
+      }
+    ],
+    "nintendoGameCode": "HACPAWYVF",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TrinityTrigger_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AWYVE-US-594b6f11ab3f.jpg"
+  }
+}

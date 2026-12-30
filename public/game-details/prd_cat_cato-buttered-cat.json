@@ -1,0 +1,135 @@
+{
+  "id": "prd_cat_cato-buttered-cat",
+  "slug": "cato-buttered-cat",
+  "title": "CATO: Buttered Cat",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:42:44.154Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Team Woll",
+    "publisher": "PLAYISM",
+    "genres": [
+      "Puzzle",
+      "Platformer",
+      "Adventure",
+      "Other"
+    ],
+    "completionMain": 7,
+    "completionExtras": 11.5,
+    "completionAll": 12,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cato-buttered-cat-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-05-01",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "614.0 MB",
+    "downloadSizeGb": 0.599609375,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catobutteredcat/2x1_CatoButteredCat_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catobutteredcat/nswitch_catobutteredcat/CatoButteredCat_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catobutteredcat/nswitch_catobutteredcat/CatoButteredCat_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catobutteredcat/nswitch_catobutteredcat/CatoButteredCat_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catobutteredcat/nswitch_catobutteredcat/CatoButteredCat_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catobutteredcat/nswitch_catobutteredcat/CatoButteredCat_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catobutteredcat/nswitch_catobutteredcat/CatoButteredCat_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095824/acaa5ac7b0d7400e27900257f75ab70f77a0de01bade488c70fb1f67ac5f679a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095824/0cf0d283c90e4554ab50e81aa118d9e809ba477296586aec16c1f53712683099",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095824/033ed24438afe9519cc2c11741b0ed508507fa4060ce68828c493ff236679208",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/vxehajf0pla4jsmzek2g.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/CATO-Buttered-Cat-2810284.html",
+        "updatedAt": "2026-12-29T19:22:51.091Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cato-buttered-cat-switch/",
+        "updatedAt": "2026-12-29T19:22:51.091Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cato-buttered-cat",
+        "updatedAt": "2026-12-29T19:22:51.091Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/catobutteredcat/1x1_CatoButteredCat_image500w.jpg"
+  }
+}

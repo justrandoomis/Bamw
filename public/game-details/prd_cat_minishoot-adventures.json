@@ -1,0 +1,90 @@
+{
+  "id": "prd_cat_minishoot-adventures",
+  "slug": "minishoot-adventures",
+  "title": "Minishoot' Adventures",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:56:35.142Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SoulGame Studio , Seaven Studio",
+    "publisher": "Seaven Studio",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG",
+      "Shooter"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 9.5,
+    "completionAll": 11.5,
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-03-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "444.0 MB",
+    "downloadSizeGb": 0.43359375,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/minishootadventures/16x9_MinishootAdventures_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115822/f12ccb1fca4c5f71dab6f69d8c2b3bd90e4af686bfebb914bf27233ec56a61bc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115822/26951aa85120e1980a50e7881a1071e221d57b58aeab4c949801b590bdb4ab64",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115822/1aaa1212c1c4ed566242e734f922d319f768b3d861461e9dabe5975abb93c39c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115822/cb101928ce15be18535521077f7acc59e6a740d4a95a9e2bf6b98fb950b9682c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115822/928a83a8a19c818a018886fe9d2b32455f7670bb5cb076e8047ad32b3a161018",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115822/52ee3ff3e2cae8e4b9f4b408e45b6a68b631f9eea35de030205b3c2ba93f1689",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/evuyhspv9xjidefjgeky.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Minishoot-Adventures-3037896.html",
+        "updatedAt": "2026-12-29T19:47:35.798Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/minishoot-adventures",
+        "updatedAt": "2026-12-29T19:47:35.798Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/minishootadventures/1x1_MinishootAdventures_image500w.jpg"
+  }
+}

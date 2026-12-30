@@ -1,0 +1,98 @@
+{
+  "id": "prd_cat_mamiya-a-shared-illusion-of-the-world-s-end",
+  "slug": "mamiya-a-shared-illusion-of-the-world-s-end",
+  "title": "MAMIYA – A Shared Illusion of the World's End",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:09:03.921Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "HuneX",
+    "developer": "HuneX",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mamiya-a-shared-illusion-of-the-worlds-end-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-06-25",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.9 GB",
+    "downloadSizeGb": 3.9,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mamiyaasharedillusionoftheworldsend/16x9_MamiyaASharedIllusionOfTheWorldsEnd_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mamiyaasharedillusionoftheworldsend/nswitch_mamiyaasharedillusionoftheworldsend/MamiyaASharedIllusionOfTheWorldsEnd_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mamiyaasharedillusionoftheworldsend/nswitch_mamiyaasharedillusionoftheworldsend/MamiyaASharedIllusionOfTheWorldsEnd_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mamiyaasharedillusionoftheworldsend/nswitch_mamiyaasharedillusionoftheworldsend/MamiyaASharedIllusionOfTheWorldsEnd_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mamiyaasharedillusionoftheworldsend/nswitch_mamiyaasharedillusionoftheworldsend/MamiyaASharedIllusionOfTheWorldsEnd_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mamiyaasharedillusionoftheworldsend/nswitch_mamiyaasharedillusionoftheworldsend/MamiyaASharedIllusionOfTheWorldsEnd_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mamiyaasharedillusionoftheworldsend/nswitch_mamiyaasharedillusionoftheworldsend/MamiyaASharedIllusionOfTheWorldsEnd_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000114910/Video/103163ec620ce87138d4d4b90b0ed3d2b9e356ce91165a9ceba8cfcf309d952d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000114910/Video/103163ec620ce87138d4d4b90b0ed3d2b9e356ce91165a9ceba8cfcf309d952d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/MAMIYA-A-Shared-Illusion-of-the-World-s-End-3108720.html",
+        "updatedAt": "2026-12-29T20:12:24.791Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mamiya-a-shared-illusion-of-the-worlds-end-switch/",
+        "updatedAt": "2026-12-29T20:12:24.791Z"
+      }
+    ]
+  }
+}

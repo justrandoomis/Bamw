@@ -1,0 +1,105 @@
+{
+  "id": "prd_cat_momodora-moonlit-farewell",
+  "slug": "momodora-moonlit-farewell",
+  "title": "Momodora: Moonlit Farewell",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:02:51.706Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bombservice",
+    "publisher": "PLAYISM",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 9,
+    "completionAll": 10.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/momodora-moonlit-farewell-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-02-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "345.0 MB",
+    "downloadSizeGb": 0.3369140625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/momodoramoonlitfarewell/2x1_MomodoraMoonlitFarewell_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/momodoramoonlitfarewell/nswitchds_momodoramoonlitfarewell/MomodoraMoonlitFarewell_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/momodoramoonlitfarewell/nswitchds_momodoramoonlitfarewell/MomodoraMoonlitFarewell_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/momodoramoonlitfarewell/nswitchds_momodoramoonlitfarewell/MomodoraMoonlitFarewell_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/momodoramoonlitfarewell/nswitchds_momodoramoonlitfarewell/MomodoraMoonlitFarewell_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Momodora-Moonlit-Farewell-2739111.html",
+        "updatedAt": "2026-12-29T19:59:52.929Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/momodora-moonlit-farewell-switch/",
+        "updatedAt": "2026-12-29T19:59:52.929Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/momodora-moonlit-farewell",
+        "updatedAt": "2026-12-29T19:59:52.929Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/momodoramoonlitfarewell/1x1_MomodoraMoonlitFarewell_image500w.jpg"
+  }
+}

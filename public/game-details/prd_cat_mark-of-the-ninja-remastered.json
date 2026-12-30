@@ -1,0 +1,113 @@
+{
+  "id": "prd_cat_mark-of-the-ninja-remastered",
+  "slug": "mark-of-the-ninja-remastered",
+  "title": "Mark of the Ninja: Remastered",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:54:12.511Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Klei Entertainment Inc.",
+    "publisher": "Klei Entertainment",
+    "genres": [
+      "Action",
+      "Platformer"
+    ],
+    "completionMain": 8,
+    "completionExtras": 10.5,
+    "completionAll": 18,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mark-of-the-ninja-remastered-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2018-10-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian",
+    "nintendoCloudSaves": true,
+    "size": "3.6 GB",
+    "downloadSizeGb": 3.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_MarkOfTheNinjaRemastered_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_markoftheninjaremastered/NSwitchDS_MarkOfTheNinjaRemastered_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_markoftheninjaremastered/NSwitchDS_MarkOfTheNinjaRemastered_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_markoftheninjaremastered/NSwitchDS_MarkOfTheNinjaRemastered_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_markoftheninjaremastered/NSwitchDS_MarkOfTheNinjaRemastered_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_markoftheninjaremastered/NSwitchDS_MarkOfTheNinjaRemastered_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_markoftheninjaremastered/NSwitchDS_MarkOfTheNinjaRemastered_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000008602/Video/8d4d1a005a5443b242effe363642d245640eac868b425dbf5c417f1ac1e54f22.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000008602/Video/8d4d1a005a5443b242effe363642d245640eac868b425dbf5c417f1ac1e54f22.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Mark-of-the-Ninja-Remastered-1451579.html",
+        "updatedAt": "2026-12-29T19:43:55.241Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mark-of-the-ninja-remastered-switch/",
+        "updatedAt": "2026-12-29T19:43:55.241Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mark-of-the-ninja-remastered",
+        "updatedAt": "2026-12-29T19:43:55.241Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_jump-force-deluxe-edition",
+  "slug": "jump-force-deluxe-edition",
+  "title": "JUMP FORCE – Deluxe Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:15:39.317Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bandai Namco Entertainment",
+    "publisher": "BANDAI NAMCO Entertainment",
+    "releaseDate": "2020-08-28",
+    "genres": [
+      "Fighting",
+      "Action"
+    ],
+    "numberOfPlayers": "Offline (1 - 6), Online (2)",
+    "supportedLanguages": "English, French, Spanish, German, Italian, Russian",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/jump-force-deluxe-edition-switch/screenshot-gallery/screenshot01?v=2021120201",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/jump-force-deluxe-edition-switch/screenshot-gallery/screenshot02?v=2021120201",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/jump-force-deluxe-edition-switch/screenshot-gallery/screenshot03?v=2021120201",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/jump-force-deluxe-edition-switch/screenshot-gallery/screenshot04?v=2021120201",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/jump-force-deluxe-edition-switch/screenshot-gallery/screenshot05?v=2021120201",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/jump-force-deluxe-edition-switch/screenshot-gallery/screenshot06?v=2021120201",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/jump-force-deluxe-edition",
+        "updatedAt": "2026-12-29T23:15:39.464Z"
+      }
+    ]
+  }
+}

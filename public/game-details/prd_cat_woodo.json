@@ -1,0 +1,100 @@
+{
+  "id": "prd_cat_woodo",
+  "slug": "woodo",
+  "title": "Woodo",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:27:51.119Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Tiny Monks Tales",
+    "publisher": "Daedalic Entertainment",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 5,
+    "completionAll": 5,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-09-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/lgi1jjeqrn1ytz1tphbe",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000136350/41f6b47441f5e038d9cd81fe0338795a66dbb158c74440a31390aa5c6bbc2140",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ezemptaay8ddrbld3ht1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dxh2kninp7u7rtmsug7h",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/eygehveh0l3bhfmgx4kt",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000136350/c7265a785acde6fa26a1a6f9b6fa3a0d68e4371d41506c4162ad271648cd8242",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000136350/3716b4cbf2d1b2c3f2d63c19babbe955293ddb235238b710559c16de83c73c76",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000136350/c3909655b197afa057b95b2bde9a3d329d3162f44ce44b7212e7735b58053072",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000136350/cbaffe7d66c5ae4f910b0eeea1825aaa4c851cfa0d48c0b9acd701c2b5a393f2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000136350/61c4fc9b21902c671639a1b8d2fe0908095ebb5dd5fc4dc3be4832bfd1ab8c0b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Woodo-3153775.html",
+        "updatedAt": "2026-12-29T22:41:18.177Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/woodo",
+        "updatedAt": "2026-12-29T22:41:18.177Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/sm89rnvoxaacheso2a9b"
+  }
+}

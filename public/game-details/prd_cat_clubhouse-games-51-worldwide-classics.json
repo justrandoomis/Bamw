@@ -1,0 +1,133 @@
+{
+  "id": "prd_cat_clubhouse-games-51-worldwide-classics",
+  "slug": "clubhouse-games-51-worldwide-classics",
+  "title": "Clubhouse Games: 51 Worldwide Classics",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:47:42.127Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Party",
+      "Puzzle",
+      "Racing",
+      "Tabletop"
+    ],
+    "completionMain": 8.5,
+    "completionExtras": 25.5,
+    "completionAll": 55,
+    "releaseDate": "2020-06-05",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "2.46 GB",
+    "downloadSizeGb": 2.462890625,
+    "product_code": "HACPAS7TA",
+    "nintendoGameCode": "HACPAS7TA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/clubhouse-games-51-worldwide-classics-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode, 3002, 3003",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029716/6d0cf8758e634a00d201ce0784e48f13c643b1b935f286d82689bf0a56a1f5e6",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029716/e6f1c56bae41e1bee50dae2cd701bf31b188ccff4968ddbad7a95bdfa08f0e11",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029716/b73183e4ab8c7d0d6d2db754ce7c135db50b3a5e50b64302eab6bbe22a905507",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029716/2068063d9b08d889c418d88136aa904f2100812b9c284fea47d5723bdc65e0b7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029716/455ee9ac9fd79f43c651266a9a285c4f3b6897a2b28c9e39340b150cb30de046",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029716/6ebc0fefe60247a9bb249ccebb73ebd2f26add2c7f39178ff5c35d129c022264",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029716/5c0596d1489ec253b0dc65c0991f76bea4e959ef3364fddfc3a7974393c522c1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029716/Video/a1f747a0e471484a8cdf967446dbd6397193bc54e3c396ea42fb05d7750538d8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029716/Video/a1f747a0e471484a8cdf967446dbd6397193bc54e3c396ea42fb05d7750538d8.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029716/Video/7c82aaaef999e8c1540bb3c549f9ea4d183a490af137ee2709dc56e049c8fecf.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029716/Video/7c82aaaef999e8c1540bb3c549f9ea4d183a490af137ee2709dc56e049c8fecf.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029716/Video/11dbc943bd8e50f0cd6172343251e3532d133175803bdc740fa4010b83fac329.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029716/Video/11dbc943bd8e50f0cd6172343251e3532d133175803bdc740fa4010b83fac329.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/clubhouse-games-51-worldwide-classics-switch/",
+        "updatedAt": "2026-12-29T18:23:31.776Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/clubhouse-games-51-worldwide-classics",
+        "updatedAt": "2026-12-29T18:23:31.776Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AS7TA.jpg",
+        "updatedAt": "2026-12-29T22:47:42.127Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AS7TA-US-61a383d08213.jpg"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "prd_cat_tennis-world-tour-2",
+  "slug": "tennis-world-tour-2",
+  "title": "Tennis World Tour 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:15:22.751Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Big Ant Studio",
+    "publisher": "Nacon",
+    "genres": [
+      "Simulation",
+      "Sports"
+    ],
+    "completionMain": 10,
+    "completionExtras": 46,
+    "completionAll": 110,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tennis-world-tour-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2020-10-15",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.4 GB",
+    "downloadSizeGb": 5.4,
+    "numberOfPlayers": "Single System (1-4), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-2",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "طور المسيرة المهنية",
+        "valueEn": "Career mode"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TennisWorldTour2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tennisworldtour2/NSwitch_TennisWorldTour2_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tennisworldtour2/NSwitch_TennisWorldTour2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tennisworldtour2/NSwitch_TennisWorldTour2_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tennisworldtour2/NSwitch_TennisWorldTour2_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ubzhjmzwui7qyssgqpls.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Tennis-World-Tour-2-1859011.html",
+        "updatedAt": "2026-12-29T18:56:37.642Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tennis-world-tour-2-switch/",
+        "updatedAt": "2026-12-29T18:56:37.642Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tennis-world-tour-2",
+        "updatedAt": "2026-12-29T18:56:37.642Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Tennis World Tour 2 Legends Pack"
+      },
+      {
+        "name": "Tennis World Tour 2 - Sofia Kenin & Karolina Pliskova"
+      },
+      {
+        "name": "Tennis World Tour 2 - Juan Martin Del Potro & Victoria Azarenka"
+      },
+      {
+        "name": "Tennis World Tour 2 - Champions Pack"
+      }
+    ],
+    "nintendoGameCode": "HACPAYE8A",
+    "nintendoOnlineRequired": true,
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_TennisWorldTour2_PEGI_image500w.png",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TennisWorldTour2_image500w.jpg"
+  }
+}

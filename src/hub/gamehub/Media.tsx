@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Maximize2, Play } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, ExternalLink, Maximize2, Play } from "lucide-react";
 import { useHub } from "./hubContext";
 import { Section } from "@/hub/ui/Section";
 import { Reveal, Segmented, SmartImage } from "@/hub/ui/Bits";
@@ -7,7 +7,8 @@ import { useI18n } from "@/hub/i18n";
 import { formatDuration, formatDate } from "@/hub/utils/format";
 import { cn } from "@/hub/utils/cn";
 import type { ImageCategory, VideoKind } from "@/hub/types";
-import { cdnImage } from "@/lib/img";
+import { VideoPoster } from "./VideoPoster";
+import { videoSource } from "./videoSource";
 
 const VIDEO_LABEL_KEY: Record<VideoKind, string> = {
   trailer: "media.trailer",
@@ -21,6 +22,7 @@ const VIDEO_LABEL_KEY: Record<VideoKind, string> = {
 };
 
 const CATEGORY_LABEL_KEY: Record<ImageCategory, string> = {
+  screenshot: "media.categoryScreenshot",
   gameplay: "media.categoryGameplay",
   characters: "media.categoryCharacters",
   world: "media.categoryWorld",
@@ -36,18 +38,19 @@ export function VideosSection() {
   const videos = game.videos ?? [];
   const [kind, setKind] = useState<VideoKind | "all">("all");
 
-  const kinds = useMemo(() => [...new Set(videos.map((v) => v.kind))], [videos]);
+  const kinds = [...new Set(videos.map((v) => v.kind))];
   if (videos.length === 0) return null;
 
   const visible = kind === "all" ? videos : videos.filter((v) => v.kind === kind);
   const [lead, ...rest] = visible;
+  const external = lead && videoSource(lead).type === "link";
 
   return (
     <Section
       id="videos"
       title={t("media.title")}
-      subtitle={t("media.subtitle")}
-      weight="primary"
+      weight="support"
+      className="min-w-0 sm:[&>header]:min-h-10"
       action={
         kinds.length > 1 ? (
           <Segmented<VideoKind | "all">
@@ -66,77 +69,73 @@ export function VideosSection() {
       <Reveal>
         <div
           className={cn(
-            "grid gap-3",
-            rest.length > 0 ? "lg:grid-cols-[1.6fr_1fr]" : "grid-cols-1 max-w-3xl mx-auto",
+            "grid min-w-0 items-start gap-3",
+            rest.length ? "lg:grid-cols-[1.8fr_1fr]" : "mx-auto max-w-4xl",
           )}
         >
           {lead && (
             <button
+              type="button"
               onClick={() => openVideo(lead)}
-              className="group relative aspect-video overflow-hidden rounded-panel border border-border/70 text-start"
+              aria-label={`${external ? t("media.openLink") : t("media.play")} · ${lead.title}`}
+              className="group relative aspect-video w-full overflow-hidden rounded-2xl bg-black text-start text-white shadow-md"
             >
-              <SmartImage
-                src={cdnImage(lead.thumbnailUrl)}
-                alt={lead.title}
-                wrapperClassName="absolute inset-0"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-              <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-nin/90 text-primary-foreground transition-transform duration-300 group-hover:scale-110">
-                  <Play className="ms-0.5 h-6 w-6 fill-current" />
-                </span>
+              <VideoPoster key={lead.embedUrl} video={lead} />
+              <span className="absolute inset-0 bg-linear-to-t from-black/85 via-black/10 to-transparent" />
+              <span className="absolute inset-0 m-auto grid size-12 place-items-center rounded-full bg-[var(--brand-red)] text-white shadow-lg motion-safe:transition-transform motion-safe:group-hover:scale-110 sm:size-16">
+                {external ? (
+                  <ExternalLink className="size-5" />
+                ) : (
+                  <Play className="ms-0.5 size-5 fill-current sm:size-6" />
+                )}
               </span>
-              <span className="absolute inset-x-0 bottom-0 p-4">
-                <span className="chip mb-2 bg-black/60 backdrop-blur">
-                  {t(VIDEO_LABEL_KEY[lead.kind] as never)}
+              <span className="absolute inset-x-0 bottom-0 p-3 sm:p-5">
+                <span dir="auto" className="block truncate text-sm font-extrabold sm:text-lg">
+                  {lead.title}
                 </span>
-                <span className="block text-base font-extrabold leading-snug">{lead.title}</span>
-                <span className="mt-0.5 block text-[11px] muted">
+                <span className="block truncate text-xs text-white/85">
                   {[
-                    lead.channel,
+                    external ? t("media.openLink") : lead.channel,
                     formatDate(lead.publishedAt, intlLocale),
                     formatDuration(lead.duration),
                   ]
                     .filter(Boolean)
-                    .join(" · ") || ""}
+                    .join(" · ")}
                 </span>
               </span>
             </button>
           )}
-
           {rest.length > 0 && (
-            <div className="no-scrollbar flex gap-3 overflow-x-auto lg:max-h-[420px] lg:flex-col lg:overflow-y-auto lg:pe-1">
-              {rest.map((video, vIdx) => (
+            <div
+              className={cn(
+                "flex min-w-0 gap-3 overflow-x-auto pb-2",
+                "lg:max-h-72 lg:flex-col lg:overflow-y-auto",
+              )}
+            >
+              {rest.map((video) => (
                 <button
-                  key={`${video.id || video.title}-${vIdx}`}
+                  type="button"
+                  key={video.id}
                   onClick={() => openVideo(video)}
-                  className="group flex w-64 shrink-0 items-start gap-3 rounded-xl p-2 text-start transition-colors hover:bg-muted/60 lg:w-full"
+                  className={cn(
+                    "flex w-56 shrink-0 items-center gap-3 rounded-xl p-1 text-start transition-colors hover:bg-muted",
+                    "lg:w-full",
+                  )}
                 >
-                  <span className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg">
-                    <SmartImage
-                      src={cdnImage(video.thumbnailUrl)}
-                      sizes="112px"
-                      alt={video.title}
-                      wrapperClassName="absolute inset-0"
-                      className="h-full w-full object-cover"
-                    />
-                    <span className="absolute inset-0 flex items-center justify-center bg-muted/50 opacity-0 transition-opacity group-hover:opacity-100">
-                      <Play className="h-4 w-4 fill-white text-white" />
+                  <span className="relative grid aspect-video w-24 shrink-0 place-items-center overflow-hidden rounded-lg bg-black text-white">
+                    <VideoPoster key={video.embedUrl} video={video} compact />
+                    <span className="relative grid size-7 place-items-center rounded-full bg-black/60">
+                      <Play className="size-3 fill-current" />
                     </span>
-                    {video.duration != null && (
-                      <span className="absolute bottom-1 end-1 rounded bg-black/80 px-1 text-[9px] font-bold tabular-nums">
-                        {formatDuration(video.duration)}
-                      </span>
-                    )}
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="line-clamp-2 text-xs font-bold leading-snug transition-colors group-hover:text-nin-soft">
+                  <span className="min-w-0">
+                    <span dir="auto" className="line-clamp-2 text-sm font-bold">
                       {video.title}
                     </span>
-                    <span className="mt-1 block text-[10px] muted">
-                      {t(VIDEO_LABEL_KEY[video.kind] as never)}
-                      {video.channel ? ` · ${video.channel}` : ""}
+                    <span className="block truncate text-xs text-muted-foreground">
+                      {[t(VIDEO_LABEL_KEY[video.kind] as never), formatDuration(video.duration)]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </span>
                   </span>
                 </button>
@@ -149,30 +148,26 @@ export function VideosSection() {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-
-const GALLERY_LEAD_SIZES = "(max-width: 639px) 100vw, (max-width: 1023px) 66vw, 540px";
-const GALLERY_TILE_SIZES = "(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 270px";
-
 /** Screenshot gallery with category filtering; clicking opens the lightbox. */
 export function GallerySection() {
   const { t } = useI18n();
   const { game, openLightbox } = useHub();
   const images = game.images ?? [];
   const [category, setCategory] = useState<ImageCategory | "all">("all");
+  const [expanded, setExpanded] = useState(false);
 
-  const categories = useMemo(
-    () => [...new Set(images.map((i) => i.category).filter(Boolean))] as ImageCategory[],
-    [images],
-  );
+  const categories = [...new Set(images.flatMap((i) => (i.category ? [i.category] : [])))];
 
   if (images.length === 0) return null;
 
   const visible = category === "all" ? images : images.filter((i) => i.category === category);
+  const limit = 6;
+  const tiles = expanded ? visible : visible.slice(0, limit);
 
   return (
     <Section
       id="gallery"
+      className="min-w-0 sm:[&>header]:min-h-10"
       title={t("media.gallery")}
       weight="support"
       action={
@@ -180,7 +175,10 @@ export function GallerySection() {
           <Segmented<ImageCategory | "all">
             size="sm"
             value={category}
-            onChange={setCategory}
+            onChange={(next) => {
+              setCategory(next);
+              setExpanded(false);
+            }}
             ariaLabel={t("media.gallery")}
             options={[
               { id: "all" as const, label: t("media.categoryAll"), count: images.length },
@@ -191,40 +189,58 @@ export function GallerySection() {
       }
     >
       <Reveal>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {visible.map((image, index) => (
+        <div
+          className={cn(
+            "grid gap-2 sm:gap-3",
+            tiles.length === 1 ? "mx-auto max-w-3xl" : "grid-cols-2",
+            tiles.length > 2 && "sm:grid-cols-3",
+          )}
+        >
+          {tiles.map((image, index) => (
             <button
-              key={`${image.id || image.url}-${index}`}
-              onClick={() => openLightbox(image.id)}
-              className={cn(
-                "group relative aspect-[16/10] overflow-hidden rounded-xl border border-border/70",
-                // First tile spans two columns so the grid has a focal point.
-                index === 0 && "col-span-2 row-span-2 aspect-[16/12] sm:aspect-[16/10]",
-              )}
+              type="button"
+              key={image.id}
+              onClick={() =>
+                category === "all" ? openLightbox(image.id) : openLightbox(image.id, visible)
+              }
+              aria-label={`${t("media.gallery")} ${index + 1} · ${image.alt}`}
+              className="group relative aspect-video w-full overflow-hidden rounded-xl bg-muted shadow-sm"
             >
               <SmartImage
-                src={cdnImage(image.url)}
+                src={image.url}
                 alt={image.alt}
-                /*
-                  How wide the tile really is, so a phone stops taking the
-                  1280 px screenshot for a 190 px tile (two columns, then
-                  three, then four inside the hub's 1152 px column; the first
-                  tile spans two).
-                */
-                sizes={index === 0 ? GALLERY_LEAD_SIZES : GALLERY_TILE_SIZES}
-                wrapperClassName="absolute inset-0"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                sizes={
+                  tiles.length === 1
+                    ? "(min-width: 768px) 768px, 100vw"
+                    : "(min-width: 1024px) 288px, (min-width: 640px) 33vw, 50vw"
+                }
+                wrapperClassName="size-full"
+                className={cn(
+                  "size-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105",
+                  image.width &&
+                    image.height &&
+                    Math.abs(image.width / image.height - 16 / 9) > 0.25
+                    ? "object-contain"
+                    : "object-cover",
+                )}
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <span className="line-clamp-2 text-[11px] font-semibold leading-snug">
-                  {image.alt}
-                </span>
-                <Maximize2 className="h-3.5 w-3.5 shrink-0" />
+              <span className="absolute bottom-2 end-2 grid size-8 place-items-center rounded-full bg-black/70 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <Maximize2 className="size-4" />
               </span>
             </button>
           ))}
         </div>
+        {visible.length > limit && (
+          <button
+            type="button"
+            onClick={() => setExpanded(!expanded)}
+            aria-expanded={expanded}
+            className="mx-auto mt-3 flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--clay-rim)] bg-card px-5 text-sm font-bold shadow-sm"
+          >
+            {expanded ? t("common.showLess") : t("media.seeAll", { count: visible.length })}
+            <ChevronDown className={cn("size-4", expanded && "rotate-180")} />
+          </button>
+        )}
       </Reveal>
     </Section>
   );

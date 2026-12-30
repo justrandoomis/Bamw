@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_cronos-the-new-dawn",
+  "slug": "cronos-the-new-dawn",
+  "title": "Cronos: The New Dawn",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:48:15.361Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bloober Team",
+    "publisher": "Bloober Team",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Adventure",
+      "Shooter"
+    ],
+    "completionMain": 15,
+    "completionExtras": 19,
+    "completionAll": 29.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cronos-the-new-dawn-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-09-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "17.4 GB",
+    "downloadSizeGb": 17.4,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cronosthenewdawn/16x9_CronosTheNewDawn_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cronosthenewdawn/nswitch2_cronosthenewdawn/CronosTheNewDawn_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cronosthenewdawn/nswitch2_cronosthenewdawn/CronosTheNewDawn_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cronosthenewdawn/nswitch2_cronosthenewdawn/CronosTheNewDawn_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100072/deb8cbe80e68a9b8bc32506754723624d46f4f3e28e43df4f1487498540b15a8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100072/0f644d49a19fc2c4b017b27f790c79ffd5914e7d8e77b2c38c4cf7b52251416e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100072/84534c9f2a7160d40182d7d9dfa019a95a2578862ecd3d4545ac035fca1fbe17",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100072/28003fdc69bd0958a64dda6d209fe042ac1cf3f414e381f1c5f26fde57904178",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100072/7bfecc692f77b3365d743a2e5d3c5f2cfe3a7636615e0c793c8d3336bfefaff0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100072/Video/9c3519811e1f8b91d9caaddb4cce4b50191ecf712aee6d092146eade945a1ef2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100072/Video/9c3519811e1f8b91d9caaddb4cce4b50191ecf712aee6d092146eade945a1ef2.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Cronos-The-New-Dawn-2883430.html",
+        "updatedAt": "2026-12-29T18:25:06.488Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cronos-the-new-dawn-switch-2/",
+        "updatedAt": "2026-12-29T18:25:06.488Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cronos-the-new-dawn",
+        "updatedAt": "2026-12-29T18:25:06.488Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Cronos: The New Dawn - Traveler Toolkit"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/cronosthenewdawn/1x1_CronosTheNewDawn_image500w.jpg"
+  }
+}

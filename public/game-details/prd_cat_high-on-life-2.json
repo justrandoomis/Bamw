@@ -1,0 +1,116 @@
+{
+  "id": "prd_cat_high-on-life-2",
+  "slug": "high-on-life-2",
+  "title": "High on Life 2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:50:04.459Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Squanch Games, Inc.",
+    "publisher": "Squanch Games",
+    "genres": [
+      "First-Person Shooter",
+      "Shooter"
+    ],
+    "completionMain": 12,
+    "completionExtras": 17,
+    "completionAll": 27,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/high-on-life-2-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-07-01",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "39.2 GB",
+    "downloadSizeGb": 39.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/highonlife2/16x9_HighOnLife2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/highonlife2/nswitch2_highonlife2/HighOnLife2_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/highonlife2/nswitch2_highonlife2/HighOnLife2_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/highonlife2/nswitch2_highonlife2/HighOnLife2_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/highonlife2/nswitch2_highonlife2/HighOnLife2_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/highonlife2/nswitch2_highonlife2/HighOnLife2_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103446/8c393a1f0f9b333eaf1abbe549e33c25bf230194f0ee4207bad3fd4eeab42a28",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103446/Video/07ad7c974165902340b52caa167d306732289f3dda2327d8d45a332c4870ce54.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103446/Video/07ad7c974165902340b52caa167d306732289f3dda2327d8d45a332c4870ce54.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/High-On-Life-2-3027965.html",
+        "updatedAt": "2026-12-29T18:29:23.766Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/high-on-life-2-switch-2/",
+        "updatedAt": "2026-12-29T18:29:23.766Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/high-on-life-2",
+        "updatedAt": "2026-12-29T18:29:23.766Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/highonlife2/1x1_HighOnLife2_image500w.jpg"
+  }
+}

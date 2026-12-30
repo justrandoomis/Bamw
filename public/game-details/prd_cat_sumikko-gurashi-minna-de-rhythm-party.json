@@ -1,0 +1,73 @@
+{
+  "id": "prd_cat_sumikko-gurashi-minna-de-rhythm-party",
+  "slug": "sumikko-gurashi-minna-de-rhythm-party",
+  "title": "Sumikko Gurashi: Minna de Rhythm Party",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:21.023Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "genres": [
+      "Party"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw54b9208a/products/D70010000058229/heroBanner/c630989203231900d4989ef08edc1089ad65e7ba1219838df8b5cdb7122d9353.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb8417889/products/D70010000058229/squareHeroBanner/d9a795b6a835413b2d3e60d2c67284a62cf599dd626e01624c30f5837d9f4a32.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc6e8e2d6/products/D70010000058229/screenShot/9867f683894971a2713f912734a868bc2f61c1a03bedf17789d2c5259b7316d2.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw7f8ab37b/products/D70010000058229/screenShot/d7e2700035eee4f8f9cedb2bd2b22b01f9a982eb87a615ba0de60df7cb37179d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4dc41615/products/D70010000058229/screenShot/14744b428e53ffe21df3e937455ff69a60b915410b04d139f250fe346a602902.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw825f383b/products/D70010000058229/screenShot/0a5fb8bf65f1d0c5e8c871d0fafb33dfc7f5a5a4c9cdc39d9a3c7e89e46095cc.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw89dac7fc/products/D70010000058229/screenShot/d50e7f1dd835f8c018dfbd831e8544ef97286a20f4487c5f69a5bf16c61cbb98.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwccc33ceb/products/D70010000058229/screenShot/ab74776306754f3a656b6fbd02a817c525676ff884f05b6561c27f08568fd600.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000058229",
+        "updatedAt": "2026-12-29T22:35:15.152Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sumikko-gurashi-minna-de-rhythm-party",
+        "updatedAt": "2026-12-29T22:35:15.152Z"
+      }
+    ]
+  }
+}

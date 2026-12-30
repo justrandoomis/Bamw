@@ -1,0 +1,549 @@
+{
+  "id": "prd_675d26dff95a422f",
+  "slug": "tomodachi-life-living-the-dream",
+  "title": "Tomodachi Life: Living the Dream",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:57:27.393Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Simulation",
+      "Lifestyle"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tomodachi-life-living-the-dream-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-04-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "6.3 GB",
+    "downloadSizeGb": 6.3,
+    "numberOfPlayers": "Single System (1), Local Wireless (2)",
+    "mpLocalPlayers": "2-2",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/16x9_NSwitch_TomodachiLiveLTD_BASE_UK_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000116663/705790439582a45b2a6b80ed76bd89bc02760c45da31bfedb50c8fc3d96673dc",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_01.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_02.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_03.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_04.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_05.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_06.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_07.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_08.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_09.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_10.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_11.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_17.jpg",
+        "width": 960,
+        "height": 540,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_16.jpg",
+        "width": 960,
+        "height": 540,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_25.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_26.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_27.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_28.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/nswitchds_tomodachilifelivingthedream/TomodachiLifeLivingTheDream_29.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000116663/940ff91bfdbc963635d09032b6fc83524eb5a8387920099723ede3dc077a33ce",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000116663/89ed392763dc397c1a293632b002253b80f2d83443386a934565e1a5cc03ab61",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000116663/6db00980f592f18d9b26a0120658ab88589cfa204e0369a6f2279cfb6b27ff06",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000116663/643e769e09684f0ea35e25006f4f744c2747408742102e2a014cd6d1057bf575",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Char_AW_11.png",
+        "category": "characters",
+        "width": 995,
+        "height": 289
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Deco.png",
+        "category": "art",
+        "width": 1084,
+        "height": 342
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Char_AW_3.png",
+        "category": "characters",
+        "width": 1382,
+        "height": 796
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Char_AW_4.png",
+        "category": "characters",
+        "width": 960,
+        "height": 502
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_Makeup1.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_Makeup2.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Char_AW_5.png",
+        "category": "characters",
+        "width": 1178,
+        "height": 898
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Char_AW_10.png",
+        "category": "characters",
+        "width": 862,
+        "height": 732
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_Caretaker1.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_Caretaker4.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_Caretaker7.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_Caretaker6.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Char_AW_7.png",
+        "category": "characters",
+        "width": 752,
+        "height": 750
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_3.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 526
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_8House.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_8PersonHouse1.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_8PersonHouse3.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Char_AW_8.png",
+        "category": "characters",
+        "width": 1628,
+        "height": 1606
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Char_AW_9.png",
+        "category": "characters",
+        "width": 816,
+        "height": 808
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Char_AW_9B.png",
+        "category": "characters",
+        "width": 816,
+        "height": 808
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Char_AW_9C.png",
+        "category": "characters",
+        "width": 816,
+        "height": 808
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_IslandDesign2.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_IslandDesign3Wideshot.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_BigIsland2.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_6.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 526
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_6B.jpg",
+        "category": "screenshot",
+        "width": 922,
+        "height": 518
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_StudioCustomItems2.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_StudioCustomItems5.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_StudioCustomItems3.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Screenshot_StudioCustomItems8.jpg",
+        "category": "screenshot",
+        "width": 924,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Char_AW_6.png",
+        "category": "characters",
+        "width": 652,
+        "height": 692
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Facility_Supermarket.png",
+        "category": "art",
+        "width": 549,
+        "height": 821
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Facility_Clothshop.png",
+        "category": "art",
+        "width": 549,
+        "height": 821
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Facility_News.png",
+        "category": "art",
+        "width": 549,
+        "height": 821
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Facility_Reno.png",
+        "category": "art",
+        "width": 549,
+        "height": 821
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Facility_Marketstall.png",
+        "category": "art",
+        "width": 549,
+        "height": 821
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Facility_Foto.png",
+        "category": "art",
+        "width": 549,
+        "height": 821
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Pattern_1_A.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Pattern_1_B.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Pattern_1_C.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Pattern_Market.jpg",
+        "category": "art",
+        "width": 852,
+        "height": 924
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Pattern_Foto.jpg",
+        "category": "art",
+        "width": 720,
+        "height": 214
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Pattern_SuperMarket.jpg",
+        "category": "art",
+        "width": 440,
+        "height": 440
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=3_P350X0U1Q",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tomodachilifelivingthedream/16x9_NSwitch_TomodachiLiveLTD_BASE_UK_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000116663/Video/5ef59225c1d16294a1ce68c5ddabb1d079d8c34107d53a268dded7b8b25e143a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000116663/Video/5ef59225c1d16294a1ce68c5ddabb1d079d8c34107d53a268dded7b8b25e143a.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000116663/Video/b0a4adb600a11c7b91cd9f7023fcf13341db8ba0fc1252e51bf891bd0d4764d0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000116663/Video/b0a4adb600a11c7b91cd9f7023fcf13341db8ba0fc1252e51bf891bd0d4764d0.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Video_1_EN.mp4"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_tomodachilifelivingthedream/CI_TomodachiLifeLivingTheDream_Video_2.mp4"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Tomodachi-Life-Living-the-Dream-2786386.html",
+        "updatedAt": "2026-12-29T18:43:21.079Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tomodachi-life-living-the-dream-switch/",
+        "updatedAt": "2026-12-29T18:43:21.079Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tomodachi-life-living-the-dream",
+        "updatedAt": "2026-12-29T18:43:21.079Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "prd_cat_agatha-christie-murder-on-the-orient-express",
+  "slug": "agatha-christie-murder-on-the-orient-express",
+  "title": "Agatha Christie: Murder on the Orient Express",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:33:59.172Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Microids Studio Lyon",
+    "publisher": "Microids",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 13.5,
+    "completionAll": 13.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/agatha-christie-murder-on-the-orient-express-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-10-19",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.0 GB",
+    "downloadSizeGb": 5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_AgathaChristieMurderOnTheOrientExpress_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_agathachristiemurderontheorientexpress/NSwitch_AgathaChristieMurderOnTheOrientExpress_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_agathachristiemurderontheorientexpress/NSwitch_AgathaChristieMurderOnTheOrientExpress_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_agathachristiemurderontheorientexpress/NSwitch_AgathaChristieMurderOnTheOrientExpress_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_agathachristiemurderontheorientexpress/NSwitch_AgathaChristieMurderOnTheOrientExpress_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_agathachristiemurderontheorientexpress/NSwitch_AgathaChristieMurderOnTheOrientExpress_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/t7hkxrxib8ptugi7opsq.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/t7hkxrxib8ptugi7opsq.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051437/Video/220084d8fa52552990f15bf556b26697b4545264919418f5da438b8b5a2ae454.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051437/Video/220084d8fa52552990f15bf556b26697b4545264919418f5da438b8b5a2ae454.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051437/Video/6022b877ed677fc7a5f4e7a9957629ac5b8753bd2c9062268c7de5c72c3189d9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051437/Video/6022b877ed677fc7a5f4e7a9957629ac5b8753bd2c9062268c7de5c72c3189d9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051437/Video/a4dff9306debd961de7641b649339032de3fd4859329e5f3a134bb6645c103b4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051437/Video/a4dff9306debd961de7641b649339032de3fd4859329e5f3a134bb6645c103b4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Agatha-Christie-Murder-on-the-Orient-Express-2448599.html",
+        "updatedAt": "2026-12-29T19:12:56.899Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/agatha-christie-murder-on-the-orient-express-switch/",
+        "updatedAt": "2026-12-29T19:12:56.899Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/agatha-christie-murder-on-the-orient-express",
+        "updatedAt": "2026-12-29T19:12:56.899Z"
+      }
+    ]
+  }
+}

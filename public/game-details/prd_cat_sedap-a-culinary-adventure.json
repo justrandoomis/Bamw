@@ -1,0 +1,104 @@
+{
+  "id": "prd_cat_sedap-a-culinary-adventure",
+  "slug": "sedap-a-culinary-adventure",
+  "title": "SEDAP! A Culinary Adventure",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:05:24.642Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "kopiforge",
+    "developer": "kopiforge",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sedap-a-culinary-adventure-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Party",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-10-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.4 GB",
+    "downloadSizeGb": 2.4,
+    "numberOfPlayers": "Single System (1-2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-2",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sedapaculinaryadventure/1x1_SedapACulinaryAdventure_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sedapaculinaryadventure/nswitch_sedapaculinaryadventure/SedapACulinaryAdventure_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sedapaculinaryadventure/nswitch_sedapaculinaryadventure/SedapACulinaryAdventure_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sedapaculinaryadventure/nswitch_sedapaculinaryadventure/SedapACulinaryAdventure_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sedapaculinaryadventure/nswitch_sedapaculinaryadventure/SedapACulinaryAdventure_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sedapaculinaryadventure/nswitch_sedapaculinaryadventure/SedapACulinaryAdventure_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sedapaculinaryadventure/nswitch_sedapaculinaryadventure/SedapACulinaryAdventure_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/SEDAP-A-Culinary-Adventure-2937925.html",
+        "updatedAt": "2026-12-29T20:04:50.561Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sedap-a-culinary-adventure-switch/",
+        "updatedAt": "2026-12-29T20:04:50.561Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sedapaculinaryadventure/16x9_SedapACulinaryAdventure_image500w.jpg"
+  }
+}

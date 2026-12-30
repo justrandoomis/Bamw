@@ -1,0 +1,129 @@
+{
+  "id": "prd_cat_puyo-puyo-tetris-2s",
+  "slug": "puyo-puyo-tetris-2s",
+  "title": "Puyo Puyo Tetris 2S",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:58:51.155Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SEGA",
+    "publisher": "SEGA",
+    "genres": [
+      "Puzzle"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/puyo-puyo-tetris-2s-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.4 GB",
+    "downloadSizeGb": 3.4,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/puyopuyotetris2s/2x1_PuyoPuyoTetris2S_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/puyopuyotetris2s/nswitch2_puyopuyotetris2s/PuyoPuyoTetris2S_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/puyopuyotetris2s/nswitch2_puyopuyotetris2s/PuyoPuyoTetris2S_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/puyopuyotetris2s/nswitch2_puyopuyotetris2s/PuyoPuyoTetris2S_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/puyopuyotetris2s/nswitch2_puyopuyotetris2s/PuyoPuyoTetris2S_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/puyopuyotetris2s/nswitch2_puyopuyotetris2s/PuyoPuyoTetris2S_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/puyopuyotetris2s/nswitch2_puyopuyotetris2s/PuyoPuyoTetris2S_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095330/da736b04b4099a4f86fcd0374d6ea8acf8b01c9bc4467fdacb288bb40f9dbdfa",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095330/c55f67cc9055364da14bf9f265f9b93288d62bdb47ca9500d9464e4734111264",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095330/2c8d9fcafc9c923f67bac48a798366bf38042fa7c380eb22f4ef10750b59d6ba",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095330/a86d82805dc3bbf3f9a9e752c34f0576532bf48cff95a7b6093e68473ab49c75",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095330/fee4e5533cda0ce8fd3c1068dd3a0178f65ecfab618b314b715a2feb6bf80506",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095330/Video/4695aebbd2fdc16a7b3d88856c0a7f138c81418045a12269730da6ecf44ad785.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095330/Video/4695aebbd2fdc16a7b3d88856c0a7f138c81418045a12269730da6ecf44ad785.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Puyo-Puyo-Tetris-2S-2807727.html",
+        "updatedAt": "2026-12-29T19:52:24.950Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/puyo-puyo-tetris-2s-switch-2/",
+        "updatedAt": "2026-12-29T19:52:24.950Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/puyo-puyo-tetris-2s",
+        "updatedAt": "2026-12-29T19:52:24.950Z"
+      }
+    ]
+  }
+}

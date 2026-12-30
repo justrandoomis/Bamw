@@ -1,0 +1,25 @@
+{
+  "id": "prd_cat_yo-kai-watch-4",
+  "slug": "yo-kai-watch-4",
+  "title": "Yo-kai Watch 4",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:06:22.462Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "レベルファイブ",
+    "releaseDate": "2019-06-20",
+    "completionMain": 33,
+    "completionExtras": 51.5,
+    "completionAll": 88.5,
+    "numberOfPlayers": "Offline (1), Online (1)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/yo-kai-watch-4",
+        "updatedAt": "2026-12-29T19:06:22.462Z"
+      }
+    ]
+  }
+}

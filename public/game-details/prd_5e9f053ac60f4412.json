@@ -1,0 +1,139 @@
+{
+  "id": "prd_5e9f053ac60f4412",
+  "slug": "red-dead-redemption-switch1",
+  "title": "Red Dead Redemption",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:03:52.068Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Rockstar Games",
+    "publisher": "ROCKSTAR GAMES",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 17.5,
+    "completionExtras": 26,
+    "completionAll": 46.5,
+    "ageRating": "PEGI 18",
+    "releaseDate": "2023-08-17",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "11.6 GB",
+    "downloadSizeGb": 11.6,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_RedDeadRedemption_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_reddeadredemption/NSwitch_RedDeadRedemption_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_reddeadredemption/NSwitch_RedDeadRedemption_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_reddeadredemption/NSwitch_RedDeadRedemption_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_reddeadredemption/NSwitch_RedDeadRedemption_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_reddeadredemption/NSwitch_RedDeadRedemption_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112715/6a68e70df471eea8ceb85fcd8dd805cd390ee86cc2e55356c7f21cfa2b636fb2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112715/cc90afd0bff65d5eaeaa5e4730e6a48414782c12f07271d12e4828ebc068aefa",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112715/62600b19a27ee19f8ae01a5d0fedcdaffb4256b078bfdace70455a4d3c8ab29a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112715/8063616ac8d1c047cac22405b668611c8becbab6b563d913327531a7e0800906",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112715/77e3ed9198f02a70bc7b7f10dc3992f2740c920fb611da77cbbcbe9efd8791c2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112715/3594ad53aa93a9c4aaa9626b50fba30fbebf64fba3b0708b8d6434cf89b25779",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_reddeadredemption/NSwitch_RedDeadRedemption_05_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=1cpiMH28Z88",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_RedDeadRedemption_image1280w.jpg",
+        "kind": "trailer"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Red-Dead-Redemption-2427365.html",
+        "updatedAt": "2026-12-29T18:49:32.399Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/red-dead-redemption",
+        "updatedAt": "2026-12-29T18:49:32.399Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BAF2A.jpg",
+        "updatedAt": "2026-12-29T23:03:52.068Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBAF2A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_RedDeadRedemption_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BAF2A-US-c25a89949486.jpg"
+  }
+}

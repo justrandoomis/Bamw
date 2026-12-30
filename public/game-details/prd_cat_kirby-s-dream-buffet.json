@@ -1,0 +1,278 @@
+{
+  "id": "prd_cat_kirby-s-dream-buffet",
+  "slug": "kirby-s-dream-buffet",
+  "title": "Kirby's Dream Buffet",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:16:23.695Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "developer": "HAL Laboratory, Inc.",
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kirbys-dream-buffet-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Party",
+      "Platformer"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2022-08-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "Single System (1-2), Local Wireless (2-4), Online (1-4)",
+    "mpLocalPlayers": "2-4",
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_KirbysDreamBuffet_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_1_1.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_1_2.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_1_3.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_1_4.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_1_5.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_1_6.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_1_7.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_2_1.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_2_2.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_2_3.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_2_4.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_3_1.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_3_2.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_3_3.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_4_1.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_4_2.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056620/08fdc66008865216893c4db69a6636182e3096cd403c39c7cf84fd9dd3148458",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056620/0a147f2b6823d255c1573fed21730358ee6c22fed61dd81ebd19743efd27e938",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056620/f4064726a29cb9dabe55c3fc9f63ad7b828b15ce65961bc7952cb5675392fe6a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056620/bb302df6b1acbc67908151ed0745014ac92c171eb1cd19151e07a39818218811",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056620/0d51af73c55c92555fd924b853417d5a79b5f49cbd6865fa0c0217a24a40db98",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056620/230ac5741ed71ca49a470200fdce064de685009d81cfb3d7172e126b102773dc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_kirbysdreambuffet/HACP_A59X_char01_01_R_ad_0_image500w.png",
+        "category": "characters",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_3_3_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_kirbysdreambuffet/KirbysDB_Website_Battleroyal_Floating_1_UKV__image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_kirbysdreambuffet/NSwitchDS_KirbysDreamBuffet_2_4_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/tynaybpaw1kkq0wgr7ru.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_kirbysdreambuffet/KirbysDB_Website_Mainmenu_1_UKV__image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_kirbysdreambuffet/KirbysDB_Website_Costumes_7_UKV__image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_kirbysdreambuffet/KirbysDB_Website_Costumes_3_Magalor_v02_UKV__image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_kirbysdreambuffet/KirbysDB_Website_Costumes_6_MetaKnight_v02_UKV__image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=Cp54D3Pkd5E",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/Cp54D3Pkd5E/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056620/Video/301ff127403ddd1b67d03bfa162b085b8e10979dc43d611046a4235852eef787.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056620/Video/301ff127403ddd1b67d03bfa162b085b8e10979dc43d611046a4235852eef787.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056620/Video/de33d7d869b83a15939d3394e6ddc689533252d7c61f336d030871b7201ab4d1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056620/Video/de33d7d869b83a15939d3394e6ddc689533252d7c61f336d030871b7201ab4d1.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056620/Video/e6eb3bc68020336dcf888cd5f429c62b46aca8c29c6b2da671b3c13565fa4632.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056620/Video/e6eb3bc68020336dcf888cd5f429c62b46aca8c29c6b2da671b3c13565fa4632.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Kirby-s-Dream-Buffet-2238462.html",
+        "updatedAt": "2026-12-29T18:57:05.216Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kirbys-dream-buffet-switch/",
+        "updatedAt": "2026-12-29T18:57:05.216Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_KirbysDreamBuffet_image500w.jpg"
+  }
+}

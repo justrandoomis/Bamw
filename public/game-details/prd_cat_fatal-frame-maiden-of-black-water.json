@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_fatal-frame-maiden-of-black-water",
+  "slug": "fatal-frame-maiden-of-black-water",
+  "title": "FATAL FRAME: Maiden of Black Water",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:49:24.617Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO AMERICA",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 15,
+    "completionExtras": 18.5,
+    "completionAll": 45,
+    "releaseDate": "2021-10-28",
+    "ageRating": "ESRB Mature",
+    "numberOfPlayers": "1",
+    "size": "14.37 GB",
+    "downloadSizeGb": 14.369140625,
+    "product_code": "HACPA437B",
+    "nintendoGameCode": "HACPA437B",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fatal-frame-maiden-of-black-water-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "British English, French, German, American English",
+    "languages": "British English, French, German, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042626/2a5b9fa104c8edbb45c9b84853c10d78f6b8d29008c165addbc012ff2ca5c1bf",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042626/951b373e9f7a8254f263a3d0890c3bf6294ed0db8875474cc00549c8067f6030",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042626/1aefd106a991f685181bba18ea33232b7d407cbb09a2b1117ecf63ffa8ac91db",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042626/017104c08a5d6ab4479244e404b64074ecaa8f86ea741d12a2134e27d2c3c18e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042626/79906cbd43136123257cb328c415dfac01ed2a7c140528d2d3e4bcaaa104eb6f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042626/c8d204b5c14bd8dafc9e3c2f656eac7d9f5d9e8e56605a6cef633332537177c9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042626/eebefbc2545073d4e9b9ee37fced66c97ae7a8fdaded47b929dd3daa3535af43",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042626/Video/ed275e1f7c81ca3c0b64a4641d48bfa4460de085ad79b9e4171ab33b93c07e55.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042626/Video/ed275e1f7c81ca3c0b64a4641d48bfa4460de085ad79b9e4171ab33b93c07e55.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fatal-frame-maiden-of-black-water-switch/",
+        "updatedAt": "2026-12-29T18:28:00.340Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fatal-frame-maiden-of-black-water",
+        "updatedAt": "2026-12-29T18:28:00.340Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Yuri Exclusive Costume: Ryza Outfit, Ryza Hat"
+      },
+      {
+        "name": "FATAL FRAME 20th Anniversary Celebration DLC"
+      },
+      {
+        "name": "Past Protagonists Costume Set"
+      },
+      {
+        "name": "20th Anniversary Digital Artbook"
+      }
+    ]
+  }
+}

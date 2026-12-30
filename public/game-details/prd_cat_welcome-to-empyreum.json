@@ -1,0 +1,107 @@
+{
+  "id": "prd_cat_welcome-to-empyreum",
+  "slug": "welcome-to-empyreum",
+  "title": "Welcome to Empyreum",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:02:34.485Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Tapioca Games",
+    "publisher": "Tapioca Games",
+    "genres": [
+      "Party",
+      "Simulation",
+      "Strategy"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/welcome-to-empyreum-switch/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-05-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.1 GB",
+    "downloadSizeGb": 1.1,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/welcometoempyreum/2x1_WelcomeToEmpyreum_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/welcometoempyreum/nswitchds_welcometoempyreum/WelcomeToEmpyreum_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/welcometoempyreum/nswitchds_welcometoempyreum/WelcomeToEmpyreum_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/welcometoempyreum/nswitchds_welcometoempyreum/WelcomeToEmpyreum_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/welcometoempyreum/nswitchds_welcometoempyreum/WelcomeToEmpyreum_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/welcometoempyreum/nswitchds_welcometoempyreum/WelcomeToEmpyreum_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/welcometoempyreum/nswitchds_welcometoempyreum/WelcomeToEmpyreum_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081645/521835c5b9cb90b6427ef0c0ebabc77596eefb9843a24fba1b0bd02a81860638",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000081645/f336c64700e62f01e59829ec294e8459035eedf469aa912b083a533823f63c1f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081645/Video/3005c10e94e82b04d65b918cc170324363b242c75dc93bd32154395f258054ca.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081645/Video/3005c10e94e82b04d65b918cc170324363b242c75dc93bd32154395f258054ca.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Welcome-to-Empyreum-2829830.html",
+        "updatedAt": "2026-12-29T19:59:29.392Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/welcome-to-empyreum-switch/",
+        "updatedAt": "2026-12-29T19:59:29.392Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/welcome-to-empyreum",
+        "updatedAt": "2026-12-29T19:59:29.392Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/welcometoempyreum/1x1_WelcomeToEmpyreum_image500w.jpg"
+  }
+}

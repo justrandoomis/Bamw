@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_yooka-replaylee-switch-2",
+  "slug": "yooka-replaylee-switch-2",
+  "title": "Yooka-Replaylee",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:27:55.378Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Playtonic Games",
+    "publisher": "PM Studios",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 8.5,
+    "completionExtras": 13,
+    "completionAll": 17.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/yooka-replaylee-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-10-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "12.7 GB",
+    "downloadSizeGb": 12.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yookareplaylee/16x9_YookaReplaylee_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yookareplaylee/nswitch2_yookareplaylee/YookaReplaylee_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yookareplaylee/nswitch2_yookareplaylee/YookaReplaylee_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yookareplaylee/nswitch2_yookareplaylee/YookaReplaylee_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yookareplaylee/nswitch2_yookareplaylee/YookaReplaylee_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yookareplaylee/nswitch2_yookareplaylee/YookaReplaylee_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yookareplaylee/nswitch2_yookareplaylee/YookaReplaylee_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/sh4waqny3rtjchndlga6.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098659/Video/2a012b8975269f57d292fa96c2f36ebc014f06976a9aa89495af7e23dbbda170.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098659/Video/2a012b8975269f57d292fa96c2f36ebc014f06976a9aa89495af7e23dbbda170.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098659/Video/6ffadcb8f6408a1cdad6925374801347eae16456480401da39299be476b04c75.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098659/Video/6ffadcb8f6408a1cdad6925374801347eae16456480401da39299be476b04c75.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098659/Video/e6d99eb19c0e442eb291d66fc5c8211f638e3210ad496635c3849d03428f2402.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098659/Video/e6d99eb19c0e442eb291d66fc5c8211f638e3210ad496635c3849d03428f2402.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Yooka-Replaylee-2925507.html",
+        "updatedAt": "2026-12-29T22:41:37.490Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/yooka-replaylee-switch-2/",
+        "updatedAt": "2026-12-29T22:41:37.490Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/yooka-replaylee",
+        "updatedAt": "2026-12-29T22:41:37.490Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/yookareplaylee/1x1_YookaReplaylee_image500w.jpg"
+  }
+}

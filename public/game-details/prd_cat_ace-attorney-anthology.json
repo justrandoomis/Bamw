@@ -1,0 +1,110 @@
+{
+  "id": "prd_cat_ace-attorney-anthology",
+  "slug": "ace-attorney-anthology",
+  "title": "Ace Attorney Anthology",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:10:22.723Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ace-attorney-anthology-switch/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1",
+    "gameplayPillars": [
+      {
+        "title": "المقاطع الموسيقية",
+        "titleEn": "Music tracks",
+        "description": "تضم اللعبة أكثر من 175 مقطعًا موسيقيًا.",
+        "descriptionEn": "The game includes more than 175 music tracks."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_AceAttorneyAnthology_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_aceattorneyanthology/NSwitchDS_AceAttorneyAnthology_01_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_aceattorneyanthology/NSwitchDS_AceAttorneyAnthology_02_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_aceattorneyanthology/NSwitchDS_AceAttorneyAnthology_03_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_aceattorneyanthology/NSwitchDS_AceAttorneyAnthology_04_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_aceattorneyanthology/NSwitchDS_AceAttorneyAnthology_05_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_aceattorneyanthology/NSwitchDS_AceAttorneyAnthology_06_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000021823/29185248b98aebe05889b07dd82a9b05142498e03ffad63e6a105f8402577249",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000021823/e52d695e7fa9c4147a0484a17dec79450f1d6163072296df331a7dc9e469d3d3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000021823/04eabe63be0fa8b2c80e6daecc3a266ce1bf3bcb9b96014b32b5164763e0a451",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ace-Attorney-Anthology-2585396.html",
+        "updatedAt": "2026-12-29T21:09:22.349Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ace-attorney-anthology-switch/",
+        "updatedAt": "2026-12-29T21:09:22.349Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ace-attorney-anthology",
+        "updatedAt": "2026-12-29T21:09:22.349Z"
+      }
+    ],
+    "nintendoGameCode": "HACYBJGGA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_AceAttorneyAnthology_image500w.jpg"
+  }
+}

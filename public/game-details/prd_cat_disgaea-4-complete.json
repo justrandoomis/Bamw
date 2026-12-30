@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_disgaea-4-complete",
+  "slug": "disgaea-4-complete",
+  "title": "Disgaea 4 Complete+",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:50:19.080Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nippon Ichi Software",
+    "publisher": "NIS America",
+    "genres": [
+      "Action",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 35.5,
+    "completionExtras": 65.5,
+    "completionAll": 143,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/disgaea-4-complete-plus-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2019-10-29",
+    "supportedLanguages": "English, French",
+    "languages": "English, French",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.7 GB",
+    "downloadSizeGb": 4.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_Disgaea4Complete_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disgaea4complete/NSwitch_Disgaea4Complete_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disgaea4complete/NSwitch_Disgaea4Complete_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disgaea4complete/NSwitch_Disgaea4Complete_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disgaea4complete/NSwitch_Disgaea4Complete_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disgaea4complete/NSwitch_Disgaea4Complete_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disgaea4complete/NSwitch_Disgaea4Complete_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020953/7ee8a0b4726755b7bfc687bc92e175886e2a408f5fa7c573c4589315afaaa660",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020953/4a74e1376b6941d410b9254cfef8917cec8e810b7e1e6c2839c3b2d6db276222",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Disgaea-4-Complete-1659447.html",
+        "updatedAt": "2026-12-29T23:50:19.188Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/disgaea-4-complete-plus-switch/",
+        "updatedAt": "2026-12-29T23:50:19.188Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/disgaea-4-complete-plus",
+        "updatedAt": "2026-12-29T23:50:19.188Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AUQNB.jpg",
+        "updatedAt": "2026-12-29T23:50:19.080Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAUQNB",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Disgaea4Complete_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AUQNB-US-302a5d93d79a.jpg"
+  }
+}

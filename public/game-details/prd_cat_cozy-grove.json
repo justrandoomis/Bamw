@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_cozy-grove",
+  "slug": "cozy-grove",
+  "title": "Cozy Grove",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:07:38.445Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Spry Fox",
+    "publisher": "The Quantum Astrophysicists Guild",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Simulation",
+      "Lifestyle"
+    ],
+    "completionMain": 71,
+    "completionExtras": 101,
+    "completionAll": 146,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-04-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_CozyGrove_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cozygrove_en/NSwitchDS_CozyGrove_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120540/c15e2c5b16eea71837e38b6d7d821b4ce2c4bfdaeb2db25bfdde8841745992f7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120540/5c1e7735d395cdd69055afef873ba6d8db3757904eeb56eccc9d80ca5f1b30b0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cozygrove_en/NSwitchDS_CozyGrove_EN_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120540/949d2ca4dcf2926a6728da431b8c0aa26da617285d451921a69f87f5ba851a52",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cozygrove_en/NSwitchDS_CozyGrove_EN_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120540/bca3b156c106a91e8b5f077313c4341b9b5486fb8bbb0d17ec02a663c2d909ed",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120540/2846a985aec37b7844f2e2787f2e39718673c24c8b6e016ef2c348870231a7c2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120540/a5a2176209ec115e4220759183d628e6119bfe0f91a013007aff025d3ffcbe71",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/b9waeqg5dcy5qfgw0o62.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/b9waeqg5dcy5qfgw0o62.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cozy-Grove-1943931.html",
+        "updatedAt": "2026-12-29T20:09:23.507Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cozy-grove",
+        "updatedAt": "2026-12-29T20:09:23.507Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA2FKB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_CozyGrove_image500w.jpg"
+  }
+}

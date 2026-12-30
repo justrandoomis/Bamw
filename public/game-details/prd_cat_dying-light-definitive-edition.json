@@ -1,0 +1,182 @@
+{
+  "id": "prd_cat_dying-light-definitive-edition",
+  "slug": "dying-light-definitive-edition",
+  "title": "Dying Light Definitive Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:17:16.158Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Techland",
+    "developer": "Techland",
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dying-light-definitive-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Shooting"
+    ],
+    "numberOfPlayers": "Single System (1), Local Wireless (1-5), Online (1-5)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "supportedLanguages": "Japanese, English, French, German, Italian, Spanish, Korean, Dutch, Russian, Simplified Chinese, Portuguese, Traditional Chinese",
+    "languages": "Japanese, English, French, German, Italian, Spanish, Korean, Dutch, Russian, Simplified Chinese, Portuguese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "French Language Pack"
+      },
+      {
+        "name": "Spanish Language Pack"
+      },
+      {
+        "name": "Latam Spanish Language Pack"
+      },
+      {
+        "name": "German Language Pack"
+      },
+      {
+        "name": "Portuguese Language Pack"
+      },
+      {
+        "name": "Italian Language Pack"
+      },
+      {
+        "name": "Polish Language Pack"
+      }
+    ],
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe9370412/products/D70010000045197/heroBanner/1c0716453281ab7d282cd1555fcd71e0577ca731920f0d39ab01f8fe620bad47.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9a469ae0/products/D70010000045197/squareHeroBanner/d70c5b55b9a5c50c1ec76c2184b3aa1bc0db74d3bbbfd912fb54cbc010977493.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032722/7f9241b5c4f85329f70903294cfca676a40a941853d72cfca870b344ebdb6f7b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032722/d675a854cb6c0f24ada5d31142c42bc44f86622fb3dbc8be23c6a3edf04a54d7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032722/ff41caf253f9634f7d9ccd09960bf053ff8b23bdcfa0c5371f3bfc7f86482ace",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032722/4ee336b4c01f46fca96b78ba7b7c07cb777aadda2825a05c34c8c3170bcf6d2e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032722/a0ee629c936f817cfd62e877f3a50a989348eaaa486a07f097ef782aa5e8f856",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000032722/d15dcc84fa6cd0876d58771ef2c1aefb38e20277d182ebce87de241d5a933ab8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe72d51d6/products/D70010000045197/screenShot/80db91173ad121a87898b7783a58a5cf1a72671289a845fe8f71b2a5b701fa3a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw64e0c77a/products/D70010000045197/screenShot/3fda5c9a75e76d42bca592b931d9687586f5479787d8b3ec51a6821ec1bea24f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwaa8dd2ce/products/D70010000045197/screenShot/bb49edb8ee37e78d7757d0f85212ccef821818d31a5bbd2abb6f39804d803a18.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw7417adcc/products/D70010000045197/screenShot/c63ab9105351c094c4b2b2ac7f759355e70871ed49d87572fd4f8e1f48bee7ef.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa5f47b2b/products/D70010000045197/screenShot/a424d6561143b2ecfdcbdd03ab9e1c54b48bdc96856d9f675d80650ea383d926.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfde6e988/products/D70010000045197/screenShot/d5a23397f56e8edc13d3946225b8f52c587c98da1124f50133ef68ac696505ec.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dying-light-definitive-edition-switch/",
+        "updatedAt": "2026-12-29T21:44:36.737Z"
+      },
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000045197",
+        "updatedAt": "2026-12-29T21:44:36.737Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AY2BA.jpg",
+        "updatedAt": "2026-12-30T13:17:16.158Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AY2BA-US-729ddc5a3c0c.jpg"
+  }
+}

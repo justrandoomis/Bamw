@@ -1,0 +1,145 @@
+{
+  "id": "prd_3cd4c89e844a4363",
+  "slug": "divinity-original-sin-2-definitive-edition",
+  "title": "Divinity: Original Sin 2 - Definitive Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:07.153Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "The Dragon Commanders dba Larian Studios",
+    "publisher": "Larian Studios",
+    "genres": [
+      "Adventure",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 59.5,
+    "completionExtras": 102,
+    "completionAll": 158.5,
+    "ageRating": "PEGI 18",
+    "releaseDate": "2019-09-05",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "12.1 GB",
+    "downloadSizeGb": 12.1,
+    "numberOfPlayers": "Single System (1), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": "2-4",
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": "2-4",
+    "faq": [
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_DivinityOriginalSin2DefinitiveEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_divinityoriginalsin2definitiveedition/NSwitchDS_DivinityOriginalSin2DefinitiveEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_divinityoriginalsin2definitiveedition/NSwitchDS_DivinityOriginalSin2DefinitiveEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_divinityoriginalsin2definitiveedition/NSwitchDS_DivinityOriginalSin2DefinitiveEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_divinityoriginalsin2definitiveedition/NSwitchDS_DivinityOriginalSin2DefinitiveEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_divinityoriginalsin2definitiveedition/NSwitchDS_DivinityOriginalSin2DefinitiveEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000015971/4ecc270007e097b16f2d344ab3fbbd299698d53fb75889b847afef8b7c76f863",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000015971/bafb368735fdb52588ff6745e7eb763c564fb55eb50b962becaa2e4e78766ec2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000015971/6c3f1fcd6cbbfba5f756a6ec3998abe385f802fca1abb8f0fd269a39455b35f0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000015971/86414eed0004be83c0dac0b89b9a218f6e3cdddb81947d8b254cfec96bd817f4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000015971/cb837cbc29f7440d2df66009955d249d3157727165c3e06e6b0ed35fc2c3b886",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000015971/492ce8c5fb162e8d33b3a18296d6246385ec2cec2a94f6af10f5c8ed82f33fa5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/raex0c47wu0canvbmtrn.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Divinity-Original-Sin-2-Definitive-Edition-1633057.html",
+        "updatedAt": "2026-12-29T18:38:21.146Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/divinity-original-sin-2-definitive-edition",
+        "updatedAt": "2026-12-29T18:38:21.146Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ASNMA.jpg",
+        "updatedAt": "2026-12-29T22:55:07.153Z"
+      }
+    ],
+    "nintendoGameCode": "HACPASNMA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DivinityOriginalSin2DefinitiveEdition_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ASNMA-US-445eb939253e.jpg"
+  }
+}

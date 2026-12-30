@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_sumikko-gurashi-welcome-to-the-pokapoka-onsen-switch-2",
+  "slug": "sumikko-gurashi-welcome-to-the-pokapoka-onsen-switch-2",
+  "title": "Sumikko Gurashi: Welcome to the Pokapoka Onsen",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:25:21.710Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Simulation",
+      "Communication"
+    ],
+    "supportedLanguages": "Japanese, English, Korean, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, English, Korean, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbc30ddb3/products/D70010000125709/heroBanner/082a4ded3ef412e4bf4d0e8fb40245e93037dda538b8cfb064d414390b7dbfa2.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw284c8961/products/D70010000125709/squareHeroBanner/ec49e911d2ca88c806bc3c5725f3a8a056d0e1ee3bcfd651585e04c1a5618cc2.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwaf9bd796/products/D70010000125709/screenShot/311fbcc75e8b627ada1fd2dd3cbfb609125d6cb119f876e50bfd6e1205761bc8.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6165df08/products/D70010000125709/screenShot/e8023cb106123cca2e49b093f5b65cc72330950ffb294dc36828450f75eb957d.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5806468e/products/D70010000125709/screenShot/df6cee6135a30aa6c59aae651b23b168619aa35931d2654a303f7a3d91fa2de6.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw44583d45/products/D70010000125709/screenShot/8fa36418b77a710b73d2b2fc76d48d6aa7a3f7b1744a544c104f43f570fbf163.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwcce8e0fc/products/D70010000125709/screenShot/7800f6bf6bfc9d5f0bad5fb10288a7962fcbaca52645ba47e8d7bd7211b6d39b.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe7225277/products/D70010000125709/screenShot/a37fcc9151c70c75a2300313a29e3f5614a4c30aab5e0f36349358336004549c.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000125709",
+        "updatedAt": "2026-12-29T22:35:25.411Z"
+      }
+    ]
+  }
+}

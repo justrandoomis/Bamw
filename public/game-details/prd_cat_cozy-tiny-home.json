@@ -1,0 +1,134 @@
+{
+  "id": "prd_cat_cozy-tiny-home",
+  "slug": "cozy-tiny-home",
+  "title": "Cozy Tiny Home",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:09:09.032Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "REDDEER.GAMES",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cozy-tiny-home-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Study",
+      "Party",
+      "Simulation",
+      "Lifestyle"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-12-09",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.1 GB",
+    "downloadSizeGb": 1.1,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozytinyhome/16x9_CozyTinyHome_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozytinyhome/nswitch_cozytinyhome/CozyTinyHome_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozytinyhome/nswitch_cozytinyhome/CozyTinyHome_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozytinyhome/nswitch_cozytinyhome/CozyTinyHome_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozytinyhome/nswitch_cozytinyhome/CozyTinyHome_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozytinyhome/nswitch_cozytinyhome/CozyTinyHome_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozytinyhome/nswitch_cozytinyhome/CozyTinyHome_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000109797/Video/3e384640d855d9062db0a702e7968b5918429589cee119b2a387157b755711e1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000109797/Video/3e384640d855d9062db0a702e7968b5918429589cee119b2a387157b755711e1.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cozy-Tiny-Home-2954993.html",
+        "updatedAt": "2026-12-29T20:12:37.114Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cozy-tiny-home-switch/",
+        "updatedAt": "2026-12-29T20:12:37.114Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Christmas"
+      },
+      {
+        "name": "Winter"
+      },
+      {
+        "name": "Floor & Wallpaper"
+      },
+      {
+        "name": "Cat Pack 1"
+      },
+      {
+        "name": "Cat Pack 2"
+      },
+      {
+        "name": "Japan"
+      },
+      {
+        "name": "Capibara Pack"
+      },
+      {
+        "name": "Gym & Fitness"
+      },
+      {
+        "name": "Fantasy"
+      },
+      {
+        "name": "Retro Disco"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozytinyhome/1x1_CozyTinyHome_image500w.jpg"
+  }
+}

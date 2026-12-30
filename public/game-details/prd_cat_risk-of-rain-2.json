@@ -1,0 +1,157 @@
+{
+  "id": "prd_cat_risk-of-rain-2",
+  "slug": "risk-of-rain-2",
+  "title": "Risk of Rain 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:38:29.308Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Hopoo Games",
+    "publisher": "2K",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Shooter"
+    ],
+    "completionMain": 11,
+    "completionExtras": 44.5,
+    "completionAll": 148.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/risk-of-rain-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2019-08-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.0 GB",
+    "downloadSizeGb": 2,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      },
+      {
+        "value": "لعب تعاوني",
+        "valueEn": "Cooperative play"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_RiskOfRain2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_riskofrain2/NSwitch_RiskOfRain2_01.jpg",
+        "width": 1920,
+        "height": 1090,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_riskofrain2/NSwitch_RiskOfRain2_02.jpg",
+        "width": 1920,
+        "height": 1090,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_riskofrain2/NSwitch_RiskOfRain2_03.jpg",
+        "width": 1920,
+        "height": 1090,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_riskofrain2/NSwitch_RiskOfRain2_04.jpg",
+        "width": 1920,
+        "height": 1090,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_riskofrain2/NSwitch_RiskOfRain2_05.jpg",
+        "width": 1920,
+        "height": 1090,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020030/e08bcd41c7e12699f4f4ea95240775f19eb89d5b6a19e79ebab996e7e6485650",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/rg6fdxhzhvtzmou2ajk8.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020030/Video/2f2cee0f8ddcc707f9fb7582d4437c0b1f3767008f94f664a5128a37570dba0e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020030/Video/2f2cee0f8ddcc707f9fb7582d4437c0b1f3767008f94f664a5128a37570dba0e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Risk-of-Rain-2-1621528.html",
+        "updatedAt": "2026-12-29T19:15:59.926Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/risk-of-rain-2-switch/",
+        "updatedAt": "2026-12-29T19:15:59.926Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/risk-of-rain-2",
+        "updatedAt": "2026-12-29T19:15:59.926Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Survivors of the Void"
+      },
+      {
+        "name": "Seekers of the Storm"
+      },
+      {
+        "name": "Risk of Rain 2: Alloyed Collective"
+      }
+    ]
+  }
+}

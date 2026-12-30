@@ -1,0 +1,159 @@
+{
+  "id": "prd_cat_sonic-frontiers",
+  "slug": "sonic-frontiers",
+  "title": "Sonic Frontiers",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:15:17.680Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SEGA",
+    "developer": "SEGA CORPORATION",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sonic-frontiers-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Platformer"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-11-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoCloudSaves": true,
+    "size": "15.3 GB",
+    "downloadSizeGb": 15.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_SonicFrontiers_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sonicfrontiers/NSwitch_SonicFrontiers_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sonicfrontiers/NSwitch_SonicFrontiers_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sonicfrontiers/NSwitch_SonicFrontiers_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sonicfrontiers/NSwitch_SonicFrontiers_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sonicfrontiers/NSwitch_SonicFrontiers_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sonicfrontiers/NSwitch_SonicFrontiers_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000040331/c6975bf7c34ca4bff7b8f7090cd6febf4b780982995385da2a7a3cecaf3bf257",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000040331/f38c3d331be60e7104567d3ed777dbe2a416dba97cd33edf2298c50dbcc6c00a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000040331/43568032c17e7c39c4ee2206288a0a9e5a016e63aa2c5bd70eb84ae753a0e7cf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000040331/a265cf17117f82de521808a5f551bab43aec818780e66f09059f039d40e2ac46",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000040331/17fd6d72f9e48d4d94ab9a686e341f0538dabf1377f07956a976b6ada135de5b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000040331/c4602cbaf03d603121c9d2ddea868d2b51c7162ab99965861412979efe83971c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000040331/Video/0946282b4db56afa9c6306906d9d9480532f74863d8f690aa4e9a182959e41fe.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000040331/Video/0946282b4db56afa9c6306906d9d9480532f74863d8f690aa4e9a182959e41fe.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000040331/Video/5d44674fcedfa2b77a76ada0aa61fa6ca71335b75f072df57726b55dd3547af4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000040331/Video/5d44674fcedfa2b77a76ada0aa61fa6ca71335b75f072df57726b55dd3547af4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Sonic-Frontiers-2233221.html",
+        "updatedAt": "2026-12-29T18:56:34.115Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sonic-frontiers-switch/",
+        "updatedAt": "2026-12-29T18:56:34.115Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Explorer's Treasure Box"
+      },
+      {
+        "name": "Sonic Frontiers: Monster Hunter Collaboration Pack"
+      },
+      {
+        "name": "Sonic Frontiers: Holiday Cheer Suit"
+      },
+      {
+        "name": "Sonic Frontiers: Sonic Adventure 2 Shoes"
+      }
+    ]
+  }
+}

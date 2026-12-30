@@ -1,0 +1,143 @@
+{
+  "id": "prd_cat_doraemon-story-of-seasons",
+  "slug": "doraemon-story-of-seasons",
+  "title": "DORAEMON STORY OF SEASONS",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:48:52.870Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Marvelous/Brownies",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 64,
+    "completionExtras": 67,
+    "completionAll": 110,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/doraemon-story-of-seasons-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2019-10-11",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.1 GB",
+    "downloadSizeGb": 1.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DoraemonStoryOfSeasons_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_doraemonstoryofseasons/NSwitch_DoraemonStoryOfSeasons_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_doraemonstoryofseasons/NSwitch_DoraemonStoryOfSeasons_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_doraemonstoryofseasons/NSwitch_DoraemonStoryOfSeasons_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_doraemonstoryofseasons/NSwitch_DoraemonStoryOfSeasons_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019942/08e7792e5b17eea2044c5fc1d2687dea775ab0e34e6964b84b7f4f86d3087335",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019942/ef1e72610e0b6c9a50c696b9b130b0c870d625a9add2182ff45d8e46819204e3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019942/775bad4f8cc75802ecc593219ffbe09f6711592f4a8f75cd5003d9c10a6caa2b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019942/c11133e643514261b8841d47f72dcf0bc5f3f6e549cda5ff350daf63bd5fd666",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019942/82ae26a687a4f3d0bf417fb3e46ca5f0a54724b7c7968ca5cc7fb169beac2040",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019942/0b76c351a68d605a3a0f98d67f7e332c6a021c25ecda793d5a518e960eab46f8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019942/Video/bc5f05d31bc849b74855e201ee7f058a69d7242a9039908a38c308f1d684e53b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019942/Video/bc5f05d31bc849b74855e201ee7f058a69d7242a9039908a38c308f1d684e53b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Doraemon-Story-of-Seasons-1654203.html",
+        "updatedAt": "2026-12-29T18:26:54.478Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/doraemon-story-of-seasons-switch/",
+        "updatedAt": "2026-12-29T18:26:54.478Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/doraemon-story-of-seasons",
+        "updatedAt": "2026-12-29T18:26:54.478Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AR3SB.jpg",
+        "updatedAt": "2026-12-29T22:48:52.870Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAR3SB",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_DoraemonStoryOfSeasons_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DoraemonStoryOfSeasons_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AR3SB-EN-ac84e8308695.jpg"
+  }
+}

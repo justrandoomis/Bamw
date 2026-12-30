@@ -1,0 +1,157 @@
+{
+  "id": "prd_cat_even-if-tempest",
+  "slug": "even-if-tempest",
+  "title": "even if TEMPEST",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:04:28.882Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Voltage",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/even-if-tempest-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-06-08",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoCloudSaves": true,
+    "size": "4.8 GB",
+    "downloadSizeGb": 4.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_EvenIfTempest_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_eveniftempest/NSwitchDS_evenifTEMPEST_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_eveniftempest/NSwitchDS_evenifTEMPEST_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_eveniftempest/NSwitchDS_evenifTEMPEST_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_eveniftempest/NSwitchDS_evenifTEMPEST_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043157/1d45b4c7298402549291b12ddd97dfc134e9e9ac2e65e7118223bc390cb3ac30",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043157/d6b18fae24f68b64934e161c81c6fc591c001c060bc834bd4ba5cb2dbd6c7fe6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043157/e7de9350b097fc021058980ff39f3d6c4a0dc3c7e79d2ab52b21c312e3f3188c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043157/Video/72fd82c27ce7dc62f8411e84b70fbea2ffc3b0340d58239cedd53f5d5270fd77.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043157/Video/72fd82c27ce7dc62f8411e84b70fbea2ffc3b0340d58239cedd53f5d5270fd77.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043157/Video/b6c2dd157c2b359d07d1137fa3d1c6cefdb8a9f34da73a7db045cc86dcbf13e0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043157/Video/b6c2dd157c2b359d07d1137fa3d1c6cefdb8a9f34da73a7db045cc86dcbf13e0.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/even-if-TEMPEST-2219192.html",
+        "updatedAt": "2026-12-29T20:02:37.821Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/even-if-tempest-switch/",
+        "updatedAt": "2026-12-29T20:02:37.821Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Roses for My Love: Lucien"
+      },
+      {
+        "name": "Roses for My Love: Crius"
+      },
+      {
+        "name": "Roses for My Love: Tyril"
+      },
+      {
+        "name": "Roses for My Love: Zenn"
+      },
+      {
+        "name": "Roses for My Love: Complete Set"
+      },
+      {
+        "name": "Bouquet for My Girl: Lucien"
+      },
+      {
+        "name": "Bouquet for My Girl: Crius"
+      },
+      {
+        "name": "Bouquet for My Girl: Tyril"
+      },
+      {
+        "name": "Bouquet for My Girl: Zenn"
+      },
+      {
+        "name": "Bouquet for My Girl：Complete Set"
+      },
+      {
+        "name": "Memories of Dusk: Lucien"
+      },
+      {
+        "name": "Memories of Dusk: Crius"
+      },
+      {
+        "name": "Memories of Dusk: Tyril"
+      },
+      {
+        "name": "Memories of Dusk: Zenn"
+      },
+      {
+        "name": "Memories of Dusk: Complete Set"
+      }
+    ],
+    "nintendoGameCode": "HACPA5BXA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_EvenIfTempest_image500w.jpg"
+  }
+}

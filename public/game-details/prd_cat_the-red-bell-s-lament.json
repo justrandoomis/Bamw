@@ -1,0 +1,108 @@
+{
+  "id": "prd_cat_the-red-bell-s-lament",
+  "slug": "the-red-bell-s-lament",
+  "title": "The Red Bell's Lament",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:26:06.635Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "UNICO",
+    "publisher": "Voltage",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 24.5,
+    "completionExtras": 30.5,
+    "completionAll": 36,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-red-bells-lament-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-06-04",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoCloudSaves": true,
+    "size": "7.1 GB",
+    "downloadSizeGb": 7.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theredbellslament/2x1_TheRedBellsLament_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theredbellslament/nswitchds_theredbellslament/TheRedBellsLament_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theredbellslament/nswitchds_theredbellslament/TheRedBellsLament_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theredbellslament/nswitchds_theredbellslament/TheRedBellsLament_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theredbellslament/nswitchds_theredbellslament/TheRedBellsLament_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theredbellslament/nswitchds_theredbellslament/TheRedBellsLament_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000096745/7ee57ceee20e5052f44c6cc5288e05806489354682619bbf7fe270783d2c1d83",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096745/Video/7a4671c8afcbbdb5eafeb10e8d2c15688a15df3632144f9493bcdf47e25e4165.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096745/Video/7a4671c8afcbbdb5eafeb10e8d2c15688a15df3632144f9493bcdf47e25e4165.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Red-Bell-s-Lament-2835311.html",
+        "updatedAt": "2026-12-29T22:37:41.541Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-red-bells-lament-switch/",
+        "updatedAt": "2026-12-29T22:37:41.541Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-red-bells-lament",
+        "updatedAt": "2026-12-29T22:37:41.541Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theredbellslament/1x1_TheRedBellsLament_image500w.jpg"
+  }
+}

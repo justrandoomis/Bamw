@@ -1,0 +1,28 @@
+{
+  "id": "prd_cat_sd-gundam-g-generation-genesis",
+  "slug": "sd-gundam-g-generation-genesis",
+  "title": "SD GUNDAM G GENERATION GENESIS",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:32:40.014Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Bandai Namco Entertainment",
+    "releaseDate": "2018-04-26",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 105.5,
+    "completionExtras": 129,
+    "completionAll": 235,
+    "numberOfPlayers": "1",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sd-gundam-g-generation-genesis-for-nintendo-switch",
+        "updatedAt": "2026-12-29T19:32:40.014Z"
+      }
+    ]
+  }
+}

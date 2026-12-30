@@ -1,0 +1,102 @@
+{
+  "id": "prd_cat_coffee-talk-tokyo",
+  "slug": "coffee-talk-tokyo",
+  "title": "Coffee Talk Tokyo",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:23:21.149Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Chorus Worldwide Games , Toge Productions",
+    "publisher": "Chorus Worldwide Games",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 8,
+    "completionExtras": 11.5,
+    "completionAll": 17.5,
+    "releaseDate": "2026-05-21",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "895.0 MB",
+    "downloadSizeGb": 0.8740234375,
+    "product_code": "BEEPABY2A",
+    "nintendoGameCode": "BEEPABY2A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/coffee-talk-tokyo-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118952/b01cd4d0b0c49b7b1235e33c83a3c9c009170ac38b706cc88674dbb8ba5bf464",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118952/0d037b4a21abded27784cc46d76647b566c8a1e8ba312ab721efaad0bfc2ce19",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118952/f89bd3e32d75de6f3c7bd3225b1ffaf95c618031e7dc95f026d017e15d3b9317",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118952/f3559ae22bd90144e1d03df668dcd36d818e3aa5f82f0feee880e69d5c1f1fff",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118952/1ce8360b72d8dc90563de863b2ae879b75f902ee850e2549ca4a2f12e4b91014",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118952/d12c5a34e7838491ff5a3cad6e0acbf677957b4bfe67a7c168bf1208161422be",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118952/47efb00c88613c75cfad11c1712d78b0392e3dec4a52a9d613b3584a958e5b49",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118952/Video/c0c26b6a15b81b8fa231497b2e3c2eab25ae5ffae4f315af818814887323506c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118952/Video/c0c26b6a15b81b8fa231497b2e3c2eab25ae5ffae4f315af818814887323506c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/coffee-talk-tokyo-switch-2/",
+        "updatedAt": "2026-12-29T19:02:57.131Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/coffee-talk-tokyo",
+        "updatedAt": "2026-12-29T19:02:57.131Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Deluxe Edition Upgrade"
+      }
+    ]
+  }
+}

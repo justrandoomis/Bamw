@@ -1,0 +1,143 @@
+{
+  "id": "prd_cat_upin-ipin-universe",
+  "slug": "upin-ipin-universe",
+  "title": "Upin & Ipin Universe",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:11:16.008Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Streamline Studios",
+    "publisher": "Streamline Media Group",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 7,
+    "completionExtras": 15.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/upin-and-ipin-universe-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-07-16",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "5.0 GB",
+    "downloadSizeGb": 5,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/upinandipinuniverse/2x1_UpinAndIpinUniverse_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/upinandipinuniverse/nswitchds_upinandipinuniverse/UpinAndIpinUniverse_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/upinandipinuniverse/nswitchds_upinandipinuniverse/UpinAndIpinUniverse_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/upinandipinuniverse/nswitchds_upinandipinuniverse/UpinAndIpinUniverse_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/upinandipinuniverse/nswitchds_upinandipinuniverse/UpinAndIpinUniverse_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/upinandipinuniverse/nswitchds_upinandipinuniverse/UpinAndIpinUniverse_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/upinandipinuniverse/nswitchds_upinandipinuniverse/UpinAndIpinUniverse_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081596/d281f0fadeda3f9b5f1a7520cd3615a7ab3d5ad229417c4462310b8ab4f6b8ca",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081596/7da578c6e7a436e010f5763405352cb3ec2935937a040a5b92d0f1b345195a71",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081596/10ba290c2f547b6998f38e9bdd5d20856777a0e89eb7f2ba613339fc41c0297f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081596/900b47cab5f0da7537425b3861f8eb8bd033e997e423b6b4705c090e2901af5b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081596/5b3880511614a860c491c621cb65389f220ea789e68f5961f8c22822907ee85a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081596/bc7acbae872a6baef623ed1150bd968295b6b272f6c2a387c3bca061c2c4af34",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Upin-Ipin-Universe-2866280.html",
+        "updatedAt": "2026-12-30T00:11:16.110Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/upin-and-ipin-universe-switch/",
+        "updatedAt": "2026-12-30T00:11:16.110Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/upin-and-ipin-universe",
+        "updatedAt": "2026-12-30T00:11:16.110Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/upinandipinuniverse/1x1_UpinAndIpinUniverse_image500w.jpg"
+  }
+}

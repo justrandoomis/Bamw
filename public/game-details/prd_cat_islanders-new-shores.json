@@ -1,0 +1,131 @@
+{
+  "id": "prd_cat_islanders-new-shores",
+  "slug": "islanders-new-shores",
+  "title": "Islanders: New Shores",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:06:49.720Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Coatsink Software",
+    "developer": "The Station",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/islanders-new-shores-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle",
+      "Simulation",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-07-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "552.0 MB",
+    "downloadSizeGb": 0.5390625,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "المستويات",
+        "titleEn": "Levels",
+        "description": "تضم اللعبة 50 مستوى.",
+        "descriptionEn": "The game includes 50 levels."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/islandersnewshores/16x9_IslandersNewShores_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/islandersnewshores/nswitch_islandersnewshores/IslandersNewShores_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/islandersnewshores/nswitch_islandersnewshores/IslandersNewShores_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/islandersnewshores/nswitch_islandersnewshores/IslandersNewShores_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/islandersnewshores/nswitch_islandersnewshores/IslandersNewShores_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/islandersnewshores/nswitch_islandersnewshores/IslandersNewShores_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/owk8fp6h4iolk4h5vldu.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086894/Video/7b46de76a6c0243a47549134ab7547147e1248d522b93f089c211a6e136184d2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086894/Video/7b46de76a6c0243a47549134ab7547147e1248d522b93f089c211a6e136184d2.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086894/Video/d534639efffecaabd05950e94ba31063d547df1af443ecdea8645e4c3ea4831a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086894/Video/d534639efffecaabd05950e94ba31063d547df1af443ecdea8645e4c3ea4831a.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086894/Video/ee40b5e5f2fa1d9c766e69b52ee7b64f546148d34cbab1613c303a110ab8e5bb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086894/Video/ee40b5e5f2fa1d9c766e69b52ee7b64f546148d34cbab1613c303a110ab8e5bb.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/ISLANDERS-New-Shores-2851402.html",
+        "updatedAt": "2026-12-29T20:07:29.788Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/islanders-new-shores-switch/",
+        "updatedAt": "2026-12-29T20:07:29.788Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "ISLANDERS: New Shores - Photo Filter Pack"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/islandersnewshores/1x1_IslandersNewShores_image500w.jpg"
+  }
+}

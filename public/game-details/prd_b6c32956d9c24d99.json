@@ -1,0 +1,502 @@
+{
+  "id": "prd_b6c32956d9c24d99",
+  "slug": "hyrule-warriors-age-of-calamity-switch",
+  "title": "Hyrule Warriors: Age of Calamity",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:59:23.054Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 25,
+    "completionExtras": 39,
+    "completionAll": 76.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hyrule-warriors-age-of-calamity-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2020-11-20",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "11.1 GB",
+    "downloadSizeGb": 11.1,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_HyruleWarriorsAgeOfCalamity_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_16.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_17.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_25.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_26.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_27.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_28.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_29.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_30.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_31.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_32.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_33.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_34.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_35.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_36.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_37.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_38.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_39.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_40.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_41.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_42.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_hyrulewarriorsageofcalamity/NSwitch_HyruleWarriorsAgeOfCalamity_43.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000034760/416e3cf7675b17adb0f833c5ec32072ab8f67bdf30ddc36bff7bfd214f54a6b9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/HWAoC_Overview_Intro_Top_02.jpg",
+        "category": "art",
+        "width": 1000,
+        "height": 563
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/HWAoC_Overview_Intro_Bottom_02_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/character_link.png",
+        "category": "characters",
+        "width": 800,
+        "height": 700
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/character_zelda.png",
+        "category": "characters",
+        "width": 800,
+        "height": 700
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/character_mipha.png",
+        "category": "characters",
+        "width": 800,
+        "height": 700
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/character_urbosa.png",
+        "category": "characters",
+        "width": 800,
+        "height": 700
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/character_daruk.png",
+        "category": "characters",
+        "width": 800,
+        "height": 700
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/character_impa.png",
+        "category": "characters",
+        "width": 800,
+        "height": 700
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/CI_NSwitch_HyruleWarriorsAgeOfCalamity_TrainingSword.jpg",
+        "category": "art",
+        "width": 800,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/copybg.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/burst.png",
+        "category": "art",
+        "width": 560,
+        "height": 560
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/blue_smoke.png",
+        "category": "art",
+        "width": 683,
+        "height": 469
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/pre_order_item.png",
+        "category": "art",
+        "width": 330,
+        "height": 334
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/story_hero_back.jpg",
+        "category": "characters",
+        "width": 1300,
+        "height": 1300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/gameplay_hero.jpg",
+        "category": "characters",
+        "width": 1360,
+        "height": 751
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/hyrule_castle.jpg",
+        "category": "art",
+        "width": 1617,
+        "height": 910
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/hyrule_castle_mob.jpg",
+        "category": "art",
+        "width": 986,
+        "height": 910
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/cloud.png",
+        "category": "art",
+        "width": 1366,
+        "height": 469
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_hyrulewarriorsageofcalamity/hyrule_sparks.png",
+        "category": "art",
+        "width": 1000,
+        "height": 566
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=o9xq7icjV3o",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/o9xq7icjV3o/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=rWkgGzl66M4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/rWkgGzl66M4/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=yUejEwdPr-I",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/yUejEwdPr-I/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=SaDhWdypTrc",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_HyruleWarriorsAgeOfCalamity_enGB_image1280w.jpg",
+        "kind": "trailer"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Hyrule-Warriors-Age-of-Calamity-1838129.html",
+        "updatedAt": "2026-12-29T18:44:40.187Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hyrule-warriors-age-of-calamity-switch/",
+        "updatedAt": "2026-12-29T18:44:40.187Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hyrule-warriors-age-of-calamity",
+        "updatedAt": "2026-12-29T18:44:40.187Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AXEAB.jpg",
+        "updatedAt": "2026-12-29T22:59:23.054Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Hyrule Warriors: Age of Calamity Expansion Pass"
+      },
+      {
+        "name": "Pulse of the Ancients"
+      },
+      {
+        "name": "Guardian of Remembrance"
+      },
+      {
+        "name": "Hyrule Warriors: Age of Calamity Expansion Pass - Purchase Bonus"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AXEAB-US-e0a061501628.jpg"
+  }
+}

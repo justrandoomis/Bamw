@@ -1,0 +1,90 @@
+{
+  "id": "prd_cat_ghost-traveler",
+  "slug": "ghost-traveler",
+  "title": "Ghost Traveler",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:50:38.766Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SUCCESS",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ghost-traveler-adventures-in-edo-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-10-15",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ghosttraveleradventuresinedo/16x9_GhostTravelerAdventuresInEdo_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ghosttraveleradventuresinedo/nswitch_ghosttraveleradventuresinedo/GhostTravelerAdventuresInEdo_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ghosttraveleradventuresinedo/nswitch_ghosttraveleradventuresinedo/GhostTravelerAdventuresInEdo_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ghosttraveleradventuresinedo/nswitch_ghosttraveleradventuresinedo/GhostTravelerAdventuresInEdo_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ghosttraveleradventuresinedo/nswitch_ghosttraveleradventuresinedo/GhostTravelerAdventuresInEdo_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000097776/de6f4dad0480e5705c8f3e93d1ba0fe377afb688f91259cbc8a3fa63e068ca9e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000097776/d2d4203bd9d7fba4f2582a2457337e34059c0c19ae063e84038ab74c944024c6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/GHOST-TRAVELER-Adventures-in-Edo-2879966.html",
+        "updatedAt": "2026-12-30T13:50:39.479Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ghost-traveler-adventures-in-edo-switch/",
+        "updatedAt": "2026-12-30T13:50:39.479Z"
+      }
+    ]
+  }
+}

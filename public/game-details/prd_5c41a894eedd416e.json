@@ -1,0 +1,541 @@
+{
+  "id": "prd_5c41a894eedd416e",
+  "slug": "the-legend-of-zelda-tears-of-the-kingdom-switch-1",
+  "title": "The Legend of Zelda: Tears of the Kingdom switch 1",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:57:26.478Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-05-12",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese, Thai",
+    "nintendoCloudSaves": true,
+    "size": "16.5 GB",
+    "downloadSizeGb": 16.5,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TloZTearsOfTheKingdom_Gamepage_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_17.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_25.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_26.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_27.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_28.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_29.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_30.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_31.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_32.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_33.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_34.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_35.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_36.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_37.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofzeldatearsofthekingdom_1/NSwitch_TheLegendOfZeldaTearsOfTheKingdom_38.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Switch2_sideimg.png",
+        "category": "art",
+        "width": 379,
+        "height": 511
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Essentials_scr_01.jpg",
+        "category": "screenshot",
+        "width": 732,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Essentials_scr_02.jpg",
+        "category": "screenshot",
+        "width": 732,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Essentials_scr_03.jpg",
+        "category": "screenshot",
+        "width": 732,
+        "height": 280
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_sideimg_01.png",
+        "category": "art",
+        "width": 442,
+        "height": 577
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_sideimg_02.png",
+        "category": "art",
+        "width": 669,
+        "height": 645
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_scr_03.jpg",
+        "category": "screenshot",
+        "width": 893,
+        "height": 502
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_scr_04.jpg",
+        "category": "screenshot",
+        "width": 893,
+        "height": 502
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_scr_05.jpg",
+        "category": "screenshot",
+        "width": 893,
+        "height": 502
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_scr_06.jpg",
+        "category": "screenshot",
+        "width": 893,
+        "height": 502
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_carousel_Link.png",
+        "category": "art",
+        "width": 559,
+        "height": 595
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_carousel_Zelda.png",
+        "category": "art",
+        "width": 559,
+        "height": 595
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_carousel_Ganondorf.png",
+        "category": "art",
+        "width": 559,
+        "height": 595
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_carousel_Rauru.png",
+        "category": "art",
+        "width": 559,
+        "height": 595
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_carousel_Tulin.png",
+        "category": "art",
+        "width": 559,
+        "height": 595
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_carousel_Sidon.png",
+        "category": "art",
+        "width": 559,
+        "height": 595
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_carousel_Riju.png",
+        "category": "art",
+        "width": 559,
+        "height": 595
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_carousel_Yunobo.png",
+        "category": "art",
+        "width": 559,
+        "height": 595
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Heights_sky.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 440
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Heights_sky_mob.jpg",
+        "category": "art",
+        "width": 700,
+        "height": 466
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Heights_surface.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 440
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Heights_surface_mob.jpg",
+        "category": "art",
+        "width": 700,
+        "height": 466
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Heights_depths.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 440
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Heights_depths_mob.jpg",
+        "category": "art",
+        "width": 700,
+        "height": 466
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Abilities_sideimg.png",
+        "category": "art",
+        "width": 645,
+        "height": 560
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Abilities_scr_01.jpg",
+        "category": "screenshot",
+        "width": 893,
+        "height": 502
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Abilities_scr_02.jpg",
+        "category": "screenshot",
+        "width": 893,
+        "height": 502
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Abilities_scr_03_EN.jpg",
+        "category": "screenshot",
+        "width": 893,
+        "height": 502
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_amiibo_amiibo.png",
+        "category": "art",
+        "width": 553,
+        "height": 254
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_amiibo_scr_01.jpg",
+        "category": "screenshot",
+        "width": 1106,
+        "height": 622
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_amiibo_scr_02.jpg",
+        "category": "screenshot",
+        "width": 1106,
+        "height": 622
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_amiibo_scr_03.jpg",
+        "category": "screenshot",
+        "width": 1106,
+        "height": 622
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_amiibo_scr_04.jpg",
+        "category": "screenshot",
+        "width": 1106,
+        "height": 622
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/CI_NSwitch_TLoZTearsOfTheKingdom_ProController.png",
+        "category": "art",
+        "width": 778,
+        "height": 739
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Hardware_case.png",
+        "category": "art",
+        "width": 469,
+        "height": 192
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_scr_border.png",
+        "category": "screenshot",
+        "width": 906,
+        "height": 516
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_carousel_Thumbs.png",
+        "category": "art",
+        "width": 1016,
+        "height": 254
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_thelegendofzeldatearsofthekingdom/TheLegendOfZeldaTearsOfTheKingdom_Link_SideImg.png",
+        "category": "art",
+        "width": 531,
+        "height": 541
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=WBELOrZvgNI",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TloZTearsOfTheKingdom_Gamepage_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=I0-nzrEft4w",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/I0-nzrEft4w/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=QfQSol17nU4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/QfQSol17nU4/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=I2w29XVcPMQ",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/I2w29XVcPMQ/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=uzv_WRpbxus",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/uzv_WRpbxus/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=lyFMP2-Z-Ng",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/lyFMP2-Z-Ng/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=MI-FOa86L_U",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/MI-FOa86L_U/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=PW-iPgsAXTM",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/PW-iPgsAXTM/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=b_ngMmimLQA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/b_ngMmimLQA/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=DmlcwTX5KY0",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/DmlcwTX5KY0/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Zelda-Tears-of-the-Kingdom-1576884.html",
+        "updatedAt": "2026-12-29T18:43:07.804Z"
+      }
+    ]
+  }
+}

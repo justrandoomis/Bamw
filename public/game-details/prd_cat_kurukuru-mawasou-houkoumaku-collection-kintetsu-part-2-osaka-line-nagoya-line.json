@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_kurukuru-mawasou-houkoumaku-collection-kintetsu-part-2-osaka-line-nagoya-line",
+  "slug": "kurukuru-mawasou-houkoumaku-collection-kintetsu-part-2-osaka-line-nagoya-line",
+  "title": "Kurukuru Mawasou! Houkoumaku Collection - Kintetsu part 2: Osaka Line / Nagoya Line",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:40.485Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Tool"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb3301978/products/D70010000086930/heroBanner/80589fbf8f2354873057f6e52b9bc75bb86566fc7b3eec5371fa104df58912b7.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5ca56e53/products/D70010000086930/squareHeroBanner/98ac9f333f70ce49c82c64df7ba1f960602e7f3e5764ee1b58d3626b0b22ed25.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw411c64f1/products/D70010000086930/screenShot/1b738ee1c01793fcef8686ff98a7c78e1a49367f997f9f1ca62779b7a77a6ee8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1b063ced/products/D70010000086930/screenShot/c78997961f92f47d6619f9709ee77bca9f2f6578937e20b01edb1468111737b0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw12334951/products/D70010000086930/screenShot/6bc17753fd573ae167f5b776ac8017f66d462a9cd1108ea4db408e07b4c99d7e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb6a4f869/products/D70010000086930/screenShot/48936379e029c3fd0ceefd4c44cb858e3b9c9730f3a0a0107030cef687a56ea7.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwdb4070ad/products/D70010000086930/screenShot/2b29a1495000db593fb3f023717ac64185a4b0413a43c031164803364daf026a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwecbbf657/products/D70010000086930/screenShot/34c9a3a9336604ad0cb38ad0fa9adddee59a8aa1d5e297934bdd257b5c849d3e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000086930",
+        "updatedAt": "2026-12-29T22:22:27.671Z"
+      }
+    ]
+  }
+}

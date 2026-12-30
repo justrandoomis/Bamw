@@ -1,0 +1,107 @@
+{
+  "id": "prd_cat_train-life-a-railway-simulator",
+  "slug": "train-life-a-railway-simulator",
+  "title": "Train Life: A Railway Simulator",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:08:38.779Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Simteract",
+    "publisher": "Nacon",
+    "genres": [
+      "Simulation",
+      "Other"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/train-life-a-railway-simulator-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-03-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "5.0 GB",
+    "downloadSizeGb": 5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TrainLifeARailwaySimulator_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041359/9b45f8d6495483ecddea82dbc4e6f770ceecf99e50c562d3c9a671df74d0b6c6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041359/0194cfd5157253a97dfc1bbf6b17e3fda7a281f005e243778f57e70482a57ab4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041359/954933cd5af5fde416930fe830dc2a6ac99e380e4311c2ad46ad7dd4d6420cbe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041359/b3920bbfcca76ec4d797b3dc515fdc457f69d8e8591228e6371b4194c1204faa",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041359/6ceb783d113d3f35cbe1ed0b245df075c96b8a0296799d48c1d10b30fadb3c50",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Train-Life-A-Railway-Simulator-2330370.html",
+        "updatedAt": "2026-12-29T20:11:29.687Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/train-life-a-railway-simulator-switch/",
+        "updatedAt": "2026-12-29T20:11:29.687Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/train-life-a-railway-simulator",
+        "updatedAt": "2026-12-29T20:11:29.687Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Train Life - Supporter Pack"
+      },
+      {
+        "name": "Train Life - 1920's Orient-Express Train"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TrainLifeARailwaySimulator_image500w.jpg"
+  }
+}

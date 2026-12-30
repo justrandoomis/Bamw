@@ -1,0 +1,71 @@
+{
+  "id": "prd_cat_tomb-raider-i-iii-remastered",
+  "slug": "tomb-raider-i-iii-remastered",
+  "title": "Tomb Raider I-III Remastered",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:39:14.101Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Aspyr",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-02-14",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "size": "5.9 GB",
+    "downloadSizeGb": 5.9,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_TombRaider13Remastered_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tombraider13remastered/NSwitchDS_TombRaider13Remastered_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tombraider13remastered/NSwitchDS_TombRaider13Remastered_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tombraider13remastered/NSwitchDS_TombRaider13Remastered_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tombraider13remastered/NSwitchDS_TombRaider13Remastered_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tombraider13remastered/NSwitchDS_TombRaider13Remastered_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tombraider13remastered/NSwitchDS_TombRaider13Remastered_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Tomb-Raider-I-III-Remastered-2441188.html",
+        "updatedAt": "2026-12-29T19:17:26.843Z"
+      }
+    ]
+  }
+}

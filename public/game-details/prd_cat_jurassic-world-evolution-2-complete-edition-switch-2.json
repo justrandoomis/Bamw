@@ -1,0 +1,87 @@
+{
+  "id": "prd_cat_jurassic-world-evolution-2-complete-edition-switch-2",
+  "slug": "jurassic-world-evolution-2-complete-edition-switch-2",
+  "title": "Jurassic World Evolution 2: Complete Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:21:20.373Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Frontier Devleopments",
+    "publisher": "FRONTIER",
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/jurassic-world-evolution-2-complete-edition-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-07-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "12.6 GB",
+    "downloadSizeGb": 12.6,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/aucs1mivjzrytuqeh6gr",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000119764/09dbf92af227647026eaa383e13d403125b72f87099680f566cc0df69aa56632",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/jurassicworldevolution2completeedition/nswitch2_jurassicworldevolution2completeedition/JurassicWorldEvolution2CompleteEdition_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/jurassicworldevolution2completeedition/nswitch2_jurassicworldevolution2completeedition/JurassicWorldEvolution2CompleteEdition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/jurassicworldevolution2completeedition/nswitch2_jurassicworldevolution2completeedition/JurassicWorldEvolution2CompleteEdition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/spqr61kc5ph2jy09rrju.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119764/Video/8fcd7456f280492afe109d1361e7acf57aa5b4e03a5a9e5eac35cef520ff2a0e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000119764/Video/8fcd7456f280492afe109d1361e7acf57aa5b4e03a5a9e5eac35cef520ff2a0e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Jurassic-World-Evolution-2-Complete-Edition-3151510.html",
+        "updatedAt": "2026-12-29T22:20:46.019Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/jurassic-world-evolution-2-complete-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:20:46.019Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/jurassic-world-evolution-2-complete-edition",
+        "updatedAt": "2026-12-29T22:20:46.019Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ]
+  }
+}

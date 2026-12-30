@@ -1,0 +1,154 @@
+{
+  "id": "prd_cat_metal-max-xeno-reborn",
+  "slug": "metal-max-xeno-reborn",
+  "title": "Metal Max Xeno: Reborn",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:14:14.266Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "24Frame",
+    "publisher": "PQube",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG",
+      "Shooter"
+    ],
+    "completionMain": 15.5,
+    "completionExtras": 25.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/metal-max-xeno-reborn-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-06-10",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "4.3 GB",
+    "downloadSizeGb": 4.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MetalMaxXenoReborn_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metalmaxxenoreborn/NSwitch_MetalMaxXenoReborn_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metalmaxxenoreborn/NSwitch_MetalMaxXenoReborn_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metalmaxxenoreborn/NSwitch_MetalMaxXenoReborn_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metalmaxxenoreborn/NSwitch_MetalMaxXenoReborn_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metalmaxxenoreborn/NSwitch_MetalMaxXenoReborn_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_metalmaxxenoreborn/NSwitch_MetalMaxXenoReborn_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042633/0b2d8f4c87d84d183295700d8761c9fd2f3234150cc3e49e652fee76cdeddae6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042633/Video/ed7c0b33d20ff1d412246ed9c993ff527b9127313ed019f8e3b8c113eb5fe573.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042633/Video/ed7c0b33d20ff1d412246ed9c993ff527b9127313ed019f8e3b8c113eb5fe573.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/METAL-MAX-Xeno-Reborn-2207741.html",
+        "updatedAt": "2026-12-29T20:58:58.166Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/metal-max-xeno-reborn-switch/",
+        "updatedAt": "2026-12-29T20:58:58.166Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/metal-max-xeno-reborn",
+        "updatedAt": "2026-12-29T20:58:58.166Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AVTAF.jpg",
+        "updatedAt": "2026-12-30T00:14:14.266Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Gatling Fang"
+      },
+      {
+        "name": "Pochi Gun: Shrimp Flavor"
+      },
+      {
+        "name": "Amazon Typhoon"
+      },
+      {
+        "name": "NS Spark Gun"
+      },
+      {
+        "name": "Old Friend R"
+      },
+      {
+        "name": "Super Chow"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_MetalMaxXenoReborn_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_MetalMaxXenoReborn_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AVTAF-US-fbb54982aae8.jpg"
+  }
+}

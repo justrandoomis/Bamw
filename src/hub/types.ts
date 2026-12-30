@@ -37,7 +37,8 @@ export interface Fact<T> {
 /* Media                                                                      */
 /* -------------------------------------------------------------------------- */
 
-export type ImageCategory = "gameplay" | "characters" | "world" | "combat" | "ui" | "art";
+export type ImageCategory =
+  "screenshot" | "gameplay" | "characters" | "world" | "combat" | "ui" | "art";
 
 export interface GameImage {
   id: string;
@@ -146,6 +147,7 @@ export interface PerformanceProfile {
 }
 
 export interface NintendoDetail {
+  notes?: string;
   /** Which Nintendo hardware the game runs on natively. */
   runsOn: Array<"switch" | "switch2">;
   /** True when the title will not run on the original Switch at all. */
@@ -198,6 +200,7 @@ export interface NintendoDetail {
 /* -------------------------------------------------------------------------- */
 
 export interface StorageInfo {
+  notes?: string;
   /** Digital download size in bytes (formatted at render time). */
   downloadSizeBytes?: Fact<number>;
   requiredSpaceBytes?: Fact<number>;
@@ -214,6 +217,7 @@ export interface LanguageSupport {
   code: string;
   name: string;
   nativeName?: string;
+  /** An empty list means support is confirmed, but the channel was not specified. */
   channels: LanguageChannel[];
 }
 
@@ -365,6 +369,7 @@ export interface FeatureTag {
 export interface Dlc {
   id: string;
   name: string;
+  description?: string;
   coverUrl?: string;
   releaseDate?: string;
   price?: Money;
@@ -616,10 +621,7 @@ export interface Game {
     url: string;
     layout?: { backEnd: number; frontStart: number };
   };
-  /**
-   * Nintendo's five-character game code (`AACCA`). When present, the retail
-   * sleeve can be resolved automatically — see `services/coverArtService`.
-   */
+  /** Nintendo's five-character game code (e.g. `AACCA`). */
   nintendoGameCode?: string;
   /** Wide key art used for the hero backdrop. */
   keyArtUrl?: string;

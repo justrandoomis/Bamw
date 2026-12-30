@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_masterchef-learn-to-cook",
+  "slug": "masterchef-learn-to-cook",
+  "title": "MasterChef: Learn to Cook!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:34:49.724Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Celsius online",
+    "publisher": "QubicGames",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Arcade",
+      "Lifestyle"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/masterchef-learn-to-cook-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-12-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mastercheflearntocook/2x1_MasterChefLearnToCook_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mastercheflearntocook/nswitchds_mastercheflearntocook/MasterChefLearnToCook_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mastercheflearntocook/nswitchds_mastercheflearntocook/MasterChefLearnToCook_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mastercheflearntocook/nswitchds_mastercheflearntocook/MasterChefLearnToCook_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mastercheflearntocook/nswitchds_mastercheflearntocook/MasterChefLearnToCook_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mastercheflearntocook/nswitchds_mastercheflearntocook/MasterChefLearnToCook_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mastercheflearntocook/nswitchds_mastercheflearntocook/MasterChefLearnToCook_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086899/13f42226e44811277c9b1e4124cac88f7587b48ec8b08ddcf5ef71c6086ef307",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086899/c6c22ab585949fbde3436e6e3a8b84cd49491a33db19d0d29a3ba221e608504d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/qoioagq6yd3wwbrv7bwj.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086899/Video/26d7d70f2d8247ad9865cc48c5ef5d9776cfe2ca14140a021ec864f581d4b726.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086899/Video/26d7d70f2d8247ad9865cc48c5ef5d9776cfe2ca14140a021ec864f581d4b726.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/MasterChef-Learn-to-Cook--2686141.html",
+        "updatedAt": "2026-12-29T19:14:14.312Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/masterchef-learn-to-cook-switch/",
+        "updatedAt": "2026-12-29T19:14:14.312Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/masterchef-culinary-showdown",
+        "updatedAt": "2026-12-29T19:14:14.312Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "MasterChef: Learn to Cook! - Fruits, Nuts & Sweets"
+      },
+      {
+        "name": "MasterChef: Learn to Cook! - Meat, Dairy & Seafood"
+      },
+      {
+        "name": "MasterChef: Learn to Cook! - Vegetables & Grains"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/mastercheflearntocook/1x1_MasterChefLearnToCook_image500w.jpg"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "prd_cat_gudetamarun-running-gudetama-but-gudetama-wants-to-be-gudegude",
+  "slug": "gudetamarun-running-gudetama-but-gudetama-wants-to-be-gudegude",
+  "title": "\"GUDETAMARUN\" ~ Running GUDETAMA ! But GUDETAMA wants to be Gudegude ~",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:09:41.576Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "OperaHouse",
+    "genres": [
+      "Action"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/gudetamarun-running-gudetama-but-gudetama-wants-to-be-gudegude-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-09-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.9 GB",
+    "downloadSizeGb": 3.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gudetamarunrunninggudetamabutgudetamawantstobegudegude/16x9_GudetamarunRunningGudetamaButGudetamaWantsToBeGudegude_GBen_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gudetamarunrunninggudetamabutgudetamawantstobegudegude/nswitch_gudetamarunrunninggudetamabutgudetamawantstobegudegude/GudetamarunRunningGudetamaButGudetamaWantsToBeGudegude_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gudetamarunrunninggudetamabutgudetamawantstobegudegude/nswitch_gudetamarunrunninggudetamabutgudetamawantstobegudegude/GudetamarunRunningGudetamaButGudetamaWantsToBeGudegude_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gudetamarunrunninggudetamabutgudetamawantstobegudegude/nswitch_gudetamarunrunninggudetamabutgudetamawantstobegudegude/GudetamarunRunningGudetamaButGudetamaWantsToBeGudegude_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gudetamarunrunninggudetamabutgudetamawantstobegudegude/nswitch_gudetamarunrunninggudetamabutgudetamawantstobegudegude/GudetamarunRunningGudetamaButGudetamaWantsToBeGudegude_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gudetamarunrunninggudetamabutgudetamawantstobegudegude/nswitch_gudetamarunrunninggudetamabutgudetamawantstobegudegude/GudetamarunRunningGudetamaButGudetamaWantsToBeGudegude_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gudetamarunrunninggudetamabutgudetamawantstobegudegude/nswitch_gudetamarunrunninggudetamabutgudetamawantstobegudegude/GudetamarunRunningGudetamaButGudetamaWantsToBeGudegude_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104384/ca5c812256e89fb016c83e21d1a572ee985981533d75910f3b1645e0143138ae",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104384/e987b0122a674746830e4294603314b95c8d49ff52fe56e24c606ec90efaab2b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104384/870671b506a3c871ace03479b04b6ced85b5b41bd2293ab0c446ccab51633df6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104384/7855049169d51323283c81a5f4527f6ec97a354b559f7a728af6cca87e657867",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104384/819b2cf9d33be55d6d04677ceab4585be7bc7c798557b457a4d2bf292ac74944",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000104384/Video/01e6b77192409e01a5032cc915d99ab51f067456b34d2899290e5b7bec2f3868.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000104384/Video/01e6b77192409e01a5032cc915d99ab51f067456b34d2899290e5b7bec2f3868.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/-GUDETAMARUN-Running-GUDETAMA-But-GUDETAMA-wants-to-be-Gudegude--2915183.html",
+        "updatedAt": "2026-12-29T21:08:29.187Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/gudetamarun-running-gudetama-but-gudetama-wants-to-be-gudegude-switch/",
+        "updatedAt": "2026-12-29T21:08:29.187Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/gudetamarun-running-gudetama-but-gudetama-wants-to-be-gudegude",
+        "updatedAt": "2026-12-29T21:08:29.187Z"
+      }
+    ]
+  }
+}

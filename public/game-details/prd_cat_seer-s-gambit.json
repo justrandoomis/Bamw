@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_seer-s-gambit",
+  "slug": "seer-s-gambit",
+  "title": "Seer's Gambit",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:15:28.248Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Gamersky Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/seers-gambit-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Strategy"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-10-30",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "555.0 MB",
+    "downloadSizeGb": 0.5419921875,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/seersgambit/16x9_SeersGambit_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/seersgambit/nswitch_seersgambit/SeersGambit_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/seersgambit/nswitch_seersgambit/SeersGambit_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/seersgambit/nswitch_seersgambit/SeersGambit_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/seersgambit/nswitch_seersgambit/SeersGambit_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099193/fc31f9f15e9d066bc0a668850868543a4ee61159388cd0c966bd676aa6fefd22",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099193/3b2e2d8ceee764a4fb92f7c61779c0aa49ae0f75d4b56ed8d77dc4d41a6e680b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099193/02a3a59090a1305a9c4dc953d0b0d56c0b847739e60deb442e9a544936361fef",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099193/ccc6eaa4fa468136a4f22d7b02e663e23b7351f8f742013718cbbe0ecd52a33d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099193/7b4598ab9c15050d26fb0c28519a3df91ff63e52019501e46450dd7a95f0b2e8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099193/8eccb5fe90b4ea00922c3c63f04d4ea470df9ecaa8947b673917af243bd657b8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Seer-s-Gambit-2897126.html",
+        "updatedAt": "2026-12-29T21:01:35.352Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/seers-gambit-switch/",
+        "updatedAt": "2026-12-29T21:01:35.352Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/seersgambit/1x1_SeersGambit_image500w.jpg"
+  }
+}

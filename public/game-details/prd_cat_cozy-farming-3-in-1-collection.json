@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_cozy-farming-3-in-1-collection",
+  "slug": "cozy-farming-3-in-1-collection",
+  "title": "Cozy Farming 3 in 1 Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:14:41.436Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Rokaplay",
+    "genres": [
+      "Education",
+      "Simulation",
+      "Other",
+      "Lifestyle"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cozy-farming-3-in-1-collection-switch/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-01-20",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozyfarming3in1collection/2x1_CozyFarming3In1Collection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozyfarming3in1collection/nswitchds_cozyfarming3in1collection/CozyFarming3In1Collection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozyfarming3in1collection/nswitchds_cozyfarming3in1collection/CozyFarming3In1Collection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozyfarming3in1collection/nswitchds_cozyfarming3in1collection/CozyFarming3In1Collection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozyfarming3in1collection/nswitchds_cozyfarming3in1collection/CozyFarming3In1Collection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozyfarming3in1collection/nswitchds_cozyfarming3in1collection/CozyFarming3In1Collection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozyfarming3in1collection/nswitchds_cozyfarming3in1collection/CozyFarming3In1Collection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/v9ce3mujuwsfmfbatjya.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70070000025682/Video/1451161a8c4a7fc92795cb5fe09a01c3334f6723f6ba2af7401e1d54695b5733.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70070000025682/Video/1451161a8c4a7fc92795cb5fe09a01c3334f6723f6ba2af7401e1d54695b5733.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cozy-Farming-3-in-1-Collection-2722445.html",
+        "updatedAt": "2026-12-29T21:13:59.947Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cozy-farming-3-in-1-collection-switch/",
+        "updatedAt": "2026-12-29T21:13:59.947Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cozy-farming-3-in-1-collection",
+        "updatedAt": "2026-12-29T21:13:59.947Z"
+      }
+    ],
+    "nintendoGameCode": "HACYBMR6A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cozyfarming3in1collection/1x1_CozyFarming3In1Collection_image500w.jpg"
+  }
+}

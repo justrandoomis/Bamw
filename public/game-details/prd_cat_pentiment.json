@@ -1,0 +1,129 @@
+{
+  "id": "prd_cat_pentiment",
+  "slug": "pentiment",
+  "title": "Pentiment",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:55:16.914Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Obsidian Entertainment",
+    "publisher": "Microsoft Studios",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 15,
+    "completionExtras": 19,
+    "completionAll": 25,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pentiment-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-02-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.4 GB",
+    "downloadSizeGb": 4.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_Pentiment_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_pentiment/NSwitchDS_Pentiment_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_pentiment/NSwitchDS_Pentiment_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_pentiment/NSwitchDS_Pentiment_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_pentiment/NSwitchDS_Pentiment_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_pentiment/NSwitchDS_Pentiment_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068743/e339075898bc089a2436ad21e01d750b5111abd2db5c794d1c51a8c142ffd791",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068743/5086cd68342e495ef5bc23f23ec7cccfa22bd56051051efde50e0b559b3f8564",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068743/be1fcf8e57200fb0e159ff473be89297fdfa281ffa8d4ce3a5ad286c6640bc36",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068743/Video/10ecab6106226475796eed16d4e748b08a51b36ad6df6ff84ce386e4a6ab8694.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068743/Video/10ecab6106226475796eed16d4e748b08a51b36ad6df6ff84ce386e4a6ab8694.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Pentiment-2528515.html",
+        "updatedAt": "2026-12-29T19:45:46.649Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pentiment-switch/",
+        "updatedAt": "2026-12-29T19:45:46.649Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pentiment",
+        "updatedAt": "2026-12-29T19:45:46.649Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BCFZA.jpg",
+        "updatedAt": "2026-12-29T23:55:16.914Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBCFZA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_Pentiment_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BCFZA-US-70fd2d5495cd.jpg"
+  }
+}

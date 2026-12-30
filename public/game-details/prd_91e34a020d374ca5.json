@@ -1,0 +1,528 @@
+{
+  "id": "prd_91e34a020d374ca5",
+  "slug": "super-mario-party-jamboree",
+  "title": "Super Mario Party Jamboree",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:13:24.450Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Party",
+      "Board Game"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 19,
+    "completionAll": 52.5,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-10-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.4 GB",
+    "downloadSizeGb": 5.4,
+    "numberOfPlayers": "Single System (1-4), Online (1-20)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_SuperMarioPartyJamboree_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_21.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_22.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_23.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_24.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_25.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_26.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_27.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_28.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_01.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_02.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_04.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_05.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_06.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_07.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_08.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_09.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_10.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_11.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_12.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_13.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_14.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_15.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_16.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_17.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_18.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_19.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariopartyjamboree/NSwitch_SuperMarioPartyJamboree_20.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000084608/8ebcb72c2bbf6bb8a89b5a68fb2ae89440b4770a3e8629145cbbd319027b92be",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000084608/2b35cad8818b4017beb634adf05ebe23cf331a97a53d68a47417122069207271",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000084608/c40e402e80310219c3cfde3ead171cda7be00254b973a3778d870759592dd38f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000084608/47ae4733aefd9bef2ac4ddaede9d4fb31172f5dd870cd3391e32c823963f2700",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000084608/cd92d935abf015858b9e2d27e936b788b83e9088064ee43336c5f62ab775aefa",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000084608/b943d91fd40e856e3d7a8f952667b7171f49ac931c4014e04b030b8e1c43979c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Intro_artwork.png",
+        "category": "art",
+        "width": 268,
+        "height": 378
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Intro_noslogo.png",
+        "category": "art",
+        "width": 313,
+        "height": 150
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_New_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_New_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Boarding_Carousel_Img_07.jpg",
+        "category": "art",
+        "width": 1092,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Boarding_Carousel_Img_05.jpg",
+        "category": "art",
+        "width": 1092,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Boarding_Carousel_Img_06.jpg",
+        "category": "art",
+        "width": 1092,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Boarding_Carousel_Img_01.jpg",
+        "category": "art",
+        "width": 1092,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Boarding_Carousel_Img_02.jpg",
+        "category": "art",
+        "width": 1092,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Boarding_Carousel_Img_04.jpg",
+        "category": "art",
+        "width": 1092,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Boarding_Carousel_Img_03.jpg",
+        "category": "art",
+        "width": 1092,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Pro_Char_02.png",
+        "category": "characters",
+        "width": 262,
+        "height": 257
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Pro_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Celebration_Char.png",
+        "category": "characters",
+        "width": 473,
+        "height": 395
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Celebration_Artwork.png",
+        "category": "art",
+        "width": 1193,
+        "height": 543
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Celebration_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Celebration_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Celebration_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Celebration_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Celebration_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Minigame_Char_01.png",
+        "category": "characters",
+        "width": 541,
+        "height": 520
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Minigame_Char_02.png",
+        "category": "characters",
+        "width": 298,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Moving_Carousel_Img_01.png",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Moving_Carousel_Img_02.jpg",
+        "category": "art",
+        "width": 917,
+        "height": 517
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Moving_Carousel_Img_03.jpg",
+        "category": "art",
+        "width": 917,
+        "height": 517
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Moving_Char.png",
+        "category": "characters",
+        "width": 298,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Bowser_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Bowser_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Bowser_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Bowser_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Bowser_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Bowser_BombSquad_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Bowser_BombSquad_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Bowser_BombSquad_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Bowser_BombSquad_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Bowser_BombSquad_Scr_06.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 317
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Bowser_Char_01.png",
+        "category": "characters",
+        "width": 618,
+        "height": 567
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Plaza_Char.png",
+        "category": "characters",
+        "width": 440,
+        "height": 365
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Plaza_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 318
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Plaza_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 564,
+        "height": 318
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_MarioHub_Img.png",
+        "category": "art",
+        "width": 752,
+        "height": 822
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariopartyjamboree_1/SuperMarioPartyJamboree_Minigame_GradientBG.jpg",
+        "category": "art",
+        "width": 1454,
+        "height": 1454
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=nDF8p9yhgIM",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/nDF8p9yhgIM/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=SZl4qDg_5O0",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/SZl4qDg_5O0/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=2AzvyuRQPNo",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/2AzvyuRQPNo/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=PP9EC7TNBsc",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/PP9EC7TNBsc/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=9W2R9OsuGJY",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/9W2R9OsuGJY/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YOTs7HQuuVg",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/YOTs7HQuuVg/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Super-Mario-Party-Jamboree-2591147.html",
+        "updatedAt": "2026-12-29T18:54:15.920Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-mario-party-jamboree",
+        "updatedAt": "2026-12-29T18:54:15.920Z"
+      }
+    ]
+  }
+}

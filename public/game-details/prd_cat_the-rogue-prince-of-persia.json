@@ -1,0 +1,97 @@
+{
+  "id": "prd_cat_the-rogue-prince-of-persia",
+  "slug": "the-rogue-prince-of-persia",
+  "title": "The Rogue Prince of Persia",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:54:21.062Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Evil Empire",
+    "publisher": "Ubisoft",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 14,
+    "completionAll": 25,
+    "releaseDate": "2025-12-16",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "1.32 GB",
+    "downloadSizeGb": 1.3232421875,
+    "product_code": "BEEPAA3HA",
+    "nintendoGameCode": "BEEPAA3HA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-rogue-prince-of-persia-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100337/6403d6442186c114b9fa84e7cf750b0bb5746664c2d8f0d937daba5ce740add2",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100337/352b62cc02de94a13114aa8193812327aa42185b3b99d0af3c603bbf79f489d8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100337/3ae236590d64afd9fcbc320814a1ff2835b45881f073f81c4543b4ae829d66d3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100337/0d3ac771f18f1890422a384037d9478e088fb810b5a0baa16ac02802491565f2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100337/071480583864a9a05562b32441a399b400c1be480ad187b0569cb7e9fe3df755",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100337/db662d3861faf442be846fc15338f183293c8085ce7bb077f832077ab70fac7a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100337/75c50bf8837e01b8deb91907e49cc811afc59b013cb9ba78725ce18c42b4c504",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100337/Video/94356072f5627a6d63e400413f0b4e1dbf33dd913d0bc2ea2a819a11c948b964.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100337/Video/94356072f5627a6d63e400413f0b4e1dbf33dd913d0bc2ea2a819a11c948b964.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-rogue-prince-of-persia-switch-2/",
+        "updatedAt": "2026-12-29T18:36:52.694Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-rogue-prince-of-persia",
+        "updatedAt": "2026-12-29T18:36:52.694Z"
+      }
+    ]
+  }
+}

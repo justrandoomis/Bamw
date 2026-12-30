@@ -1,0 +1,422 @@
+{
+  "id": "prd_1ad4955cc45d4ef1",
+  "slug": "paper-mario-the-origami-king-switch-1",
+  "title": "Paper Mario: The Origami King",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:00:56.445Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 27,
+    "completionExtras": 32.5,
+    "completionAll": 44,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/paper-mario-the-origami-king-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2020-07-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "6.5 GB",
+    "downloadSizeGb": 6.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_PaperMarioTheOrigamiKing_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029726/2a40327a93dcf9f68a65cdefaeac2f7d6ef2c15b1fd07c1c1b80533a6570f7e8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029726/63e790d041c0db75ec2c5f4a5cadebbf7b99454b671e53842d59c648ddcf2f1c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029726/3d03359a28c83765b444582eb5001748e6790dcae373846b7c99fac13e0931e2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029726/e76b968799ccae115fc0bff9e5b51c8cad851c38eccaa4e1dbf3b171a58de7c7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029726/b8a944866fabc744da7569f6411319e8b0e785900532f47694c956155052708c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Beautiful_Artwork_01.png",
+        "category": "art",
+        "width": 877,
+        "height": 393
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Beautiful_Artwork_02.png",
+        "category": "art",
+        "width": 1254,
+        "height": 306
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Beautiful_Artwork_02_Mob.png",
+        "category": "art",
+        "width": 622,
+        "height": 242
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_Artwork_01.png",
+        "category": "art",
+        "width": 846,
+        "height": 445
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_Artwork_01_Mob.png",
+        "category": "art",
+        "width": 640,
+        "height": 412
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_Artwork_02.png",
+        "category": "art",
+        "width": 858,
+        "height": 414
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_Artwork_02_Mob.png",
+        "category": "art",
+        "width": 640,
+        "height": 582
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_Slider_scr01.jpg",
+        "category": "screenshot",
+        "width": 697,
+        "height": 431
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_Slider_scr02.jpg",
+        "category": "screenshot",
+        "width": 697,
+        "height": 431
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_Slider_scr03.jpg",
+        "category": "screenshot",
+        "width": 697,
+        "height": 431
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_Slider_scr04.jpg",
+        "category": "screenshot",
+        "width": 697,
+        "height": 431
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_Slider_scr05.jpg",
+        "category": "screenshot",
+        "width": 697,
+        "height": 431
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_Slider_scr06.jpg",
+        "category": "screenshot",
+        "width": 697,
+        "height": 431
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_Slider_scr07.jpg",
+        "category": "screenshot",
+        "width": 697,
+        "height": 431
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Unwrap_scr_01.png",
+        "category": "screenshot",
+        "width": 795,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Unwrap_scr_02.png",
+        "category": "screenshot",
+        "width": 795,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Unwrap_02_Artwork_Left.png",
+        "category": "art",
+        "width": 771,
+        "height": 612
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Unwrap_scr_03.png",
+        "category": "screenshot",
+        "width": 795,
+        "height": 464
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Beautiful_Headline_PaperBG.jpg",
+        "category": "art",
+        "width": 1350,
+        "height": 576
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Videoborder.png",
+        "category": "art",
+        "width": 795,
+        "height": 471
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Unwrap_01_Artwork_Right.png",
+        "category": "art",
+        "width": 307,
+        "height": 562
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Unwrap_03_Artwork_Left.png",
+        "category": "art",
+        "width": 360,
+        "height": 811
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Unwrap_03_Artwork_Right.png",
+        "category": "art",
+        "width": 516,
+        "height": 843
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Overview_Paper_StripesBG_02.png",
+        "category": "art",
+        "width": 1349,
+        "height": 410
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Story_Ride_Artwork_Left.png",
+        "category": "art",
+        "width": 249,
+        "height": 267
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Story_Ride_Artwork_Right.png",
+        "category": "art",
+        "width": 258,
+        "height": 344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/carousel_thumbs.png",
+        "category": "art",
+        "width": 704,
+        "height": 174
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Gameplay_Piece_Left_Right_02.png",
+        "category": "art",
+        "width": 1240,
+        "height": 762
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Gameplay_Town_Side_Artwork.png",
+        "category": "art",
+        "width": 1348,
+        "height": 650
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Gameplay_KingRing_Side_Artwork_shyguy.png",
+        "category": "art",
+        "width": 268,
+        "height": 329
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Gameplay_KingRing_Side_Artwork.png",
+        "category": "art",
+        "width": 1433,
+        "height": 1468
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Gameplay_KingRing_Side_Artwork_02.png",
+        "category": "art",
+        "width": 1349,
+        "height": 952
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Gameplay_Boss_Side_Artwork.png",
+        "category": "art",
+        "width": 1349,
+        "height": 1071
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Gameplay_Equipped_Side_Artwork.png",
+        "category": "art",
+        "width": 1349,
+        "height": 1117
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Gameplay_Solution_Artwork.png",
+        "category": "art",
+        "width": 1403,
+        "height": 1037
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariotheorigamiking/NSwitch_PaperMarioTheOrigamiKing_Gameplay_Solution_Side_Artwork.png",
+        "category": "art",
+        "width": 1349,
+        "height": 738
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=wSoSg0qS4DU",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_PaperMarioTheOrigamiKing_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029726/Video/cd518526c1955ac06a899a9bf3fbb2279c7a0f0936b5dafd67ed5d1a064039d5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029726/Video/cd518526c1955ac06a899a9bf3fbb2279c7a0f0936b5dafd67ed5d1a064039d5.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029726/Video/d49464999c91c3a4306e88910cd1cb8b62551c1adbab81072d59b5d69937ff57.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029726/Video/d49464999c91c3a4306e88910cd1cb8b62551c1adbab81072d59b5d69937ff57.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029726/Video/6236baba649417741539fe7b9890fa17795ab59c314e5a1f3d588892e15879fb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029726/Video/6236baba649417741539fe7b9890fa17795ab59c314e5a1f3d588892e15879fb.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Paper-Mario-The-Origami-King-1782440.html",
+        "updatedAt": "2026-12-29T18:46:27.043Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/paper-mario-the-origami-king-switch/",
+        "updatedAt": "2026-12-29T18:46:27.043Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/paper-mario-the-origami-king",
+        "updatedAt": "2026-12-29T18:46:27.043Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ARUUA.jpg",
+        "updatedAt": "2026-12-29T23:00:56.445Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/ARUUA-US-f9a1a8a6379d.jpg"
+  }
+}

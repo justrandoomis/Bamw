@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_lego-marvel-super-heroes-2",
+  "slug": "lego-marvel-super-heroes-2",
+  "title": "LEGO Marvel Super Heroes 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:51:04.369Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "TT Games",
+    "publisher": "WB Games",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 25.5,
+    "completionAll": 60,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/lego-marvel-super-heroes-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2017-12-01",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "size": "12.6 GB",
+    "downloadSizeGb": 12.6,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_LegoMarvelSuperHeroes2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_legomarvelsuperheroes2/NSwitch_LegoMarvelSuperHeroes2_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_legomarvelsuperheroes2/NSwitch_LegoMarvelSuperHeroes2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_legomarvelsuperheroes2/NSwitch_LegoMarvelSuperHeroes2_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_legomarvelsuperheroes2/NSwitch_LegoMarvelSuperHeroes2_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_legomarvelsuperheroes2/NSwitch_LegoMarvelSuperHeroes2_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000730/cbc906a7b1838c235101f37eb7aa6722b8397300d656922316354f37a1454ef4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/LEGO-MARVEL-Super-Heroes-2-1310658.html",
+        "updatedAt": "2026-12-29T18:30:46.683Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/lego-marvel-super-heroes-2-switch/",
+        "updatedAt": "2026-12-29T18:30:46.683Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lego-marvel-super-heroes-2",
+        "updatedAt": "2026-12-29T18:30:46.683Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AEANA.jpg",
+        "updatedAt": "2026-12-29T22:51:04.369Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "LEGO® Marvel Super Heroes 2 Season Pass"
+      },
+      {
+        "name": "Classic Guardians of the Galaxy Character Pack"
+      },
+      {
+        "name": "Agents of Atlas Character Pack"
+      },
+      {
+        "name": "Out of Time Character Pack"
+      },
+      {
+        "name": "Marvel's Guardians of the Galaxy: Vol. 2 Movie Level Pack"
+      },
+      {
+        "name": "Champions Character Pack"
+      },
+      {
+        "name": "Marvel's Black Panther Movie Character and Level Pack"
+      },
+      {
+        "name": "Cloak And Dagger Character and Level Pack"
+      },
+      {
+        "name": "Runaways Level and Character Pack"
+      },
+      {
+        "name": "Marvel's Avengers: Infinity War Movie Level Pack"
+      },
+      {
+        "name": "Marvel's Ant-Man and the Wasp Character and Level Pack"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AEANA-US-9706aa67b728.jpg"
+  }
+}

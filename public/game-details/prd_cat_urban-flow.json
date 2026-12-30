@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_urban-flow",
+  "slug": "urban-flow",
+  "title": "Urban Flow",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:06:51.113Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Baltoro Games",
+    "publisher": "Baltoro Games",
+    "genres": [
+      "Puzzle",
+      "Simulation",
+      "Arcade"
+    ],
+    "completionMain": 6,
+    "completionExtras": 9,
+    "completionAll": 16,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/urban-flow-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2020-06-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "4.8 GB",
+    "downloadSizeGb": 4.8,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_UrbanFlow_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_urbanflow/NSwitchDS_UrbanFlow_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_urbanflow/NSwitchDS_UrbanFlow_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_urbanflow/NSwitchDS_UrbanFlow_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_urbanflow/NSwitchDS_UrbanFlow_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_urbanflow/NSwitchDS_UrbanFlow_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_urbanflow/NSwitchDS_UrbanFlow_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/fbh18roixj0k9cqbgkov.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000027195/Video/8408c0c269a7b342db821c4c578af9ee81648707f6119b24bdef64b51aff1755.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000027195/Video/8408c0c269a7b342db821c4c578af9ee81648707f6119b24bdef64b51aff1755.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Urban-Flow-1796363.html",
+        "updatedAt": "2026-12-29T21:05:18.530Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/urban-flow-switch/",
+        "updatedAt": "2026-12-29T21:05:18.530Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/urban-flow",
+        "updatedAt": "2026-12-29T21:05:18.530Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Urban Flow - Expansion Pack"
+      },
+      {
+        "name": "Urban Flow - Winter Expansion Pack"
+      },
+      {
+        "name": "Urban Flow - London Rules"
+      },
+      {
+        "name": "Urban Flow: Expansion Packs Collection"
+      },
+      {
+        "name": "Urban Flow - Streets Supplement"
+      },
+      {
+        "name": "Urban Flow Ultimate DLC Pack"
+      },
+      {
+        "name": "Urban Flow - Streets Supplement #2"
+      },
+      {
+        "name": "Urban Flow: 5 in 1 DLC Bundle"
+      },
+      {
+        "name": "Urban Flow - Streets Supplement #3"
+      }
+    ],
+    "nintendoGameCode": "HACPAWX3A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_UrbanFlow_image500w.jpg"
+  }
+}

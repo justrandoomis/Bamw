@@ -1,0 +1,180 @@
+{
+  "id": "prd_cat_monopoly-star-wars-heroes-vs-villains",
+  "slug": "monopoly-star-wars-heroes-vs-villains",
+  "title": "MONOPOLY Star Wars: Heroes vs Villains",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:26:28.724Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft",
+    "publisher": "Ubisoft",
+    "completionAll": 12,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/monopoly-star-wars-heroes-vs-villains-switch-2/",
+    "genres": [
+      "Party",
+      "Board Game",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-06-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "Single System (1-6), Online (1-6)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monopolystarwarsheroesvsvillains_1/16x9_MonopolyStarWarsHeroesVsVillains_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monopolystarwarsheroesvsvillains_1/nswitch2_monopolystarwarsheroesvsvillains/MonopolyStarWarsHeroesVsVillains_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monopolystarwarsheroesvsvillains_1/nswitch2_monopolystarwarsheroesvsvillains/MonopolyStarWarsHeroesVsVillains_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monopolystarwarsheroesvsvillains_1/nswitch2_monopolystarwarsheroesvsvillains/MonopolyStarWarsHeroesVsVillains_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monopolystarwarsheroesvsvillains_1/nswitch2_monopolystarwarsheroesvsvillains/MonopolyStarWarsHeroesVsVillains_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monopolystarwarsheroesvsvillains_1/nswitch2_monopolystarwarsheroesvsvillains/MonopolyStarWarsHeroesVsVillains_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monopolystarwarsheroesvsvillains_1/nswitch2_monopolystarwarsheroesvsvillains/MonopolyStarWarsHeroesVsVillains_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107624/a91caea8165037e0e58d765e45b1a53939edc587e44b340c0404470de7dd3881",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107624/02a93ea5d5dffc93c1390d1ae7656ce90e15da8307025d6cf40a0839c1f89588",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107624/5a8c228d48dbd3dd0d2c468b1bbb884803f0504e03f11c209cf85e772421376c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107624/e9ecd84a07352e3d4df5e73787a818352028857c06772456691968f9481474ab",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107624/ea07a43a553c729d83a3f94cce004d633a230248325b66820257d29733f2e283",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000107624/78844d0281024ec7e58c1180aa1b584ebff8baf430a078a9bedfe705ad844a7a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000096065/e1c30f65a4414f06eb728bf631309b5c2fd720f224846230fe59528c37896378",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000096065/46ae24edfb2dc510616dc4b7af7d5639c866ed81a124465c93b8e139cf5ea020",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000096065/de3dce5048639704fd261414e2ce042bd207ac0f85aef0d1a7490fade38f929a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tfw8xfiacjrubwhvnbvx.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107624/Video/0822edc8ee00ab5def3ba5ed1bfac234fc5d7f44ada521287cc2c85f869c08f4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107624/Video/0822edc8ee00ab5def3ba5ed1bfac234fc5d7f44ada521287cc2c85f869c08f4.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107624/Video/2da9b2646b26ee52a8ef8e6d8c467764aade31acf729c763b2253791ee01957f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107624/Video/2da9b2646b26ee52a8ef8e6d8c467764aade31acf729c763b2253791ee01957f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107624/Video/f78ff215c025f85de8a6a39895f852e7360530bfa59f87d527f47a6c187acefe.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000107624/Video/f78ff215c025f85de8a6a39895f852e7360530bfa59f87d527f47a6c187acefe.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Monopoly-Star-Wars-Heroes-vs-Villains-3091256.html",
+        "updatedAt": "2026-12-29T19:06:12.511Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/monopoly-star-wars-heroes-vs-villains-switch-2/",
+        "updatedAt": "2026-12-29T19:06:12.511Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/monopoly-star-wars-heroes-vs-villains",
+        "updatedAt": "2026-12-29T19:06:12.511Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Roll in Style: Pre-Order Bonus Dice Skins"
+      }
+    ]
+  }
+}

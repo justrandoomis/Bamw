@@ -1,0 +1,86 @@
+{
+  "id": "prd_cat_azure-striker-gunvolt-trilogy-enhanced-nintendo-switch-2-edition",
+  "slug": "azure-striker-gunvolt-trilogy-enhanced-nintendo-switch-2-edition",
+  "title": "Azure Striker Gunvolt Trilogy Enhanced Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:12:16.655Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Inti Creates",
+    "developer": "INTI CREATES",
+    "releaseDate": "2026-10-22",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "8.34 GB",
+    "downloadSizeGb": 8.3359375,
+    "product_code": "HACPBPBFA",
+    "nintendoGameCode": "HACPBPBFA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/azure-striker-gunvolt-trilogy-enhanced-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Action"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135981/1ededbf0904235d82fd16b4cbad011a49c70b50f1661a356d3042941b4976474",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000135981/cf98ae71bc7c7d5b30f812605e4be6348ae08013b51b66ddaad70b658449d7d3",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135981/7daadd27ec49c5221c7ef6be78c72b33bc6133718dc1fa90e4db34a9c7e0aa86",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135981/89f59013b72218058d7d91cfdaf4dada15535db72ce7ce62322afc5ef12aa852",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135981/307e97b98ad140b3e612e8c5ef78c04874f48b167f42c441d503b3b387e90583",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135981/c8264cea2767f10a4b324e333707effe1a29719800a7fe20b8df93bda5f9b311",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135981/b67e4adc1421b07071b3f63c374605e3f4309c258686d4697aade61e1dc17132",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135981/33a426ec656248af4f6bae49958e0708c944e21a529f0934cb566b3618da0c8b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/azure-striker-gunvolt-trilogy-enhanced-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T21:11:17.680Z"
+      }
+    ]
+  }
+}

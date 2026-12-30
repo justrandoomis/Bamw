@@ -1,0 +1,72 @@
+{
+  "id": "prd_cat_shine-post-be-your-idol-switch-2",
+  "slug": "shine-post-be-your-idol-switch-2",
+  "title": "SHINE POST: Be Your Idol!",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:24:39.815Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwff763003/products/D70010000095838/heroBanner/6e9a520bd4fa3b3646e29a745c63d2c4fcb2679cd78a4a5443d08643072d8cd7.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw802a8796/products/D70010000095838/squareHeroBanner/288eadce611512c823afab9db605fde59741c61ad42ab04d1d1c1c75b1c7c310.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0d7890a4/products/D70010000095838/screenShot/32493cd4d25e6e362d663752f91cd7a03bc780185533b7378a5dba9129cf2e8b.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw231cadf9/products/D70010000095838/screenShot/6921126599c8eb7b9840ce736d59e29b05605b0040950365b84b588f0b3a5d0d.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1c5e3b6e/products/D70010000095838/screenShot/fdafb16673ac2e87953d956ff4cf9810c038cc47138a61bc298f7e129c28e63c.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8233cb90/products/D70010000095838/screenShot/bba66fef919f69fd86b1e9ee2e5bc1f54e035ffd1091c49eaf3a7d275cbc0609.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwed271656/products/D70010000095838/screenShot/57674bfd92d3e597b73072568f3e7e7229cf4e4393ab4a2ae007801338c9b00e.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8209973e/products/D70010000095838/screenShot/3cc5c71fd18040219e4fbeaa6526d05346ff8895b2ccf2452f3d0ba2bda70dd9.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000095838",
+        "updatedAt": "2026-12-29T22:33:15.551Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/shine-post-be-your-idol",
+        "updatedAt": "2026-12-29T22:33:15.551Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "prd_cat_barbie-dreamhouse-adventures",
+  "slug": "barbie-dreamhouse-adventures",
+  "title": "Barbie Dreamhouse Adventures",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:34:19.823Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Budge Studios",
+    "publisher": "Budge Studios",
+    "genres": [
+      "Party",
+      "Adventure",
+      "Simulation",
+      "Lifestyle"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/barbie-dreamhouse-adventures-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-10-27",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "size": "2.0 GB",
+    "downloadSizeGb": 2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_BarbieDreamHouseAdventures_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_barbiedreamhouseadventures/NSwitch_BarbieDreamHouseAdventures_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_barbiedreamhouseadventures/NSwitch_BarbieDreamHouseAdventures_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_barbiedreamhouseadventures/NSwitch_BarbieDreamHouseAdventures_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_barbiedreamhouseadventures/NSwitch_BarbieDreamHouseAdventures_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_barbiedreamhouseadventures/NSwitch_BarbieDreamHouseAdventures_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_barbiedreamhouseadventures/NSwitch_BarbieDreamHouseAdventures_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068577/a3f6041607886e5d1b58559f8e7bd95f43875bc65e49411ae689f82f87dc440e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068577/4d4c8451bb3718e27b42961ddce16894513cd9c4238f7cf4120fd540203eb358",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068577/9e722b6874eea558fb5db6467c24bfed6cfb9368fb628e8112ea71b63ee38d83",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068577/d8d0781bcf50921d1f64874897f1c2d26b0a60798b612b9998c08af4a0c2bf91",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068577/b57ff764011e0366fc707fcf6d9309e7a0a213b38630a25b4705c92f00e89402",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Barbie-DreamHouse-Adventures-2449710.html",
+        "updatedAt": "2026-12-29T19:13:28.162Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/barbie-dreamhouse-adventures-switch/",
+        "updatedAt": "2026-12-29T19:13:28.162Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/barbie-dreamhouse-adventures",
+        "updatedAt": "2026-12-29T19:13:28.162Z"
+      }
+    ]
+  }
+}

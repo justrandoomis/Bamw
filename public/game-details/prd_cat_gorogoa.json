@@ -1,0 +1,140 @@
+{
+  "id": "prd_cat_gorogoa",
+  "slug": "gorogoa",
+  "title": "Gorogoa",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:07:29.514Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Buried Signal",
+    "publisher": "Annapurna Interactive",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 2,
+    "completionExtras": 2,
+    "completionAll": 2.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/gorogoa-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2017-12-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian",
+    "nintendoCloudSaves": true,
+    "size": "2.0 GB",
+    "downloadSizeGb": 2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Gorogoa_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gorogoa/NSwitchDS_Gorogoa_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gorogoa/NSwitchDS_Gorogoa_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gorogoa/NSwitchDS_Gorogoa_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gorogoa/NSwitchDS_Gorogoa_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gorogoa/NSwitchDS_Gorogoa_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gorogoa/NSwitchDS_Gorogoa_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001436/c763ceecd6b7932a81e5fd101b6e6e2241c5bde47181d22d034a85a1a350e1f2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001436/6d0b5c0626d27f5f528fb8a9c54b460d419404fbbe3b520068f8f30aed4559e8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001436/a6ccfe4386249d491d9d65c2cbe227ebb10453d1872d3e44b1359f4732ecb5e2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001436/f8f7a4ff5cc583ecbceff91a7e2a1597cbe2d18247e973be3bf0e717a8531017",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001436/5dc4b91884a7acb17f430db99479765f0839a2fca0d94587e230a4c37b64061b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Gorogoa-1318474.html",
+        "updatedAt": "2026-12-29T20:09:03.307Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/gorogoa-switch/",
+        "updatedAt": "2026-12-29T20:09:03.307Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/gorogoa",
+        "updatedAt": "2026-12-29T20:09:03.307Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AF82A.jpg",
+        "updatedAt": "2026-12-30T00:07:29.514Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAF82A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Gorogoa_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AF82A-US-69b62f412084.jpg"
+  }
+}

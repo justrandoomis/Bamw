@@ -1,0 +1,110 @@
+{
+  "id": "prd_cat_lego-harry-potter-collection",
+  "slug": "lego-harry-potter-collection",
+  "title": "LEGO Harry Potter Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:22:43.257Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "TT Games",
+    "publisher": "WB Games",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "releaseDate": "2018-10-30",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "size": "12.13 GB",
+    "downloadSizeGb": 12.12890625,
+    "product_code": "HACPAQPZA",
+    "nintendoGameCode": "HACPAQPZA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/lego-harry-potter-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "British English, French, German, Italian, Spanish, Latin American Spanish, Canadian French",
+    "languages": "British English, French, German, Italian, Spanish, Latin American Spanish, Canadian French",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013536/16692d987f2984b4b32b81859e1448f3e3abfcf1d8d644c73b74c8921ef32975",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013536/a74ca17d99aa5dd974e679005da31246f5453ef3a40f090cad2b012790dcb6ee",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013536/e40c1aef400712c653bcfc8dda91907558a8dd22cbad42096debe498278b72ab",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013536/0024bfd919b89bac9e677dcabb0c2a507e279de5af372e90400b19c24f093b61",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013536/bd1cb728d2952f6d84b3ead7d4113183d571d4195d563363146deda8b844d52c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013536/bd596327e503b1095871603e33070e8ed1f0b31b85bb313795b541108336cbac",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013536/b6cbc0b00a7fc2c2fdc13e6d3a755b3c4be070a6ee68b22fbfbae919d24f3b0f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000013536/Video/03bbb77977e294a0e8f38238a07f1689d25fb02e3b2f09fc0ff98e361b86ab39.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000013536/Video/03bbb77977e294a0e8f38238a07f1689d25fb02e3b2f09fc0ff98e361b86ab39.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/lego-harry-potter-collection-switch/",
+        "updatedAt": "2026-12-29T19:02:22.345Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lego-harry-potter-collection",
+        "updatedAt": "2026-12-29T19:02:22.345Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AQPZA.jpg",
+        "updatedAt": "2026-12-29T23:22:43.257Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AQPZA-US-4e24b76db47e.jpg"
+  }
+}

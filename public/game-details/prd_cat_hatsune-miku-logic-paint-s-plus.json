@@ -1,0 +1,145 @@
+{
+  "id": "prd_cat_hatsune-miku-logic-paint-s-plus",
+  "slug": "hatsune-miku-logic-paint-s-plus",
+  "title": "Hatsune Miku Logic Paint S+",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:29:20.649Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "CRYPTON FUTURE MEDIA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hatsune-miku-logic-paint-s-plus-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Training",
+      "Music",
+      "Puzzle",
+      "Other"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-07-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1014.0 MB",
+    "downloadSizeGb": 0.990234375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Premium DLC \"SNOW MIKU Sky Town\""
+      },
+      {
+        "name": "Premium DLC \"Sakura Miku\""
+      },
+      {
+        "name": "Premium DLC \"Tropical Vacation\""
+      },
+      {
+        "name": "Premium DLC \"Dream On Stage\""
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hatsunemikulogicpaints/16x9_HatsuneMikuLogicPaintS_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hatsunemikulogicpaints/nswitch_hatsunemikulogicpaints/HatsuneMikuLogicPaintS_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hatsunemikulogicpaints/nswitch_hatsunemikulogicpaints/HatsuneMikuLogicPaintS_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hatsunemikulogicpaints/nswitch_hatsunemikulogicpaints/HatsuneMikuLogicPaintS_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hatsunemikulogicpaints/nswitch_hatsunemikulogicpaints/HatsuneMikuLogicPaintS_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hatsunemikulogicpaints/nswitch_hatsunemikulogicpaints/HatsuneMikuLogicPaintS_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087498/d30d89a474e387297d7179283e6ec585cdaa3c779d5fe32fe7f1155f5ff83ec3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087498/9bd82f83df08b881459bb8676161c3a0c44bd550c5140e037e49fc8f278c35cb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087498/86334101dda6dedd1a1c5df9a32df075a1c48b1aa06879f6e656d68a877897dd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000087498/0ca6004897be776e3ae9b030c720c051a8dd4b5439635f375819b2d5d5b039df",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/xjsnoe4vhmvlkgsziz5t.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087498/Video/f7119f3ada531e292998842875160022bee55cfa3d40dce47c11bc4467966857.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000087498/Video/f7119f3ada531e292998842875160022bee55cfa3d40dce47c11bc4467966857.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hatsune-Miku-Logic-Paint-S-2870697.html",
+        "updatedAt": "2026-12-30T13:29:20.742Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hatsune-miku-logic-paint-s-plus-switch/",
+        "updatedAt": "2026-12-30T13:29:20.742Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hatsunemikulogicpaints/1x1_HatsuneMikuLogicPaintS_image500w.jpg"
+  }
+}

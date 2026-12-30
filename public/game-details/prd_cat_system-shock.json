@@ -1,0 +1,108 @@
+{
+  "id": "prd_cat_system-shock",
+  "slug": "system-shock",
+  "title": "System Shock",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:49:47.989Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nightdive Studios",
+    "publisher": "Atari",
+    "genres": [
+      "First-Person Shooter",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 17.5,
+    "completionExtras": 25.5,
+    "completionAll": 34.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/system-shock-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-12-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "14.5 GB",
+    "downloadSizeGb": 14.5,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/systemshock/16x9_SystemShock_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/systemshock/nswitch2_systemshock/SystemShock_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/systemshock/nswitch2_systemshock/SystemShock_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/systemshock/nswitch2_systemshock/SystemShock_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/systemshock/nswitch2_systemshock/SystemShock_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/systemshock/nswitch2_systemshock/SystemShock_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/systemshock/nswitch2_systemshock/SystemShock_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/System-Shock-2983574.html",
+        "updatedAt": "2026-12-29T19:35:42.225Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/system-shock-switch-2/",
+        "updatedAt": "2026-12-29T19:35:42.225Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/system-shock",
+        "updatedAt": "2026-12-29T19:35:42.225Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/systemshock/1x1_SystemShock_image500w.jpg"
+  }
+}

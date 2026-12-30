@@ -1,0 +1,135 @@
+{
+  "id": "prd_cat_spelunker-party",
+  "slug": "spelunker-party",
+  "title": "Spelunker Party!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:06:09.027Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Tozai Games, Inc.",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "Action",
+      "Party",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionExtras": 63,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/spelunker-party-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2017-10-19",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "size": "3.3 GB",
+    "downloadSizeGb": 3.3,
+    "numberOfPlayers": "Single System (1-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_SpelunkerParty_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spelunkerparty/NSwitchDS_SpelunkerParty_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spelunkerparty/NSwitchDS_SpelunkerParty_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spelunkerparty/NSwitchDS_SpelunkerParty_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spelunkerparty/NSwitchDS_SpelunkerParty_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spelunkerparty/NSwitchDS_SpelunkerParty_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_spelunkerparty/NSwitchDS_SpelunkerParty_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000797/95337ffad80610383752c693bbb9d59c85e348164b7d8698be0692b5eca7bb05",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000797/7affa55d67cf5b71e50ae6fbdd79af6e9a20eb01a9d36722d7b4aa2df34de2ae",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000797/b622507811e4e44ec8c213f9334a35db0be8ac137192f062ab59af863623d070",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000797/2fbbc20d1439df7cf364cc9a90597617aaeafb7acd0d64b5391c5743cbdb618b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Spelunker-Party--1289569.html",
+        "updatedAt": "2026-12-29T20:06:04.196Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/spelunker-party-switch/",
+        "updatedAt": "2026-12-29T20:06:04.196Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/spelunker-party",
+        "updatedAt": "2026-12-29T20:06:04.196Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBAAVB",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_SpelunkerParty_image500w.jpg"
+  }
+}

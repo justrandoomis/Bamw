@@ -1,0 +1,134 @@
+{
+  "id": "prd_5243fa9819c34ee2",
+  "slug": "rune-factory-4-special",
+  "title": "Rune Factory 4 Special",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:34.882Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Marvelous",
+    "publisher": "Marvelous (XSEED)",
+    "genres": [
+      "Action",
+      "Simulation"
+    ],
+    "completionMain": 37.5,
+    "completionExtras": 80,
+    "completionAll": 157,
+    "releaseDate": "2020-02-25",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "5.23 GB",
+    "downloadSizeGb": 5.234375,
+    "product_code": "HACPAR5ED",
+    "nintendoGameCode": "HACPAR5ED",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/rune-factory-4-special-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "French, German, American English",
+    "languages": "French, German, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019857/39237ea20079a0b7102e59206097d0eaaa830658ad221db4d50f6652244d9f11",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019857/dd038091d8057c678bfc73b1c3a55a3e72ed7daed89383aa7b5e4de80f01f22f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019857/81057310ec6dec2de967b59d87a4c2e22dbd6633e4832d35d0ecb19ee68f1f5c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019857/72b99a997043dcb901134d04a53cb591a30ff7f1563247da2442dca24162b423",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019857/41df7067ae39b0c021d29978f86863a7adb807f8a8b98bfe13dcaae68e0017f0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019857/a0b45ee1f8c7853ecf82594f56da722084b47857b831ab47cc0a481d7da91720",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019857/47efb6f5aecdb4d89f7f75fff0cad0c761c2b99bbc6b938804d1c9fc1d42d6e8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019857/Video/5a87af98f7dec744c98566544f0ed20c18db9766838ccc5ce1873c88779acfb0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019857/Video/5a87af98f7dec744c98566544f0ed20c18db9766838ccc5ce1873c88779acfb0.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019857/Video/57b417f60f405650662331410e73e3d43e6a5f969cf74ebeb3a558b8f11780b9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019857/Video/57b417f60f405650662331410e73e3d43e6a5f969cf74ebeb3a558b8f11780b9.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/rune-factory-4-special-switch/",
+        "updatedAt": "2026-12-29T18:38:45.829Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rune-factory-4-special",
+        "updatedAt": "2026-12-29T18:38:45.829Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AR5ED.jpg",
+        "updatedAt": "2026-12-29T22:55:34.882Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Another Episode Pack"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AR5ED-US-f514ca5478b1.jpg"
+  }
+}

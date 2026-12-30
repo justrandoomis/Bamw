@@ -1,0 +1,388 @@
+{
+  "id": "prd_cat_kirby-s-return-to-dream-land-deluxe",
+  "slug": "kirby-s-return-to-dream-land-deluxe",
+  "title": "Kirby's Return to Dream Land Deluxe",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:50:42.174Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "developer": "HAL Laboratory, Inc.",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kirbys-return-to-dream-land-deluxe-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-02-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.0 GB",
+    "downloadSizeGb": 5,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_KirbysReturnToDreamLandDeluxe_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_25.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/CI_NSwitch_KirbysReturnToDreamLandDeluxe_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058797/c418ea986505c967b730bfc47599ded605530501169fff245d94c675500a5c5c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000058797/f0907a20d2b972a42dc35747d21e10aea729eecfdc8d607bc66e99a33af312e6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Try_SideImg.png",
+        "category": "art",
+        "width": 248,
+        "height": 191
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Fun_Chars.png",
+        "category": "characters",
+        "width": 616,
+        "height": 545
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Magolor_SideImg.png",
+        "category": "art",
+        "width": 246,
+        "height": 210
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Magolor_ImgSlider_Scr01.jpg",
+        "category": "screenshot",
+        "width": 988,
+        "height": 554
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Magolor_ImgSlider_Scr02.jpg",
+        "category": "screenshot",
+        "width": 988,
+        "height": 554
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Magolor_ImgSlider_Scr03.jpg",
+        "category": "screenshot",
+        "width": 988,
+        "height": 554
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Magolor_Scr01.jpg",
+        "category": "screenshot",
+        "width": 988,
+        "height": 554
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Copy_Carousel_Sand.png",
+        "category": "art",
+        "width": 616,
+        "height": 449
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Copy_Carousel_Mecha.png",
+        "category": "art",
+        "width": 616,
+        "height": 449
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Copy_Carousel_Parasol.png",
+        "category": "art",
+        "width": 616,
+        "height": 449
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Copy_Carousel_Festival.png",
+        "category": "art",
+        "width": 616,
+        "height": 449
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Copy_Carousel_Water.png",
+        "category": "art",
+        "width": 616,
+        "height": 449
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Copy_Carousel_Ninja.png",
+        "category": "art",
+        "width": 616,
+        "height": 449
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Copy_Carousel_Tornado.png",
+        "category": "art",
+        "width": 616,
+        "height": 449
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Copy_Carousel_Beam.png",
+        "category": "art",
+        "width": 616,
+        "height": 449
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Copy_Carousel_Ice.png",
+        "category": "art",
+        "width": 616,
+        "height": 449
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Copy_Carousel_Leaf.png",
+        "category": "art",
+        "width": 616,
+        "height": 449
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Copy_SideImg.png",
+        "category": "art",
+        "width": 447,
+        "height": 651
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Fourtimes_Char.png",
+        "category": "art",
+        "width": 234,
+        "height": 197
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Fourtimes_Scr01.jpg",
+        "category": "screenshot",
+        "width": 1018,
+        "height": 572
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Fourtimes_Scr02.jpg",
+        "category": "screenshot",
+        "width": 1068,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Hand_Scr01.jpg",
+        "category": "screenshot",
+        "width": 812,
+        "height": 456
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Magoland_SideImg.png",
+        "category": "art",
+        "width": 264,
+        "height": 273
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Magoland_Carousel_Scr01.jpg",
+        "category": "screenshot",
+        "width": 1018,
+        "height": 572
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Magoland_Carousel_Scr02.jpg",
+        "category": "screenshot",
+        "width": 1018,
+        "height": 572
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Magoland_Carousel_Scr03.jpg",
+        "category": "screenshot",
+        "width": 1018,
+        "height": 572
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Epilogue_Char.png",
+        "category": "characters",
+        "width": 275,
+        "height": 213
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbysreturntodreamlanddeluxe/KirbysReturnToDreamLandDeluxe_Epilogue_Scr.jpg",
+        "category": "screenshot",
+        "width": 988,
+        "height": 554
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_amiibo_amiibos.png",
+        "category": "art",
+        "width": 1129,
+        "height": 337
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=EJtMoi-tuyI",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/EJtMoi-tuyI/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=IaOPBsJZins",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/IaOPBsJZins/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=AYo_1oSz6qI",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/AYo_1oSz6qI/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=qaZFhBTQJas",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/qaZFhBTQJas/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058797/Video/463e0db99fb7b5248e5be74afd696bb3879e492b686abc9b36d82a7bab12e00f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058797/Video/463e0db99fb7b5248e5be74afd696bb3879e492b686abc9b36d82a7bab12e00f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058797/Video/8d9bcdf78a99c0d15ec9a7797c4d584b5021b877416163b0b8aa7287aceca06c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058797/Video/8d9bcdf78a99c0d15ec9a7797c4d584b5021b877416163b0b8aa7287aceca06c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058797/Video/561b499ef4b8ee92c3d90408ac13de8500d08311ff92264fb7dda23402027179.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058797/Video/561b499ef4b8ee92c3d90408ac13de8500d08311ff92264fb7dda23402027179.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058797/Video/7bc7683420ba25888d3f00561162152b1eaac0a1f4f4f813622cf46e910e63ef.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058797/Video/7bc7683420ba25888d3f00561162152b1eaac0a1f4f4f813622cf46e910e63ef.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058797/Video/3b1653847a9bf14b0ce634988b568bb9360629a0c46dde6251ba963953cd6ed6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000058797/Video/3b1653847a9bf14b0ce634988b568bb9360629a0c46dde6251ba963953cd6ed6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Kirby-s-Return-to-Dream-Land-Deluxe-2267334.html",
+        "updatedAt": "2026-12-29T18:30:12.102Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kirbys-return-to-dream-land-deluxe-switch/",
+        "updatedAt": "2026-12-29T18:30:12.102Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A2JYA.jpg",
+        "updatedAt": "2026-12-29T22:50:42.174Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_KirbysReturnToDreamLandDeluxe_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A2JYA-US-b0ac0c3bb2bd.jpg"
+  }
+}

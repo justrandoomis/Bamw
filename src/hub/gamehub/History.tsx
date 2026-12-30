@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  ChevronDown,
   CircleDot,
   Disc3,
   ExternalLink,
@@ -16,7 +17,7 @@ import { Reveal } from "@/hub/ui/Bits";
 import { useI18n } from "@/hub/i18n";
 import { formatDate } from "@/hub/utils/format";
 import { cn } from "@/hub/utils/cn";
-import type { TimelineEvent } from "@/hub/types";
+import { safeHttpUrl } from "@/lib/content";
 
 const EVENT_META: Record<string, { icon: typeof Rocket; key: string; accent?: boolean }> = {
   announcement: { icon: Megaphone, key: "timeline.announcement" },
@@ -38,6 +39,8 @@ export function TimelineSection() {
   const { t, intlLocale } = useI18n();
   const { game, videosById, openVideo } = useHub();
   const events = game.timeline ?? [];
+  const [showAll, setShowAll] = useState(false);
+  if (!events.length) return null;
 
   const sorted = [...events].sort((a, b) => {
     const timeA = a.date ? new Date(a.date).getTime() : 0;
@@ -51,78 +54,85 @@ export function TimelineSection() {
   });
 
   const now = Date.now();
+  const visible = showAll ? sorted : sorted.slice(0, 4);
 
   return (
     <Section id="timeline" title={t("timeline.title")} weight="support">
       <Reveal>
         <Panel className="p-5 sm:p-6">
-          {sorted.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-8 text-center">
-              <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-muted/50 text-muted">
-                <Rocket className="h-5 w-5 opacity-40" />
-              </span>
-              <p className="text-sm font-bold text-muted">{t("timeline.none")}</p>
-            </div>
-          ) : (
-            <ol className="relative space-y-0">
-              {/* The rail sits behind the markers, inset to align with them. */}
-              <span
-                aria-hidden
-                className="absolute bottom-4 top-2 start-[7px] w-px bg-gradient-to-b from-foreground/15 via-foreground/10 to-transparent"
-              />
-              {sorted.map((event, index) => {
-                const meta = EVENT_META[event.kind] || DEFAULT_EVENT_META;
-                const Icon = meta.icon;
-                const eventTime = event.date ? new Date(event.date).getTime() : 0;
-                const future = Number.isFinite(eventTime) && eventTime > now;
-                const video = event.videoId ? videosById.get(event.videoId) : undefined;
-                const linkUrl = event.sourceUrl || event.url;
+          <ol className="relative">
+            {visible.map((event, index) => {
+              const meta = EVENT_META[event.kind] || DEFAULT_EVENT_META;
+              const Icon = meta.icon;
+              const eventTime = event.date ? new Date(event.date).getTime() : 0;
+              const future = Number.isFinite(eventTime) && eventTime > now;
+              const video = event.videoId ? videosById.get(event.videoId) : undefined;
+              const linkUrl = safeHttpUrl(event.sourceUrl || event.url);
+              // Imported updates and DLC also have dedicated sections. Keep the
+              // timeline scannable when the very same copy is available there.
+              const repeated =
+                Boolean(event.detail) &&
+                ((event.kind === "update" &&
+                  game.patchNotes?.some(
+                    (note) =>
+                      note.version === event.version &&
+                      note.added?.join(" ") === event.detail?.split(/\s*\n\s*/).join(" "),
+                  )) ||
+                  (event.kind === "dlc" &&
+                    game.dlc?.some((pack) => pack.description === event.detail)));
 
-                return (
-                  <li
-                    key={`${event.id || event.title}-${index}`}
-                    className="relative flex gap-4 pb-5 last:pb-0"
+              return (
+                <li
+                  key={`${event.id || event.title}-${index}`}
+                  className="relative flex gap-4 pb-5 last:pb-0 before:absolute before:start-[15px] before:inset-y-1 before:w-px before:bg-border last:before:hidden"
+                >
+                  <span
+                    className={cn(
+                      "relative z-10 grid size-8 shrink-0 place-items-center rounded-full",
+                      meta.accent ? "bg-nin text-primary-foreground" : "bg-muted text-foreground",
+                    )}
                   >
-                    <span
-                      className={cn(
-                        "relative z-10 mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ring-4 ring-ink-900",
-                        meta.accent ? "bg-nin" : future ? "bg-foreground/20" : "bg-foreground/35",
-                      )}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider muted">
-                          <Icon className="h-3 w-3" />
-                          {t(meta.key as never) || event.kind}
+                    <Icon className="size-4" aria-hidden />
+                  </span>
+                  <div className="min-w-0 flex-1 wrap-anywhere">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="text-xs font-bold text-muted-foreground">
+                        {t(meta.key as never) || event.kind}
+                      </span>
+                      {event.date && (
+                        <span className="text-xs tabular-nums muted">
+                          {formatDate(event.date, intlLocale)}
                         </span>
-                        {event.date && (
-                          <span className="text-[11px] tabular-nums muted">
-                            {formatDate(event.date, intlLocale)}
-                          </span>
-                        )}
-                        {event.version && (
-                          <span className="rounded bg-muted/70 px-1.5 py-0.5 text-[10px] font-mono font-bold text-nin-soft">
-                            {event.version}
-                          </span>
-                        )}
-                        {future && (
-                          <span className="rounded-full bg-warn/12 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-warn">
-                            {t("series.upcoming")}
-                          </span>
-                        )}
-                      </div>
-                      <p className={cn("mt-0.5 text-sm font-bold", meta.accent && "text-nin-soft")}>
-                        {event.title}
-                      </p>
-                      {event.detail && (
-                        <p className="mt-0.5 text-xs leading-relaxed muted">{event.detail}</p>
                       )}
-                      <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                      {event.version && !event.title.includes(event.version) && (
+                        <span className="rounded bg-muted/70 px-1.5 py-0.5 text-[10px] font-mono font-bold text-nin-soft">
+                          {event.version}
+                        </span>
+                      )}
+                      {future && (
+                        <span className="rounded-full bg-warn/12 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-warn">
+                          {t("series.upcoming")}
+                        </span>
+                      )}
+                    </div>
+                    <p dir="auto" className="mt-1 text-sm font-bold leading-relaxed">
+                      {event.title}
+                    </p>
+                    {event.detail && !repeated && (
+                      <p
+                        dir="auto"
+                        className="mt-1 whitespace-pre-line text-sm leading-relaxed text-muted-foreground"
+                      >
+                        {event.detail}
+                      </p>
+                    )}
+                    {(video || linkUrl) && (
+                      <div className="flex flex-wrap items-center gap-4">
                         {video && (
                           <button
                             type="button"
                             onClick={() => openVideo(video)}
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-nin-soft hover:underline"
+                            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-foreground hover:underline"
                           >
                             <PlayCircle className="h-3 w-3" />
                             {video.title}
@@ -133,18 +143,29 @@ export function TimelineSection() {
                             href={linkUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-muted hover:text-foreground"
+                            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-foreground hover:underline"
                           >
                             <ExternalLink className="h-3 w-3" />
                             <span>{t("common.source")}</span>
                           </a>
                         )}
                       </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          {sorted.length > 4 && (
+            <button
+              type="button"
+              aria-expanded={showAll}
+              onClick={() => setShowAll((value) => !value)}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-bold hover:underline"
+            >
+              {showAll ? t("common.showLess") : `${t("common.viewAll")} (${sorted.length})`}
+              <ChevronDown aria-hidden className={cn("size-4 text-nin", showAll && "rotate-180")} />
+            </button>
           )}
         </Panel>
       </Reveal>
@@ -160,13 +181,13 @@ export function PatchNotesSection() {
   const { t, intlLocale } = useI18n();
   const { game } = useHub();
   const notes = game.patchNotes ?? [];
-  const [expanded, setExpanded] = useState<string | null>(notes[0]?.version ?? null);
+  const [expanded, setExpanded] = useState<number | null>(0);
 
   if (notes.length === 0) return null;
 
   const groups = [
     { key: "added", label: t("patches.added"), tone: "text-good" },
-    { key: "fixed", label: t("patches.fixed"), tone: "text-sky-300" },
+    { key: "fixed", label: t("patches.fixed"), tone: "text-foreground" },
     { key: "balance", label: t("patches.balance"), tone: "text-warn" },
     { key: "performance", label: t("patches.performance"), tone: "text-nin-soft" },
   ] as const;
@@ -176,46 +197,74 @@ export function PatchNotesSection() {
       <Reveal>
         <Panel className="divide-y divide-border/70 overflow-hidden">
           {notes.map((note, noteIdx) => {
-            const open = expanded === note.version;
+            const open = expanded === noteIdx;
+            const content = groups.filter(({ key }) => note[key]?.length);
+            const link = safeHttpUrl(note.url);
+            const summary = (
+              <span className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 wrap-anywhere">
+                <bdi className="text-sm font-extrabold">{note.version || t("timeline.update")}</bdi>
+                {note.date && (
+                  <span className="text-xs text-muted-foreground">
+                    {formatDate(note.date, intlLocale)}
+                  </span>
+                )}
+              </span>
+            );
             return (
               <div key={`${note.version}-${noteIdx}`}>
-                <button
-                  onClick={() => setExpanded(open ? null : note.version)}
-                  aria-expanded={open}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start transition-colors hover:bg-muted/60"
-                >
-                  <span className="flex items-baseline gap-3">
-                    <span className="font-mono text-sm font-extrabold">{note.version}</span>
-                    <span className="text-[11px] muted">{formatDate(note.date, intlLocale)}</span>
-                  </span>
-                  <span className="text-[11px] muted">{open ? "−" : "+"}</span>
-                </button>
-                {open && (
-                  <div className="grid gap-4 px-5 pb-5 sm:grid-cols-2">
-                    {groups.map((group, groupIdx) => {
+                {content.length > 0 || link ? (
+                  <button
+                    type="button"
+                    onClick={() => setExpanded(open ? null : noteIdx)}
+                    aria-expanded={open}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start transition-colors hover:bg-muted/60"
+                  >
+                    {summary}
+                    <ChevronDown
+                      aria-hidden
+                      className={cn("size-4 shrink-0", open && "rotate-180")}
+                    />
+                  </button>
+                ) : (
+                  <div className="px-5 py-4">{summary}</div>
+                )}
+                {open && (content.length > 0 || link) && (
+                  <div
+                    className={cn(
+                      "grid gap-4 px-5 pb-5 wrap-anywhere",
+                      content.length > 1 && "sm:grid-cols-2",
+                    )}
+                  >
+                    {content.map((group) => {
                       const items = note[group.key];
                       if (!items || items.length === 0) return null;
                       return (
-                        <div key={`${group.key}-${groupIdx}`}>
-                          <p
-                            className={cn(
-                              "mb-1.5 text-[10px] font-extrabold uppercase tracking-wider",
-                              group.tone,
-                            )}
-                          >
+                        <div key={group.key}>
+                          <p className={cn("mb-1.5 text-xs font-extrabold", group.tone)}>
                             {group.label}
                           </p>
-                          <ul className="space-y-1 text-xs leading-relaxed muted">
+                          <ul className="space-y-1 text-sm leading-relaxed text-foreground/85">
                             {items.map((item, itemIdx) => (
                               <li key={`${item}-${itemIdx}`} className="flex gap-2">
                                 <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-foreground/25" />
-                                {item}
+                                <bdi>{item}</bdi>
                               </li>
                             ))}
                           </ul>
                         </div>
                       );
                     })}
+                    {link && (
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={link}
+                        className="col-span-full inline-flex min-h-11 items-center gap-1.5 justify-self-start text-sm font-bold hover:underline"
+                      >
+                        <ExternalLink className="size-4" />
+                        {t("common.source")}
+                      </a>
+                    )}
                   </div>
                 )}
               </div>
@@ -241,7 +290,7 @@ export function SoundtrackSection() {
   return (
     <Section id="soundtrack" title={t("soundtrack.title")} weight="support">
       <Reveal>
-        <Panel className="flex flex-wrap items-center gap-x-8 gap-y-4 p-5 sm:p-6">
+        <Panel className="flex flex-wrap items-center gap-x-6 gap-y-4 p-5 wrap-anywhere sm:p-6">
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-muted/70">
             <Disc3 className="h-5 w-5 text-nin-soft" />
           </span>
@@ -250,7 +299,9 @@ export function SoundtrackSection() {
               <span className="block text-[10px] font-bold uppercase tracking-wider muted">
                 {t("soundtrack.composer")}
               </span>
-              <span className="text-sm font-extrabold">{ost.composer}</span>
+              <span className="text-sm font-extrabold">
+                <bdi>{ost.composer}</bdi>
+              </span>
             </span>
           )}
           {ost.mainTheme && (
@@ -258,7 +309,9 @@ export function SoundtrackSection() {
               <span className="block text-[10px] font-bold uppercase tracking-wider muted">
                 {t("soundtrack.mainTheme")}
               </span>
-              <span className="text-sm font-extrabold">{ost.mainTheme.title}</span>
+              <span className="text-sm font-extrabold">
+                <bdi>{ost.mainTheme.title}</bdi>
+              </span>
             </span>
           )}
           {ost.trackCount != null && (
@@ -274,7 +327,7 @@ export function SoundtrackSection() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-quiet h-9 px-3.5 text-xs"
+                  className="btn btn-quiet min-h-11 max-w-full whitespace-normal px-3.5 text-xs"
                 >
                   {link.label}
                   <ExternalLink className="h-3 w-3" />

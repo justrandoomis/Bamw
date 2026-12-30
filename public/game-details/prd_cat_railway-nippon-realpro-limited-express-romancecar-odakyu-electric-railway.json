@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_railway-nippon-realpro-limited-express-romancecar-odakyu-electric-railway",
+  "slug": "railway-nippon-realpro-limited-express-romancecar-odakyu-electric-railway",
+  "title": "Railway Nippon! RealPro Limited Express Romancecar! Odakyu Electric Railway",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:06.954Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5242820b/products/D70010000072252/heroBanner/54c4e2f741b1b0a0d6d4de72e29fa399b65ce472eaa2a45323973320d5bce486.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa6aae722/products/D70010000072252/squareHeroBanner/2b2348966a8f4bad267460db7dd32db83ecec3a1c76987aa9582bf0f55df2457.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc6befaba/products/D70010000072252/screenShot/001d7be45c381e056606f6b9e6a8a97448d926398b9746f367d05b545a13647b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw19ebf690/products/D70010000072252/screenShot/1c5f5adb4530fbe34a28af18d56c285091d387a7be96c2e66f714aff3ecbd6d0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw39a0538f/products/D70010000072252/screenShot/b05417b28af01b27337e4cb7f28001e686d9d5222b866ea7f32d22042e46095c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw60ff2cc7/products/D70010000072252/screenShot/ec6a76d99a75b70c460bca4b54582f97e8fda8d618a8623d758c9eb2f63bb857.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc7a9f91f/products/D70010000072252/screenShot/f5e21e0c7f0068255b991766d253f4b0246b2c84e672895dbc821b7a5b7d9c75.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfc5d0d8d/products/D70010000072252/screenShot/be50cc0770bfb5a250dc8c4e66c1217b38b99bd7b11bba58fd1e83ffef07ceec.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000072252",
+        "updatedAt": "2026-12-29T22:31:09.937Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_lou-s-lagoon",
+  "slug": "lou-s-lagoon",
+  "title": "Lou's Lagoon",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:18:47.165Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Tiny Roar",
+    "publisher": "Megabit Publishing",
+    "releaseDate": "2026-08-27",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 11.5,
+    "completionExtras": 17.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Chinese (Simplified), Chinese (Traditional), Polish, Portuguese",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131218/93f52ca3fba27bdc8fb0aae01c77c0847ad4aa5322b7d7fac204b9019670d2ec",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131218/dc7589b9e615eb51a8dc69a956af9cc19afca173352b1257de7681c97f79007c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131218/077bd07f601aebcb0d5f2a563873645ed70a17b5ec51d04436eb9d9ddda0e809",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131218/1b7da808dde90bc2240fc85f1c21a0de41eba10c0c762d5b723d5c00186b0088",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131218/ebd65565a9d4e840b0879a7b95f0684a97fbb3beae7cb147b206d590b0695580",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000131218/722e7b436cdcaadd7a160edd99b77382a56f9f5e60e29747625095095e4a3926",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lous-lagoon",
+        "updatedAt": "2026-12-29T18:58:05.363Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_ants-empire-colony",
+  "slug": "ants-empire-colony",
+  "title": "Ants: Empire Colony",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:26:06.896Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Night Shift Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ants-empire-colony-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Education",
+      "Simulation",
+      "Strategy",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-08-05",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.0 GB",
+    "downloadSizeGb": 2,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/antsempirecolony/16x9_AntsEmpireColony_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/antsempirecolony/nswitch_antsempirecolony/AntsEmpireColony_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/antsempirecolony/nswitch_antsempirecolony/AntsEmpireColony_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/antsempirecolony/nswitch_antsempirecolony/AntsEmpireColony_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/antsempirecolony/nswitch_antsempirecolony/AntsEmpireColony_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/antsempirecolony/nswitch_antsempirecolony/AntsEmpireColony_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/antsempirecolony/nswitch_antsempirecolony/AntsEmpireColony_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099488/3a999e91f9269fae80da5daf490b61ace55f1420a7422daeef6ac2904526f358",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/cysajg9tesuo2xg7qf2y.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000099488/Video/748b0d32baea3d6684e48c26f481071eae3605e142213cf3753f8551ff63a955.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000099488/Video/748b0d32baea3d6684e48c26f481071eae3605e142213cf3753f8551ff63a955.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ants-Empire-Colony-2884528.html",
+        "updatedAt": "2026-12-29T19:05:53.637Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ants-empire-colony-switch/",
+        "updatedAt": "2026-12-29T19:05:53.637Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Ants Empire Colony: Survival Boost"
+      },
+      {
+        "name": "Ants Empire Colony: Power Surge"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/antsempirecolony/1x1_AntsEmpireColony_image500w.jpg"
+  }
+}

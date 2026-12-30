@@ -1,0 +1,116 @@
+{
+  "id": "prd_cat_tormented-souls-2-switch-2",
+  "slug": "tormented-souls-2-switch-2",
+  "title": "Tormented Souls 2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:26:35.077Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Dual Effect Games",
+    "publisher": "PQube",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 13,
+    "completionExtras": 15.5,
+    "completionAll": 20.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tormented-souls-2-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-10-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "24.6 GB",
+    "downloadSizeGb": 24.6,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Tormented Souls 2 Digital Deluxe Edition Upgrade"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/accmk32pacmmx3cgydbx",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000130219/c7ae5697adbd52e1ff916de894e0651e54104a7604468893ca4cda558bc25591",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/oup7elath2h5bheegnfv",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/g9qwh4ltzp5o7mepdsnr",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/bmhedcgjb8hk2xv8oemg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ln3s0swphtiww2iyjyll",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/swv8zpyxepz4yim1gr0u",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/stlk1h4duxsaosbgatf8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130219/Video/9ad782b15f6a41fdbbddba094fe5b838f7127552170b7ba97a99ddf04a336d11.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130219/Video/9ad782b15f6a41fdbbddba094fe5b838f7127552170b7ba97a99ddf04a336d11.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130219/Video/219f081a228832a6123c0d7a0b4dfa7b6dfac0bd41dbfc22e6fb04f7500a6f55.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130219/Video/219f081a228832a6123c0d7a0b4dfa7b6dfac0bd41dbfc22e6fb04f7500a6f55.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Tormented-Souls-2-3149354.html",
+        "updatedAt": "2026-12-29T22:38:52.960Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tormented-souls-2-switch-2/",
+        "updatedAt": "2026-12-29T22:38:52.960Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tormented-souls-2",
+        "updatedAt": "2026-12-29T22:38:52.960Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "prd_cat_aarik-and-the-ruined-kingdom",
+  "slug": "aarik-and-the-ruined-kingdom",
+  "title": "Aarik and the Ruined Kingdom",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:30:21.432Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Shatterproof Games",
+    "developer": "Shatterproof Games LTD",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/aarik-and-the-ruined-kingdom-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-03-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "286.0 MB",
+    "downloadSizeGb": 0.279296875,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/aarikandtheruinedkingdom/16x9_AarikAndTheRuinedKingdom_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/aarikandtheruinedkingdom/nswitch_aarikandtheruinedkingdom/AarikAndTheRuinedKingdom_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/aarikandtheruinedkingdom/nswitch_aarikandtheruinedkingdom/AarikAndTheRuinedKingdom_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/aarikandtheruinedkingdom/nswitch_aarikandtheruinedkingdom/AarikAndTheRuinedKingdom_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/aarikandtheruinedkingdom/nswitch_aarikandtheruinedkingdom/AarikAndTheRuinedKingdom_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/aarikandtheruinedkingdom/nswitch_aarikandtheruinedkingdom/AarikAndTheRuinedKingdom_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/aarikandtheruinedkingdom/nswitch_aarikandtheruinedkingdom/AarikAndTheRuinedKingdom_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000112629/08f64669b4ce58a15e42d54d96572ae1b253fbd3a48e3cdcaf5a8c6da35460bc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/z544fmb8enc5oyyiqjrc.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000112629/Video/933943691132e5c53b8e8bfc79a4ebd2b61e14e39832e1502a2bbc3b3cf51108.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000112629/Video/933943691132e5c53b8e8bfc79a4ebd2b61e14e39832e1502a2bbc3b3cf51108.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Aarik-And-The-Ruined-Kingdom-3017008.html",
+        "updatedAt": "2026-12-29T19:08:18.801Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/aarik-and-the-ruined-kingdom-switch/",
+        "updatedAt": "2026-12-29T19:08:18.801Z"
+      }
+    ]
+  }
+}

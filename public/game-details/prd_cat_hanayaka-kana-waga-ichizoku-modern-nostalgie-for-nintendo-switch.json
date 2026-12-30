@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_hanayaka-kana-waga-ichizoku-modern-nostalgie-for-nintendo-switch",
+  "slug": "hanayaka-kana-waga-ichizoku-modern-nostalgie-for-nintendo-switch",
+  "title": "Hanayaka Kana, Waga Ichizoku: Modern Nostalgie for Nintendo Switch",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:20:37.938Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6b2025ec/products/D70010000013606/heroBanner/4d566d0de3edab05d6ac1653f493e0f33ca0293b3b4efb32721f5deee4ab5817.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw648cfdba/products/D70010000013606/squareHeroBanner/e0ab9a71db687728c69c0cb0a8958da20162d51471de62f0a9080de9c58960d5.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd2cfce76/products/D70010000013606/screenShot/0cad2c03ecccfb2f89e8890854a1fccfc0153083128ccd41f5313b85234c1966.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3ef94d4c/products/D70010000013606/screenShot/fbc7be15a2c7ce1ebf781aa59855aa2eb8172006ecd474003b66d92364fc569f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9afa2eb1/products/D70010000013606/screenShot/768b48d56ce56bc037dec0f97dd18eb90d980e4324226e8492bd8ac21e8aaacd.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf3cc6548/products/D70010000013606/screenShot/d844140c806d4f46b7e548027e23b95e40d4b90a078abf3d6fe4a45bff29207d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dweb20d565/products/D70010000013606/screenShot/b68ef33f5f3132cae88f8fb70f13b2074a10f0d4c541144a37bc56f639cf082a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw39ebb352/products/D70010000013606/screenShot/0e948bf79619ec8b0c0a9f194c8a926c072492b274ea2cf8df49417d56e9fe14.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000013606",
+        "updatedAt": "2026-12-29T22:19:05.135Z"
+      }
+    ]
+  }
+}

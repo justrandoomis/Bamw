@@ -1,0 +1,111 @@
+{
+  "id": "prd_cat_guilty-gear-xx-accent-core-plus-r",
+  "slug": "guilty-gear-xx-accent-core-plus-r",
+  "title": "Guilty Gear XX Accent Core Plus R",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:49:46.330Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ARC SYSTEM WORKS",
+    "publisher": "ARC SYSTEM WORKS",
+    "genres": [
+      "Fighting"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 17,
+    "releaseDate": "2019-05-16",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "Single System (1-2), Online (2-6)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "size": "4.25 GB",
+    "downloadSizeGb": 4.25390625,
+    "product_code": "HACPAK5YA",
+    "nintendoGameCode": "HACPAK5YA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/guilty-gear-xx-accent-core-plus-r-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Portuguese, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Portuguese, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003609/57fd2bc1c6078ecc1baffae2a2e0b564da4e40042d9f99d2e3aa59b8a3a629bc",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003609/2ff19857188daec2fce3c36febae6e3ca0bdc4405b3407e53006bf82c222c7e9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003609/1ca156760a619f1e9bfcfdeb0c4258fc2c9be2ca625796dd6db95fc445b39d23",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003609/74a5bd0a0c554ae59867a348611ce7fd09b910323f123214fd1fdce20768bc10",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003609/be5ff0b2e674883b74391262ea8a25cfc24d1875a4bc4e5cf5ee42c69412c70e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003609/a4c76b0f60718bcad603ef4cc5237d1e1f13487048b8ee4947ac7aff1546770f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003609/620a496ba8dc81191b2745b5569d8a3e3f2612dff45917b786cb2a0cc77523a2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/guilty-gear-xx-accent-core-plus-r-switch/",
+        "updatedAt": "2026-12-29T19:35:33.091Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/guilty-gear-xx-accent-core-plus-r",
+        "updatedAt": "2026-12-29T19:35:33.091Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/GUILTY-GEAR-XX-ACCENT-CORE-PLUS-R-1559693.html",
+        "updatedAt": "2026-12-29T23:49:46.330Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GuiltyGearXXAccentCorePlusR_image500w.jpg"
+  }
+}

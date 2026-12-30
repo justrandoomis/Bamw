@@ -1,0 +1,78 @@
+{
+  "id": "prd_cat_just-dance-decades-of-hits-nintendo-switch-2-edition",
+  "slug": "just-dance-decades-of-hits-nintendo-switch-2-edition",
+  "title": "Just Dance: Decades of Hits - Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:21:20.889Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Ubisoft",
+    "genres": [
+      "Party",
+      "Music",
+      "Multiplayer"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-11-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "Single System (1-6), Online (1-6)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/justdancedecadesofhitsnintendoswitch2edition/16x9_JustDanceDecadesOfHitsNintendoSwitch2Edition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/justdancedecadesofhitsnintendoswitch2edition/nswitch2_justdancedecadesofhitsnintendoswitch2edition/JustDanceDecadesOfHitsNintendoSwitch2Edition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/justdancedecadesofhitsnintendoswitch2edition/nswitch2_justdancedecadesofhitsnintendoswitch2edition/JustDanceDecadesOfHitsNintendoSwitch2Edition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/justdancedecadesofhitsnintendoswitch2edition/nswitch2_justdancedecadesofhitsnintendoswitch2edition/JustDanceDecadesOfHitsNintendoSwitch2Edition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/justdancedecadesofhitsnintendoswitch2edition/nswitch2_justdancedecadesofhitsnintendoswitch2edition/JustDanceDecadesOfHitsNintendoSwitch2Edition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/justdancedecadesofhitsnintendoswitch2edition/nswitch2_justdancedecadesofhitsnintendoswitch2edition/JustDanceDecadesOfHitsNintendoSwitch2Edition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/justdancedecadesofhitsnintendoswitch2edition/nswitch2_justdancedecadesofhitsnintendoswitch2edition/JustDanceDecadesOfHitsNintendoSwitch2Edition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/mw6lvezh40ksic4uvb4w.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Just-Dance-Decades-of-Hits-Nintendo-Switch-2-Edition-3241134.html",
+        "updatedAt": "2026-12-29T22:20:49.895Z"
+      }
+    ]
+  }
+}

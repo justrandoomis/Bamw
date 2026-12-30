@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_shin-chan-shiro-and-the-coal-town",
+  "slug": "shin-chan-shiro-and-the-coal-town",
+  "title": "Shin chan: Shiro and the Coal Town",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:53:05.963Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "neos",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/shin-chan-shiro-and-the-coal-town-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Other"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-10-24",
+    "supportedLanguages": "Japanese, English, Spanish, German",
+    "languages": "Japanese, English, Spanish, German",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.7 GB",
+    "downloadSizeGb": 2.7,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_ShinChanShiroAndTheCoalTown_GBen_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shinchanshiroandthecoaltown/NSwitchDS_ShinChanShiroAndTheCoalTown_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shinchanshiroandthecoaltown/NSwitchDS_ShinChanShiroAndTheCoalTown_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shinchanshiroandthecoaltown/NSwitchDS_ShinChanShiroAndTheCoalTown_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shinchanshiroandthecoaltown/NSwitchDS_ShinChanShiroAndTheCoalTown_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shinchanshiroandthecoaltown/NSwitchDS_ShinChanShiroAndTheCoalTown_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shinchanshiroandthecoaltown/NSwitchDS_ShinChanShiroAndTheCoalTown_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076988/5eb8ce9475ea2b54a0926083768933001792b42797b785337dd770b873560dd0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076988/414eda21ef6074ef34f9d53cc4debaf076599b4d6e9e17941d9a65656d323b5d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/cacr4jct4gcclnkdw5kx.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000076988/Video/3dc5ff6752835021b1c8ae90955e32992fc7028ec859900c37e0f6d6a4ed2d80.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000076988/Video/3dc5ff6752835021b1c8ae90955e32992fc7028ec859900c37e0f6d6a4ed2d80.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Shin-chan-Shiro-and-the-Coal-Town-2615217.html",
+        "updatedAt": "2026-12-29T18:34:53.345Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/shin-chan-shiro-and-the-coal-town-switch/",
+        "updatedAt": "2026-12-29T18:34:53.345Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BEEHC.jpg",
+        "updatedAt": "2026-12-29T22:53:05.963Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BEEHC-US-717bfe60048d.jpg"
+  }
+}

@@ -87,7 +87,12 @@ export function Modal({ open, onClose, title, children, size = "md", bare }: Mod
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center overflow-x-hidden sm:items-center sm:p-4">
+        <div
+          className={cn(
+            "fixed inset-0 z-[70] flex justify-center overflow-x-hidden",
+            bare ? "items-center px-1.5 pt-10 sm:px-4" : "items-end sm:items-center sm:p-4",
+          )}
+        >
           <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -101,16 +106,17 @@ export function Modal({ open, onClose, title, children, size = "md", bare }: Mod
             tabIndex={-1}
             role="dialog"
             aria-modal="true"
-            aria-labelledby={title ? titleId : undefined}
+            aria-labelledby={title && !bare ? titleId : undefined}
+            aria-label={bare ? title : undefined}
             initial={{ opacity: 0, y: 24, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.99 }}
             transition={{ type: "spring", stiffness: 380, damping: 34 }}
             className={cn(
               "relative z-10 w-full",
-              SIZES[size],
+              !bare && SIZES[size],
               bare
-                ? "outline-none"
+                ? "max-w-[min(72rem,calc((100dvh-7rem)*16/9))] outline-none"
                 : "max-h-[90dvh] max-w-full overflow-hidden rounded-t-3xl border border-border/70 bg-ink-850 p-4 sm:p-6 shadow-lift outline-none sm:rounded-2xl",
             )}
           >

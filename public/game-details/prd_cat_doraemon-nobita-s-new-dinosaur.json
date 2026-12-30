@@ -1,0 +1,22 @@
+{
+  "id": "prd_cat_doraemon-nobita-s-new-dinosaur",
+  "slug": "doraemon-nobita-s-new-dinosaur",
+  "title": "DORAEMON: Nobita's New Dinosaur",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:06:55.656Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "フリュー",
+    "releaseDate": "2020-03-05",
+    "numberOfPlayers": "1",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/doraemon-nobitas-new-dinosaur",
+        "updatedAt": "2026-12-30T00:06:55.760Z"
+      }
+    ]
+  }
+}

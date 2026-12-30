@@ -1,0 +1,679 @@
+{
+  "id": "prd_cat_princess-peach-showtime",
+  "slug": "princess-peach-showtime",
+  "title": "Princess Peach: Showtime!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:52:42.298Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 9.5,
+    "completionAll": 18.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/princess-peach-showtime-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-03-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.7 GB",
+    "downloadSizeGb": 4.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_PrincessPeachShowtime_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_28.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_26.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_27.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_34.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_35.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_30.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_31.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_32.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_33.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_36.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_princesspeachshowtime/NSwitch_PrincessPeachShowtime_37.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000005022/3c0a6d62774b9360baac243fa9770a841d63ba9ace89f2b65a0ee4b0b67bbe20",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_TryIt_sparkle_01.png",
+        "category": "art",
+        "width": 1349,
+        "height": 544
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_TryIt_sparkle_02.png",
+        "category": "art",
+        "width": 1349,
+        "height": 544
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_TryIt_sparkle_03.png",
+        "category": "art",
+        "width": 1349,
+        "height": 544
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_NotSaved_artwork.png",
+        "category": "art",
+        "width": 576,
+        "height": 634
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_NotSaved_SideImg_sparkles_left_01.png",
+        "category": "art",
+        "width": 391,
+        "height": 782
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_NotSaved_SideImg_sparkles_left_02.png",
+        "category": "art",
+        "width": 391,
+        "height": 782
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_NotSaved_SideImg_sparkles_left_03.png",
+        "category": "art",
+        "width": 391,
+        "height": 782
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_NotSaved_SideImg_sparkles_left_04.png",
+        "category": "art",
+        "width": 391,
+        "height": 782
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_NotSaved_SideImg_sparkles_right_01.png",
+        "category": "art",
+        "width": 338,
+        "height": 726
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_NotSaved_SideImg_sparkles_right_02.png",
+        "category": "art",
+        "width": 338,
+        "height": 726
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_NotSaved_SideImg_sparkles_right_03.png",
+        "category": "art",
+        "width": 338,
+        "height": 726
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_NotSaved_SideImg_sparkles_right_04.png",
+        "category": "art",
+        "width": 338,
+        "height": 726
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Beam_white.png",
+        "category": "art",
+        "width": 474,
+        "height": 692
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Show_carousel_img_01.jpg",
+        "category": "art",
+        "width": 1019,
+        "height": 503
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Show_carousel_img_02.jpg",
+        "category": "art",
+        "width": 1019,
+        "height": 503
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Show_carousel_img_03.jpg",
+        "category": "art",
+        "width": 1019,
+        "height": 503
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Show_carousel_img_04.jpg",
+        "category": "art",
+        "width": 1019,
+        "height": 503
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Show_carousel_img_05.jpg",
+        "category": "art",
+        "width": 1019,
+        "height": 503
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Beam_yellow.png",
+        "category": "art",
+        "width": 474,
+        "height": 692
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Stella_SideImg_sparkle_left_01.png",
+        "category": "art",
+        "width": 400,
+        "height": 199
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Stella_SideImg_sparkle_left_02.png",
+        "category": "art",
+        "width": 400,
+        "height": 199
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Stella_SideImg_sparkle_left_03.png",
+        "category": "art",
+        "width": 400,
+        "height": 199
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Stella_SideImg_sparkle_left_04.png",
+        "category": "art",
+        "width": 400,
+        "height": 199
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Stella_SideImg_sparkle_right_01.png",
+        "category": "art",
+        "width": 357,
+        "height": 198
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Stella_SideImg_sparkle_right_02.png",
+        "category": "art",
+        "width": 357,
+        "height": 198
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Stella_SideImg_sparkle_right_03.png",
+        "category": "art",
+        "width": 357,
+        "height": 198
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Stella_SideImg_sparkle_right_04.png",
+        "category": "art",
+        "width": 357,
+        "height": 198
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Stella_artwork.png",
+        "category": "art",
+        "width": 459,
+        "height": 367
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_SideImg_Cloud_01.png",
+        "category": "art",
+        "width": 248,
+        "height": 316
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_SideImg_Cloud_2.png",
+        "category": "art",
+        "width": 257,
+        "height": 325
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_Carousel_img_swordfighter.png",
+        "category": "art",
+        "width": 425,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_Carousel_img_detective.png",
+        "category": "art",
+        "width": 425,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_Carousel_img_kungfu.png",
+        "category": "art",
+        "width": 425,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_Carousel_img_patisserie.png",
+        "category": "art",
+        "width": 425,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_Carousel_img_ninja.png",
+        "category": "art",
+        "width": 425,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_Carousel_img_cowgirl.png",
+        "category": "art",
+        "width": 425,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_Carousel_img_thief.png",
+        "category": "art",
+        "width": 425,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_Carousel_img_figureskater.png",
+        "category": "art",
+        "width": 425,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_Carousel_img_mermaid.png",
+        "category": "art",
+        "width": 425,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_Carousel_img_mighty.png",
+        "category": "art",
+        "width": 425,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_img_theatre.jpg",
+        "category": "art",
+        "width": 1349,
+        "height": 621
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_hl_sparkle_left_01.png",
+        "category": "art",
+        "width": 643,
+        "height": 179
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_hl_sparkle_left_02.png",
+        "category": "art",
+        "width": 643,
+        "height": 179
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_hl_sparkle_left_03.png",
+        "category": "art",
+        "width": 643,
+        "height": 179
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_hl_sparkle_right_01.png",
+        "category": "art",
+        "width": 675,
+        "height": 161
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_hl_sparkle_right_02.png",
+        "category": "art",
+        "width": 675,
+        "height": 161
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_hl_sparkle_right_03.png",
+        "category": "art",
+        "width": 675,
+        "height": 161
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_scr_dress_01_EN.jpg",
+        "category": "screenshot",
+        "width": 577,
+        "height": 322
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_scr_dress_02_EN.jpg",
+        "category": "screenshot",
+        "width": 1154,
+        "height": 644
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_scr_dress_04_EN.jpg",
+        "category": "screenshot",
+        "width": 577,
+        "height": 322
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_scr_dress_05_EN.jpg",
+        "category": "screenshot",
+        "width": 577,
+        "height": 322
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_artwork_peach.png",
+        "category": "art",
+        "width": 380,
+        "height": 428
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_gallery_ribbon_01.png",
+        "category": "art",
+        "width": 818,
+        "height": 227
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_gallery_ribbon_01_sparkle_01.png",
+        "category": "art",
+        "width": 818,
+        "height": 227
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_gallery_ribbon_01_sparkle_02.png",
+        "category": "art",
+        "width": 818,
+        "height": 227
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Sparkle_gallery_ribbon_01_sparkle_03.png",
+        "category": "art",
+        "width": 818,
+        "height": 227
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_TryIt_ribbon.png",
+        "category": "art",
+        "width": 1349,
+        "height": 504
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_princesspeachshowtime/PrincessPeachShowtime_Spotlight_Carousel_bullets.png",
+        "category": "art",
+        "width": 1310,
+        "height": 396
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=NoT96wzZMkU",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/NoT96wzZMkU/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=YTp9xDrnJKg",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/YTp9xDrnJKg/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=aDRR1ighXIY",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/aDRR1ighXIY/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=gWDO9Fz4S-s",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/gWDO9Fz4S-s/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=jam5SDLElNs",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/jam5SDLElNs/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=rBH-SGumUeY",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/rBH-SGumUeY/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=1uZ1SG6UEnA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/1uZ1SG6UEnA/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=jAQjjOy4dXA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/jAQjjOy4dXA/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=U-QF6p80DBI",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/U-QF6p80DBI/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=y54A9coJo3E",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/y54A9coJo3E/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ji82TTZCrYs",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/ji82TTZCrYs/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=U5t9uPRbVmE",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/U5t9uPRbVmE/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=UctliFkHzag",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/UctliFkHzag/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=JbpgSADj6Rg",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/JbpgSADj6Rg/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000005022/Video/5378b85ae06584e3dee91b496ada7e174097a9593cc970a2e464adbc5619b75f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000005022/Video/5378b85ae06584e3dee91b496ada7e174097a9593cc970a2e464adbc5619b75f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000005022/Video/ddab08d70790da41adfe962773a0eb9b4c9c035b2b7b35ea3562b031cdcd5d9f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000005022/Video/ddab08d70790da41adfe962773a0eb9b4c9c035b2b7b35ea3562b031cdcd5d9f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000005022/Video/4cde815aa5ad8367e05cb4ef4963c7eca16a29b8c4a28d35861ecaf2a9ad7812.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000005022/Video/4cde815aa5ad8367e05cb4ef4963c7eca16a29b8c4a28d35861ecaf2a9ad7812.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000005022/Video/270c7e774a95b5ce7fec98510a631f4c10e94106698b1f5cbfb08c9e05918180.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000005022/Video/270c7e774a95b5ce7fec98510a631f4c10e94106698b1f5cbfb08c9e05918180.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000005022/Video/6d72fe7e7a5dd8a9d591c05dcb0dc5de639ed1fb5f4eacd95ee59f9a3174aa79.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000005022/Video/6d72fe7e7a5dd8a9d591c05dcb0dc5de639ed1fb5f4eacd95ee59f9a3174aa79.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Princess-Peach-Showtime--2444445.html",
+        "updatedAt": "2026-12-29T18:34:06.266Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/princess-peach-showtime-switch/",
+        "updatedAt": "2026-12-29T18:34:06.266Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/princess-peach-showtime",
+        "updatedAt": "2026-12-29T18:34:06.266Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AMJJA.jpg",
+        "updatedAt": "2026-12-29T22:52:42.298Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PrincessPeachShowtime_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AMJJA-US-4d9398a5b9b7.jpg"
+  }
+}

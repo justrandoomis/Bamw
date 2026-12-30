@@ -1,0 +1,145 @@
+{
+  "id": "prd_cat_petit-island",
+  "slug": "petit-island",
+  "title": "Petit Island",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:14:38.365Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Xelo Games",
+    "publisher": "Soedesco",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 4,
+    "completionExtras": 6.5,
+    "completionAll": 7.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/petit-island-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-11-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/petitisland/2x1_PetitIsland_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/petitisland/nswitch_petitisland/PetitIsland_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/petitisland/nswitch_petitisland/PetitIsland_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/petitisland/nswitch_petitisland/PetitIsland_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/petitisland/nswitch_petitisland/PetitIsland_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/petitisland/nswitch_petitisland/PetitIsland_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/petitisland/nswitch_petitisland/PetitIsland_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082057/1f12e232da22e627bdf10de056adbba0716d821782c2fc673b72d449242df964",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082057/e606fe00e6c339807c2d9b9d36fcbd7eb17f16f872389dca0f5f490268aa214a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/nm5g4oqkgfpkdaxzi0u7.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082057/Video/e0e5ffe08175684e62d2488784faccfda3d0db7c06cf28d51da9d180f18bb032.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082057/Video/e0e5ffe08175684e62d2488784faccfda3d0db7c06cf28d51da9d180f18bb032.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082057/Video/44b87100808dbe98b41585ce7dea7c0d427e0db4511247e412f06217dbe9396b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082057/Video/44b87100808dbe98b41585ce7dea7c0d427e0db4511247e412f06217dbe9396b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Petit-Island-2686572.html",
+        "updatedAt": "2026-12-29T20:59:39.539Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/petit-island-switch/",
+        "updatedAt": "2026-12-29T20:59:39.539Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/petit-island",
+        "updatedAt": "2026-12-29T20:59:39.539Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BJTRA.jpg",
+        "updatedAt": "2026-12-30T00:14:38.365Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/petitisland/1x1_PetitIsland_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BJTRA-US-b6124c0393bd.jpg"
+  }
+}

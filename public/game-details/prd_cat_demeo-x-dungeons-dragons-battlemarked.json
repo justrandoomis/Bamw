@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_demeo-x-dungeons-dragons-battlemarked",
+  "slug": "demeo-x-dungeons-dragons-battlemarked",
+  "title": "Demeo x Dungeons & Dragons: Battlemarked",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:24:02.894Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Resolution Games AB",
+    "publisher": "Resolution Games",
+    "genres": [
+      "Adventure",
+      "Board Game",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 15,
+    "completionExtras": 26,
+    "completionAll": 32,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/demeo-x-dungeons-and-dragons-battlemarked-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-06-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "7.9 GB",
+    "downloadSizeGb": 7.9,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "dlc": [
+      {
+        "name": "Demeo x Dungeons & Dragons: Battlemarked - Twilight’s End"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/demeoxdungeonsanddragonsbattlemarked/16x9_DemeoXDungeonsAndDragonsBattlemarked_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000116331/cbdc8852c7c9b55a55eca3b575296236ebc8c5e6d5ee386ebb016259c30baef5",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/demeoxdungeonsanddragonsbattlemarked/nswitch2_demeoxdungeonsanddragonsbattlemarked/DemeoXDungeonsAndDragonsBattlemarked_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/demeoxdungeonsanddragonsbattlemarked/nswitch2_demeoxdungeonsanddragonsbattlemarked/DemeoXDungeonsAndDragonsBattlemarked_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/demeoxdungeonsanddragonsbattlemarked/nswitch2_demeoxdungeonsanddragonsbattlemarked/DemeoXDungeonsAndDragonsBattlemarked_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/demeoxdungeonsanddragonsbattlemarked/nswitch2_demeoxdungeonsanddragonsbattlemarked/DemeoXDungeonsAndDragonsBattlemarked_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/demeoxdungeonsanddragonsbattlemarked/nswitch2_demeoxdungeonsanddragonsbattlemarked/DemeoXDungeonsAndDragonsBattlemarked_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/demeoxdungeonsanddragonsbattlemarked/nswitch2_demeoxdungeonsanddragonsbattlemarked/DemeoXDungeonsAndDragonsBattlemarked_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/r6scqvyiajghi5cygmxy.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116331/Video/b61cd0beafaf614622de6e27ab59a2797ec1a7aa31d413db784068678ef513f2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116331/Video/b61cd0beafaf614622de6e27ab59a2797ec1a7aa31d413db784068678ef513f2.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Demeo-x-Dungeons-Dragons-Battlemarked-3113875.html",
+        "updatedAt": "2026-12-29T23:24:03.062Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/demeo-x-dungeons-and-dragons-battlemarked-switch-2/",
+        "updatedAt": "2026-12-29T23:24:03.062Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/demeo-x-dungeons-and-dragons-battlemarked",
+        "updatedAt": "2026-12-29T23:24:03.062Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ]
+  }
+}

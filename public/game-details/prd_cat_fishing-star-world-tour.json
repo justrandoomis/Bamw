@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_fishing-star-world-tour",
+  "slug": "fishing-star-world-tour",
+  "title": "Fishing Star: World Tour",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:02:48.408Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "© WFS",
+    "publisher": "WRIGHT FLYER STUDIOS",
+    "genres": [
+      "Action",
+      "Sports"
+    ],
+    "completionMain": 8,
+    "completionExtras": 11,
+    "completionAll": 20,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fishing-star-world-tour-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2019-01-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.6 GB",
+    "downloadSizeGb": 2.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_FishingStarWorldTour_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fishing_star_world_tour/NSwitchDS_FishingStarWorldTour_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fishing_star_world_tour/NSwitchDS_FishingStarWorldTour_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fishing_star_world_tour/NSwitchDS_FishingStarWorldTour_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fishing_star_world_tour/NSwitchDS_FishingStarWorldTour_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fishing_star_world_tour/NSwitchDS_FishingStarWorldTour_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000010459/42bb0916ab4a9a054bb40784494890ab636791f0fcf62d2b739ad651eb42208c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000010459/c5cb8b7e57207909cbb2d1c182fa182255ddbf54cacddf187a861ad182b70c96",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000010459/8fb95fac6c950609526b718097ee7b50f6571e893b2b25798937c0038a68658f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000010459/Video/c2d45a142656ce5968a8e8f7364825b698ade76fcfd6a180dd7dfe8aa590bba8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000010459/Video/c2d45a142656ce5968a8e8f7364825b698ade76fcfd6a180dd7dfe8aa590bba8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Fishing-Star-World-Tour-1502974.html",
+        "updatedAt": "2026-12-29T19:59:48.434Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fishing-star-world-tour-switch/",
+        "updatedAt": "2026-12-29T19:59:48.434Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fishing-star-world-tour",
+        "updatedAt": "2026-12-29T19:59:48.434Z"
+      }
+    ]
+  }
+}

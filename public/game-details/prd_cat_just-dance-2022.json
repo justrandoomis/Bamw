@@ -1,0 +1,50 @@
+{
+  "id": "prd_cat_just-dance-2022",
+  "slug": "just-dance-2022",
+  "title": "Just Dance 2022",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:47:04.641Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft Paris",
+    "publisher": "Ubisoft",
+    "releaseDate": "2021-11-04",
+    "genres": [
+      "Music"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 28,
+    "completionAll": 90,
+    "numberOfPlayers": "Offline (1 - 6), Online (99)",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000040287/02057bd85e7bd204dbc4bfaa480ad36992b9bad0116e53ab5d13190ae455454a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000040287/aaa8cac4e57381e99f9f1a7ebc92318c06cf7cc8c970401f4e3c633006e30401",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000040287/72492f4875b785e12a59be74fd47e9a0e9ffa175557654c48149f6e90e5b833e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/just-dance-2022",
+        "updatedAt": "2026-12-29T19:29:32.367Z"
+      }
+    ]
+  }
+}

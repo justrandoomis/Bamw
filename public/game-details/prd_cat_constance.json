@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_constance",
+  "slug": "constance",
+  "title": "Constance",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:51:45.881Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Blue Backpack",
+    "publisher": "btf",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 7,
+    "completionExtras": 10.5,
+    "completionAll": 13,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/constance-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-07-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dsxxi8r85mpairszfsvx",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000123444/cb04675c8805326cf39be3ad29c970b81599d4d3f2f27f51504ca0b820d0a3ef",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/sqzjsjn4kgxdao3vvxvh",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/wt5jedivt889ajqumyfq",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/a5su2jru8wjgvbemzqvn",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/xit3mordpo0bdfakkbut",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/cljqemqxf9tw8eyznlky",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/wvprgvevjhrskmnrlwg1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000075950/401c10b620da29b233a663c69c7c3a48d8772094d22b1ca5a19abc3f6c6c4075",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ekgyyunnctfppoli1x7t.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123444/Video/d7f00e3d6d93ba43f896e038251bac4fb5c5c441dd3d461b18f234a5b0b4e39d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123444/Video/d7f00e3d6d93ba43f896e038251bac4fb5c5c441dd3d461b18f234a5b0b4e39d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Constance-3147357.html",
+        "updatedAt": "2026-12-29T19:39:35.826Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/constance-switch-2/",
+        "updatedAt": "2026-12-29T19:39:35.826Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/constance",
+        "updatedAt": "2026-12-29T19:39:35.826Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

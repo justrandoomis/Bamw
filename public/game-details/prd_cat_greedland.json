@@ -1,0 +1,145 @@
+{
+  "id": "prd_cat_greedland",
+  "slug": "greedland",
+  "title": "Greedland",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:20:18.712Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "VaMP He",
+    "publisher": "Gamersky Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG",
+      "Shooter"
+    ],
+    "completionMain": 4,
+    "completionExtras": 10.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/greedland-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-03-05",
+    "supportedLanguages": "Japanese, English, French, German, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, French, German, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "652.0 MB",
+    "downloadSizeGb": 0.63671875,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/greedland/16x9_Greedland_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/greedland/nswitch_greedland/Greedland_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/greedland/nswitch_greedland/Greedland_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/greedland/nswitch_greedland/Greedland_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/greedland/nswitch_greedland/Greedland_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/greedland/nswitch_greedland/Greedland_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/greedland/nswitch_greedland/Greedland_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000102544/1feb7c5ecd898ad2f9a14967fd61229b941a16ccb675174b90a4ec8fce172d6e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000102544/cc17522b1a70d422b1eb86a805e15e375b65e11f8dcc812d45e8417b84ec4a68",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000102544/97ddc2f9e983726c344cb11dda41a2baeeb3400414c6e6e0d600f8570fe18ef6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000102544/14c5ed0980491ac13bb0bddcc28923004f1dfc60c7d5d5a771cfdae764dbc769",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000102544/1423dcc1af81655a4c72630909241c6f5876bea7cae09b8705fa070e382436f5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000102544/69ea580bfb9c8fc82f5c922e67d788a568c5acb409999311224b5af7bfa50463",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Greedland-3027165.html",
+        "updatedAt": "2026-12-29T22:18:20.341Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/greedland-switch/",
+        "updatedAt": "2026-12-29T22:18:20.341Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/greedland",
+        "updatedAt": "2026-12-29T22:18:20.341Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/greedland/1x1_Greedland_image500w.jpg"
+  }
+}

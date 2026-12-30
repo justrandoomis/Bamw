@@ -1,0 +1,143 @@
+{
+  "id": "prd_cat_super-bomberman-r-2",
+  "slug": "super-bomberman-r-2",
+  "title": "Super Bomberman R 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:34:22.649Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KONAMI",
+    "publisher": "KONAMI",
+    "genres": [
+      "Action",
+      "Party",
+      "Puzzle"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 11,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/super-bomberman-r-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-09-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.1 GB",
+    "downloadSizeGb": 5.1,
+    "numberOfPlayers": "Single System (1-8), Online (1-64)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-64",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_SuperBombermanR2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_superbombermanr2/NSwitch_SuperBombermanR2_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_superbombermanr2/NSwitch_SuperBombermanR2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_superbombermanr2/NSwitch_SuperBombermanR2_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_superbombermanr2/NSwitch_SuperBombermanR2_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_superbombermanr2/NSwitch_SuperBombermanR2_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_superbombermanr2/NSwitch_SuperBombermanR2_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000051702/8d31e3b349a42b7d0b01b2fc2734788390f7862f720178d825875a024f988059",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000051702/b67237a1fc43180cba5e6a4219705d439581eec00a2b193851fa6c747d79c4b5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000051702/3b57d54d2c351db7567ae980880e2633c590b7cca115290b1196bf8b38a11e2c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051702/Video/2c60e1fa6f52dc3de66cf2a7634db1ea56cfde129c4ff24d4667173a6af7d854.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000051702/Video/2c60e1fa6f52dc3de66cf2a7634db1ea56cfde129c4ff24d4667173a6af7d854.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SUPER-BOMBERMAN-R-2-2233188.html",
+        "updatedAt": "2026-12-29T19:13:31.410Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/super-bomberman-r-2-switch/",
+        "updatedAt": "2026-12-29T19:13:31.410Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-bomberman-r-2",
+        "updatedAt": "2026-12-29T19:13:31.410Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A79SA.jpg",
+        "updatedAt": "2026-12-29T23:34:22.649Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_SuperBombermanR2_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A79SA-US-943034e9a82a.jpg"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_unspottable",
+  "slug": "unspottable",
+  "title": "Unspottable",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:54:47.919Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "GrosChevaux",
+    "publisher": "GrosChevaux",
+    "genres": [
+      "Party",
+      "Fighting"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/unspottable-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-01-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1014.0 MB",
+    "downloadSizeGb": 0.990234375,
+    "numberOfPlayers": "2-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Unspottable_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unspottable/NSwitchDS_Unspottable_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unspottable/NSwitchDS_Unspottable_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unspottable/NSwitchDS_Unspottable_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unspottable/NSwitchDS_Unspottable_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unspottable/NSwitchDS_Unspottable_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unspottable/NSwitchDS_Unspottable_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000036918/8917a9d088daae4b13d7a4f8e83efd765e47cebdf1b106ef1539192d68f19c80",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/qlrrmnldsw8vrtzhtoti.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000036918/Video/5e8005295b32acd7c7f0ed39d6c0dd16e376c51b61aa98cffe5c253abd1bb8de.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000036918/Video/5e8005295b32acd7c7f0ed39d6c0dd16e376c51b61aa98cffe5c253abd1bb8de.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Unspottable-1899096.html",
+        "updatedAt": "2026-12-29T19:44:50.308Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/unspottable-switch/",
+        "updatedAt": "2026-12-29T19:44:50.308Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/unspottable",
+        "updatedAt": "2026-12-29T19:44:50.308Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA2MCA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Unspottable_image500w.jpg"
+  }
+}

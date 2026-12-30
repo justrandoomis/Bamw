@@ -1,0 +1,158 @@
+{
+  "id": "prd_cat_azure-striker-gunvolt-3",
+  "slug": "azure-striker-gunvolt-3",
+  "title": "Azure Striker Gunvolt 3",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:59:29.462Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Inti Creates",
+    "developer": "INTI CREATES",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/azure-striker-gunvolt-3-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-07-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.1 GB",
+    "downloadSizeGb": 4.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_AzureStrikerGunvolt3_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_azurestrikergunvolt3/NSwitchDS_AzureStrikerGunvolt3_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_azurestrikergunvolt3/NSwitchDS_AzureStrikerGunvolt3_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_azurestrikergunvolt3/NSwitchDS_AzureStrikerGunvolt3_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_azurestrikergunvolt3/NSwitchDS_AzureStrikerGunvolt3_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_azurestrikergunvolt3/NSwitchDS_AzureStrikerGunvolt3_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_azurestrikergunvolt3/NSwitchDS_AzureStrikerGunvolt3_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039779/aacbf9b850db6cce01dcaec381122c2a0a65a22c02c917f10705334b866d2110",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039779/043399ad8b4a40ce34447ebcb65b532bdfbe142bdb7f4f3f5c11b796414dc872",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039779/3ee72efeca19d7b126318da89b1580278b4befaae48d19e44d6099f734b15d04",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039779/3369439736eb5af4555a820e18cbf6231ca595ef8d78a814f3ae93b0e6df89e0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039779/Video/d7f7a1e61bede340534eadee342bcadc2f8d796b98f0bd3b6ae7995a363c9dd5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039779/Video/d7f7a1e61bede340534eadee342bcadc2f8d796b98f0bd3b6ae7995a363c9dd5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Azure-Striker-GUNVOLT-3-2234554.html",
+        "updatedAt": "2026-12-29T19:54:05.956Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/azure-striker-gunvolt-3-switch/",
+        "updatedAt": "2026-12-29T19:54:05.956Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A325A.jpg",
+        "updatedAt": "2026-12-29T23:59:29.462Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "EX Image Pulses: Carrera, Gibril, and Milas pack"
+      },
+      {
+        "name": "EX Image Pulses: Nova and Desna pack"
+      },
+      {
+        "name": "EX Image Pulses: Merak and Teseo pack"
+      },
+      {
+        "name": "EX Image Pulses: Elise and Asroc pack"
+      },
+      {
+        "name": "EX Image Pulses: Stratos and Ghauri"
+      }
+    ],
+    "nintendoGameCode": "HACPA325A",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_AzureStrikerGunvolt3_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A325A-US-6ea785545f77.jpg"
+  }
+}

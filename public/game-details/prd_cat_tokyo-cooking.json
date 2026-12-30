@@ -1,0 +1,156 @@
+{
+  "id": "prd_cat_tokyo-cooking",
+  "slug": "tokyo-cooking",
+  "title": "Tokyo Cooking",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:26:28.280Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "REDDEER.GAMES",
+    "genres": [
+      "Adventure",
+      "Education",
+      "Simulation",
+      "Lifestyle"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tokyo-cooking-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-05-17",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Oceanic Fish Set"
+      },
+      {
+        "name": "Cherry Blossom Set"
+      },
+      {
+        "name": "Majestic Fuji Set"
+      },
+      {
+        "name": "Sky Heron Set"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tokyocooking/2x1_TokyoCooking_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tokyocooking/nswitchds_tokyocooking/TokyoCooking_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tokyocooking/nswitchds_tokyocooking/TokyoCooking_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tokyocooking/nswitchds_tokyocooking/TokyoCooking_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tokyocooking/nswitchds_tokyocooking/TokyoCooking_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tokyocooking/nswitchds_tokyocooking/TokyoCooking_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tokyocooking/nswitchds_tokyocooking/TokyoCooking_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076392/624c6007220c1da5477ab9448843977b265f10f017d84ee8cfb11d443d6b3e33",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076392/b379b6ba23b35c3ea81ed8a9e50e0b025077c0cd6fc3e346ccdf95e317873818",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076392/3561ae6d626074f063bbd1be0aa83faad319bf5004e5a5dccb0a2daafc1052c5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076392/8adc6edc3bc170f49ccbf5ec04a44f58c9da8228a35b80552925b2183569d8d8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wjefistdfskth6kgwpzv.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000076392/Video/511e2363ba5fd97ea5b4af06dc3772ce9d60afea4dd558ad5eeba8e7d245e8ab.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000076392/Video/511e2363ba5fd97ea5b4af06dc3772ce9d60afea4dd558ad5eeba8e7d245e8ab.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000076392/Video/f29c7c20182b9146475cf96a25a72ffbd4ba1734809489c4ce81c738a3e185bb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000076392/Video/f29c7c20182b9146475cf96a25a72ffbd4ba1734809489c4ce81c738a3e185bb.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Tokyo-Cooking-2834781.html",
+        "updatedAt": "2026-12-29T22:38:35.203Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tokyo-cooking-switch/",
+        "updatedAt": "2026-12-29T22:38:35.203Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tokyo-cooking",
+        "updatedAt": "2026-12-29T22:38:35.203Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/tokyocooking/1x1_TokyoCooking_image500w.jpg"
+  }
+}

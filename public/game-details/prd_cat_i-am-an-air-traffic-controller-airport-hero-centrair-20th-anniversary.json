@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_i-am-an-air-traffic-controller-airport-hero-centrair-20th-anniversary",
+  "slug": "i-am-an-air-traffic-controller-airport-hero-centrair-20th-anniversary",
+  "title": "I am an Air Traffic Controller AIRPORT HERO Centrair 20TH ANNIVERSARY",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:18.282Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Sonic Powered",
+    "genres": [
+      "Puzzle",
+      "Simulation",
+      "Strategy",
+      "Other"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/i-am-an-air-traffic-controller-airport-hero-centrair-20th-anniversary-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-12-11",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "957.0 MB",
+    "downloadSizeGb": 0.9345703125,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Centrair Special Pack"
+      },
+      {
+        "name": "Centrair Expert Pack"
+      },
+      {
+        "name": "Centrair LongScenario Pack"
+      },
+      {
+        "name": "Centrair Special Pack 2"
+      },
+      {
+        "name": "Centrair AllEvent Pack"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/iamanairtrafficcontrollerairportherocentrair/2x1_IAmAnAirTrafficControllerAirportHeroCentrair_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/iamanairtrafficcontrollerairportherocentrair/nswitchds_iamanairtrafficcontrollerairportherocentrair/IAmAnAirTrafficControllerAirportHeroCentrair_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/iamanairtrafficcontrollerairportherocentrair/nswitchds_iamanairtrafficcontrollerairportherocentrair/IAmAnAirTrafficControllerAirportHeroCentrair_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/iamanairtrafficcontrollerairportherocentrair/nswitchds_iamanairtrafficcontrollerairportherocentrair/IAmAnAirTrafficControllerAirportHeroCentrair_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/iamanairtrafficcontrollerairportherocentrair/nswitchds_iamanairtrafficcontrollerairportherocentrair/IAmAnAirTrafficControllerAirportHeroCentrair_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/iamanairtrafficcontrollerairportherocentrair/nswitchds_iamanairtrafficcontrollerairportherocentrair/IAmAnAirTrafficControllerAirportHeroCentrair_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/cgmvswd29abudg0efguu.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086453/Video/b4332df0a8be2be278f3455d03a25dd63a9272575959c573aca70714090077d8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086453/Video/b4332df0a8be2be278f3455d03a25dd63a9272575959c573aca70714090077d8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/I-am-an-Air-Traffic-Controller-AIRPORT-HERO-Centrair-20TH-ANNIVERSARY-2704592.html",
+        "updatedAt": "2026-12-29T22:20:32.577Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/i-am-an-air-traffic-controller-airport-hero-centrair-20th-anniversary-switch/",
+        "updatedAt": "2026-12-29T22:20:32.577Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/i-am-an-air-traffic-controller-airport-hero-centrair-20th-anniversary-edition",
+        "updatedAt": "2026-12-29T22:20:32.577Z"
+      }
+    ]
+  }
+}

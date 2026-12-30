@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_fantasy-aquarium",
+  "slug": "fantasy-aquarium",
+  "title": "Fantasy Aquarium",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:07:46.035Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Happy Player",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fantasy-aquarium-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Music",
+      "Simulation",
+      "Strategy",
+      "Lifestyle"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-11-20",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "487.0 MB",
+    "downloadSizeGb": 0.4755859375,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fantasyaquarium/16x9_FantasyAquarium_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fantasyaquarium/nswitch_fantasyaquarium/FantasyAquarium_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fantasyaquarium/nswitch_fantasyaquarium/FantasyAquarium_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fantasyaquarium/nswitch_fantasyaquarium/FantasyAquarium_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fantasyaquarium/nswitch_fantasyaquarium/FantasyAquarium_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fantasyaquarium/nswitch_fantasyaquarium/FantasyAquarium_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fantasyaquarium/nswitch_fantasyaquarium/FantasyAquarium_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000097547/ebb90c81c7cf8ba1439aff9bddcd20ad1675b0bbc08248bf239185486827d5ff",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000097547/b85fb0fc1f412c80553a3a60245a840f749536898aafd7992c34f1786cbe097d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000097547/4db6414aaf735f7989dc452cb94c08f3c3590fa3bfe259ff89553cdb44bca878",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000097547/10d7c53be5980a59cd17dc0fc21c0a848dd3943e09b511df2a0cbd8c736440b1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Fantasy-Aquarium-2958146.html",
+        "updatedAt": "2026-12-29T20:09:46.266Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fantasy-aquarium-switch/",
+        "updatedAt": "2026-12-29T20:09:46.266Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fantasyaquarium/1x1_FantasyAquarium_image500w.jpg"
+  }
+}

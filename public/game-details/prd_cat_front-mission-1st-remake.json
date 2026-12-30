@@ -1,0 +1,178 @@
+{
+  "id": "prd_cat_front-mission-1st-remake",
+  "slug": "front-mission-1st-remake",
+  "title": "FRONT MISSION 1st: Remake",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:10:35.512Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Forever Entertainment S A",
+    "publisher": "Forever Entertainment",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 25,
+    "completionExtras": 39,
+    "completionAll": 56.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/front-mission-1st-remake-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-11-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "7.2 GB",
+    "downloadSizeGb": 7.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_FrontMission1stRemake_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_frontmission1stremake/NSwitchDS_FrontMission1stRemake_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_frontmission1stremake/NSwitchDS_FrontMission1stRemake_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_frontmission1stremake/NSwitchDS_FrontMission1stRemake_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_frontmission1stremake/NSwitchDS_FrontMission1stRemake_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_frontmission1stremake/NSwitchDS_FrontMission1stRemake_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_frontmission1stremake/NSwitchDS_FrontMission1stRemake_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050513/b6eab69b91f47308418b5191e432c64e272a142f4a0906966bfe9942c1f58ce4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050513/fbfccad3aa4111f8e7b82c07367c9f183dbee677ab83737476225e69ccf9b20f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050513/5d06c238979735fb943ccaa998435d6bf975635c247ff63cd62f23865941726b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050513/2d6216529a6c3b248a569003dfe11623ee9e9ea036487a58c1186522b911c991",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050513/293ffbde5bbf4d8a9f610739c29bf7edb592f52e60e84956d3da015bef975024",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050513/7117971249842bb328d9299a9853130c891b240ec2ad43c3a3986d3d39bdf90a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/msnuvxvcvaxfyvqqabpx.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050513/Video/336d1948d1ea2f2ccc4aaa906e81cf922aa17f186eef2774e789f63828e5431b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050513/Video/336d1948d1ea2f2ccc4aaa906e81cf922aa17f186eef2774e789f63828e5431b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050513/Video/6a933ac498a9d065b19a5277cbd4ce8f06602f8b18eeb235570e0acd56728e2a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050513/Video/6a933ac498a9d065b19a5277cbd4ce8f06602f8b18eeb235570e0acd56728e2a.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050513/Video/c0c804402b86d81638fd3e65e6e7e1873652d29a500bee0009b89d267c077718.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050513/Video/c0c804402b86d81638fd3e65e6e7e1873652d29a500bee0009b89d267c077718.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050513/Video/19c96faf2930878280849918621d37397ca03119f7e54243d74fb4692154e689.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050513/Video/19c96faf2930878280849918621d37397ca03119f7e54243d74fb4692154e689.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/FRONT-MISSION-1st-Remake-2171006.html",
+        "updatedAt": "2026-12-29T20:15:52.402Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/front-mission-1st-remake-switch/",
+        "updatedAt": "2026-12-29T20:15:52.402Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/front-mission-1st-remake",
+        "updatedAt": "2026-12-29T20:15:52.402Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A7UQA.jpg",
+        "updatedAt": "2026-12-30T00:10:35.512Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A7UQA-US-7bce973b952a.jpg"
+  }
+}

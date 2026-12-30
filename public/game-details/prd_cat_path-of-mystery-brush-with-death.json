@@ -1,0 +1,109 @@
+{
+  "id": "prd_cat_path-of-mystery-brush-with-death",
+  "slug": "path-of-mystery-brush-with-death",
+  "title": "Path of Mystery: Brush with Death",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:49:23.913Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Aksys Games",
+    "developer": "Imagineer/TOYBOX",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/path-of-mystery-a-brush-with-death-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-02-26",
+    "supportedLanguages": "English, Chinese",
+    "languages": "English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/pathofmysteryabrushwithdeath/16x9_PathOfMysteryABrushWithDeath_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/pathofmysteryabrushwithdeath/nswitch_pathofmysteryabrushwithdeath/PathOfMysteryABrushWithDeath_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/pathofmysteryabrushwithdeath/nswitch_pathofmysteryabrushwithdeath/PathOfMysteryABrushWithDeath_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/pathofmysteryabrushwithdeath/nswitch_pathofmysteryabrushwithdeath/PathOfMysteryABrushWithDeath_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/pathofmysteryabrushwithdeath/nswitch_pathofmysteryabrushwithdeath/PathOfMysteryABrushWithDeath_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/pathofmysteryabrushwithdeath/nswitch_pathofmysteryabrushwithdeath/PathOfMysteryABrushWithDeath_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104060/d7c6750d1ba0750ea71e52d6755081f14e05cc24c30f7ea0c80c1d219dc9bfbe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/xrjiuyevrboewnucoeuj.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000104060/Video/ef235221acf85064ce79ce184b956d6fed2be83daef933133415f2cbf6d75f35.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000104060/Video/ef235221acf85064ce79ce184b956d6fed2be83daef933133415f2cbf6d75f35.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000104060/Video/c08ee8ddf3b225295ca3013db2ce3c795be414eb458e64a97502964b0aa1c43d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000104060/Video/c08ee8ddf3b225295ca3013db2ce3c795be414eb458e64a97502964b0aa1c43d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Path-of-Mystery-A-Brush-with-Death-3010812.html",
+        "updatedAt": "2026-12-30T13:49:24.189Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/path-of-mystery-a-brush-with-death-switch/",
+        "updatedAt": "2026-12-30T13:49:24.189Z"
+      }
+    ]
+  }
+}

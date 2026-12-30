@@ -1,0 +1,135 @@
+{
+  "id": "prd_cat_dragon-quest-vii-reimagined",
+  "slug": "dragon-quest-vii-reimagined",
+  "title": "DRAGON QUEST VII Reimagined",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:16:49.884Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "HEXADRIVE",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "Role playing"
+    ],
+    "completionMain": 43,
+    "completionExtras": 57,
+    "completionAll": 77,
+    "releaseDate": "2026-02-05",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1",
+    "size": "4.64 GB",
+    "downloadSizeGb": 4.6396484375,
+    "product_code": "HACPBD9VA",
+    "nintendoGameCode": "HACPBD9VA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dragon-quest-vii-reimagined-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Latin American Spanish, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Latin American Spanish, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "dlc": [
+      {
+        "name": "The Road of Regal Wretches"
+      },
+      {
+        "name": "Luminary's Livery"
+      },
+      {
+        "name": "Jam-Packed Swag Bag"
+      },
+      {
+        "name": "White Wolf Costume"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070157/78759e8c3ad458d67d31fae6519a364ef6eb6eda9d9dcebb19b72e7aa48290e0",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070157/36bfc6d44a416740bca2a9411598209ac3b37ae1cbb2904a760a83135dd5aa0e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070157/ceb93b6924bb3f3eb6b8f0da54ab151dc91f38212e70c75064f0de1bb4c6b1bd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070157/a94f7f4b3d9e050a9be529763c246c09018ccdc52e401ebf04529845a722f617",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070157/8829d66889e69aeb0507030ca23a0795484740d5b97c08b810e67ee7d7d7bfd9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070157/2add4cb82377e2fd1fe2ed0b05f4b8ab0e6880c4db7b77d1c7721f8d9b110967",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000070157/e1bc32bff8bc6a16cd3f9b14af1aae615cb25c331c3cc2e2abbdea57f3e42205",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070157/Video/ef85e98b789e75a4c84a4c6af32e038bcc7808b119f831464d603f38bafc08a5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070157/Video/ef85e98b789e75a4c84a4c6af32e038bcc7808b119f831464d603f38bafc08a5.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070157/Video/64f8b421262b0aa5a7e8a9d955ba6b164bb3030bf4161a0fdb0ec63b145079dd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000070157/Video/64f8b421262b0aa5a7e8a9d955ba6b164bb3030bf4161a0fdb0ec63b145079dd.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dragon-quest-vii-reimagined-switch/",
+        "updatedAt": "2026-12-29T21:31:49.997Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dragon-quest-vii-reimagined",
+        "updatedAt": "2026-12-29T21:31:49.997Z"
+      }
+    ]
+  }
+}

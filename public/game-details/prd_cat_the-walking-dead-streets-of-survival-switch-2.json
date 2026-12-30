@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_the-walking-dead-streets-of-survival-switch-2",
+  "slug": "the-walking-dead-streets-of-survival-switch-2",
+  "title": "The Walking Dead: Streets of Survival [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:45.318Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Odaclick Game Studio",
+    "publisher": "Trailmark Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Arcade"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-walking-dead-streets-of-survival-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-09-18",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.2 GB",
+    "downloadSizeGb": 2.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "dlc": [
+      {
+        "name": "The Walking Dead: Streets of Survival - Arcade Apocalypse Pack"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ymrh8ojf7dzonk0tsbho",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000130302/ed4e4393cf0bffbde4387799004bf52b5e92a6f9c5ac8acae4fd0fbacb4e9417",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/afyl2qe1krble7jjilz2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/r4grgzhkr7w7yj25ocdx",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/qlcziab73mqetdwplzqx",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/e6am6t56tzprqqsv7nzj",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/y5bqa471wscxtidilzan",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/qvjjknkobkj78uf6qmu4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130302/Video/b7021273cae01f4da157d1dd0d26e82e2794a757223d201093f87ddd632dcace.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000130302/Video/b7021273cae01f4da157d1dd0d26e82e2794a757223d201093f87ddd632dcace.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/The-Walking-Dead-Streets-of-Survival-3155140.html",
+        "updatedAt": "2026-12-29T22:43:40.867Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-walking-dead-streets-of-survival-switch-2/",
+        "updatedAt": "2026-12-29T22:43:40.867Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-walking-dead-streets-of-survival",
+        "updatedAt": "2026-12-29T22:43:40.867Z"
+      }
+    ]
+  }
+}

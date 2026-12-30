@@ -1,0 +1,86 @@
+{
+  "id": "prd_cat_plants-vs-zombies-replanted",
+  "slug": "plants-vs-zombies-replanted",
+  "title": "Plants vs. Zombies: Replanted",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:52:21.921Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "EA",
+    "publisher": "Electronic Arts",
+    "genres": [
+      "Strategy"
+    ],
+    "completionMain": 5,
+    "completionExtras": 10.5,
+    "completionAll": 45.5,
+    "releaseDate": "2025-10-23",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "size": "3.16 GB",
+    "downloadSizeGb": 3.158203125,
+    "product_code": "BEEPAAXRA",
+    "nintendoGameCode": "BEEPAAXRA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/plants-vs-zombies-replanted-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Spanish, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Spanish, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode, 3002, 3003",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098462/b192bd37698dbead21d4b0ff84a8d5f985a804f93ad767a29f9127bbf7aa904d",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098462/96d9eaba20e89177ddfc3e300e0cfcd1ed3f62d6cfd956185a05ac5b267883dc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098462/203d6306bdc09e0c07add11c9ab901dd9c2adf11437300f44dfcd1b49ffae2aa",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098462/783244450a266a3ca103d5f07839feaa5f413049a12d59e104ca8ae198e84c97",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098462/88843601080f2d6bbf0a4fcebb6cef28d867c15b82b5a02a91b1c6318b8021e3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098462/7bf53aa92249f42664b94faa5eed29ff39516fd81f84817c34fb1da44549c4e0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098462/Video/e9bc1208ea0980a4840cd31540601ce7172b83fef3e7e8d94d63e8d9976e49da.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098462/Video/e9bc1208ea0980a4840cd31540601ce7172b83fef3e7e8d94d63e8d9976e49da.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/plants-vs-zombies-replanted-switch-2/",
+        "updatedAt": "2026-12-29T18:33:13.211Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/plants-vs-zombies-replanted",
+        "updatedAt": "2026-12-29T18:33:13.211Z"
+      }
+    ]
+  }
+}

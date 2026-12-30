@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_all-you-need-is-help",
+  "slug": "all-you-need-is-help",
+  "title": "All You Need is Help!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:58:44.797Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Q-Games",
+    "publisher": "Q-Games",
+    "genres": [
+      "Party",
+      "Puzzle"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/all-you-need-is-help-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-10-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.2 GB",
+    "downloadSizeGb": 4.2,
+    "numberOfPlayers": "Single System (4), Online (4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/allyouneedishelp/2x1_AllYouNeedIsHelp_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/allyouneedishelp/nswitchds_allyouneedishelp/AllYouNeedIsHelp_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/allyouneedishelp/nswitchds_allyouneedishelp/AllYouNeedIsHelp_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/allyouneedishelp/nswitchds_allyouneedishelp/AllYouNeedIsHelp_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/allyouneedishelp/nswitchds_allyouneedishelp/AllYouNeedIsHelp_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/allyouneedishelp/nswitchds_allyouneedishelp/AllYouNeedIsHelp_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076037/d4493d5f1c87995faa4a751c980a3d3fea2439c5fd485d155cd4b814fcdb9306",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/fxz4t37nemxqh8n97d6r.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/All-You-Need-is-Help-2664235.html",
+        "updatedAt": "2026-12-29T19:51:50.239Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/all-you-need-is-help-switch/",
+        "updatedAt": "2026-12-29T19:51:50.239Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/all-you-need-is-help",
+        "updatedAt": "2026-12-29T19:51:50.239Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "All You Need is Help: The Lively Friends Pack"
+      }
+    ]
+  }
+}

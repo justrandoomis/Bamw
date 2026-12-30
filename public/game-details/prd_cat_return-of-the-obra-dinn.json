@@ -1,0 +1,138 @@
+{
+  "id": "prd_cat_return-of-the-obra-dinn",
+  "slug": "return-of-the-obra-dinn",
+  "title": "Return of the Obra Dinn",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:46:09.657Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Lucas Pope",
+    "publisher": "3909",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 8,
+    "completionExtras": 9.5,
+    "completionAll": 10.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/return-of-the-obra-dinn-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-10-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.3 GB",
+    "downloadSizeGb": 2.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_ReturnOfTheObraDinn_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_returnoftheobradinn/NSwitchDS_ReturnOfTheObraDinn_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_returnoftheobradinn/NSwitchDS_ReturnOfTheObraDinn_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_returnoftheobradinn/NSwitchDS_ReturnOfTheObraDinn_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_returnoftheobradinn/NSwitchDS_ReturnOfTheObraDinn_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_returnoftheobradinn/NSwitchDS_ReturnOfTheObraDinn_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_returnoftheobradinn/NSwitchDS_ReturnOfTheObraDinn_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020339/cb189f5ed648e722261c833e9dde76f6936c30ddd9bd2de9e092e9cb1d8cd291",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020339/1a74f6f989c5e2046e7dcb7ad281109f01fb654dfe21775fbd94095003212fd1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020339/6bd4306937bcdc84ab94262e1d6e95a3b3a7a78af3044724c6758673b71547d7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020339/a7c317c6fa73c257fd57e708bfc35e496ee2c0af7b03570772ee54263d1937b9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020339/Video/6630941a5ba3806b865381117870b11531a544b7f980c4c6c7f0385878a3fa43.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020339/Video/6630941a5ba3806b865381117870b11531a544b7f980c4c6c7f0385878a3fa43.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Return-of-the-Obra-Dinn-1633060.html",
+        "updatedAt": "2026-12-29T19:27:56.470Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/return-of-the-obra-dinn-switch/",
+        "updatedAt": "2026-12-29T19:27:56.470Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/return-of-the-obra-dinn",
+        "updatedAt": "2026-12-29T19:27:56.470Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AULSA.jpg",
+        "updatedAt": "2026-12-29T23:46:09.657Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AULSA-US-fe626d708cdd.jpg"
+  }
+}

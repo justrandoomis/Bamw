@@ -1,0 +1,134 @@
+{
+  "id": "prd_cat_neon-clash-echoes-of-the-lost",
+  "slug": "neon-clash-echoes-of-the-lost",
+  "title": "Neon Clash -Echoes of the Lost-",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:55.235Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Voltage",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 27.5,
+    "completionAll": 42.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/neon-clash-echoes-of-the-lost-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-12-24",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoCloudSaves": true,
+    "size": "7.9 GB",
+    "downloadSizeGb": 7.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/neonclashechoesofthelost/16x9_NeonClashEchoesOfTheLost_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/neonclashechoesofthelost/nswitch_neonclashechoesofthelost/NeonClashEchoesOfTheLost_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/neonclashechoesofthelost/nswitch_neonclashechoesofthelost/NeonClashEchoesOfTheLost_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/neonclashechoesofthelost/nswitch_neonclashechoesofthelost/NeonClashEchoesOfTheLost_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/neonclashechoesofthelost/nswitch_neonclashechoesofthelost/NeonClashEchoesOfTheLost_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/neonclashechoesofthelost/nswitch_neonclashechoesofthelost/NeonClashEchoesOfTheLost_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/neonclashechoesofthelost/nswitch_neonclashechoesofthelost/NeonClashEchoesOfTheLost_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110129/0ef51457d1b0a382af0b21226a39f2409414d4ba8a40b32c7c3ee64bf063dfb6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110129/e1fe0b77ad333eb7ef286e8b04900ecb7dc5ee9a0374503a700b4952062eb062",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110129/fab4ce533a9a0e3805c9848052c7bd47022b9bfeb0bf4260cc439e041368e600",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110129/8b17055952c017983c4a5bd87684392144050faa72806b9387a8f27003c4af95",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110129/68ac59f4060ad96909529db8984c0d021c4e5cbf2838cfdf6343ae587dc25528",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000110129/Video/575f8c8905181b2a5d319965c8be1bff72b6c0a4697dc4c1e288e470ca7e7abe.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000110129/Video/575f8c8905181b2a5d319965c8be1bff72b6c0a4697dc4c1e288e470ca7e7abe.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Neon-Clash-Echoes-of-the-Lost-2995037.html",
+        "updatedAt": "2026-12-29T22:26:56.710Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/neon-clash-echoes-of-the-lost-switch/",
+        "updatedAt": "2026-12-29T22:26:56.710Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/neon-clash-echoes-of-the-lost",
+        "updatedAt": "2026-12-29T22:26:56.710Z"
+      }
+    ]
+  }
+}

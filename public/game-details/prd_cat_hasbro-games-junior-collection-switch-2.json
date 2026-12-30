@@ -1,0 +1,113 @@
+{
+  "id": "prd_cat_hasbro-games-junior-collection-switch-2",
+  "slug": "hasbro-games-junior-collection-switch-2",
+  "title": "Hasbro Games Junior Collection [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:04.366Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Casual Brothers",
+    "publisher": "Outright Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hasbro-games-junior-collection-switch-2/",
+    "genres": [
+      "Tabletop"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-11-06",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese, Polish",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/v2gbaawjpmzyomup2czv",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121956/0b6906c6f3729246b8bc6361077856ae9c100010388460f26320b1da339f8572",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121956/42ea4e5e5ad4235971dc81c207d9c426d346bdacab43d42e6e549d9ceb1ba22a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121956/a0326871bb7044e7c70497f5c9f1b906c8a3346f2738a07f6ff4e8eefb6cf3ef",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121956/b905bbaa65a115d09187afd1c8f8fcc35f3ec3ebf035464583a8ca6c60386eaa",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121956/619bd0a2d5a400ca52e7c16c5915042fb02b26f73f44212257efad0768e14e00",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121956/3b5e284becd68d2f1492b34fea0db3bcfef77c9c8b1dc7bbc7c88a4c231df4c4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wqsziskrkmqdijcczsx9.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000121956/Video/8d882526b0f17865f91b77f061cf4b7a96355371f4926cea58577e70e695b518.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000121956/Video/8d882526b0f17865f91b77f061cf4b7a96355371f4926cea58577e70e695b518.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000121956/Video/6469998e89707b4ca073532ddce936916dc02a3d5c54cf3cb06aca47f0d30d91.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000121956/Video/6469998e89707b4ca073532ddce936916dc02a3d5c54cf3cb06aca47f0d30d91.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000121956/Video/4fa7d25159453bad818763cb8e73290da90eca6edc35f00eb1f78220edce4f0e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000121956/Video/4fa7d25159453bad818763cb8e73290da90eca6edc35f00eb1f78220edce4f0e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Hasbro-Games-Junior-Collection-3157482.html",
+        "updatedAt": "2026-12-29T22:42:41.560Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hasbro-games-junior-collection-switch-2/",
+        "updatedAt": "2026-12-29T22:42:41.560Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hasbro-games-junior-collection",
+        "updatedAt": "2026-12-29T22:42:41.560Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "id": "prd_cat_the-legend-of-heroes-trails-through-daybreak-ii",
+  "slug": "the-legend-of-heroes-trails-through-daybreak-ii",
+  "title": "The Legend of Heroes: Trails through Daybreak II",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:32:00.344Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nihon Falcom , PH3",
+    "publisher": "NIS America",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 45.5,
+    "completionExtras": 73.5,
+    "completionAll": 94.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-legend-of-heroes-trails-through-daybreak-ii-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-02-14",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "16.6 GB",
+    "downloadSizeGb": 16.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thelegendofheroestrailsthroughdaybreakii/2x1_TheLegendOfHeroesTrailsThroughDaybreakII_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thelegendofheroestrailsthroughdaybreakii/nswitch_thelegendofheroestrailsthroughdaybreakii/TheLegendOfHeroesTrailsThroughDaybreakII_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thelegendofheroestrailsthroughdaybreakii/nswitch_thelegendofheroestrailsthroughdaybreakii/TheLegendOfHeroesTrailsThroughDaybreakII_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thelegendofheroestrailsthroughdaybreakii/nswitch_thelegendofheroestrailsthroughdaybreakii/TheLegendOfHeroesTrailsThroughDaybreakII_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thelegendofheroestrailsthroughdaybreakii/nswitch_thelegendofheroestrailsthroughdaybreakii/TheLegendOfHeroesTrailsThroughDaybreakII_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thelegendofheroestrailsthroughdaybreakii/nswitch_thelegendofheroestrailsthroughdaybreakii/TheLegendOfHeroesTrailsThroughDaybreakII_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thelegendofheroestrailsthroughdaybreakii/nswitch_thelegendofheroestrailsthroughdaybreakii/TheLegendOfHeroesTrailsThroughDaybreakII_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084437/Video/1f2dd5e3eab1498af056843d9247839206844aa4e751d523524673e510593a20.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084437/Video/1f2dd5e3eab1498af056843d9247839206844aa4e751d523524673e510593a20.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Heroes-Trails-through-Daybreak-II-2745150.html",
+        "updatedAt": "2026-12-29T19:09:25.883Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-legend-of-heroes-trails-through-daybreak-ii-switch/",
+        "updatedAt": "2026-12-29T19:09:25.883Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-legend-of-heroes-trails-through-daybreak-ii",
+        "updatedAt": "2026-12-29T19:09:25.883Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BHPXD.jpg",
+        "updatedAt": "2026-12-29T23:32:00.344Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Trails through Daybreak II - Shizuna's 'Z1 Pit Girl' Attire"
+      },
+      {
+        "name": "Trails through Daybreak II - Agnès' 'Z1 Pit Girl' Attire"
+      },
+      {
+        "name": "Trails through Daybreak II - Elaine's 'Z1 Pit Girl' Attire"
+      },
+      {
+        "name": "Trails through Daybreak II - Item Pack: The Crimson Grendel Set"
+      },
+      {
+        "name": "Trails through Daybreak II - Triple Contents Set"
+      },
+      {
+        "name": "Trails through Daybreak II - Winning Poster Contest Art"
+      },
+      {
+        "name": "Trails through Daybreak II - Xipha Basic Quartz Set"
+      },
+      {
+        "name": "Trails through Daybreak II - Renne's 'Grimkitty' Attire"
+      },
+      {
+        "name": "Trails through Daybreak II - Free Sample Set Vol. 1"
+      },
+      {
+        "name": "Trails through Daybreak II - Free Sample Set Vol. 2"
+      },
+      {
+        "name": "Trails through Daybreak II - Free Sample Set Vol. 3"
+      },
+      {
+        "name": "Trails through Daybreak II - Costume Pack"
+      },
+      {
+        "name": "Trails through Daybreak II - Accessory Pack"
+      },
+      {
+        "name": "Trails through Daybreak II - Holo Core Voice Pack"
+      },
+      {
+        "name": "Trails through Daybreak II - BGM Pack"
+      },
+      {
+        "name": "Trails through Daybreak II - Starter Pack"
+      },
+      {
+        "name": "Trails through Daybreak II - Advanced Pack"
+      },
+      {
+        "name": "Trails through Daybreak II - Digital Deluxe Upgrade"
+      },
+      {
+        "name": "Trails through Daybreak II - Digital Ultimate Upgrade"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thelegendofheroestrailsthroughdaybreakii/1x1_TheLegendOfHeroesTrailsThroughDaybreakII_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BHPXD-US-31554afeced6.jpg"
+  }
+}

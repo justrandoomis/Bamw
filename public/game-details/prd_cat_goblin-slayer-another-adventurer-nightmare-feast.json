@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_goblin-slayer-another-adventurer-nightmare-feast",
+  "slug": "goblin-slayer-another-adventurer-nightmare-feast",
+  "title": "Goblin Slayer -Another Adventurer- Nightmare Feast",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:12:54.703Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "APOLLOSOFT , mebius.",
+    "publisher": "RED ART GAMES",
+    "genres": [
+      "Role playing",
+      "Strategy"
+    ],
+    "completionMain": 22,
+    "releaseDate": "2024-11-15",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "2.63 GB",
+    "downloadSizeGb": 2.630859375,
+    "product_code": "HACPBBUXB",
+    "nintendoGameCode": "HACPBBUXB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/goblin-slayer-another-adventurer-nightmare-feast-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, American English",
+    "languages": "Japanese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083388/e4d2577dd68948b2a5822bb79ff6a74ba7f9b8054a023464008b163ab27fe20f",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083388/f42e0544e97197fc7d26698ba6943db58079f573ee39ff967c9141529a0a7ed1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083388/f4c62389827714b757a7f9b7a25aa7d40729a9f0e98f69ae5c07b69b2b035b17",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083388/69088531222fe9d943dda1681bf4b3edff49230d0f1fddf15fb04b23fc100036",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083388/defa79e108ec1073fb3c38035a782314c7b5665fb3c9c2d33d360262c3c7c6e2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083388/ebe5a4bd85f332283948f888fa29db340ba2989f315180e886e66615265920a6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083388/9e0b110570cbaad7ba19f62e13ca5dbed4c41d9d3ba6e5f5f7db47f5bf5c2117",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083388/Video/81cdba784c883efce31732151a311d6b793ebbdd6ad69802245d7b3dcf25de84.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083388/Video/81cdba784c883efce31732151a311d6b793ebbdd6ad69802245d7b3dcf25de84.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/goblin-slayer-another-adventurer-nightmare-feast-switch/",
+        "updatedAt": "2026-12-30T00:12:54.810Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/goblin-slayer-another-adventurer-nightmare-feast",
+        "updatedAt": "2026-12-30T00:12:54.810Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BBUXB.jpg",
+        "updatedAt": "2026-12-30T00:12:54.703Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BBUXB-US-cbbe3e86a555.jpg"
+  }
+}

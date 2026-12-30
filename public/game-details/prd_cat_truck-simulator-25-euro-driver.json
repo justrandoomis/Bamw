@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_truck-simulator-25-euro-driver",
+  "slug": "truck-simulator-25-euro-driver",
+  "title": "Truck Simulator 25: Euro Driver",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:26:41.674Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "GreenWookland Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/truck-simulator-25-euro-driver-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Education",
+      "Simulation",
+      "Racing",
+      "RPG"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-09-09",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "942.0 MB",
+    "downloadSizeGb": 0.919921875,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Truck Simulator 25: Euro Driver – Cash Boost"
+      },
+      {
+        "name": "Truck Simulator 25: Euro Driver – Road to Success"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/trucksimulator25eurodriver/16x9_TruckSimulator25EuroDriver_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/trucksimulator25eurodriver/nswitch_trucksimulator25eurodriver/TruckSimulator25EuroDriver_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/trucksimulator25eurodriver/nswitch_trucksimulator25eurodriver/TruckSimulator25EuroDriver_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/trucksimulator25eurodriver/nswitch_trucksimulator25eurodriver/TruckSimulator25EuroDriver_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/trucksimulator25eurodriver/nswitch_trucksimulator25eurodriver/TruckSimulator25EuroDriver_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/trucksimulator25eurodriver/nswitch_trucksimulator25eurodriver/TruckSimulator25EuroDriver_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/trucksimulator25eurodriver/nswitch_trucksimulator25eurodriver/TruckSimulator25EuroDriver_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000102027/13876f98c8ec08520295b5de7659b2465a56d25c1f20cd68b29ec3081ad8488e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000102027/b297cb46edc25a49dc96fc3248cc281fe9445baac562b9605b336fc929ae5695",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/g5izoyfbngobeti4maej.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000102027/Video/1200b72be064bc17976604b7470140a81a85c39685cdd58c7979810da7623752.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000102027/Video/1200b72be064bc17976604b7470140a81a85c39685cdd58c7979810da7623752.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Truck-Simulator-25-Euro-Driver-2908570.html",
+        "updatedAt": "2026-12-29T22:39:04.850Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/truck-simulator-25-euro-driver-switch/",
+        "updatedAt": "2026-12-29T22:39:04.850Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/trucksimulator25eurodriver/1x1_TruckSimulator25EuroDriver_image500w.jpg"
+  }
+}

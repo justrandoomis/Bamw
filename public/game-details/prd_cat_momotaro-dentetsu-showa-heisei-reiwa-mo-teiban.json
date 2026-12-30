@@ -1,0 +1,78 @@
+{
+  "id": "prd_cat_momotaro-dentetsu-showa-heisei-reiwa-mo-teiban",
+  "slug": "momotaro-dentetsu-showa-heisei-reiwa-mo-teiban",
+  "title": "Momotaro Dentetsu: Showa, Heisei, Reiwa mo Teiban!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:36.420Z",
+  "origin": "matched",
+  "patch": {
+    "completionMain": 1.5,
+    "completionExtras": 31,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "genres": [
+      "Table",
+      "Party"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0e62bf0b/products/D70010000018271/heroBanner/0eb0348faa2f3f7780ad0d58a9a7ed3d8f99d9f70148819831a019d311129006.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe40f5f48/products/D70010000018271/squareHeroBanner/985984489a820a98ed89d028d511e537bb823b19f5f8b63b06e1ff36783edc57.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw42f95e49/products/D70010000018271/screenShot/591088c002662182874dc2f9c8b4cefe8e7d4ea14b8ec3ff37ee214189b3f487.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw43e8266c/products/D70010000018271/screenShot/4460c7634eb62b7c80ebb033ebf1fd2e670ecbc8387916b60cbd49554e6c7c7c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbbcbd9b6/products/D70010000018271/screenShot/9f3e311532caa53bc1bf4960a0b41762165689aa12e7d9da57ab629cf83f8486.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc428cd99/products/D70010000018271/screenShot/27db107a0e4776a9fa12353a6c727223f2bab21f2267ad89f1880bd3a71cdd07.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8e5bcd10/products/D70010000018271/screenShot/f9109e6ed6f7d22e042b5ad7425022fd7f1ebb6c970108a887d41aa60cd3144b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1dd8bb73/products/D70010000018271/screenShot/3a7b509c7edd82dfa10d332ea2c2f5e72d9a1db1c4da05a028eb539ab422d53a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000018271",
+        "updatedAt": "2026-12-29T22:25:42.875Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/momotaro-dentetsu-showa-heisei-reiwa-mo-teiban",
+        "updatedAt": "2026-12-29T22:25:42.875Z"
+      }
+    ]
+  }
+}

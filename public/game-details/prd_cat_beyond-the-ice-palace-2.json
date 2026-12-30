@@ -1,0 +1,135 @@
+{
+  "id": "prd_cat_beyond-the-ice-palace-2",
+  "slug": "beyond-the-ice-palace-2",
+  "title": "Beyond the Ice Palace 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:12:37.331Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "PixelHeart",
+    "publisher": "PQube",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "Fighting"
+    ],
+    "completionMain": 6,
+    "completionExtras": 9,
+    "completionAll": 11.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/beyond-the-ice-palace-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-03-11",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "802.0 MB",
+    "downloadSizeGb": 0.783203125,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/beyondtheicepalace2/2x1_BeyondTheIcePalace2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/beyondtheicepalace2/nswitchds_beyondtheicepalace2/BeyondTheIcePalace2_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/beyondtheicepalace2/nswitchds_beyondtheicepalace2/BeyondTheIcePalace2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/beyondtheicepalace2/nswitchds_beyondtheicepalace2/BeyondTheIcePalace2_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/beyondtheicepalace2/nswitchds_beyondtheicepalace2/BeyondTheIcePalace2_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/beyondtheicepalace2/nswitchds_beyondtheicepalace2/BeyondTheIcePalace2_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/beyondtheicepalace2/nswitchds_beyondtheicepalace2/BeyondTheIcePalace2_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/cnmhqjrfzoc85e2oodej.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000080342/Video/2cbc35c457e48156e4458d392747ffde35ca2102377b9ed80d09b23483358e8a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000080342/Video/2cbc35c457e48156e4458d392747ffde35ca2102377b9ed80d09b23483358e8a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Beyond-the-Ice-Palace-2-2720045.html",
+        "updatedAt": "2026-12-29T21:11:54.360Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/beyond-the-ice-palace-2-switch/",
+        "updatedAt": "2026-12-29T21:11:54.360Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/beyond-the-ice-palace-2",
+        "updatedAt": "2026-12-29T21:11:54.360Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BF4PA.jpg",
+        "updatedAt": "2026-12-30T13:12:37.331Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBF4PA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/beyondtheicepalace2/1x1_BeyondTheIcePalace2_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BF4PA-US-16c32f291632.jpg"
+  }
+}

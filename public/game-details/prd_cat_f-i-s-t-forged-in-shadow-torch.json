@@ -1,0 +1,98 @@
+{
+  "id": "prd_cat_f-i-s-t-forged-in-shadow-torch",
+  "slug": "f-i-s-t-forged-in-shadow-torch",
+  "title": "F.I.S.T.: Forged In Shadow Torch",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:39:19.919Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Astrolabe Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/f-i-s-t-forged-in-shadow-torch-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Platformer"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-07-11",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.3 GB",
+    "downloadSizeGb": 6.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_FistForgedInShadowTorch_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fistforgedinshadowtorch/NSwitch_FistForgedInShadowTorch_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fistforgedinshadowtorch/NSwitch_FistForgedInShadowTorch_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fistforgedinshadowtorch/NSwitch_FistForgedInShadowTorch_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fistforgedinshadowtorch/NSwitch_FistForgedInShadowTorch_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fistforgedinshadowtorch/NSwitch_FistForgedInShadowTorch_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/F-I-S-T-Forged-In-Shadow-Torch-2227160.html",
+        "updatedAt": "2026-12-29T19:17:54.431Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/f-i-s-t-forged-in-shadow-torch-switch/",
+        "updatedAt": "2026-12-29T19:17:54.431Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A8EEB.jpg",
+        "updatedAt": "2026-12-29T23:39:19.919Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A8EEB-US-c2edf1aeaee6.jpg"
+  }
+}

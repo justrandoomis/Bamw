@@ -1,0 +1,51 @@
+{
+  "id": "prd_cat_fitness-boxing",
+  "slug": "fitness-boxing",
+  "title": "Fitness Boxing",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:29:48.499Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Imagineer",
+    "publisher": "Nintendo",
+    "releaseDate": "2019-01-04",
+    "genres": [
+      "Sports",
+      "Music"
+    ],
+    "ageRating": "ESRB Teen",
+    "completionMain": 17,
+    "completionExtras": 135,
+    "numberOfPlayers": "1 - 2",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000009564/bcbeb95a2f58e9f77d7ad4722f5c020f5f7b1a6a09d719a11fb626e1e33fa7c3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000009564/42b3bce80ad77e6e7c5f0cbbe5e79562253638d6d911aa353e0810a013b37889",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000009564/e2304669edafb3afbeacbe9095309b7389e158600a311f260508ae4c68a761f6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fitness-boxing",
+        "updatedAt": "2026-12-29T19:08:07.160Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_two-point-campus",
+  "slug": "two-point-campus",
+  "title": "Two Point Campus",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:45:28.976Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Two Point Studios",
+    "publisher": "SEGA",
+    "genres": [
+      "Strategy"
+    ],
+    "completionMain": 27,
+    "completionExtras": 51,
+    "completionAll": 66.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/two-point-campus-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2022-08-16",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.3 GB",
+    "downloadSizeGb": 2.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TwoPointCampus_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_twopointcampus/NSwitch_TwoPointCampus_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_twopointcampus/NSwitch_TwoPointCampus_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_twopointcampus/NSwitch_TwoPointCampus_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_twopointcampus/NSwitch_TwoPointCampus_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_twopointcampus/NSwitch_TwoPointCampus_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_twopointcampus/NSwitch_TwoPointCampus_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jdpvd0qf9qfguxqzvrsn.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000034355/Video/898bb9cf7b844c870cce3cb2024e8a438af3d3ad8ef00fd8c8885bcffae53040.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000034355/Video/898bb9cf7b844c870cce3cb2024e8a438af3d3ad8ef00fd8c8885bcffae53040.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Two-Point-Campus-1987423.html",
+        "updatedAt": "2026-12-29T19:26:46.227Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/two-point-campus-switch/",
+        "updatedAt": "2026-12-29T19:26:46.227Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/two-point-campus",
+        "updatedAt": "2026-12-29T19:26:46.227Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Two Point Campus: Space Academy"
+      },
+      {
+        "name": "Two Point Campus: School Spirits"
+      },
+      {
+        "name": "Two Point Campus: Medical School"
+      }
+    ],
+    "nintendoGameCode": "HACPAZTYA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_TwoPointCampus_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TwoPointCampus_image500w.jpg"
+  }
+}

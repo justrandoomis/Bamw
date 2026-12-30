@@ -1,0 +1,152 @@
+{
+  "id": "prd_cat_graveyard-keeper",
+  "slug": "graveyard-keeper",
+  "title": "Graveyard Keeper",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:53:34.112Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Lazy Bear Games",
+    "publisher": "tinyBuild Games",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 46,
+    "completionExtras": 57,
+    "completionAll": 73,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/graveyard-keeper-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-06-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "891.0 MB",
+    "downloadSizeGb": 0.8701171875,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_GraveyardKeeper_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_graveyardkeeper/NSwitchDS_GraveyardKeeper_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_graveyardkeeper/NSwitchDS_GraveyardKeeper_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_graveyardkeeper/NSwitchDS_GraveyardKeeper_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_graveyardkeeper/NSwitchDS_GraveyardKeeper_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013397/8de1f8f56b0d630f8cd53297ea6fd498d00f17796d728aed8799e757d7532be5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013397/ca973859ed0874bc5b8108345b09906b6c9ba78320be2aa77dfae9eecdb58065",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013397/063c6c707cef27eb65c5b5b9a57f64fd02ad43424706642d5caf392c5d96ee33",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013397/e0924b2320a2c863556625fe4de5b9ff69fcc24bd48037d5697b95d92be2fb8f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013397/8cb432d9827bdd5d3ef1260c8d17a620d944a132159dff8c774d3e54e5b8b44d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000013397/3ec231c35ff449127ed71562c2a5f773c7baa0197f95a4fbb6916ba1f04fb3b1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000013397/Video/5e0eb010487b15b32c051a1519a3a78f65614ce81c1bd54f0f0134643ce6b09e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000013397/Video/5e0eb010487b15b32c051a1519a3a78f65614ce81c1bd54f0f0134643ce6b09e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Graveyard-Keeper-1579157.html",
+        "updatedAt": "2026-12-29T19:42:54.177Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/graveyard-keeper-switch/",
+        "updatedAt": "2026-12-29T19:42:54.177Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/graveyard-keeper",
+        "updatedAt": "2026-12-29T19:42:54.177Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Breaking Dead"
+      },
+      {
+        "name": "Stranger Sins"
+      },
+      {
+        "name": "Game of Crone"
+      }
+    ],
+    "nintendoGameCode": "HACPAQPVA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GraveyardKeeper_image500w.jpg"
+  }
+}

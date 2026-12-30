@@ -1,0 +1,114 @@
+{
+  "id": "prd_1d914b5c8b064f3a",
+  "slug": "shovel-knight-specter-of-torment",
+  "title": "Shovel Knight: Specter of Torment",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:01.748Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Yacht Club Games",
+    "publisher": "Yacht Club Games",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 5.5,
+    "completionAll": 7.5,
+    "releaseDate": "2017-03-03",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1",
+    "size": "248.0 MB",
+    "downloadSizeGb": 0.2421875,
+    "product_code": "HACPAB7NA",
+    "nintendoGameCode": "HACPAB7NA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/shovel-knight-specter-of-torment-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000120/a7368311bfee3528484d63b7d375cee463c7a2ab91a01ab2f0dd3509c6eec25a",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000120/0789456fb8ba6d63a79ebf6b53fd057fc566a15f08295acc1c8f1524e9f06d21",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000120/b8b7d729032ce3b3867f32ef4297881f993b7e9721bc4ce39ab7d685514f5f87",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000120/b3cd0da0deefae2dfb6d758085543787dc37fff2de51cee2663830790f3a1160",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000120/81c106be567f22054ef8b317aba0ca3a6ea39235b2d914a78cc8e2bd0af55297",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000120/feda7033ae832745ea95f2ed508f7b7edba702c9e2cc2bd78f154b80727d55ac",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000120/449fb447abcc8ae81dea233383794ac54dd0a933ffb942bd643f0815c28e111d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000120/Video/50fc7eae62290bfaa7b5928f3a0549ecdb5c71deb60d4f9830b08c809756f764.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000120/Video/50fc7eae62290bfaa7b5928f3a0549ecdb5c71deb60d4f9830b08c809756f764.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/shovel-knight-specter-of-torment-switch/",
+        "updatedAt": "2026-12-29T18:38:12.120Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/shovel-knight-specter-of-torment",
+        "updatedAt": "2026-12-29T18:38:12.120Z"
+      }
+    ]
+  }
+}

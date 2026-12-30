@@ -1,0 +1,169 @@
+{
+  "id": "prd_cat_everdream-valley",
+  "slug": "everdream-valley",
+  "title": "Everdream Valley",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:17:59.102Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Mooneaters",
+    "publisher": "Untold Tales",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Arcade",
+      "Lifestyle"
+    ],
+    "completionMain": 18.5,
+    "completionExtras": 20,
+    "completionAll": 25.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/everdream-valley-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-06-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "استكشاف عالم مفتوح",
+        "valueEn": "Open-world exploration"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Everdream Valley: Family Time DLC"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_EverdreamValley_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_everdreamvalley/NSwitchDS_EverdreamValley_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_everdreamvalley/NSwitchDS_EverdreamValley_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_everdreamvalley/NSwitchDS_EverdreamValley_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_everdreamvalley/NSwitchDS_EverdreamValley_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_everdreamvalley/NSwitchDS_EverdreamValley_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_everdreamvalley/NSwitchDS_EverdreamValley_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064195/1d6fc2aceea0885732880c28537448a35856ef25ab0f5e7ecfd0661d2e803375",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064195/c6dd35d6227ad4bfa4c24252ef30e6408845104d32a3338595b0e01c062d3f93",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064195/f1b2b28affe3cc195a4d334ccbab4020d564ec93ef2468a778f378099a1c7bd8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064195/68d0772dd183c4a227b3f3b1d0358ea6be9012e905106342a7299746efae92c6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064195/a6cc4305bc8c14c8658b9a36c8f375456ead6bcd556f832a83f391b176b7301a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064195/12e831dfb3e1667111d164d3500af6839f26887435cfb4d8d39652b935e2d9b5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000064195/Video/0a3f98390622ea8ef2473288407d8a192a763abe073a392cc5feb13285ea9079.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000064195/Video/0a3f98390622ea8ef2473288407d8a192a763abe073a392cc5feb13285ea9079.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000064195/Video/c1eb6ab8fe0d714bcdaacc9db8309e0784fc9ed4ceeafffa14bc4f2d9f7a070f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000064195/Video/c1eb6ab8fe0d714bcdaacc9db8309e0784fc9ed4ceeafffa14bc4f2d9f7a070f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Everdream-Valley-2403278.html",
+        "updatedAt": "2026-12-29T21:47:08.699Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/everdream-valley-switch/",
+        "updatedAt": "2026-12-29T21:47:08.699Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/everdream-valley",
+        "updatedAt": "2026-12-29T21:47:08.699Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_EverdreamValley_image500w.jpg"
+  }
+}

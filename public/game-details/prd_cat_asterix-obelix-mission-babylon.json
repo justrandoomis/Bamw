@@ -1,0 +1,133 @@
+{
+  "id": "prd_cat_asterix-obelix-mission-babylon",
+  "slug": "asterix-obelix-mission-babylon",
+  "title": "Asterix & Obelix - Mission Babylon",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:11:23.890Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Balio Studio",
+    "publisher": "Microids",
+    "genres": [
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 3,
+    "completionExtras": 5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/asterix-and-obelix-mission-babylon-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-10-30",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asterixandobelixmissionbabylon/16x9_AsterixAndObelixMissionBabylon_GBen_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asterixandobelixmissionbabylon/nswitch_asterixandobelixmissionbabylon/AsterixAndObelixMissionBabylon_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asterixandobelixmissionbabylon/nswitch_asterixandobelixmissionbabylon/AsterixAndObelixMissionBabylon_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asterixandobelixmissionbabylon/nswitch_asterixandobelixmissionbabylon/AsterixAndObelixMissionBabylon_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asterixandobelixmissionbabylon/nswitch_asterixandobelixmissionbabylon/AsterixAndObelixMissionBabylon_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asterixandobelixmissionbabylon/nswitch_asterixandobelixmissionbabylon/AsterixAndObelixMissionBabylon_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000093780/a735f3b300d98e26f8569960d281ddf5ba7c090709481a6e72a2c957c8541013",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000093780/9f204128db02f8a6362ba61b9e2e3cfca1080fce6d8304aa68f82bd9aef95cc3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000093780/2d8c44cb65eb9d4d15626686a0de0a174ff393d18dd8ae904dd8c7d03e1cb687",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000093780/f0220f11f8f581d08ceb3252e398582b4651a3e33e66145bc53e60c1e4554b68",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000093780/Video/fbbc7080cbeb34d6dc5f3c6da0dbcd3a8c2c742e490dcd18178140a275518271.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000093780/Video/fbbc7080cbeb34d6dc5f3c6da0dbcd3a8c2c742e490dcd18178140a275518271.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Asterix-Obelix-Mission-Babylon-2904592.html",
+        "updatedAt": "2026-12-30T13:11:24.003Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/asterix-and-obelix-mission-babylon-switch/",
+        "updatedAt": "2026-12-30T13:11:24.003Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/asterix-and-obelix-mission-babylon-r3t6qngf6t",
+        "updatedAt": "2026-12-30T13:11:24.003Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asterixandobelixmissionbabylon/1x1_AsterixAndObelixMissionBabylon_GBen_image500w.jpg"
+  }
+}

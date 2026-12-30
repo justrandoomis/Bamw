@@ -1,0 +1,133 @@
+{
+  "id": "prd_cat_story-of-seasons-a-wonderful-life",
+  "slug": "story-of-seasons-a-wonderful-life",
+  "title": "STORY OF SEASONS: A Wonderful Life",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:11.478Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Marvelous Europe",
+    "developer": "Marvelous Inc.",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/story-of-seasons-a-wonderful-life-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-06-27",
+    "supportedLanguages": "English, Spanish, French, German",
+    "languages": "English, Spanish, French, German",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.1 GB",
+    "downloadSizeGb": 1.1,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Seasonal Outfits Set"
+      },
+      {
+        "name": "Red Happi Coat"
+      },
+      {
+        "name": "Pumpkin Patch Costume"
+      },
+      {
+        "name": "Mukumuku Costume"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_StoryOfSeasonsAWonderfulLife_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonsawonderfullife/NSwitch_StoryOfSeasonsAWonderfulLife_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonsawonderfullife/NSwitch_StoryOfSeasonsAWonderfulLife_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonsawonderfullife/NSwitch_StoryOfSeasonsAWonderfulLife_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonsawonderfullife/NSwitch_StoryOfSeasonsAWonderfulLife_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonsawonderfullife/NSwitch_StoryOfSeasonsAWonderfulLife_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonsawonderfullife/NSwitch_StoryOfSeasonsAWonderfulLife_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/q8j7urm6wewmgwj08ifv.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000057443/Video/a9b2e77a7264edeb90e3fb1fbebae5d21b8994f3a6009e8ce21abd0716db1142.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000057443/Video/a9b2e77a7264edeb90e3fb1fbebae5d21b8994f3a6009e8ce21abd0716db1142.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/STORY-OF-SEASONS-A-Wonderful-Life-2264866.html",
+        "updatedAt": "2026-12-29T22:34:38.855Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/story-of-seasons-a-wonderful-life-switch/",
+        "updatedAt": "2026-12-29T22:34:38.855Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A9QCB.jpg",
+        "updatedAt": "2026-12-30T13:25:11.478Z"
+      }
+    ],
+    "numberOfPlayers": "1",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_StoryOfSeasonsAWonderfulLife_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_StoryOfSeasonsAWonderfulLife_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A9QCB-US-dd61e7cff1b1.jpg"
+  }
+}

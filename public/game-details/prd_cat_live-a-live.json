@@ -1,0 +1,432 @@
+{
+  "id": "prd_cat_live-a-live",
+  "slug": "live-a-live",
+  "title": "LIVE A LIVE",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:54:05.302Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SQUARE ENIX CO., LTD. historia Inc.",
+    "publisher": "Nintendo",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 22,
+    "completionExtras": 26.5,
+    "completionAll": 30.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/live-a-live-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-07-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.7 GB",
+    "downloadSizeGb": 4.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_LIVEALIVE_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_livealive_en/NSwitch_LiveALive_01_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_livealive_en/NSwitch_LiveALive_02_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_livealive_en/NSwitch_LiveALive_03_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_livealive_en/NSwitch_LiveALive_04_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_livealive_en/NSwitch_LiveALive_05_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_livealive_en/NSwitch_LiveALive_06_EN.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_livealive_en/NSwitch_LiveALive_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_livealive_en/NSwitch_LiveALive_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050787/04cf092eb1527fa35e93ca5121653b7934ccc94042b683f51ddfe9f957f1455f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050787/ab9ffe1906ceea894abc56320db6af06c496afd330c44165f00cb00a9ec67941",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveaLive_Adventure_Img.png",
+        "category": "art",
+        "width": 1240,
+        "height": 478
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/Prehistory_front.gif",
+        "category": "art",
+        "width": 478,
+        "height": 478
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/China_front.gif",
+        "category": "art",
+        "width": 478,
+        "height": 478
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/Japan_front.gif",
+        "category": "art",
+        "width": 478,
+        "height": 478
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/WildWest_front.gif",
+        "category": "art",
+        "width": 478,
+        "height": 478
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/PresentDay_front.gif",
+        "category": "art",
+        "width": 478,
+        "height": 478
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/NearFuture_Front.gif",
+        "category": "art",
+        "width": 478,
+        "height": 478
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/DistantFuture_front.gif",
+        "category": "art",
+        "width": 382,
+        "height": 382
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/MiddleAge_front.gif",
+        "category": "art",
+        "width": 478,
+        "height": 478
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_History_Carousel_Char_01.png",
+        "category": "characters",
+        "width": 655,
+        "height": 501
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_History_Carousel_Char_02.png",
+        "category": "characters",
+        "width": 655,
+        "height": 501
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_History_Carousel_Char_03.png",
+        "category": "characters",
+        "width": 655,
+        "height": 501
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_History_Carousel_Char_04.png",
+        "category": "characters",
+        "width": 655,
+        "height": 501
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_History_Carousel_Char_05.png",
+        "category": "characters",
+        "width": 655,
+        "height": 501
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_History_Carousel_Char_06.png",
+        "category": "characters",
+        "width": 655,
+        "height": 501
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_History_Carousel_Char_07.png",
+        "category": "characters",
+        "width": 655,
+        "height": 501
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_History_Carousel_Char_08.png",
+        "category": "characters",
+        "width": 655,
+        "height": 501
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_ChapterSelect_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_ChapterSelect_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_ChapterSelect_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_ChapterSelect_Scr_06.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_ChapterSelect_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_ChapterSelect_Scr_07.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_ChapterSelect_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_Combat_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_Combat_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_Combat_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_Combat_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_Combat_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_Combat_Scr_06.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveALive_Time_Combat_Scr_07.jpg",
+        "category": "screenshot",
+        "width": 1160,
+        "height": 654
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_livealive/LiveaLive_Time_LightBeam.png",
+        "category": "art",
+        "width": 964,
+        "height": 1629
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=kPISi36rdjk",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/kPISi36rdjk/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Rf96_DnH8SM",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/Rf96_DnH8SM/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=N9YkFSc66To",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/N9YkFSc66To/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=zB8MKbxMOfg",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/zB8MKbxMOfg/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=dJlgWvAhBB4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/dJlgWvAhBB4/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=OoHMjf-gHUg",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/OoHMjf-gHUg/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=s9sRnKd4vQ4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/s9sRnKd4vQ4/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=DRVvyuQ8NSw",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/DRVvyuQ8NSw/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=fkxlCWNKGX4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/fkxlCWNKGX4/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/915f23ddf4d0e7334f9f67a0388860df055a8b7146ddd0a2853e2dcd725c2c39.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/915f23ddf4d0e7334f9f67a0388860df055a8b7146ddd0a2853e2dcd725c2c39.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/302159f2fca4cc93995bdf5dce2c652651a12543cb76fd4a3fa0eb2a2a09c14a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/302159f2fca4cc93995bdf5dce2c652651a12543cb76fd4a3fa0eb2a2a09c14a.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/9bac683e10a5639ba949be2aab59e3500d3f638ba2bb78efce179da81e14f3fc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/9bac683e10a5639ba949be2aab59e3500d3f638ba2bb78efce179da81e14f3fc.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/428639e9d96741c3935c8f29411bc51497e589f19004248fbe809cf452cbf30b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/428639e9d96741c3935c8f29411bc51497e589f19004248fbe809cf452cbf30b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/a2ea437ac378f432baf101bf6921dbdd1ef1422283e2cc5f3c2a54bbbc4683b6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/a2ea437ac378f432baf101bf6921dbdd1ef1422283e2cc5f3c2a54bbbc4683b6.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/cef706b5d45f22e5fd4e46784be9c03317c1e5e24a66be525cff736b9b42e214.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/cef706b5d45f22e5fd4e46784be9c03317c1e5e24a66be525cff736b9b42e214.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/0c0f201b524f639b4a6ffef6b7996d78a3aa2a3244e10bb845f7b4be194f0209.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/0c0f201b524f639b4a6ffef6b7996d78a3aa2a3244e10bb845f7b4be194f0209.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/478b141cd25fc0f6dcb5b16389b00a25966cf8ed1ac69a6d87cdbfb8140091bb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/478b141cd25fc0f6dcb5b16389b00a25966cf8ed1ac69a6d87cdbfb8140091bb.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/54fcd9372d8136625901f9a5dce5c59adf96082460417019d35535bfb7e0458c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/54fcd9372d8136625901f9a5dce5c59adf96082460417019d35535bfb7e0458c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/17d4939fe80cf0c38eb3a30da3e68c6bb8957709c4c36f6d747f71cfc2af26a5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050787/Video/17d4939fe80cf0c38eb3a30da3e68c6bb8957709c4c36f6d747f71cfc2af26a5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/LIVE-A-LIVE-2168010.html",
+        "updatedAt": "2026-12-29T19:43:40.974Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/live-a-live-switch/",
+        "updatedAt": "2026-12-29T19:43:40.974Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/live-a-live",
+        "updatedAt": "2026-12-29T19:43:40.974Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A7CBB.jpg",
+        "updatedAt": "2026-12-29T23:54:05.302Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA7CBB",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_LIVEALIVE_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A7CBB-US-11f9065802e4.jpg"
+  }
+}

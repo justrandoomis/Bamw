@@ -1,0 +1,149 @@
+{
+  "id": "prd_cat_bloodstained-ritual-of-the-night",
+  "slug": "bloodstained-ritual-of-the-night",
+  "title": "Bloodstained: Ritual of the Night",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:56:35.642Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ArtPlay",
+    "publisher": "505 Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 14,
+    "completionExtras": 20.5,
+    "completionAll": 35.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bloodstained-ritual-of-the-night-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2019-06-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "11.4 GB",
+    "downloadSizeGb": 11.4,
+    "numberOfPlayers": "Single System (1), Online (1)",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_BloodstainedRitualOfTheNight_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019475/8707f13bb445c4638b972e1b3fd4929d01ac18bd99ada4472510c35f1b78e653",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019475/34bdf271cc78bef3815190ccf731e541ec10ca4c3196b7e66bedd71c505f61b3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019475/14ad30a6cfee44cb26c6155cdfd3bb95c1c3f5e7ef1afc17448db6c8f0890671",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019475/d1cf06f15869243ef65b9cbaf6d41f9e17f30bc9689548d678d65c1e2f56bbca",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019475/fa8927a0052060b0fa56425174ca72a4dccec4723ba7a5efca2dd2e8a57360e0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019475/5a184b3744d180913b3542fcf7b0bd8247abbf367bdcce914ae574bdde3a6c18",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019475/Video/bddb82a5f1d484531fb041713c9734fc6a513386c3ff8dafcec17796ea1d51bf.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019475/Video/bddb82a5f1d484531fb041713c9734fc6a513386c3ff8dafcec17796ea1d51bf.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Bloodstained-Ritual-of-the-Night-1563735.html",
+        "updatedAt": "2026-12-29T19:47:39.140Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bloodstained-ritual-of-the-night-switch/",
+        "updatedAt": "2026-12-29T19:47:39.140Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/bloodstained-ritual-of-the-night",
+        "updatedAt": "2026-12-29T19:47:39.140Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AB4PA.jpg",
+        "updatedAt": "2026-12-29T23:56:35.642Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Bloodstained: Iga's Back Pack"
+      },
+      {
+        "name": "Succubus Cosmetic Pack"
+      },
+      {
+        "name": "Magical Girl Cosmetic Pack"
+      },
+      {
+        "name": "Japanesque Cosmetic Pack"
+      },
+      {
+        "name": "Miriam’s Complete Cosmetic Bundle"
+      },
+      {
+        "name": "Classic II: Dominique's Curse"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AB4PA-US-7c94e72749d5.jpg"
+  }
+}

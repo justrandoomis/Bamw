@@ -1,0 +1,118 @@
+{
+  "id": "prd_cat_edge-of-sanity",
+  "slug": "edge-of-sanity",
+  "title": "Edge of Sanity",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:07:27.513Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Daedalic Entertainment",
+    "publisher": "Daedalic Entertainment",
+    "genres": [
+      "Adventure",
+      "Strategy"
+    ],
+    "completionMain": 12,
+    "completionExtras": 16,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/edge-of-sanity-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-09-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.5 GB",
+    "downloadSizeGb": 1.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_EdgeOfSanity_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_edgeofsanity/NSwitchDS_EdgeOfSanity_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_edgeofsanity/NSwitchDS_EdgeOfSanity_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_edgeofsanity/NSwitchDS_EdgeOfSanity_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_edgeofsanity/NSwitchDS_EdgeOfSanity_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073546/840a28b047116cd80a13a860a799cd2fb0a43370cca8ee166fa5897d666193b7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073546/00b8f43988abd90d771355543ad6ee5e8811ec1b5b4e0f0989f974087de75b9d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Edge-of-Sanity-2635044.html",
+        "updatedAt": "2026-12-29T21:05:52.657Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/edge-of-sanity-switch/",
+        "updatedAt": "2026-12-29T21:05:52.657Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/edge-of-sanity",
+        "updatedAt": "2026-12-29T21:05:52.657Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Edge of Sanity - Eldritch Lamp"
+      },
+      {
+        "name": "Edge of Sanity - Dog Skin Pack"
+      },
+      {
+        "name": "Edge of Sanity - Supporter Pack"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_EdgeOfSanity_image500w.jpg"
+  }
+}

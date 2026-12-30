@@ -1,0 +1,124 @@
+{
+  "id": "prd_cat_subnautica-below-zero",
+  "slug": "subnautica-below-zero",
+  "title": "Subnautica: Below Zero",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:38:48.058Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Unknown Worlds Entertainment",
+    "publisher": "Unknown Worlds Entertainment",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 20,
+    "completionExtras": 26.5,
+    "completionAll": 31,
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-05-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "7.1 GB",
+    "downloadSizeGb": 7.1,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_SubnauticaBelowZero_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_subnauticabelowzero/NSwitch_SubnauticaBelowZero_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_subnauticabelowzero/NSwitch_SubnauticaBelowZero_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_subnauticabelowzero/NSwitch_SubnauticaBelowZero_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_subnauticabelowzero/NSwitch_SubnauticaBelowZero_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_subnauticabelowzero/NSwitch_SubnauticaBelowZero_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_subnauticabelowzero/NSwitch_SubnauticaBelowZero_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117823/f9fa5a41828b112b89c4001e7718d169254a135068a14c3137696c9e0462d322",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117823/f1251adbc5c6535b677fd0cf0e80fe4fbc95aec2f5dd459cda2f337cb7e0fac1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117823/c78203264f42a5f53e11bdb757fdef9043af3d5c7c4b77f3813455e02ed012c2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117823/d1396eea818a1b6965ba2c4a2a0fb4d62dc3cbd0319036052002d24eccd1b203",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117823/b470a1a575de59ab1379f8ccba857c1093171f769fcb5b7beeef3f3ec988d356",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117823/3eb98bc8fce5a6f5927cf25924a5f66e3c2e5ed520b24e8630a953a5655a08c7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/qkjkyfz4glqqrtipuftl.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Subnautica-Below-Zero-1822778.html",
+        "updatedAt": "2026-12-29T19:16:42.797Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/subnautica-below-zero",
+        "updatedAt": "2026-12-29T19:16:42.797Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAY7RA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SubnauticaBelowZero_image500w.jpg"
+  }
+}

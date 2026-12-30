@@ -1,0 +1,129 @@
+{
+  "id": "prd_cat_freedom-wars-remastered",
+  "slug": "freedom-wars-remastered",
+  "title": "Freedom Wars Remastered",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:52:21.492Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bandai Namco Entertainment of America Inc",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 28,
+    "completionExtras": 41,
+    "completionAll": 75.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/freedom-wars-remastered-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-01-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "4.8 GB",
+    "downloadSizeGb": 4.8,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-4), Online (1-8)",
+    "mpLocalPlayers": "1-4",
+    "mpOnlinePlayers": "1-8",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/freedomwarsremastered/16x9_FreedomWarsRemastered_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000089463/3ee308a526bf6fbc5bc93818991ce4102b74de54dbd898b76ad618b0c460d435",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000089463/f742695ade86807901c60ff899db1739414c55baa42e33b0822aa3e80906f6ea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000089463/7423073b8fe72b034800f718367fc717972402e4a6d0b59dfe6f1da27aacad0b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000089463/31cb3b9a01abe25ad7dece847be110d39961170e99fda5a4bb1d61110161ca25",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000089463/e5ffa8a5a956b5b6002a7107712c53aa93d13fd8155eb436ef977d4893e528a1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000089463/98f4d3c475356e37bbe9a06d8b1b0a09c11a0f437c9173be91d19ce53ba36482",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/FREEDOM-WARS-Remastered-2731585.html",
+        "updatedAt": "2026-12-29T19:40:43.830Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/freedom-wars-remastered-switch/",
+        "updatedAt": "2026-12-29T19:40:43.830Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/freedom-wars-remastered",
+        "updatedAt": "2026-12-29T19:40:43.830Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (JA)",
+        "nameEn": "GameTDB sleeve (JA)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/JA/BJR4A.jpg",
+        "updatedAt": "2026-12-29T23:52:21.492Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "FREEDOM WARS Remastered - Contribution Boost Pack"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/freedomwarsremastered/1x1_FreedomWarsRemastered_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BJR4A-JA-8d33aece02a4.jpg"
+  }
+}

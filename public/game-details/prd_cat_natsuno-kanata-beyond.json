@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_natsuno-kanata-beyond",
+  "slug": "natsuno-kanata-beyond",
+  "title": "Natsuno-Kanata beyond",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:29:06.359Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw54b72299/products/D70010000084156/heroBanner/5d654e65ffdf5277e0d05007add66ee4bf5df3f17f392da851f6f7e1b8ae69b6.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc45357df/products/D70010000084156/squareHeroBanner/e61b930cec9bfd2fb219c60348352a0ce14ecf201ed41696521787a74a3109fd.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd1453afe/products/D70010000084156/screenShot/75a3c0b0c1dc3e94d1e056cb4f083b565a9670a7a163e3cbf0400cea72fb2e23.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4b33c6aa/products/D70010000084156/screenShot/376f7ec59649a00dea9a5b6537dbc8959dd24fd6a78ac9406537c814e720154a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw522a37f3/products/D70010000084156/screenShot/cd8c2499251a3bdf8779d176a05a0fc24a2d314b3eff3f081c0ca34aea0a2532.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3eaf9efe/products/D70010000084156/screenShot/30b989a93df818233ce8ee259245b24cdcc099df7518e51f1ab266198f691d4c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw33ff320a/products/D70010000084156/screenShot/a9993824db65c073e8f3f14f047d3e05e2df87e84931f1fcae6b1848c1a939dc.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw03b54319/products/D70010000084156/screenShot/ad5044e2a6c525d2244e98a2840f4db912798a9c331bf19ec245875eb3e1cd81.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000084156",
+        "updatedAt": "2026-12-29T22:44:54.107Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_ultra-street-fighter-ii-the-final-challengers",
+  "slug": "ultra-street-fighter-ii-the-final-challengers",
+  "title": "Ultra Street Fighter II: The Final Challengers",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:14:55.794Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "CAPCOM",
+    "releaseDate": "2017-05-26",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "Single System (1-2), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "2.76 GB",
+    "downloadSizeGb": 2.76171875,
+    "product_code": "HACPBABBE",
+    "nintendoGameCode": "HACPBABBE",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ultra-street-fighter-ii-the-final-challengers-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Fighting"
+    ],
+    "supportedLanguages": "French, German, Italian, Spanish, American English",
+    "languages": "French, German, Italian, Spanish, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000185/d551d617dcbe3fc6827019eb3a8ce7a233e7f16c32687eedb3780085ff425db7",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000185/33cd7dac1193e6e1ea032f5b2a69d9f1b4e8a88f08e9a4b8683cb63e9b5e6c3c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000185/a4364618a916f40fea6c8a9c1e43cdef3eb0d4ee7024a9e6e5896a2560130534",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000185/469a37ea0b33e237d147386fbef5d63bde7d20fb2d8218b45637ff69fa2adb3b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000185/18273288b38aa59496abcde64bc2323fd8b469655aa4c2f260e15a16acb9c137",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000185/58b78fae6dc392d609e412f4f6da0e1423df6fe5e08708302de0aad491ddbdd0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000185/548f3448587fc01667be7a286cfa4db11fa8aa72d51aaf4553f62587dc1b69b8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000185/Video/c97975acb25eec861f7c5624e1690e4208c3fba9c3a6157dc60dabb293d87b56.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000185/Video/c97975acb25eec861f7c5624e1690e4208c3fba9c3a6157dc60dabb293d87b56.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ultra-street-fighter-ii-the-final-challengers-switch/",
+        "updatedAt": "2026-12-29T18:56:12.236Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/ULTRA-STREET-FIGHTER-II-The-Final-Challengers-1174793.html",
+        "updatedAt": "2026-12-29T23:14:55.794Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BABBE.jpg",
+        "updatedAt": "2026-12-29T23:14:55.794Z"
+      }
+    ],
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_UltraStreetFighter2TheFinalChallengers_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_UltraStreetFighter2TheFinalChallengers_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BABBE-US-77b82b7db375.jpg"
+  }
+}

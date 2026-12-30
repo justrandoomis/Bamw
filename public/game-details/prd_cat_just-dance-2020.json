@@ -1,0 +1,70 @@
+{
+  "id": "prd_cat_just-dance-2020",
+  "slug": "just-dance-2020",
+  "title": "Just Dance 2020",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:47:18.926Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft Paris",
+    "publisher": "Ubisoft",
+    "releaseDate": "2019-11-05",
+    "genres": [
+      "Music",
+      "Party",
+      "Multiplayer"
+    ],
+    "completionMain": 10,
+    "completionExtras": 19,
+    "completionAll": 41.5,
+    "numberOfPlayers": "Offline (1 - 6), Online (1 - 64)",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Dutch, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/just-dance-2020-switch/screenshot-gallery/screenshot01?v=2021120301",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/just-dance-2020-switch/screenshot-gallery/screenshot02?v=2021120301",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/just-dance-2020-switch/screenshot-gallery/screenshot03?v=2021120301",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/just-dance-2020-switch/screenshot-gallery/screenshot04?v=2021120301",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/just-dance-2020-switch/screenshot-gallery/screenshot05?v=2021120301",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/j/just-dance-2020-switch/screenshot-gallery/screenshot06?v=2021120301",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/just-dance-2020",
+        "updatedAt": "2026-12-29T19:29:57.712Z"
+      }
+    ]
+  }
+}

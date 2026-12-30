@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_bomb-rush-cyberfunk",
+  "slug": "bomb-rush-cyberfunk",
+  "title": "Bomb Rush Cyberfunk",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:54:58.163Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Team Reptile",
+    "publisher": "Team Reptile",
+    "genres": [
+      "Platformer",
+      "Adventure",
+      "Sports",
+      "Lifestyle"
+    ],
+    "completionMain": 10,
+    "completionExtras": 13.5,
+    "completionAll": 23.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bomb-rush-cyberfunk-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-08-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_BombRushCyberfunk_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bombrushcyberfunk/NSwitchDS_BombRushCyberfunk_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bombrushcyberfunk/NSwitchDS_BombRushCyberfunk_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bombrushcyberfunk/NSwitchDS_BombRushCyberfunk_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bombrushcyberfunk/NSwitchDS_BombRushCyberfunk_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bombrushcyberfunk/NSwitchDS_BombRushCyberfunk_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bombrushcyberfunk/NSwitchDS_BombRushCyberfunk_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000040228/59b7295e9419555dc8bd2764ea0726e86a79945b6c2fc6e84caca8858062b9f1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000040228/6826a4b5fbdcba8ea99bd83447fc96a8fa170b31c5888774ea00ce553beb5477",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/pf9ca424ctov5ze6wboo.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/v1nasgrrcxqmiacrnd5m.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000040228/Video/a9d00dc5c9c6e491a7e813d664444d3a25cce1e834f3e7c44c94703d252015bc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000040228/Video/a9d00dc5c9c6e491a7e813d664444d3a25cce1e834f3e7c44c94703d252015bc.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Bomb-Rush-Cyberfunk-2018246.html",
+        "updatedAt": "2026-12-29T19:45:12.543Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bomb-rush-cyberfunk-switch/",
+        "updatedAt": "2026-12-29T19:45:12.543Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/bomb-rush-cyberfunk",
+        "updatedAt": "2026-12-29T19:45:12.543Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/A38GA.jpg",
+        "updatedAt": "2026-12-29T23:54:58.163Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Bomb Rush Cyberfunk DLC - Base & Jay"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_BombRushCyberfunk_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A38GA-EN-d38b8818c1b1.jpg"
+  }
+}

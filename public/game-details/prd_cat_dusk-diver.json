@@ -1,0 +1,142 @@
+{
+  "id": "prd_cat_dusk-diver",
+  "slug": "dusk-diver",
+  "title": "Dusk Diver",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:49:32.374Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "JFI Games Inc.",
+    "publisher": "PQube",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 9,
+    "completionExtras": 13.5,
+    "completionAll": 23,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dusk-diver-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2019-10-25",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.3 GB",
+    "downloadSizeGb": 3.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DuskDiver_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_duskdiver/NSwitch_DuskDiver_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_duskdiver/NSwitch_DuskDiver_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_duskdiver/NSwitch_DuskDiver_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_duskdiver/NSwitch_DuskDiver_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_duskdiver/NSwitch_DuskDiver_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_duskdiver/NSwitch_DuskDiver_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020542/e390f5fa04f0b0994190aacba8582a3b6052d80f8fe73b48aee13facbab95054",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020542/245146d1413b6e1a933263c91572543539a5f5fbded55e6309043d087ba42f7c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020542/Video/ffb91fa100c3858dc7cecec517152f6dce9c9cf30ef4d3672021729c92dc70bd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020542/Video/ffb91fa100c3858dc7cecec517152f6dce9c9cf30ef4d3672021729c92dc70bd.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Dusk-Diver-1650238.html",
+        "updatedAt": "2026-12-29T19:35:00.452Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dusk-diver-switch/",
+        "updatedAt": "2026-12-29T19:35:00.452Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dusk-diver",
+        "updatedAt": "2026-12-29T19:35:00.452Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AUKHB.jpg",
+        "updatedAt": "2026-12-29T23:49:32.374Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Dusk Diver - Welcome Summer! Swimsuits"
+      },
+      {
+        "name": "Dusk Diver - Stage Costumes"
+      },
+      {
+        "name": "Dusk Diver - Angel in White Uniform & News Anchor Costume"
+      }
+    ],
+    "nintendoGameCode": "HACPAUKHB",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_DuskDiver_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DuskDiver_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AUKHB-US-34bc247c6dbc.jpg"
+  }
+}

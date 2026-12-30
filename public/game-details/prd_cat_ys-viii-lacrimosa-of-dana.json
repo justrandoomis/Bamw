@@ -1,0 +1,205 @@
+{
+  "id": "prd_cat_ys-viii-lacrimosa-of-dana",
+  "slug": "ys-viii-lacrimosa-of-dana",
+  "title": "Ys VIII: Lacrimosa of DANA",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:23:05.622Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nihon Falcom",
+    "publisher": "NIS America",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 37,
+    "completionExtras": 50.5,
+    "completionAll": 69.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ys-viii-lacrimosa-of-dana-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2018-06-29",
+    "supportedLanguages": "English, French",
+    "languages": "English, French",
+    "nintendoCloudSaves": true,
+    "size": "14.8 GB",
+    "downloadSizeGb": 14.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_YsVlllLacrimosaOfDana_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysviiilacrimosaofdana/NSwitch_YsViiiLacrimosaOfDana_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysviiilacrimosaofdana/NSwitch_YsViiiLacrimosaOfDana_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysviiilacrimosaofdana/NSwitch_YsViiiLacrimosaOfDana_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysviiilacrimosaofdana/NSwitch_YsViiiLacrimosaOfDana_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysviiilacrimosaofdana/NSwitch_YsViiiLacrimosaOfDana_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ysviiilacrimosaofdana/NSwitch_YsViiiLacrimosaOfDana_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=X-vIgFqS6AQ",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/X-vIgFqS6AQ/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Ys-VIII-Lacrimosa-of-DANA-1325712.html",
+        "updatedAt": "2026-12-29T19:02:47.408Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ys-viii-lacrimosa-of-dana-switch/",
+        "updatedAt": "2026-12-29T19:02:47.408Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ys-viii-lacrimosa-of-dana",
+        "updatedAt": "2026-12-29T19:02:47.408Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AKZTB.jpg",
+        "updatedAt": "2026-12-29T23:23:05.622Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Free Set 1"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Free Set 2"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Bottled Potion Set"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Ripe Fruit Set"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Status Recovery Set"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Elixir Set 1"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Elixir Set 2"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Elixir Set 3"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Elixir Set 4"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Elixir Set 5"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Tempest Set 1"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Tempest Set 2"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Tempest Set 3"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Tempest Set 4"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Tempest Set 5"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Castaway Start Dash Set"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Premium Material Set"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Economy Ingredient Set"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Useful Accessory Set"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Advanced Accessory Set"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Fish Bait Set 1"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Fish Bait Set 2"
+      },
+      {
+        "name": "Ys VIII: Lacrimosa of DANA - Fish Bait Set 3"
+      }
+    ],
+    "nintendoGameCode": "HACPAKZTB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_YsVlllLacrimosaOfDana_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_YsVlllLacrimosaOfDana_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AKZTB-US-705604f51c1c.jpg"
+  }
+}

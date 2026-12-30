@@ -1,0 +1,138 @@
+{
+  "id": "prd_cat_food-truck-chef-full-course-edition",
+  "slug": "food-truck-chef-full-course-edition",
+  "title": "Food Truck Chef: Full Course Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:57:19.780Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Soedesco",
+    "developer": "SOEDESCO",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/food-truck-chef-full-course-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Simulation",
+      "Strategy",
+      "Other"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-04-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.6 GB",
+    "downloadSizeGb": 2.6,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "features": [
+      {
+        "value": "إعداد الأطباق",
+        "valueEn": "Cooking"
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/foodtruckcheffullcourseedition/16x9_FoodTruckChefFullCourseEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/foodtruckcheffullcourseedition/nswitch_foodtruckcheffullcourseedition/FoodTruckChefFullCourseEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/foodtruckcheffullcourseedition/nswitch_foodtruckcheffullcourseedition/FoodTruckChefFullCourseEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/foodtruckcheffullcourseedition/nswitch_foodtruckcheffullcourseedition/FoodTruckChefFullCourseEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/foodtruckcheffullcourseedition/nswitch_foodtruckcheffullcourseedition/FoodTruckChefFullCourseEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/foodtruckcheffullcourseedition/nswitch_foodtruckcheffullcourseedition/FoodTruckChefFullCourseEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/foodtruckcheffullcourseedition/nswitch_foodtruckcheffullcourseedition/FoodTruckChefFullCourseEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000098098/907a3dc4896733927df7904c67265d6886d1ad9f7fa55923a528c3460474a1bf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000098098/90937d191eef3bd1eb08a796ab6c7a7b6a24cb515c40c2ea47751ba1494b3e98",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000098098/acd82e752e94ec4069272c1c6bec544b0c7d71fdd05d3ffa8a36cdfe4668a805",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000098098/2a917b989a91c1387814f5894bb412880b4e5c602eeda098569af43baa2fa7fb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000098098/9967a99a3984a6a7152cdb9a47dab44030eecde5770567acc0cd080e4387bb54",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000098098/Video/3b4234cbdf7acd54529773411c07e597ad43d04b8ac70be8676a4ef31b67d80a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000098098/Video/3b4234cbdf7acd54529773411c07e597ad43d04b8ac70be8676a4ef31b67d80a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Food-Truck-Chef-Full-Course-Edition-3012164.html",
+        "updatedAt": "2026-12-29T19:49:06.081Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/food-truck-chef-full-course-edition-switch/",
+        "updatedAt": "2026-12-29T19:49:06.081Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/foodtruckcheffullcourseedition/1x1_FoodTruckChefFullCourseEdition_image500w.jpg"
+  }
+}

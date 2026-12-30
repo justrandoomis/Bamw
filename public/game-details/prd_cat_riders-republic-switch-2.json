@@ -1,0 +1,99 @@
+{
+  "id": "prd_cat_riders-republic-switch-2",
+  "slug": "riders-republic-switch-2",
+  "title": "Riders Republic",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:36.092Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "UBISOFT ANNECY",
+    "publisher": "Ubisoft",
+    "genres": [
+      "Action",
+      "Sports"
+    ],
+    "completionMain": 15.5,
+    "completionExtras": 29,
+    "completionAll": 97.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/riders-republic-switch-2/",
+    "numberOfPlayers": "Single System (1), Online (1-32)",
+    "mpOnlinePlayers": true,
+    "supportedLanguages": "Japanese, English, French, Italian, German, Spanish, Portuguese, Russian, Korean, Simplified Chinese, Traditional Chinese, Polish",
+    "languages": "Japanese, English, French, Italian, German, Spanish, Portuguese, Russian, Korean, Simplified Chinese, Traditional Chinese, Polish",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfdeee09b/products/D70010000122505/heroBanner/11bab07cd4bd27be70444dcefa7070fc433f849760cc56b578ce4da4e48940a3.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw70b74665/products/D70010000122505/squareHeroBanner/246f5fbdc121a92f4aa45c1e3e1a4a3fd37c05597452b656b2621880f8b57103.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122503/9482f0104f1713d4a83dee8be689c9c8531fb0b03ae6c1ec1396f0c618d0350c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122503/f7cd5a083a1b3fdbfeb20bb0f19e290a1c6b6fcc70c9a1a7a1e7a59bdda0229a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122503/0d536c4d0c3a79b6f1063d5f1c417855fb90ecf11dda5e22b7af4440c7b438a5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122503/22cbb13df03fa581b4aa416ee2568eba52c19077a779c1156ffe87c6a55d7190",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122503/77bd09d6030f068203c7692de843cc36d9d37696cd1fdea0bbabaff9382232f9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122503/39d0dcd02621e38daf8849248dacfda419c0d66a3db6a628925713e2a5a4ece3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122503/Video/71410772bbeab677ef4004cbbd04d5db6242af2741967f8c2e518062fd8bd66e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122503/Video/71410772bbeab677ef4004cbbd04d5db6242af2741967f8c2e518062fd8bd66e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/riders-republic-switch-2/",
+        "updatedAt": "2026-12-29T18:20:49.606Z"
+      },
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000122505",
+        "updatedAt": "2026-12-29T18:20:49.606Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/riders-republic",
+        "updatedAt": "2026-12-29T18:20:49.606Z"
+      }
+    ]
+  }
+}

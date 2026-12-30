@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_dragon-quest-treasures",
+  "slug": "dragon-quest-treasures",
+  "title": "DRAGON QUEST TREASURES",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:16:39.996Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SQUARE ENIX",
+    "releaseDate": "2022-12-09",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1), Online (1)",
+    "size": "2.95 GB",
+    "downloadSizeGb": 2.951171875,
+    "product_code": "HACPA3FEB",
+    "nintendoGameCode": "HACPA3FEB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dragon-quest-treasures-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "DRAGON QUEST TREASURES Digital Deluxe Edition Upgrade"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049962/8bc5a5e62619042ca74199a91cd6d0408ea0520d2818ea6371151c49204b987f",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049962/627cb302af6b25fe448d4ac270c36027300bc65847756bc1b9f0a45772b8cd61",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049962/da180581033e40c4cd57db4498480be209e496b40ca98e9c51f454fea5e761ef",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049962/1b2b17d32056aecd14e154e08ad95943fdcb1fa6a8d5785cb0e762eaddd6f4ec",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049962/9ba63be49d805532c0fa88a3634da4543c2cd6e85d22964d3e94f204634450ec",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049962/23e7d1de61393133e39b5f7e8fc4a50bf69e104440420809a86d15a49cd11c82",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049962/af69a8fb7fb568ff9525da345037b4e666fd9395df63e5605179a91fbd17384f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049962/Video/0ab312e0e3c25b67d69013ff4ae4ad85a7c915c11117f8b0d582bcaeca4231ed.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049962/Video/0ab312e0e3c25b67d69013ff4ae4ad85a7c915c11117f8b0d582bcaeca4231ed.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dragon-quest-treasures-switch/",
+        "updatedAt": "2026-12-29T21:31:46.169Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A3FEB.jpg",
+        "updatedAt": "2026-12-30T13:16:39.996Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A3FEB-US-4aa24794c54e.jpg"
+  }
+}

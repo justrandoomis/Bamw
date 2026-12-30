@@ -1,0 +1,108 @@
+{
+  "id": "prd_3aa29ae292b84ad5",
+  "slug": "two-point-museum",
+  "title": "Two Point Museum",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:02:55.459Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Two Point Studios",
+    "publisher": "SEGA EUR",
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "completionMain": 45,
+    "completionExtras": 66.5,
+    "completionAll": 96,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/two-point-museum-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-10-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.6 GB",
+    "downloadSizeGb": 4.6,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/twopointmuseum/16x9_TwoPointMuseum_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/twopointmuseum/nswitch2_twopointmuseum/TwoPointMuseum_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/twopointmuseum/nswitch2_twopointmuseum/TwoPointMuseum_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/twopointmuseum/nswitch2_twopointmuseum/TwoPointMuseum_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/twopointmuseum/nswitch2_twopointmuseum/TwoPointMuseum_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/twopointmuseum/nswitch2_twopointmuseum/TwoPointMuseum_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/twopointmuseum/nswitch2_twopointmuseum/TwoPointMuseum_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Two-Point-Museum-2916109.html",
+        "updatedAt": "2026-12-29T18:48:22.870Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/two-point-museum-switch-2/",
+        "updatedAt": "2026-12-29T18:48:22.870Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/two-point-museum",
+        "updatedAt": "2026-12-29T18:48:22.870Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Two Point Museum: Sonic Pre-order Pack"
+      },
+      {
+        "name": "Two Point Museum: Explorer Upgrade Pack"
+      },
+      {
+        "name": "Two Point Museum: Fantasy Finds"
+      },
+      {
+        "name": "Two Point Museum: Zooseum"
+      },
+      {
+        "name": "Two Point Museum: Arty-Facts"
+      },
+      {
+        "name": "Two Point Museum: Rides & Relics"
+      }
+    ]
+  }
+}

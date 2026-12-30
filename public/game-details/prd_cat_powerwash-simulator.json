@@ -1,0 +1,188 @@
+{
+  "id": "prd_cat_powerwash-simulator",
+  "slug": "powerwash-simulator",
+  "title": "PowerWash Simulator",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:50:47.172Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "FuturLab",
+    "publisher": "FuturLab",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 40,
+    "completionExtras": 53.5,
+    "completionAll": 67,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/powerwash-simulator-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-01-31",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "4.5 GB",
+    "downloadSizeGb": 4.5,
+    "numberOfPlayers": "Single System (1), Online (2-6)",
+    "mpOnlinePlayers": "2-6",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "features": [
+      {
+        "value": "طور المسيرة المهنية",
+        "valueEn": "Career mode"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_PowerWashSimulator_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_powerwashsimulator/NSwitchDS_PowerWashSimulator_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_powerwashsimulator/NSwitchDS_PowerWashSimulator_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_powerwashsimulator/NSwitchDS_PowerWashSimulator_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_powerwashsimulator/NSwitchDS_PowerWashSimulator_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_powerwashsimulator/NSwitchDS_PowerWashSimulator_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_powerwashsimulator/NSwitchDS_PowerWashSimulator_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045037/Video/62ec09f2a2af93020dcb931fd8a1be5fd3a92e545cb4235c124cabb5e5062046.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045037/Video/62ec09f2a2af93020dcb931fd8a1be5fd3a92e545cb4235c124cabb5e5062046.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045037/Video/b2d637e51bc209a20c6c6c718b686d5103bd75aa21b4e2eb703f9682b2308e13.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045037/Video/b2d637e51bc209a20c6c6c718b686d5103bd75aa21b4e2eb703f9682b2308e13.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045037/Video/ab838e77df20f991f5346489a783dffe215cf57c501b98d453521b630954beec.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045037/Video/ab838e77df20f991f5346489a783dffe215cf57c501b98d453521b630954beec.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045037/Video/cb1ddc3755b9bbc209ac173a015d49b5513ba08288e877c4ca16c61ee992bd88.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045037/Video/cb1ddc3755b9bbc209ac173a015d49b5513ba08288e877c4ca16c61ee992bd88.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045037/Video/fc96e1eda66834b120fe6f5cf1ba0ad5a3643c6e0cf85f3ca89e01dd9b23fdec.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000045037/Video/fc96e1eda66834b120fe6f5cf1ba0ad5a3643c6e0cf85f3ca89e01dd9b23fdec.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/PowerWash-Simulator-2337174.html",
+        "updatedAt": "2026-12-29T19:37:52.622Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/powerwash-simulator-switch/",
+        "updatedAt": "2026-12-29T19:37:52.622Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/powerwash-simulator",
+        "updatedAt": "2026-12-29T19:37:52.622Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A54HA.jpg",
+        "updatedAt": "2026-12-29T23:50:47.172Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "PowerWash Simulator SpongeBob SquarePants Special Pack"
+      },
+      {
+        "name": "PowerWash Simulator Back to the Future Special Pack"
+      },
+      {
+        "name": "PowerWash Simulator – Santa's Workshop - Winter 2023"
+      },
+      {
+        "name": "PowerWash Simulator – Warhammer 40,000 Special Pack"
+      },
+      {
+        "name": "PowerWash Simulator – Alice’s Adventures Special Pack"
+      },
+      {
+        "name": "PowerWash Simulator – Muckingham Files – Part 3"
+      },
+      {
+        "name": "PowerWash Simulator – Cruise Ship Sun Deck – Summer 2024"
+      },
+      {
+        "name": "PowerWash Simulator – Muckingham Files – Part 4"
+      },
+      {
+        "name": "PowerWash Simulator – Shrek Special Pack"
+      },
+      {
+        "name": "PowerWash Simulator - Halloween House - Halloween 2024"
+      },
+      {
+        "name": "PowerWash Simulator - Ice Rink - Winter 2024"
+      },
+      {
+        "name": "PowerWash Simulator – Wallace & Gromit Special Pack"
+      },
+      {
+        "name": "PowerWash Simulator – Muckingham Files – Part 5"
+      },
+      {
+        "name": "PowerWash Simulator – Muckingham Files – Part 6"
+      }
+    ],
+    "nintendoGameCode": "HACPA54HA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_PowerWashSimulator_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A54HA-US-82cf06fea519.jpg"
+  }
+}

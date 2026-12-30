@@ -1,0 +1,121 @@
+{
+  "id": "prd_cat_kingdom-come-deliverance-royal-edition",
+  "slug": "kingdom-come-deliverance-royal-edition",
+  "title": "Kingdom Come: Deliverance – Royal Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:50:31.584Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "PLAION",
+    "developer": "Warhorse Studios",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kingdom-come-deliverance-royal-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Other",
+      "RPG"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2024-03-15",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Russian, Korean, Chinese, Polish",
+    "languages": "English, Spanish, French, German, Italian, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "14.4 GB",
+    "downloadSizeGb": 14.4,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_KingdomComeDeliveranceRoyalEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kingdomcomedeliveranceroyaledition/NSwitch_KingdomComeDeliveranceRoyalEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kingdomcomedeliveranceroyaledition/NSwitch_KingdomComeDeliveranceRoyalEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kingdomcomedeliveranceroyaledition/NSwitch_KingdomComeDeliveranceRoyalEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kingdomcomedeliveranceroyaledition/NSwitch_KingdomComeDeliveranceRoyalEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kingdomcomedeliveranceroyaledition/NSwitch_KingdomComeDeliveranceRoyalEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kingdomcomedeliveranceroyaledition/NSwitch_KingdomComeDeliveranceRoyalEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056686/Video/22b39cb373d2ad02fa10abc6c4bde843733cbe8eacf624acb81e7e88da98c874.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056686/Video/22b39cb373d2ad02fa10abc6c4bde843733cbe8eacf624acb81e7e88da98c874.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Kingdom-Come-Deliverance-Royal-Edition-2524606.html",
+        "updatedAt": "2026-12-29T18:29:54.583Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kingdom-come-deliverance-royal-edition-switch/",
+        "updatedAt": "2026-12-29T18:29:54.583Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A9TDA.jpg",
+        "updatedAt": "2026-12-29T22:50:31.584Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Kingdom Come Deliverance: Royal Edition - German Voice-Over Pack"
+      },
+      {
+        "name": "Kingdom Come Deliverance: Royal Edition - French Voice-Over Pack"
+      },
+      {
+        "name": "Kingdom Come Deliverance: Royal Edition - Czech Voice-Over Pack"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_KingdomComeDeliveranceRoyalEdition_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A9TDA-US-f2a6d062b03d.jpg"
+  }
+}

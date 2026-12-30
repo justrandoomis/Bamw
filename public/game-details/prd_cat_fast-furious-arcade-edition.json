@@ -1,0 +1,149 @@
+{
+  "id": "prd_cat_fast-furious-arcade-edition",
+  "slug": "fast-furious-arcade-edition",
+  "title": "Fast & Furious: Arcade Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:44:10.660Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Game Mill",
+    "developer": "Cradle Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fast-and-furious-arcade-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Racing",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-10-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fastandfuriousarcadeedition/16x9_FastAndFuriousArcadeEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fastandfuriousarcadeedition/nswitch_fastandfuriousarcadeedition/FastAndFuriousArcadeEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fastandfuriousarcadeedition/nswitch_fastandfuriousarcadeedition/FastAndFuriousArcadeEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fastandfuriousarcadeedition/nswitch_fastandfuriousarcadeedition/FastAndFuriousArcadeEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fastandfuriousarcadeedition/nswitch_fastandfuriousarcadeedition/FastAndFuriousArcadeEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fastandfuriousarcadeedition/nswitch_fastandfuriousarcadeedition/FastAndFuriousArcadeEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fastandfuriousarcadeedition/nswitch_fastandfuriousarcadeedition/FastAndFuriousArcadeEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095654/c2ad3d4eb9ab9b02b76e0b2cb36b74c6d6d175908006b3d11920278daee86275",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095654/4a29993c8190355c4ce5313d1900eb287dfc848db941af04c08ac6f4ad457d49",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095654/07687687efcd09a0bac268696c37d6b0f9be69876a65234fdcc08bef94b66c98",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095654/eae0041fc32966f69888d18b6bf7a254bec7f91eb48b81a5fb3945030d2e2d7d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095654/75dbb4a3a66bcd7c4aa3f0b4c61f800c866afa383ec08f069ffe0be91bd20249",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095654/5a92e5ad0195229507b68ecacfbf9d074c442fca06a80bf9cd5766a63aa9e096",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000095654/Video/f41476bb8a7f55d3e355778197c3dd8dc43ae826addf8b9c9d1d025ff5846483.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000095654/Video/f41476bb8a7f55d3e355778197c3dd8dc43ae826addf8b9c9d1d025ff5846483.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Fast-Furious-Arcade-Edition-2902535.html",
+        "updatedAt": "2026-12-29T23:44:10.767Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fast-and-furious-arcade-edition-switch/",
+        "updatedAt": "2026-12-29T23:44:10.767Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fastandfuriousarcadeedition/1x1_FastAndFuriousArcadeEdition_image500w.jpg"
+  }
+}

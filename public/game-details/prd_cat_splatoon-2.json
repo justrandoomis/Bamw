@@ -1,0 +1,157 @@
+{
+  "id": "prd_cat_splatoon-2",
+  "slug": "splatoon-2",
+  "title": "Splatoon 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:14:41.723Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Shooting"
+    ],
+    "completionMain": 8,
+    "completionExtras": 18,
+    "completionAll": 64,
+    "releaseDate": "2017-07-21",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1), Local Wireless (2-8), Online (8)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "6.12 GB",
+    "downloadSizeGb": 6.1171875,
+    "product_code": "HACPAAB6B",
+    "nintendoGameCode": "HACPAAB6B",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/splatoon-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Latin American Spanish, Canadian French, American English",
+    "languages": "Latin American Spanish, Canadian French, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000529/b0b183a9860296016649fadb03b929411e7e5e0809af241e2e9652ebf0c5a715",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000529/9cf33306052926c7d4b990905290784c9eab4932c767ab44f289ffca0e2f0187",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000529/5cf2ca13b6ff175a1bc77e2bd8e771554511b0469c4628c36c5ef79f57c9597d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000529/49570a053c08fcafad89fc7109ebd91384bab4b0b19f63bcb85f8d04d74481f1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000529/e75526a913f5cb651161282d22d6a4abad825945f4ce8499ccc101b69760e8db",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000529/c089ca6b189a8027451c193907b92fb559789cdd0e56ae339b5b74ce9f2a9446",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000529/7a2fc8944adf1775950dbdb7eaf01703fb32c985127e1a2cca1558bbc4f6d424",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000529/Video/65a03be81263dc27a147b346484d4266d51f5296c6446b0068349dabb8db2f22.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000529/Video/65a03be81263dc27a147b346484d4266d51f5296c6446b0068349dabb8db2f22.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000529/Video/3aee6ad51358219884238b9738a63a3f2c85f57ea6c7f5dcbc12638548568258.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000529/Video/3aee6ad51358219884238b9738a63a3f2c85f57ea6c7f5dcbc12638548568258.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000529/Video/2e9bba5b3124ee44db6abd7909f774640231a7a2ec391848292581ce51d28e30.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000529/Video/2e9bba5b3124ee44db6abd7909f774640231a7a2ec391848292581ce51d28e30.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000529/Video/52a6f9933c0f0f11ac04a66af4e684b12ce52d565176e77025f7c02661bf1fa6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000529/Video/52a6f9933c0f0f11ac04a66af4e684b12ce52d565176e77025f7c02661bf1fa6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/splatoon-2-switch/",
+        "updatedAt": "2026-12-29T18:55:46.636Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/splatoon-2",
+        "updatedAt": "2026-12-29T18:55:46.636Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AAB6B.jpg",
+        "updatedAt": "2026-12-29T23:14:41.723Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Bonus Octo-themed Gear"
+      },
+      {
+        "name": "Splatoon™ 2: Octo Expansion"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AAB6B-US-4df663930568.jpg"
+  }
+}

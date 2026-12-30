@@ -1,0 +1,162 @@
+{
+  "id": "prd_cat_shin-megami-tensei-v-vengeance",
+  "slug": "shin-megami-tensei-v-vengeance",
+  "title": "Shin Megami Tensei V: Vengeance",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:53:08.217Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ATLUS",
+    "publisher": "SEGA",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 45.5,
+    "completionExtras": 70.5,
+    "completionAll": 115.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/shin-megami-tensei-v-vengeance-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-06-14",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "14.0 GB",
+    "downloadSizeGb": 14,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_ShinMegamiTenseiVVengeance_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseivvengeance/NSwitch_ShinMegamiTenseiVVengeance_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseivvengeance/NSwitch_ShinMegamiTenseiVVengeance_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseivvengeance/NSwitch_ShinMegamiTenseiVVengeance_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseivvengeance/NSwitch_ShinMegamiTenseiVVengeance_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseivvengeance/NSwitch_ShinMegamiTenseiVVengeance_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseivvengeance/NSwitch_ShinMegamiTenseiVVengeance_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064607/26a47b1e81ab109ab65ce2e060f0bfc43d029dbf2e7232c983011d5590e78600",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064607/354ef9a969b72dc3d9981006aa7032e3375ffdcdd0235a25658f6fc90a720fd2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Shin-Megami-Tensei-V-Vengeance-2523762.html",
+        "updatedAt": "2026-12-29T18:35:02.395Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/shin-megami-tensei-v-vengeance-switch/",
+        "updatedAt": "2026-12-29T18:35:02.395Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/shin-megami-tensei-v-vengeance",
+        "updatedAt": "2026-12-29T18:35:02.395Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BBXAC.jpg",
+        "updatedAt": "2026-12-29T22:53:08.217Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Mitama Dance of Wealth"
+      },
+      {
+        "name": "Mitama Dance of EXP"
+      },
+      {
+        "name": "Mitama Dance of Miracles"
+      },
+      {
+        "name": "Safety Difficulty"
+      },
+      {
+        "name": "Demon Subquest - Sakura Cinders of the East"
+      },
+      {
+        "name": "Demon Subquest - Holy Will and Profane Dissent"
+      },
+      {
+        "name": "DLC All-in-One"
+      }
+    ],
+    "nintendoGameCode": "HACPBBXAC",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_ShinMegamiTenseiVVengeance_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BBXAC-US-6f61bd2db029.jpg"
+  }
+}

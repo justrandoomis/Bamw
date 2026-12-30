@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_my-teen-romantic-comedy-snafu-game-zoku-set",
+  "slug": "my-teen-romantic-comedy-snafu-game-zoku-set",
+  "title": "My Teen Romantic Comedy SNAFU game + Zoku set",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:29:06.019Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5711a15e/products/D70010000042263/heroBanner/8674106b4709cdf02b77c3b2cf87c2ae6b1dd77ac04abec66d8c3e2d91fd0faa.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8c7f8b4a/products/D70010000042263/squareHeroBanner/73dee1f67b312c6ec5ec29a64645f819c905a94e41b7cb25183532d102d73b92.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4a676fcb/products/D70010000042263/screenShot/90b7de0690825a9470d9031eb521901f8c77e6b48707c81cfb04b8ec9a416478.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1977e296/products/D70010000042263/screenShot/c7dd6e044ba02ba72914d64debbf695b6459e7b0811da50a28cd804c374f748d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw516e1653/products/D70010000042263/screenShot/29cf3931a159b6b37cde4c96ee7b73b45e6cb5d866c2bcf526203e30c26927a0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw03223c67/products/D70010000042263/screenShot/6efaff7d64bfbe4d7eda85666ac586a7fd5c46437374f09201fc5f5dbb857096.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw03ebe8f1/products/D70010000042263/screenShot/b06dce6997e3b205573aafc5d1ca97e7b6b0ee6d9c777833d00dc6762859a1e5.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe88552c3/products/D70010000042263/screenShot/1628865650d31c76995a8ea8c08db746d942c0864d97c8630b262c899d2e249d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000042263",
+        "updatedAt": "2026-12-29T22:44:46.135Z"
+      }
+    ]
+  }
+}

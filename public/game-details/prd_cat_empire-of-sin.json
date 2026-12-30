@@ -1,0 +1,151 @@
+{
+  "id": "prd_cat_empire-of-sin",
+  "slug": "empire-of-sin",
+  "title": "Empire of Sin",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:46:05.900Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Romero Games",
+    "publisher": "Paradox Interactive",
+    "genres": [
+      "Action",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 15,
+    "completionExtras": 28,
+    "completionAll": 81,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/empire-of-sin-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2020-12-01",
+    "supportedLanguages": "English, Spanish, French, German, Russian",
+    "languages": "English, Spanish, French, German, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.3 GB",
+    "downloadSizeGb": 4.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_EmpireOfSin_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_empireofsin/NSwitch_EmpireOfSin_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_empireofsin/NSwitch_EmpireOfSin_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_empireofsin/NSwitch_EmpireOfSin_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_empireofsin/NSwitch_EmpireOfSin_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_empireofsin/NSwitch_EmpireOfSin_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_empireofsin/NSwitch_EmpireOfSin_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020108/743cd8756978dafc337c6697e962b2460dc0a47ea6bf5395f763c0f6be8f676d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=poGsY_t4pek",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/poGsY_t4pek/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Empire-of-Sin-1575694.html",
+        "updatedAt": "2026-12-29T19:27:48.338Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/empire-of-sin-switch/",
+        "updatedAt": "2026-12-29T19:27:48.338Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/empire-of-sin",
+        "updatedAt": "2026-12-29T19:27:48.338Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AUGJA.jpg",
+        "updatedAt": "2026-12-29T23:46:05.900Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Empire of Sin - The Good Son Pack"
+      },
+      {
+        "name": "Empire of Sin - Deluxe Pack"
+      },
+      {
+        "name": "Empire of Sin - Al Capone's Fur Coat"
+      },
+      {
+        "name": "Empire of Sin - Make It Count"
+      },
+      {
+        "name": "Empire of Sin - Hunt For Aurora"
+      },
+      {
+        "name": "Empire of Sin - Expansion Pass"
+      }
+    ],
+    "nintendoGameCode": "HACPAUGJA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_EmpireOfSin_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_EmpireOfSin_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AUGJA-EN-a25864593c1d.jpg"
+  }
+}

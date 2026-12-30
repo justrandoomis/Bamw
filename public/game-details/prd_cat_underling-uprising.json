@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_underling-uprising",
+  "slug": "underling-uprising",
+  "title": "Underling Uprising",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:32:47.430Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Abylight",
+    "developer": "Dummy Dojo",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/underling-uprising-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Fighting",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-05-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/underlinguprising/16x9_UnderlingUprising_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000079684/ce09675a29bb9ad6725d8d75c3e6febe0db7bc9c2ded8ba7aab8b3b6153aa5f8",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/underlinguprising/nswitch_underlinguprising/UnderlingUprising_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/underlinguprising/nswitch_underlinguprising/UnderlingUprising_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/underlinguprising/nswitch_underlinguprising/UnderlingUprising_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/underlinguprising/nswitch_underlinguprising/UnderlingUprising_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/underlinguprising/nswitch_underlinguprising/UnderlingUprising_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/underlinguprising/nswitch_underlinguprising/UnderlingUprising_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079684/c5e2eebe7827b18a2907715247fbe421a72c44dc29eafebc35454383892b6e2b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079684/87b1f4474e285348b9d4664a2bed3ed351b7fd7ff7b8eac65e7c9d67312da4aa",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/lwctomorlrlr3oeys7as.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079684/Video/aa0d81c7fd3d41e0b2ae15b284a2376bca5cc74aa79bd08df20af5c5b79fe325.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079684/Video/aa0d81c7fd3d41e0b2ae15b284a2376bca5cc74aa79bd08df20af5c5b79fe325.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Underling-Uprising-3092259.html",
+        "updatedAt": "2026-12-29T19:10:26.634Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/underling-uprising-switch/",
+        "updatedAt": "2026-12-29T19:10:26.634Z"
+      }
+    ]
+  }
+}

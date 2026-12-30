@@ -1,0 +1,136 @@
+{
+  "id": "prd_cat_curse-of-the-dead-gods",
+  "slug": "curse-of-the-dead-gods",
+  "title": "Curse of the Dead Gods",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:06:52.872Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Passtech Games",
+    "publisher": "Focus Entertainment",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 21,
+    "completionExtras": 39,
+    "completionAll": 83.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/curse-of-the-dead-gods-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2021-02-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "4.2 GB",
+    "downloadSizeGb": 4.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_CurseOfTheDeadGods_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_curseofthedeadgods/NSwitchDS_CurseOfTheDeadGods_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_curseofthedeadgods/NSwitchDS_CurseOfTheDeadGods_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_curseofthedeadgods/NSwitchDS_CurseOfTheDeadGods_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_curseofthedeadgods/NSwitchDS_CurseOfTheDeadGods_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_curseofthedeadgods/NSwitchDS_CurseOfTheDeadGods_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_curseofthedeadgods/NSwitchDS_CurseOfTheDeadGods_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/mxbnrpelifpfpdic1dpo.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/mxbnrpelifpfpdic1dpo.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/kfzejlga787sgiehnpz4.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029499/Video/19b576f101029d2a01262c9e28c26d9ed77c4b28c6e6888dd813c75568e4caad.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029499/Video/19b576f101029d2a01262c9e28c26d9ed77c4b28c6e6888dd813c75568e4caad.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029499/Video/0266a9fbb1e3ad8c163124b0a91908f024b4ee6c26a9ecbb6675ea560ac3dfea.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029499/Video/0266a9fbb1e3ad8c163124b0a91908f024b4ee6c26a9ecbb6675ea560ac3dfea.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Curse-of-the-Dead-Gods-1914512.html",
+        "updatedAt": "2026-12-29T20:07:34.470Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/curse-of-the-dead-gods-switch/",
+        "updatedAt": "2026-12-29T20:07:34.470Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/curse-of-the-dead-gods",
+        "updatedAt": "2026-12-29T20:07:34.470Z"
+      }
+    ]
+  }
+}

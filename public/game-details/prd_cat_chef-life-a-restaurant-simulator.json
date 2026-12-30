@@ -1,0 +1,162 @@
+{
+  "id": "prd_cat_chef-life-a-restaurant-simulator",
+  "slug": "chef-life-a-restaurant-simulator",
+  "title": "Chef Life: A Restaurant Simulator",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:48:26.026Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Cyanide",
+    "publisher": "Nacon",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Lifestyle"
+    ],
+    "completionMain": 50,
+    "completionExtras": 72,
+    "completionAll": 101.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/chef-life-a-restaurant-simulator-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-02-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.5 GB",
+    "downloadSizeGb": 1.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_ChefLifeARestaurantSimulator_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cheflifearestaurantsimulator/NSwitch_ChefLifeARestaurantSimulator_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cheflifearestaurantsimulator/NSwitch_ChefLifeARestaurantSimulator_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cheflifearestaurantsimulator/NSwitch_ChefLifeARestaurantSimulator_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cheflifearestaurantsimulator/NSwitch_ChefLifeARestaurantSimulator_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cheflifearestaurantsimulator/NSwitch_ChefLifeARestaurantSimulator_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_cheflifearestaurantsimulator/NSwitch_ChefLifeARestaurantSimulator_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038237/5871a8fead5d72c35948e391a394b82cc10b2fec6f2dbf4096430fed65355a8e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038237/db9e3d61f0d4064f27036e53f8025e624f3c1c30c0c31a0beb4bdadfb14b9faa",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038237/4e80a7e04a8c3a8dd3949458cb7ddbd1d91eff0b204027bb8a0a793c9805066d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038237/772fcb9dcfd2b769111a905ad17663f26c8ccfc652d0a15fa940925dc5761d38",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Chef-Life-A-Restaurant-Simulator-2327197.html",
+        "updatedAt": "2026-12-29T19:32:30.760Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/chef-life-a-restaurant-simulator-switch/",
+        "updatedAt": "2026-12-29T19:32:30.760Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/chef-life-a-restaurant-simulator",
+        "updatedAt": "2026-12-29T19:32:30.760Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A3FPA.jpg",
+        "updatedAt": "2026-12-29T23:48:26.026Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Chef Life - BON APPÉTIT PACK"
+      },
+      {
+        "name": "Chef Life - AL FORNO PACK"
+      },
+      {
+        "name": "Chef Life: A Restaurant Simulator - COOKING LAB"
+      },
+      {
+        "name": "Chef Life: A Restaurant Simulator - TOKYO DELIGHT"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_ChefLifeARestaurantSimulator_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A3FPA-US-0b3179d66d37.jpg"
+  }
+}

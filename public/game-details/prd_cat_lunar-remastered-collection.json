@@ -1,0 +1,171 @@
+{
+  "id": "prd_cat_lunar-remastered-collection",
+  "slug": "lunar-remastered-collection",
+  "title": "LUNAR Remastered Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:08:13.451Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "GAME ARTS , ASHIBI",
+    "publisher": "GungHo America",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/lunar-remastered-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-04-18",
+    "supportedLanguages": "Japanese, English, French, German",
+    "languages": "Japanese, English, French, German",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "8.5 GB",
+    "downloadSizeGb": 8.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lunarremasteredcollection/2x1_LunarRemasteredCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lunarremasteredcollection/nswitch_lunarremasteredcollection/LunarRemasteredCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lunarremasteredcollection/nswitch_lunarremasteredcollection/LunarRemasteredCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lunarremasteredcollection/nswitch_lunarremasteredcollection/LunarRemasteredCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lunarremasteredcollection/nswitch_lunarremasteredcollection/LunarRemasteredCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lunarremasteredcollection/nswitch_lunarremasteredcollection/LunarRemasteredCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lunarremasteredcollection/nswitch_lunarremasteredcollection/LunarRemasteredCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079426/087931484eef53d03c04924d07625f4287ea914b8ae716e61724b0ab96d37e87",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079426/5e144b493842aa9be32eca20c633ff10f5146d2511df3261de11166b86d72584",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079426/21fe2c6bfd4e432d81268ad5dd8513c017f833017c5ed3e822051bc661ed6702",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079426/2b19f0826682c6243b8b89179f93354f7250a0554ce05e5687284585a3c409e0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079426/3e4188d7f945377daa68a7c12cfce657f808684b1f67c99a173aa673aae3dd7f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079426/d8ddd23c4022d19a6203412e2750c7518c861796bbbcdaabc1ed365e9ae4466c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/qlzvdlevibuqugmo4wf6.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079426/Video/8c252ffc4ff8dd573a676979eb67b53041e1140bddc8753a06ac643d6420cd75.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079426/Video/8c252ffc4ff8dd573a676979eb67b53041e1140bddc8753a06ac643d6420cd75.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079426/Video/d413fce7809150d05cf125e2bfee618322e8043095a4ea16a76e04b78b9b5f37.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079426/Video/d413fce7809150d05cf125e2bfee618322e8043095a4ea16a76e04b78b9b5f37.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079426/Video/be8037993e5a7daf80f0946f3b50d6cb5e2658c708c5594e56eca68fcb1e6512.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079426/Video/be8037993e5a7daf80f0946f3b50d6cb5e2658c708c5594e56eca68fcb1e6512.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/LUNAR-Remastered-Collection-2745132.html",
+        "updatedAt": "2026-12-29T20:10:52.816Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/lunar-remastered-collection-switch/",
+        "updatedAt": "2026-12-29T20:10:52.816Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lunar-remastered-collection",
+        "updatedAt": "2026-12-29T20:10:52.816Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BHLUA.jpg",
+        "updatedAt": "2026-12-30T00:08:13.451Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lunarremasteredcollection/1x1_LunarRemasteredCollection_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BHLUA-US-bd3b6f7cb728.jpg"
+  }
+}

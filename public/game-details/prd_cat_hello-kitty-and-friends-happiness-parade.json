@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_hello-kitty-and-friends-happiness-parade",
+  "slug": "hello-kitty-and-friends-happiness-parade",
+  "title": "Hello Kitty and Friends: Happiness Parade",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:29:13.773Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Rogue Games",
+    "genres": [
+      "Music",
+      "Arcade"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hello-kitty-and-friends-happiness-parade-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-04-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_HelloKittyAndFriendsHappinessParade_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hellokittyandfriendshappinessparade/NSwitchDS_HelloKittyAndFriendsHappinessParade_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hellokittyandfriendshappinessparade/NSwitchDS_HelloKittyAndFriendsHappinessParade_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hellokittyandfriendshappinessparade/NSwitchDS_HelloKittyAndFriendsHappinessParade_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hellokittyandfriendshappinessparade/NSwitchDS_HelloKittyAndFriendsHappinessParade_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hellokittyandfriendshappinessparade/NSwitchDS_HelloKittyAndFriendsHappinessParade_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hellokittyandfriendshappinessparade/NSwitchDS_HelloKittyAndFriendsHappinessParade_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060861/a85392b7559b98e37489ac7bd61072fc9b057be3de819f3e3ddfec3e05da1304",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060861/d309d98e2c68e21ab1855d4954fd3e2af9ae6316bfe20e93aabc2d6b0c39fd43",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060861/a6245c2ca20dea3832fc0f6d3bfd12dd96ec3c642e9b510d29af0b05cf2c04a5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060861/72f747fb55936a2f992fd1b984be8fb0c352b6ae5194e06c7e7a2b31341bcd73",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060861/3339ff71d2397f346fca2b9f018606ea80bbe1ddb4af8d3b4bea74ca339e1b88",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060861/a35049f2f0c124fb4734c9cd806382079f996160a4ed3d498b4505b5c4f6d975",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000060861/Video/c1bd5f7ecdd95f0f169f2c94d5c5d4d073f5a0f2e974fe9314ca15a5769381a8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000060861/Video/c1bd5f7ecdd95f0f169f2c94d5c5d4d073f5a0f2e974fe9314ca15a5769381a8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/HELLO-KITTY-AND-FRIENDS-HAPPINESS-PARADE-2368019.html",
+        "updatedAt": "2026-12-29T19:07:46.710Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hello-kitty-and-friends-happiness-parade-switch/",
+        "updatedAt": "2026-12-29T19:07:46.710Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hello-kitty-and-friends-happiness-parade",
+        "updatedAt": "2026-12-29T19:07:46.710Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_HelloKittyAndFriendsHappinessParade_image500w.jpg"
+  }
+}

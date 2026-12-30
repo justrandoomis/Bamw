@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_brothers-a-tale-of-two-sons",
+  "slug": "brothers-a-tale-of-two-sons",
+  "title": "Brothers: A Tale of Two Sons",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:17:50.136Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Starbreeze Studios/The Workshop",
+    "publisher": "505 Games",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 3,
+    "completionExtras": 3.5,
+    "completionAll": 4,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/brothers-a-tale-of-two-sons-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-05-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.9 GB",
+    "downloadSizeGb": 3.9,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_BrothersATaleOfTwoSons_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_brothersataleoftwosons/NSwitchDS_BrothersATaleOfTwoSons_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_brothersataleoftwosons/NSwitchDS_BrothersATaleOfTwoSons_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_brothersataleoftwosons/NSwitchDS_BrothersATaleOfTwoSons_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_brothersataleoftwosons/NSwitchDS_BrothersATaleOfTwoSons_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_brothersataleoftwosons/NSwitchDS_BrothersATaleOfTwoSons_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016192/21629ea3a846e4a13b4b7f98fa0a41cfb28ff67cbebeb224506229b516d727d0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016192/a55ad169fce84592295ab9dc97e9712cea5f65747ce7391b6ad28c09614a16df",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016192/ac7add13bbc849261386fe3cee4dc52754deaa315b3f185e3e7f79939a587854",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016192/2449c5bd3e772a21a3137a98bb0332471ed086b39c04b87c7b403bdf3d60d8a4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016192/d15672c92efcd4ef2aeb8e1bc6af2dc309d3d02fb5cab735da0a93185b154216",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016192/c5b56f333b7ec4c714519406403836559920e97a01b3ef91c96acb69908b1e43",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000016192/Video/6d8a280b51c1a6e46a47c09643b3a61a209d9d3d716d7a58d827ec514ff40b33.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000016192/Video/6d8a280b51c1a6e46a47c09643b3a61a209d9d3d716d7a58d827ec514ff40b33.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000016192/Video/0ee91746f44a50b990b1bd9edb38839ceaa95dcca5e30917490070cd8c96adbd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000016192/Video/0ee91746f44a50b990b1bd9edb38839ceaa95dcca5e30917490070cd8c96adbd.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Brothers-A-Tale-of-Two-Sons-1562794.html",
+        "updatedAt": "2026-12-29T18:57:30.208Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/brothers-a-tale-of-two-sons-switch/",
+        "updatedAt": "2026-12-29T18:57:30.208Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/brothers-a-tale-of-two-sons",
+        "updatedAt": "2026-12-29T18:57:30.208Z"
+      }
+    ],
+    "nintendoGameCode": "HACPASTVA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_BrothersATaleOfTwoSons_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_BrothersATaleOfTwoSons_image500w.jpg"
+  }
+}

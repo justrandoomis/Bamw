@@ -1,0 +1,780 @@
+{
+  "id": "prd_cat_monster-hunter-wilds-switch-2",
+  "slug": "monster-hunter-wilds-switch-2",
+  "title": "Monster Hunter Wilds",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:22:43.098Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 18,
+    "completionExtras": 46,
+    "completionAll": 115,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/monster-hunter-wilds-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-12-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "nintendoCloudSaves": true,
+    "size": "36.4 GB",
+    "downloadSizeGb": 36.4,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Monster Hunter Wilds Cosmetic DLC Collection"
+      },
+      {
+        "name": "Monster Hunter Wilds Extras Cosmetic DLC Pack"
+      },
+      {
+        "name": "Hunter Layered Armor Set: Feudal Soldier"
+      },
+      {
+        "name": "Hunter Layered Armor: Fencer's Eyepatch"
+      },
+      {
+        "name": "Hunter Layered Armor: Oni Horns Wig"
+      },
+      {
+        "name": "Seikret Decoration: Soldier's Caparison"
+      },
+      {
+        "name": "Seikret Decoration: General's Caparison"
+      },
+      {
+        "name": "Felyne Layered Armor Set: Felyne Ashigaru"
+      },
+      {
+        "name": "Pendant: Avian Wind Chime"
+      },
+      {
+        "name": "Gesture: Battle Cry"
+      },
+      {
+        "name": "Gesture: Uchiko"
+      },
+      {
+        "name": "Hairstyle: Hero's Topknot"
+      },
+      {
+        "name": "Hairstyle: Refined Warrior"
+      },
+      {
+        "name": "Makeup/Face Paint: Hunter's Kumadori"
+      },
+      {
+        "name": "Makeup/Face Paint: Special Bloom"
+      },
+      {
+        "name": "Sticker Set: Avis Unit"
+      },
+      {
+        "name": "Sticker Set: Monsters of the Windward Plains"
+      },
+      {
+        "name": "Nameplate: Extra Frame — Russet Dawn"
+      },
+      {
+        "name": "Gesture Set Vol. 1"
+      },
+      {
+        "name": "Hunter Help: Welcome Pack"
+      },
+      {
+        "name": "Hunter Layered Armor Set: Noblesse"
+      },
+      {
+        "name": "Hunter Layered Armor: Florescent Circlet"
+      },
+      {
+        "name": "Seikret Decoration: Purehorn Caparison"
+      },
+      {
+        "name": "Seikret Decoration: Duskhorn Caparison"
+      },
+      {
+        "name": "Photo Pose Set Vol. 1"
+      },
+      {
+        "name": "Makeup/Face Paint: Monoblos Heart"
+      },
+      {
+        "name": "Tent Customization Set Vol. 1"
+      },
+      {
+        "name": "Camp Gear Set Vol. 1"
+      },
+      {
+        "name": "BGM Set Vol. 1"
+      },
+      {
+        "name": "Sticker Set: Expedition Pals"
+      },
+      {
+        "name": "Pendant: White Fairy Light"
+      },
+      {
+        "name": "Pendant: Red Fairy Light"
+      },
+      {
+        "name": "Pendant: Green Fairy Light"
+      },
+      {
+        "name": "Pendant: Blue Fairy Light"
+      },
+      {
+        "name": "Pendant: Violet Fairy Light"
+      },
+      {
+        "name": "Pendant: Pink Fairy Light"
+      },
+      {
+        "name": "Alma Outfit: New World Commission"
+      },
+      {
+        "name": "Photo Pose Set Vol. 2"
+      },
+      {
+        "name": "Gesture: Celebratory Knee Slide"
+      },
+      {
+        "name": "Gesture: Rearing To Go"
+      },
+      {
+        "name": "Alma Outfit: Scrivener's Coat"
+      },
+      {
+        "name": "Gesture Set Vol. 2"
+      },
+      {
+        "name": "Pendant: Dancing White Cat"
+      },
+      {
+        "name": "Pendant: Stretched White Cat"
+      },
+      {
+        "name": "Pendant: Dancing Black Cat"
+      },
+      {
+        "name": "Pendant: Stretched Black Cat"
+      },
+      {
+        "name": "Alma Outfit: Spring Blossom Kimono"
+      },
+      {
+        "name": "Seikret Decoration: Majestic Dragon's Caparison"
+      },
+      {
+        "name": "Gesture Set Vol. 3"
+      },
+      {
+        "name": "Sticker Set: Blossomdance"
+      },
+      {
+        "name": "Pendant: Sakura Posy: White"
+      },
+      {
+        "name": "Pendant: Sakura Posy: Colorful"
+      },
+      {
+        "name": "Pendant: White Cat Bell"
+      },
+      {
+        "name": "Pendant: Black Cat Bell"
+      },
+      {
+        "name": "Alma Outfit: Chun-Li Outfit - SF6"
+      },
+      {
+        "name": "Alma Outfit: Cammy Outfit - SF6"
+      },
+      {
+        "name": "Gesture: SF6 Hadoken"
+      },
+      {
+        "name": "Gesture: SF6 Shoryuken"
+      },
+      {
+        "name": "Gesture: SF6 Tatsumaki Senpu-kyaku"
+      },
+      {
+        "name": "Sticker Set: Street Fighter 6 Set"
+      },
+      {
+        "name": "Pendant: Blanka-Chan Doll"
+      },
+      {
+        "name": "Hunter Layered Armor Set: Cypurrpunk"
+      },
+      {
+        "name": "Hairstyle: Wild Braids"
+      },
+      {
+        "name": "Hairstyle: Futuristic Crop"
+      },
+      {
+        "name": "Makeup/Face Paint: Drawn Eyelashes"
+      },
+      {
+        "name": "Makeup/Face Paint: Flames"
+      },
+      {
+        "name": "Gesture Set Vol. 4"
+      },
+      {
+        "name": "Gesture Set Vol. 5"
+      },
+      {
+        "name": "Sticker Set: Whimsical Wudwuds"
+      },
+      {
+        "name": "Pendant: Strigible: Amstrigian"
+      },
+      {
+        "name": "Pendant: Strigible: Hymstrigian"
+      },
+      {
+        "name": "Pendant: Strigible: Cypurrpunk"
+      },
+      {
+        "name": "Pendant: Strigible: Gold"
+      },
+      {
+        "name": "Pendant: Strigible: Love"
+      },
+      {
+        "name": "Pendant: Strigible: Color"
+      },
+      {
+        "name": "Hairstyle: Gemma"
+      },
+      {
+        "name": "Hairstyle: Alma"
+      },
+      {
+        "name": "Hairstyle: Nata"
+      },
+      {
+        "name": "Gesture Set Vol. 6"
+      },
+      {
+        "name": "Pendant: Fluttering Quatreflies"
+      },
+      {
+        "name": "Pendant: Trot-along Crake"
+      },
+      {
+        "name": "Pendant: Floating Hearts"
+      },
+      {
+        "name": "Pendant: Floating Doodles"
+      },
+      {
+        "name": "Pendant: Floating Sparkles"
+      },
+      {
+        "name": "Pendant: Floating Potions"
+      },
+      {
+        "name": "Pendant: Floating Well-done Steaks"
+      },
+      {
+        "name": "Pendant: Floating Honey"
+      },
+      {
+        "name": "Alma Outfit: Summer Poncho"
+      },
+      {
+        "name": "Seikret Decoration: Phoenix Caparison"
+      },
+      {
+        "name": "Gemma Outfit: Summer Coveralls"
+      },
+      {
+        "name": "Erik Outfit: Summer Hat"
+      },
+      {
+        "name": "Gesture Set Vol. 7"
+      },
+      {
+        "name": "Sticker Set: Flamefete"
+      },
+      {
+        "name": "Pendant: Red Flamefete Spirit"
+      },
+      {
+        "name": "Pendant: Blue Flamefete Spirit"
+      },
+      {
+        "name": "Pendant: Violet Flamefete Spirit"
+      },
+      {
+        "name": "Pendant: Green Flamefete Spirit"
+      },
+      {
+        "name": "Pendant: Pink Flamefete Spirit"
+      },
+      {
+        "name": "Pendant: White Flamefete Spirit"
+      },
+      {
+        "name": "Pendant: Lagiacrus Plushie"
+      },
+      {
+        "name": "Hunter Layered Armor: Fluffy Ears"
+      },
+      {
+        "name": "Hunter Layered Armor: Fluffy Tail"
+      },
+      {
+        "name": "Seikret Decoration: Cute Critter Caparison"
+      },
+      {
+        "name": "Quest Completion Animation: Handler Set"
+      },
+      {
+        "name": "Quest Completion Animation: Smithy Set"
+      },
+      {
+        "name": "Felyne Layered Armor Set: Felyne Gawkie"
+      },
+      {
+        "name": "Pendant: Red Lala Dress Doll"
+      },
+      {
+        "name": "Pendant: Blue Lala Dress Doll"
+      },
+      {
+        "name": "Pendant: Pink Lala Dress Doll"
+      },
+      {
+        "name": "Pendant: Orange Lala Dress Doll"
+      },
+      {
+        "name": "Pendant: Violet Lala Dress Doll"
+      },
+      {
+        "name": "Tent Customization Set Vol. 2"
+      },
+      {
+        "name": "Camp Gear Set Vol. 2"
+      },
+      {
+        "name": "BGM Set Vol. 2"
+      },
+      {
+        "name": "Sticker Set: Endearing Endemic Life"
+      },
+      {
+        "name": "Alma Outfit: Autumn Witch"
+      },
+      {
+        "name": "Erik Outfit: Autumn Therian"
+      },
+      {
+        "name": "Seikret Decoration: Spooky Doll Caparison"
+      },
+      {
+        "name": "Gesture: Hocus Palicosus"
+      },
+      {
+        "name": "Gesture: Flying Broomstick"
+      },
+      {
+        "name": "Pendant: White Poltercat"
+      },
+      {
+        "name": "Pendant: Orange Poltercat"
+      },
+      {
+        "name": "Pendant: Violet Poltercat"
+      },
+      {
+        "name": "Pendant: Blue Poltercat"
+      },
+      {
+        "name": "Pendant: Green Poltercat"
+      },
+      {
+        "name": "Pendant: Red Poltercat"
+      },
+      {
+        "name": "Sticker Set: Pillopod Pathos"
+      },
+      {
+        "name": "Camp Gear Set Vol. 3"
+      },
+      {
+        "name": "Pendant: Felyne Duna Bobble"
+      },
+      {
+        "name": "Pendant: Felyne Duna γ Bobble"
+      },
+      {
+        "name": "Pendant: Fluttering Myriads"
+      },
+      {
+        "name": "Gesture: Resting Seikret"
+      },
+      {
+        "name": "Gesture: Tea Time"
+      },
+      {
+        "name": "Gesture Set Vol. 8"
+      },
+      {
+        "name": "Pendant: Felyne Mint Chocolate"
+      },
+      {
+        "name": "Pendant: Felyne Strawberry"
+      },
+      {
+        "name": "Pendant: Felyne Caramel"
+      },
+      {
+        "name": "Pendant: Happy-Go-Congakart"
+      },
+      {
+        "name": "Felyne Layered Armor Set: Azure Fantasy Wudwud"
+      },
+      {
+        "name": "Pendant: Rolling Poogie: Two-tone"
+      },
+      {
+        "name": "Pendant: Rolling Poogie: Monochrome"
+      },
+      {
+        "name": "Hunter Layered Armor Set: Cosmoloid"
+      },
+      {
+        "name": "Seikret Decoration: Machina Caparison"
+      },
+      {
+        "name": "Layered Sword & Shield: Cosmoloid Saber"
+      },
+      {
+        "name": "Layered Great Sword: Cosmoloid Blade"
+      },
+      {
+        "name": "Layered Long Sword: Cosmoloid Edge"
+      },
+      {
+        "name": "Layered Dual Blades: Cosmoloid Wings"
+      },
+      {
+        "name": "Layered Lance: Cosmoloid Piercer"
+      },
+      {
+        "name": "Layered Gunlance: Cosmoloid Burst"
+      },
+      {
+        "name": "Layered Switch Axe: Cosmoloid Axe"
+      },
+      {
+        "name": "Layered Charge Blade: Cosmoloid Arms"
+      },
+      {
+        "name": "Layered Hammer: Cosmoloid Collapse"
+      },
+      {
+        "name": "Layered Insect Glaive: Cosmoloid Glaive"
+      },
+      {
+        "name": "Layered Hunting Horn: Cosmoloid Gjallar"
+      },
+      {
+        "name": "Layered Light Bowgun: Cosmoloid Shooter"
+      },
+      {
+        "name": "Layered Heavy Bowgun: Cosmoloid Buster"
+      },
+      {
+        "name": "Layered Bow: Cosmoloid Arrow"
+      },
+      {
+        "name": "Pendant: Cosmoloid Core"
+      },
+      {
+        "name": "Photo Pose: Seikret Battle-Ready Pose"
+      },
+      {
+        "name": "Sticker Set: Everyday Eastlands"
+      },
+      {
+        "name": "Hairstyle: Olivia"
+      },
+      {
+        "name": "Hairstyle: Erik"
+      },
+      {
+        "name": "Hairstyle: Werner"
+      },
+      {
+        "name": "Pendant: White Rock-a-Baby"
+      },
+      {
+        "name": "Pendant: Pink Rock-a-Baby"
+      },
+      {
+        "name": "Pendant: Blue Rock-a-Baby"
+      },
+      {
+        "name": "Pendant: Green Rock-a-Baby"
+      },
+      {
+        "name": "Pendant: Purple Rock-a-Baby"
+      },
+      {
+        "name": "Pendant: Black Rock-a-Baby"
+      },
+      {
+        "name": "Alma Outfit: Featherskirt Seikret Dress"
+      },
+      {
+        "name": "Erik Outfit: Crestcollar Seikret Suit"
+      },
+      {
+        "name": "Gemma Outfit: Redveil Seikret Dress"
+      },
+      {
+        "name": "Seikret Decoration: Whitewing Caparison"
+      },
+      {
+        "name": "Gesture Set Vol. 9"
+      },
+      {
+        "name": "Sticker Set: Avis Unit Greetings"
+      },
+      {
+        "name": "Pendant: Trot-along Fledgling"
+      },
+      {
+        "name": "Pendant: White Turntail"
+      },
+      {
+        "name": "Pendant: White Tubby Turntail"
+      },
+      {
+        "name": "Pendant: Black Turntail"
+      },
+      {
+        "name": "Pendant: Black Tubby Turntail"
+      },
+      {
+        "name": "Pendant: Floating Rath Balloon"
+      },
+      {
+        "name": "Pendant: F Hope Balloon"
+      },
+      {
+        "name": "Pendant: F Arkveld Balloon"
+      },
+      {
+        "name": "Pendant: F Rompopolo Balloon"
+      },
+      {
+        "name": "Pendant: F Barina Balloon"
+      },
+      {
+        "name": "Pendant: Athos Balloon"
+      },
+      {
+        "name": "Gesture Set Vol. 10"
+      },
+      {
+        "name": "Photo Pose: Adventure Begins Pose 1 & 2"
+      },
+      {
+        "name": "Photo Pose: Adventure Begins Pose 3 & 4"
+      },
+      {
+        "name": "Pendant: KFC Colonel Felyne"
+      },
+      {
+        "name": "Pendant: KFC Bucket Felyne"
+      },
+      {
+        "name": "Pendant: Rolling Poogie: Seasonal"
+      },
+      {
+        "name": "Pendant: Rolling Poogie: Takoyaki"
+      },
+      {
+        "name": "Pendant: ICHIRAN FELYNE・BLACK"
+      },
+      {
+        "name": "Pendant: ICHIRAN FELYNE・RED"
+      },
+      {
+        "name": "Pendant: Rolling Poogie: Sakura"
+      },
+      {
+        "name": "Monster Hunter Wilds Deluxe Pack"
+      },
+      {
+        "name": "Monster Hunter Wilds Cosmetic DLC Pack 1"
+      },
+      {
+        "name": "Pendant Set Vol. 1"
+      },
+      {
+        "name": "Pendant Set Vol. 3"
+      },
+      {
+        "name": "Blossomdance DLC Pack"
+      },
+      {
+        "name": "Pendant Set Vol. 4"
+      },
+      {
+        "name": "Monster Hunter Wilds Cosmetic DLC Pack 2"
+      },
+      {
+        "name": "Pendant Set Vol. 2"
+      },
+      {
+        "name": "Hairstyle Set Vol. 1"
+      },
+      {
+        "name": "Pendant Set Vol. 5"
+      },
+      {
+        "name": "Flamefete DLC Pack"
+      },
+      {
+        "name": "Pendant Set Vol. 6"
+      },
+      {
+        "name": "Monster Hunter Wilds Cosmetic DLC Pack 3"
+      },
+      {
+        "name": "Pendant Set Vol. 7"
+      },
+      {
+        "name": "Dreamspell DLC Pack"
+      },
+      {
+        "name": "Pendant Set Vol. 8"
+      },
+      {
+        "name": "Monster Hunter Wilds Cosmetic DLC Pack 4"
+      },
+      {
+        "name": "Layered Weapon Set Vol. 1"
+      },
+      {
+        "name": "Hairstyle Set Vol. 2"
+      },
+      {
+        "name": "Lumenhymn DLC Pack"
+      },
+      {
+        "name": "Pendant Set Vol. 9"
+      },
+      {
+        "name": "Pendant Set Vol. 10"
+      },
+      {
+        "name": "Pendant Set Vol. 11"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monsterhunterwilds/16x9_MonsterHunterWilds_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000102602/90d2c8d6cd4faf3af5fab5443afd19a06cb64aed05b9f2f23d4400fd5d38dac1",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monsterhunterwilds/nswitch2_monsterhunterwilds/MonsterHunterWilds_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monsterhunterwilds/nswitch2_monsterhunterwilds/MonsterHunterWilds_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monsterhunterwilds/nswitch2_monsterhunterwilds/MonsterHunterWilds_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monsterhunterwilds/nswitch2_monsterhunterwilds/MonsterHunterWilds_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monsterhunterwilds/nswitch2_monsterhunterwilds/MonsterHunterWilds_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/monsterhunterwilds/nswitch2_monsterhunterwilds/MonsterHunterWilds_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=vvUFThpyuuM",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/vvUFThpyuuM/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000102602/Video/0b085481403a73d34788f28638c65b27b8d619db0aee3f214edf5dbe43969d7b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000102602/Video/0b085481403a73d34788f28638c65b27b8d619db0aee3f214edf5dbe43969d7b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Monster-Hunter-Wilds-3183709.html",
+        "updatedAt": "2026-12-29T22:25:55.442Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/monster-hunter-wilds-switch-2/",
+        "updatedAt": "2026-12-29T22:25:55.442Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/monster-hunter-wilds",
+        "updatedAt": "2026-12-29T22:25:55.442Z"
+      }
+    ]
+  }
+}

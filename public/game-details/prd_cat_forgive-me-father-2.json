@@ -1,0 +1,104 @@
+{
+  "id": "prd_cat_forgive-me-father-2",
+  "slug": "forgive-me-father-2",
+  "title": "Forgive Me Father 2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:01:09.768Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Fulqrum Publishing",
+    "developer": "Byte Barrel",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/forgive-me-father-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Shooter"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-01-22",
+    "supportedLanguages": "English, Spanish, French, German, Russian, Chinese, Polish",
+    "languages": "English, Spanish, French, German, Russian, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.1 GB",
+    "downloadSizeGb": 5.1,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/forgivemefather2/16x9_ForgiveMeFather2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/forgivemefather2/nswitch_forgivemefather2/ForgiveMeFather2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/forgivemefather2/nswitch_forgivemefather2/ForgiveMeFather2_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/forgivemefather2/nswitch_forgivemefather2/ForgiveMeFather2_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095460/c5516afe67cb0259bba5c7435a98f2aedce447e5bd2bea8197629d99ebd086a3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095460/ab8afae0b984179a2b8d6a1c38a14889cdeac58fe48ff716b763e4a9c2dcdc06",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000095460/29a94f0d283299ada86bdf853f370e80c5c0810c99f1bd8a54bc60be60c9e565",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Forgive-Me-Father-2-3004637.html",
+        "updatedAt": "2026-12-29T19:56:47.384Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/forgive-me-father-2-switch/",
+        "updatedAt": "2026-12-29T19:56:47.384Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/forgivemefather2/1x1_ForgiveMeFather2_image500w.jpg"
+  }
+}

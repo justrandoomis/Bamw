@@ -1,0 +1,72 @@
+{
+  "id": "prd_cat_kimi-wa-yukima-ni-koinegau",
+  "slug": "kimi-wa-yukima-ni-koinegau",
+  "title": "Kimi wa Yukima ni Koinegau",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:30.907Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw688c5ac3/products/D70010000039364/heroBanner/e3b1de5c5207e3ed835137571e9d2d66b4963156783e6e996718d0b084b01936.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw71b9b027/products/D70010000039364/squareHeroBanner/9b0b3920a1d794924cd519f2474a8ce8c4175bc4c4aee4e747e0be86b44eab42.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbb5ea8a2/products/D70010000039364/screenShot/06fffae735ee72a94aaaa8582654b02b61cf62464cab47db8c202d9351ce622a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf03c0012/products/D70010000039364/screenShot/239cad8253bddc82ea33f1be5d2b46946059b524fe795442165b3051f7d24f79.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0a9ea014/products/D70010000039364/screenShot/fb39b3a42dd81cc71218528395fa0543450a05fcdd8387f4c6b0b065480fa0f4.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwcb5f747c/products/D70010000039364/screenShot/da3d8a488fa78f4236d4b84697557cc8d249e13d948a82320b2090134971d185.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb9a3d04d/products/D70010000039364/screenShot/08583329de00caa4f06bfae3bde056639903fe51b1be57ca19db4a2878599c6e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6d417608/products/D70010000039364/screenShot/b2c558ea93c91bbde08df2428b38951072de4e9fa902e665f34b8d395ebd8b10.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000039364",
+        "updatedAt": "2026-12-29T22:21:57.354Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kimi-wa-yukima-ni-koinegau",
+        "updatedAt": "2026-12-29T22:21:57.354Z"
+      }
+    ]
+  }
+}

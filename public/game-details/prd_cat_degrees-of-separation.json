@@ -1,0 +1,107 @@
+{
+  "id": "prd_cat_degrees-of-separation",
+  "slug": "degrees-of-separation",
+  "title": "Degrees of Separation",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:34:45.026Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Moondrop Studios",
+    "publisher": "MAXIMUM ENT FRANCE",
+    "genres": [
+      "Puzzle",
+      "Platformer"
+    ],
+    "completionMain": 6,
+    "completionExtras": 6.5,
+    "completionAll": 9,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/degrees-of-separation-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2019-02-13",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "789.0 MB",
+    "downloadSizeGb": 0.7705078125,
+    "numberOfPlayers": "Single System (1-2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-2",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_DegreesofSeparation_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_degreesofseparation/NSwitchDS_DegreesofSeparation_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_degreesofseparation/NSwitchDS_DegreesofSeparation_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_degreesofseparation/NSwitchDS_DegreesofSeparation_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_degreesofseparation/NSwitchDS_DegreesofSeparation_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/nlebkn3urjey97htrv7l.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000012282/Video/20ceb1f8eea99f31fdf700783b1da13bd0ece22cdbd1867fc15869333466de75.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000012282/Video/20ceb1f8eea99f31fdf700783b1da13bd0ece22cdbd1867fc15869333466de75.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Degrees-of-Separation-1514190.html",
+        "updatedAt": "2026-12-29T19:14:11.209Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/degrees-of-separation-switch/",
+        "updatedAt": "2026-12-29T19:14:11.209Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/degrees-of-separation",
+        "updatedAt": "2026-12-29T19:14:11.209Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAQ22A",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DegreesofSeparation_image500w.jpg"
+  }
+}

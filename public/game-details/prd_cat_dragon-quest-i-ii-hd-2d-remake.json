@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_dragon-quest-i-ii-hd-2d-remake",
+  "slug": "dragon-quest-i-ii-hd-2d-remake",
+  "title": "DRAGON QUEST I & II HD-2D Remake",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:49:02.483Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ARTDINK",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "Role playing"
+    ],
+    "completionMain": 33,
+    "completionExtras": 48.5,
+    "completionAll": 62.5,
+    "releaseDate": "2025-10-30",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1",
+    "size": "16.34 GB",
+    "downloadSizeGb": 16.341796875,
+    "product_code": "BEEPAAVSA",
+    "nintendoGameCode": "BEEPAAVSA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dragon-quest-i-and-ii-hd-2d-remake-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Latin American Spanish, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Latin American Spanish, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100027/5f41256bfab7fb0ae2c42ede8e477e2d51a0e6bd018803d102ec359b89f05af1",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100027/3fa085f8979ce7c0edea43c1c38239a0acaf327e74fe144e38a89972b8e2e094",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100027/24e9a4ca8948f52f0095d7967309677cdcecd87c136d20b438f7ca6b76f433ac",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100027/aadfb680e90190cb296ecf91a70763fca84f51292c600affa8b635a5c6c22d8d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100027/0cfc5867a80dbacd918ff837e8b58b75feaa24e446691330626a0e5381b0aafc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100027/265ceab8d4a82b06b5fea3e302d144e9b73adac4d5e2d30a05cb92e17303b754",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100027/Video/736d4a172a56411c6839e089203e5183f2f9e9c939c42e63b948c5c7f61810d8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100027/Video/736d4a172a56411c6839e089203e5183f2f9e9c939c42e63b948c5c7f61810d8.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100027/Video/e8b7fb7cbd041021a36cf747c6f06896bf937b74668fd4cbf954a8229decab63.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000100027/Video/e8b7fb7cbd041021a36cf747c6f06896bf937b74668fd4cbf954a8229decab63.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dragon-quest-i-and-ii-hd-2d-remake-switch-2/",
+        "updatedAt": "2026-12-29T18:27:07.580Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dragon-quest-i-and-ii-hd-2d-remake",
+        "updatedAt": "2026-12-29T18:27:07.580Z"
+      }
+    ]
+  }
+}

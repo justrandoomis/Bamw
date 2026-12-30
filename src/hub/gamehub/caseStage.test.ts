@@ -82,7 +82,8 @@ describe("the case is revealed only once it is wearing artwork", () => {
 
   it("hands the slot back to the static cover when the texture fails", () => {
     expect(WEBGL).toContain("onFailed()");
-    expect(STAGE).toContain("onFailed={() => setHasError(true)}");
+    expect(STAGE).toContain("onFailed={handleFailed}");
+    expect(STAGE).toContain("const handleFailed = useCallback(() => setHasError(true), []);");
   });
 });
 
@@ -95,6 +96,15 @@ describe("the static cover is a product photo, not a cropped plate", () => {
     // Explicit intrinsic size keeps the hero from reflowing as it loads.
     expect(fn).toContain("width={480}");
     expect(fn).toContain("height={768}");
+  });
+
+  it("exposes only the front panel of a verified local sleeve when the static cover is unavailable", () => {
+    const fn = STAGE.slice(STAGE.indexOf("const StaticCover"), STAGE.indexOf("const show3D"));
+    expect(fn).toContain('wrapUrl?.startsWith("/game-details/sleeves/")');
+    expect(fn).toContain('aspectRatio: "588 / 951"');
+    expect(fn).toContain("1236 / 588");
+    expect(fn).toContain("right-0");
+    expect(fn).toContain("overflow-hidden");
   });
 
   it("falls back to a neutral placeholder, never another role's artwork", () => {

@@ -1,0 +1,436 @@
+{
+  "id": "prd_cat_kirby-and-the-forgotten-land",
+  "slug": "kirby-and-the-forgotten-land",
+  "title": "Kirby and the Forgotten Land",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:50:34.797Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "HAL Laboratory",
+    "publisher": "Nintendo",
+    "genres": [
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 15.5,
+    "completionAll": 26,
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-03-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.8 GB",
+    "downloadSizeGb": 5.8,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_KirbyAndTheForgottenLand_onlylogo_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_Coop_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_Coop_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_Coop_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_Coop_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_BossBattles.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_TropicWoods.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_WiseWaddleDee.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_01b.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_02b.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_03b.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_04b.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_05b.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_06b.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kirbyandtheforgottenland/NSwitch_KirbyAndTheForgottenLand_17.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000046405/d896573a4358e20d0fd563effe3b08c7bf6f1c0918bfe704c10a6b075a0bc63d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000046405/2f139c73afe0a61e1f88887fcb1934eb5915893fe9508da2c2fbaff6b769c88b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Demo_SideImg_Kirby.png",
+        "category": "art",
+        "width": 279,
+        "height": 259
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Intro_SideImg_Kirby.png",
+        "category": "art",
+        "width": 311,
+        "height": 230
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_NewWorld_SideImg_Chars.png",
+        "category": "characters",
+        "width": 465,
+        "height": 481
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Save_SideImg_Kirby.png",
+        "category": "art",
+        "width": 389,
+        "height": 519
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Save_Img_KirbyEnemy.png",
+        "category": "art",
+        "width": 648,
+        "height": 502
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Save_Img_Multiplayer.png",
+        "category": "art",
+        "width": 435,
+        "height": 296
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Cutter.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Drill.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Ice.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Bomb.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Needle.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Fire.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Hammer.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Crash.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Ranger.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Sleep.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Sword.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Carousel_Tornado.png",
+        "category": "art",
+        "width": 310,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Scr_06.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Scr_07.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Scr_08.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Scr_09.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_CopyPaste_Img_Evolve_03.png",
+        "category": "art",
+        "width": 492,
+        "height": 399
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Eat_SideImg_Car.png",
+        "category": "art",
+        "width": 250,
+        "height": 163
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Town_Scr_01_01.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Town_Scr_01_02.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Town_Scr_01_03.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Town_Scr_01_04.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Town_Scr_01_05.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Town_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 576,
+        "height": 324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_amiibo_amiibos.png",
+        "category": "art",
+        "width": 1129,
+        "height": 337
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Intro_SideImg_Stars_Left.png",
+        "category": "art",
+        "width": 334,
+        "height": 310
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_kirbyandtheforgottenland/KirbyAndTheForgottenLand_Town_SideImg_WaddleDee.png",
+        "category": "art",
+        "width": 256,
+        "height": 208
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=Wu_qwN-Y_P4",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_KirbyAndTheForgottenLand_onlylogo_enGB_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=HYnzBPyJLvo",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/HYnzBPyJLvo/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Kirby-and-the-Forgotten-Land-2045110.html",
+        "updatedAt": "2026-12-29T18:29:58.454Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kirby-and-the-forgotten-land",
+        "updatedAt": "2026-12-29T18:29:58.454Z"
+      }
+    ]
+  }
+}

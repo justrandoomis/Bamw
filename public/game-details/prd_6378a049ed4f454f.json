@@ -1,0 +1,142 @@
+{
+  "id": "prd_6378a049ed4f454f",
+  "slug": "fitness-boxing-3-your-personal-trainer",
+  "title": "Fitness Boxing 3: Your Personal Trainer",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:57:26.859Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Training",
+      "Music",
+      "Sports",
+      "Other"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-12-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.6 GB",
+    "downloadSizeGb": 4.6,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_hp/2x1_NSwitch_FitnessBoxing3_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/nswitch_fitnessboxing3yourpersonaltrainer/FitnessBoxing3YourPersonalTrainer_EN_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/nswitch_fitnessboxing3yourpersonaltrainer/FitnessBoxing3YourPersonalTrainer_EN_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/nswitch_fitnessboxing3yourpersonaltrainer/FitnessBoxing3YourPersonalTrainer_EN_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/nswitch_fitnessboxing3yourpersonaltrainer/FitnessBoxing3YourPersonalTrainer_EN_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/nswitch_fitnessboxing3yourpersonaltrainer/FitnessBoxing3YourPersonalTrainer_EN_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/FitnessBoxing3YourPersonalTrainer_Stamp_On_Flipped.png",
+        "category": "art",
+        "width": 320,
+        "height": 320
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/FitnessBoxing3YourPersonalTrainer_Stamp_On.png",
+        "category": "art",
+        "width": 320,
+        "height": 320
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/FitnessBoxing3YourPersonalTrainer_Training_Lin_3_EN_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/FitnessBoxing3YourPersonalTrainer_Training_Stella_1_EN_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/FitnessBoxing3YourPersonalTrainer_ExerciseList_1_EN_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/FitnessBoxing3YourPersonalTrainer_Sitting_2_EN_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/FitnessBoxing3YourPersonalTrainer_Character_Headshot_Monica_Round.png",
+        "category": "characters",
+        "width": 457,
+        "height": 443
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/FitnessBoxing3YourPersonalTrainer_MittDrills_4_EN_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/FitnessBoxing3YourPersonalTrainer_2P_WeavingCombo1_3_EN_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/FitnessBoxing3YourPersonalTrainer_SongList_1_EN_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_gp/FitnessBoxing3YourPersonalTrainer_Character_Group.png",
+        "category": "characters",
+        "width": 805,
+        "height": 813
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=ZBSaJy5Goeo",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_hp/2x1_NSwitch_FitnessBoxing3_image1280w.jpg",
+        "kind": "trailer"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Fitness-Boxing-3-Your-Personal-Trainer-2682458.html",
+        "updatedAt": "2026-12-29T18:43:18.585Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_hp/1x1_NSwitch_FitnessBoxing3_BASE_image500w.jpg"
+  }
+}

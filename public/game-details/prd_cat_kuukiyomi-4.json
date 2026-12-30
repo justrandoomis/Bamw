@@ -1,0 +1,64 @@
+{
+  "id": "prd_cat_kuukiyomi-4",
+  "slug": "kuukiyomi-4",
+  "title": "KUUKIYOMI 4",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:36:48.963Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "G-MODE",
+    "publisher": "G-MODE",
+    "genres": [
+      "Simulation"
+    ],
+    "numberOfPlayers": "1 - 2",
+    "supportedLanguages": "Japanese, English, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000100765/d30439ba8d93697d9607b5fa5da13bf64fdf2bc7823a4b798733617d658d7a28",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000100765/fc92231d3e1df776f7d333160f357a724794bd06d3966b9e11e0fb0a1d852edb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000100765/d788fe97ae493bc1d28fee61dae6566690970f640a9dd9a5fd7b19e21e43cca8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000100765/5af9fb54235f983f441fff6cc8954720cd89a6e1b6ec671580794897493770db",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000100765/ae7dc520f2da0996ffc7f1fa5956a9d63bf65aaf510f7fa8d55d3f802bccc308",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000100765/7e636cc376e97106e1d41396c5a2791388fb8c80d63108c06aacd2efcc7a9e90",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kuukiyomi-4-consider-it",
+        "updatedAt": "2026-12-30T13:36:59.040Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_voidwrought",
+  "slug": "voidwrought",
+  "title": "Voidwrought",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:10:21.517Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Powersnake",
+    "publisher": "Kwalee",
+    "genres": [
+      "Action",
+      "Platformer"
+    ],
+    "completionMain": 10,
+    "completionExtras": 14,
+    "completionAll": 18.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/voidwrought-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-10-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.7 GB",
+    "downloadSizeGb": 2.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voidwrought/2x1_Voidwrought_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voidwrought/nswitchds_voidwrought/Voidwrought_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voidwrought/nswitchds_voidwrought/Voidwrought_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voidwrought/nswitchds_voidwrought/Voidwrought_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voidwrought/nswitchds_voidwrought/Voidwrought_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voidwrought/nswitchds_voidwrought/Voidwrought_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voidwrought/nswitchds_voidwrought/Voidwrought_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079296/4e805d09fd84c8bf2fecfca5a767d77b91f78bca43733103686129e507edbb3e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079296/Video/bea539cc760f0586a34cac83a40dd0cfb9e6a1dd9bb01ee2cbce0e14c495b669.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079296/Video/bea539cc760f0586a34cac83a40dd0cfb9e6a1dd9bb01ee2cbce0e14c495b669.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079296/Video/d744f6adb3d1be1c79655a48cadfce1ed85031d413982d764094aa1a1e85a37f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079296/Video/d744f6adb3d1be1c79655a48cadfce1ed85031d413982d764094aa1a1e85a37f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Voidwrought-2664557.html",
+        "updatedAt": "2026-12-29T20:15:20.807Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/voidwrought-switch/",
+        "updatedAt": "2026-12-29T20:15:20.807Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/voidwrought",
+        "updatedAt": "2026-12-29T20:15:20.807Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/voidwrought/1x1_Voidwrought_image500w.jpg"
+  }
+}

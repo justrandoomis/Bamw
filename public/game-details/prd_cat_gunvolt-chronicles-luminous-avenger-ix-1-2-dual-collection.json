@@ -1,0 +1,102 @@
+{
+  "id": "prd_cat_gunvolt-chronicles-luminous-avenger-ix-1-2-dual-collection",
+  "slug": "gunvolt-chronicles-luminous-avenger-ix-1-2-dual-collection",
+  "title": "Gunvolt Chronicles: Luminous Avenger iX 1+2 Dual Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:20:22.561Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "INTI CREATES",
+    "publisher": "Inti Creates",
+    "genres": [
+      "Action"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-07-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.1 GB",
+    "downloadSizeGb": 4.1,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunvoltchroniclesluminousavengerix12dualcollection/16x9_GunvoltChroniclesLuminousAvengerIx12DualCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126227/51d24a674b7a8b044ba7e3ef1f2d070d48a62ad0d2949e92814ebb2e7b68cf75",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126227/3b24340957bd9e1b113f01106d53da2c93f3a1d3a1a786ae40e82198cc724eee",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunvoltchroniclesluminousavengerix12dualcollection/nswitch_gunvoltchroniclesluminousavengerix12dualcollection/GunvoltChroniclesLuminousAvenger_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunvoltchroniclesluminousavengerix12dualcollection/nswitch_gunvoltchroniclesluminousavengerix12dualcollection/GunvoltChroniclesLuminousAvenger_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunvoltchroniclesluminousavengerix12dualcollection/nswitch_gunvoltchroniclesluminousavengerix12dualcollection/GunvoltChroniclesLuminousAvenger_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunvoltchroniclesluminousavengerix12dualcollection/nswitch_gunvoltchroniclesluminousavengerix12dualcollection/GunvoltChroniclesLuminousAvenger_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126227/02627823a0297fb0400c211dda0d841285016e436d534a35a21f1e37467462d2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126227/50d333c1c68f7bff40762a490481114bde32492459ac263e26145a6c13c77721",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126227/724fa5c9b60a001d3a9edc174e1cea66d7cf50df8ab689b83493263b15079e3e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126227/2ed9cc4d7e48cd2eb3303621cce9504fa73f768a6e28c34ec20c7cf5527e6676",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Gunvolt-Chronicles-Luminous-Avenger-iX-1-2-Dual-Collection-3128069.html",
+        "updatedAt": "2026-12-30T13:20:22.641Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/gunvolt-chronicles-luminous-avenger-ix-1-2-dual-collection",
+        "updatedAt": "2026-12-30T13:20:22.641Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gunvoltchroniclesluminousavengerix12dualcollection/1x1_GunvoltChroniclesLuminousAvengerIx12DualCollection_image500w.jpg"
+  }
+}

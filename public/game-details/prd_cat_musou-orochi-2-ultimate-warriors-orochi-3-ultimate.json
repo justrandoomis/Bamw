@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_musou-orochi-2-ultimate-warriors-orochi-3-ultimate",
+  "slug": "musou-orochi-2-ultimate-warriors-orochi-3-ultimate",
+  "title": "Musou Orochi 2 Ultimate (Warriors Orochi 3 Ultimate)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:52.116Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "genres": [
+      "Action"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd9a7ca9e/products/D70010000001570/heroBanner/ec65d03a161785420e37b15c0704bb319fbdb24ccc7d369f2bc329be33365617.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw61b15b09/products/D70010000001570/squareHeroBanner/9375ce0be279eb623cacfb5e7ad9a95d3b273830a6b693acecceeaf5d3cec087.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb7bf0b39/products/D70010000001570/screenShot/4e60970c651ff80e9035ec0da41fa739f396f029680f6d3a3cac2d80943bb4bd.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9b4d1259/products/D70010000001570/screenShot/c62c16afe26640316defe3fab263f2097892da3e5cdbf3266d92478cb2646da2.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf90bc7d2/products/D70010000001570/screenShot/6d2503152a3cd3a33213aef629e8aaba602c2a36c61e44ab84df0dd89f932ef1.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw46b6268f/products/D70010000001570/screenShot/30d084c9e45c495c7c030db9d5d34951a2f95e06c2e14c943b4261187efde6f7.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4691a59e/products/D70010000001570/screenShot/3cb7ef9005bf8f66bf6b81107f276f4934b8a8f43188e9b553c691171b14c8d5.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8546d9c3/products/D70010000001570/screenShot/42e92c850953276258abd788a41823d096442134699ce8e3a6f6ef9f1ee4f74f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000001570",
+        "updatedAt": "2026-12-29T22:26:32.374Z"
+      }
+    ]
+  }
+}

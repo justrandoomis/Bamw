@@ -1,0 +1,156 @@
+{
+  "id": "prd_cat_teenage-mutant-ninja-turtles-the-cowabunga-collection",
+  "slug": "teenage-mutant-ninja-turtles-the-cowabunga-collection",
+  "title": "Teenage Mutant Ninja Turtles: The Cowabunga Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:56:44.471Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Digital Eclipse",
+    "publisher": "KONAMI",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Fighting",
+      "Arcade"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/teenage-mutant-ninja-turtles-the-cowabunga-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-08-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.5 GB",
+    "downloadSizeGb": 3.5,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": "2-4",
+    "mpOnlinePlayers": "2-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TeenageMutantNinjaTurtlesTheCowabungaCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesthecowabungacollection/NSwitch_TeenageMutantNinjaTurtlesTheCowabungaCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesthecowabungacollection/NSwitch_TeenageMutantNinjaTurtlesTheCowabungaCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesthecowabungacollection/NSwitch_TeenageMutantNinjaTurtlesTheCowabungaCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesthecowabungacollection/NSwitch_TeenageMutantNinjaTurtlesTheCowabungaCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesthecowabungacollection/NSwitch_TeenageMutantNinjaTurtlesTheCowabungaCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesthecowabungacollection/NSwitch_TeenageMutantNinjaTurtlesTheCowabungaCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042351/fb3b0f3f5a70d3bdcc38d7bf383e6bf8da01282385609bd075b502af815ba34b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042351/3f9d5c6c11e6f903d72f58c1e98bebd74254cbd21c1d20771d79152f88738be8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042351/17a5582595e877668214d88c250964451f0c0f213df55e783e8faaa2c06ed550",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042351/4edb5ba00ee968fe57ae8ea450523f65cb9a449d926ed8ba51b2e156e38d5e07",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000042351/912ac5ad94bb3490a165b4f05dd413b7cf2cc0a1ed1f99521fa4e13618bfd50b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042351/Video/3ea1048efdde29d10abd1894ffe2b0727f3f6477707d89d4d794c3da8b78c102.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000042351/Video/3ea1048efdde29d10abd1894ffe2b0727f3f6477707d89d4d794c3da8b78c102.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Teenage-Mutant-Ninja-Turtles-The-Cowabunga-Collection-2256083.html",
+        "updatedAt": "2026-12-29T19:47:56.522Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/teenage-mutant-ninja-turtles-the-cowabunga-collection-switch/",
+        "updatedAt": "2026-12-29T19:47:56.522Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/teenage-mutant-ninja-turtles-the-cowabunga-collection",
+        "updatedAt": "2026-12-29T19:47:56.522Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/A42SA.jpg",
+        "updatedAt": "2026-12-29T23:56:44.471Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA42SA",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TeenageMutantNinjaTurtlesTheCowabungaCollection_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A42SA-EN-13ff1e2e7292.jpg"
+  }
+}

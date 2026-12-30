@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_little-witch-in-the-woods",
+  "slug": "little-witch-in-the-woods",
+  "title": "Little Witch in the Woods",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:46.411Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SUNNY SIDE UP",
+    "publisher": "SUNNY SIDE UP",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Other",
+      "RPG"
+    ],
+    "completionMain": 20,
+    "completionExtras": 55.5,
+    "completionAll": 72.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/little-witch-in-the-woods-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-09-16",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.1 GB",
+    "downloadSizeGb": 1.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/oudgi5lxid5w9hqxesin",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/snvrrwumf8cgq9nk3btv",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fr8va6yzdhno8ulas3go",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/zyewoaorqi5hje9dwnr5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/pypr6yzs3w38u2ucbz14",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/kuax2l6k8xxj1njsfgrk",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000113819/bf821c436ec28201ad11057ddf34b2b91fd36dae356072a4dd445cc1b521d3e9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/v8oicbdbyh1hd1uts4uz.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000113819/Video/d4e7d6519d6425ed73375e454f410ba52b66311e5293f6bdbae66642179d9bfd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000113819/Video/d4e7d6519d6425ed73375e454f410ba52b66311e5293f6bdbae66642179d9bfd.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Little-Witch-in-the-Woods-3178385.html",
+        "updatedAt": "2026-12-29T22:22:45.075Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/little-witch-in-the-woods-switch/",
+        "updatedAt": "2026-12-29T22:22:45.075Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/little-witch-in-the-woods",
+        "updatedAt": "2026-12-29T22:22:45.075Z"
+      }
+    ]
+  }
+}

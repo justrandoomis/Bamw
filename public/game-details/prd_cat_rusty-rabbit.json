@@ -1,0 +1,121 @@
+{
+  "id": "prd_cat_rusty-rabbit",
+  "slug": "rusty-rabbit",
+  "title": "Rusty Rabbit",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:53:05.034Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "NITRO PLUS",
+    "publisher": "NITRO PLUS",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 23.5,
+    "completionExtras": 24.5,
+    "completionAll": 30,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/rusty-rabbit-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-04-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.9 GB",
+    "downloadSizeGb": 3.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rustyrabbit/2x1_RustyRabbit_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rustyrabbit/nswitch_rustyrabbit/RustyRabbit_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rustyrabbit/nswitch_rustyrabbit/RustyRabbit_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rustyrabbit/nswitch_rustyrabbit/RustyRabbit_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rustyrabbit/nswitch_rustyrabbit/RustyRabbit_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rustyrabbit/nswitch_rustyrabbit/RustyRabbit_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083293/74aa7ac6574269bd54fb4cb452d866e7c38e6db7adc1fe96b4b74dd6c40eed2e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083293/2059f99038c9cd99166db4da9407214ec00a162c1f5af5362057aeb899c0716a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083293/Video/cebfa1762ea0ce6ac5fab7d3a15bb11ff4da6b8ba0007242557fbe99a1e463c1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083293/Video/cebfa1762ea0ce6ac5fab7d3a15bb11ff4da6b8ba0007242557fbe99a1e463c1.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083293/Video/8cb87abd11fb0ce42a0d3f92eb721d26f3cec83882c5ea7e7633f1210d8a7e01.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083293/Video/8cb87abd11fb0ce42a0d3f92eb721d26f3cec83882c5ea7e7633f1210d8a7e01.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Rusty-Rabbit-2735185.html",
+        "updatedAt": "2026-12-29T19:42:08.855Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/rusty-rabbit-switch/",
+        "updatedAt": "2026-12-29T19:42:08.855Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rusty-rabbit",
+        "updatedAt": "2026-12-29T19:42:08.855Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rustyrabbit/1x1_RustyRabbit_image500w.jpg"
+  }
+}

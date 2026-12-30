@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_doraemon-story-of-seasons-friends-of-the-great-kingdom",
+  "slug": "doraemon-story-of-seasons-friends-of-the-great-kingdom",
+  "title": "Doraemon Story of Seasons: Friends of the Great Kingdom",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:50:49.653Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Marvelous",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 33,
+    "completionExtras": 48,
+    "completionAll": 77,
+    "releaseDate": "2022-11-02",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "size": "2.99 GB",
+    "downloadSizeGb": 2.990234375,
+    "product_code": "HACPA2PDB",
+    "nintendoGameCode": "HACPA2PDB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/doraemon-story-of-seasons-friends-of-the-great-kingdom-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "German, Spanish, Latin American Spanish, American English",
+    "languages": "German, Spanish, Latin American Spanish, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049986/49026441b777a20607a8aa27792e9cd58ae62fcdc34f7e00456f00ad3023b486",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049986/5cf5a7250b3258bd96e00a517861c37d4a4dcde40f2550d856d0225f8e2ea24a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049986/98dc3170142b951180e270cc70068fa8c43cc77f06046740975690a5d67d79e8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049986/4e88fc727275c009e5f704e160547ece31237e265464173f6936324903719285",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049986/042bcf967a85a2544a5c1ceac4709577493cae77ccff9ce4bc87094b86a02c12",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049986/1631f8cc4a8bbdbc9c705b39cded5adce5408e073f08236dd0138dddc868e57c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049986/40d2ef54bb628d049c070c171708a0fff229a443850c8fdfb0ab438527112a73",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049986/Video/9b73f6006a4e958da97f984598617e46535f708d1b6bd3276bbe78127fb56aa1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049986/Video/9b73f6006a4e958da97f984598617e46535f708d1b6bd3276bbe78127fb56aa1.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/doraemon-story-of-seasons-friends-of-the-great-kingdom-switch/",
+        "updatedAt": "2026-12-29T19:38:00.873Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/doraemon-story-of-seasons-friends-of-the-great-kingdom",
+        "updatedAt": "2026-12-29T19:38:00.873Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "DORAEMON STORY OF SEASONS: Friends of the Great Kingdom - Winter Tales"
+      },
+      {
+        "name": "DORAEMON STORY OF SEASONS: FGK - The Life of Insects"
+      },
+      {
+        "name": "DORAEMON STORY OF SEASONS: FGK - Together with Animals"
+      },
+      {
+        "name": "DORAEMON STORY OF SEASONS: FGK Premium Crops Seed Set"
+      },
+      {
+        "name": "DORAEMON STORY OF SEASONS: FGK Seasonal Veggies Seeds Set"
+      },
+      {
+        "name": "DORAEMON STORY OF SEASONS: FGK Season Pass"
+      }
+    ]
+  }
+}

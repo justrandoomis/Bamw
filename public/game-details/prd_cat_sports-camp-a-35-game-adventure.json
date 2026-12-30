@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_sports-camp-a-35-game-adventure",
+  "slug": "sports-camp-a-35-game-adventure",
+  "title": "Sports Camp: A 35-Game Adventure",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:05.694Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Plug In Digital",
+    "genres": [
+      "Party",
+      "Adventure",
+      "Sports"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sports-camp-a-35-game-adventure-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-10-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.8 GB",
+    "downloadSizeGb": 2.8,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sportscampa35gameadventure/16x9_SportsCampA35GameAdventure_EN_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sportscampa35gameadventure/nswitch_sportscampa35gameadventure/SportsCampA35GameAdventure_01.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sportscampa35gameadventure/nswitch_sportscampa35gameadventure/SportsCampA35GameAdventure_02.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sportscampa35gameadventure/nswitch_sportscampa35gameadventure/SportsCampA35GameAdventure_03.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sportscampa35gameadventure/nswitch_sportscampa35gameadventure/SportsCampA35GameAdventure_04.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sportscampa35gameadventure/nswitch_sportscampa35gameadventure/SportsCampA35GameAdventure_05.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sportscampa35gameadventure/nswitch_sportscampa35gameadventure/SportsCampA35GameAdventure_06.jpeg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ltezophs8nmorqwk6inv.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000098108/Video/534815defa7f57c8682b95a27d66b9a20eb8bc44109915fa4a36c33ec55f536a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000098108/Video/534815defa7f57c8682b95a27d66b9a20eb8bc44109915fa4a36c33ec55f536a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Sports-Camp-A-35-Game-Adventure-2880310.html",
+        "updatedAt": "2026-12-29T22:34:17.506Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sports-camp-a-35-game-adventure-switch/",
+        "updatedAt": "2026-12-29T22:34:17.506Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sports-camp-a-35-game-adventure",
+        "updatedAt": "2026-12-29T22:34:17.506Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "prd_cat_artifact-seeker",
+  "slug": "artifact-seeker",
+  "title": "Artifact Seeker",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:57:16.282Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Lynkpin Game",
+    "publisher": "BD Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Arcade",
+      "Shooter"
+    ],
+    "completionMain": 6,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/artifact-seeker-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-01-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.4 GB",
+    "downloadSizeGb": 2.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/artifactseeker/2x1_ArtifactSeeker_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/artifactseeker/nswitchds_artifactseeker/ArtifactSeeker_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/artifactseeker/nswitchds_artifactseeker/ArtifactSeeker_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/artifactseeker/nswitchds_artifactseeker/ArtifactSeeker_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084292/d5f51439ccd1b5fa4503e7cf9675088020a5374dea6ee39d8052c496d0142325",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084292/abe5eac032453528d6b82a556559a1f3b133f1a9792b730d6b311b63b059f924",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Artifact-Seeker-2734061.html",
+        "updatedAt": "2026-12-29T19:49:02.249Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/artifact-seeker-switch/",
+        "updatedAt": "2026-12-29T19:49:02.249Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/artifact-seeker-resurrection",
+        "updatedAt": "2026-12-29T19:49:02.249Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Artifact Seeker - DLC 1: The Legacy of Mortia"
+      },
+      {
+        "name": "Artifact Seeker - DLC 2: Shadow of the Deep Sea"
+      }
+    ],
+    "nintendoGameCode": "HACPBKMBA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/artifactseeker/1x1_ArtifactSeeker_image500w.jpg"
+  }
+}

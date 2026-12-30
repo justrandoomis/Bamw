@@ -1,0 +1,110 @@
+{
+  "id": "prd_cat_the-witch-s-bakery",
+  "slug": "the-witch-s-bakery",
+  "title": "The Witch's Bakery",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:34:29.621Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Sunny Lab",
+    "publisher": "Silver Lining Interactive",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 18,
+    "completionExtras": 25,
+    "completionAll": 43,
+    "releaseDate": "2026-10-14",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "2.86 GB",
+    "downloadSizeGb": 2.857421875,
+    "product_code": "BEEPABWRA",
+    "nintendoGameCode": "BEEPABWRA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-witchs-bakery-switch-2/",
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Brazilian Portuguese",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Brazilian Portuguese",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000117765/88ef2de8bee275d2050627776286b09c7cea7b120489a27ccb6c20ccd05e4a01",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117765/e1d1994f2cb7bdfc42c173cc18b7fcde3a92019c11ce0362bb03709b69b359af",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000117765/c1d6c323efd5d16de0333703de3b67137524cd2998697256e5bd94840c6907bf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000117765/efd4a798f8bca29afac94ea5070faff4c02509eb0bf2973844b64f6d8a7dd460",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000117765/985a3d561812a117bd1fd44453d406b9fea39ee4dc92b2f32fe5e48d1cc7e9fc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000117765/3cd10dcf301a3eb4501cd83ecd03f40a2145bc587416a4b694983991854f77b1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000117765/d0032e9f9604695c999b2957e663851f4af752a1a22c769b1f68e8a7c9cf40c2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000117765/dd2266a51e22ba5cee55c1bbc6cdfe7ad438a4e8af6aa490fd82891ce35ec5bb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000107081/7363dcc5aa5155027f9df240ba1f400abce4a85042886a292b9723ee6aafc0f5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000107081/3f79d556c3afac630ff9d0f949808bea0d5897031b71c021b23b6b093ae09fc4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000117765/Video/c7a07f92ed9fac9c185af8b021c01e54d111eb8318d402b84a6cde4c9ed1dcc9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000117765/Video/c7a07f92ed9fac9c185af8b021c01e54d111eb8318d402b84a6cde4c9ed1dcc9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000117765/Video/e5994b15c0a77d533d01f9381dd72728b6023dd25b6fd3b1403c2b92f2da6e78.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000117765/Video/e5994b15c0a77d533d01f9381dd72728b6023dd25b6fd3b1403c2b92f2da6e78.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-witchs-bakery-switch-2/",
+        "updatedAt": "2026-12-29T19:13:45.480Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-witchs-bakery",
+        "updatedAt": "2026-12-29T19:13:45.480Z"
+      }
+    ]
+  }
+}

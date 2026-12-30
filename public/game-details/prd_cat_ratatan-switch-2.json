@@ -1,0 +1,105 @@
+{
+  "id": "prd_cat_ratatan-switch-2",
+  "slug": "ratatan-switch-2",
+  "title": "Ratatan",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:24:07.977Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "GAME SOURCE ENTERTAINMENT",
+    "publisher": "Game Source Entertainment",
+    "genres": [
+      "Action",
+      "Music",
+      "RPG"
+    ],
+    "completionMain": 9,
+    "completionExtras": 19,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ratatan-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-10-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.3 GB",
+    "downloadSizeGb": 3.3,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "dlc": [
+      {
+        "name": "Ratatan - Equipment & Accessories Set"
+      },
+      {
+        "name": "Ratatan - Super Cobun Set"
+      },
+      {
+        "name": "Ratatan - Supplies Set"
+      },
+      {
+        "name": "Ratatan - DLC Triple Set"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/tkduuo4fpf7kreme9blm",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000119027/14156c1bffc19bcb45f1a891d5ae8e7da75dd3ab681982b62b3924d7265f7bcd",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/r63fwdooeyncyye80lei",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/j9idx4b7lgedzsqrl6a7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/kpdjhpnr4jdwiqdhvyyd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ktixkcqgow6rplrraocj",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ddzaapnhowqfdlhclslk",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/cmwsyyak6p1cpkc5b7rs",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Ratatan-3194253.html",
+        "updatedAt": "2026-12-29T22:31:24.600Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ratatan-switch-2/",
+        "updatedAt": "2026-12-29T22:31:24.600Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ratatan",
+        "updatedAt": "2026-12-29T22:31:24.600Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "id": "prd_cat_super-mario-3d-all-stars",
+  "slug": "super-mario-3d-all-stars",
+  "title": "Super Mario 3D All-Stars",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:53:33.163Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2020-09-18",
+    "supportedLanguages": "Japanese, English, French, German",
+    "languages": "Japanese, English, French, German",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5013.00 MB",
+    "downloadSizeGb": 4.8955078125,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_SuperMario3DAllstars_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMario64_01.jpg",
+        "width": 960,
+        "height": 672,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMario64_02.jpg",
+        "width": 960,
+        "height": 672,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMario64_03.jpg",
+        "width": 960,
+        "height": 672,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMario64_04.jpg",
+        "width": 960,
+        "height": 672,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMario64_05.jpg",
+        "width": 960,
+        "height": 672,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMario64_06.jpg",
+        "width": 960,
+        "height": 672,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMario64_07.jpg",
+        "width": 960,
+        "height": 672,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMario64_08.jpg",
+        "width": 960,
+        "height": 672,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMario64_09.jpg",
+        "width": 960,
+        "height": 672,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/s/super-mario-3d-all-stars-switch/screenshot-gallery/screenshot01?v=2021033021",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/s/super-mario-3d-all-stars-switch/screenshot-gallery/screenshot02?v=2021033021",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/s/super-mario-3d-all-stars-switch/screenshot-gallery/screenshot03?v=2021033021",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/s/super-mario-3d-all-stars-switch/screenshot-gallery/screenshot04?v=2021033021",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/s/super-mario-3d-all-stars-switch/screenshot-gallery/screenshot05?v=2021033021",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/s/super-mario-3d-all-stars-switch/screenshot-gallery/screenshot06?v=2021033021",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dallstars/CI_NSwitch_SuperMario3DAllStars_Mario_SuperMario64.png",
+        "category": "art",
+        "width": 773,
+        "height": 933
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMario64_01_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 665
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMario64_02_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 665
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dallstars/CI_NSwitch_SuperMario3DAllStars_Mario_Sunshine.png",
+        "category": "art",
+        "width": 778,
+        "height": 846
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_01_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_02_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_05_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioSunshine_08_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dallstars/CI_NSwitch_SuperMario3DAllStars_Mario_Galaxy.png",
+        "category": "art",
+        "width": 1122,
+        "height": 707
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dallstars/CI_NSwitch_SuperMario3DAllStars_Mario_Galaxy_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 599
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_03_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_02_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_08_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_05_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dallstars_1/NSwitch_SuperMario3DAllStars_SuperMarioGalaxy_09_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dallstars/CI_NSwitch_SuperMario3DAllStars_Soundtracks_Mobile.png",
+        "category": "art",
+        "width": 888,
+        "height": 243
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dallstars/CI_NSwitch_SuperMario3DAllStars_Soundtracks_Desktop_Alt.png",
+        "category": "art",
+        "width": 275,
+        "height": 778
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dallstars/CI_NSwitch_SuperMario3DAllStars_Soundtracks_Desktop.png",
+        "category": "art",
+        "width": 582,
+        "height": 510
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Super-Mario-3D-All-Stars-1832369.html",
+        "updatedAt": "2026-12-29T18:35:58.020Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-mario-3d-all-stars",
+        "updatedAt": "2026-12-29T18:35:58.020Z"
+      }
+    ]
+  }
+}

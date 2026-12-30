@@ -1,0 +1,80 @@
+{
+  "id": "prd_cat_monument-valley-the-collection",
+  "slug": "monument-valley-the-collection",
+  "title": "Monument Valley: The Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:41:45.385Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "ustwo games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/monument-valley-the-collection-switch/",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Strategy",
+      "Other"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-09-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalleythecollection/16x9_MonumentValleyTheCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalleythecollection/nswitch_monumentvalleythecollection/MonumentValleyTheCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalleythecollection/nswitch_monumentvalleythecollection/MonumentValleyTheCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalleythecollection/nswitch_monumentvalleythecollection/MonumentValleyTheCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalleythecollection/nswitch_monumentvalleythecollection/MonumentValleyTheCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalleythecollection/nswitch_monumentvalleythecollection/MonumentValleyTheCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalleythecollection/nswitch_monumentvalleythecollection/MonumentValleyTheCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Monument-Valley-The-Collection-2932462.html",
+        "updatedAt": "2026-12-29T19:22:29.457Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/monument-valley-the-collection-switch/",
+        "updatedAt": "2026-12-29T19:22:29.457Z"
+      }
+    ],
+    "nintendoGameCode": "HACYBPLGA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalleythecollection/1x1_MonumentValleyTheCollection_image500w.jpg"
+  }
+}

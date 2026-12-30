@@ -1,0 +1,77 @@
+{
+  "id": "prd_cat_wrc-9",
+  "slug": "wrc-9",
+  "title": "WRC 9",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:38:02.332Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nacon",
+    "genres": [
+      "Simulation",
+      "Sports",
+      "Racing"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-03-11",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "14.6 GB",
+    "downloadSizeGb": 14.6,
+    "numberOfPlayers": "Single System (1), Online (1-8)",
+    "mpOnlinePlayers": "1-8",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_Wrc9FiaWorldRallyChampionship_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wrc9fiaworldrallychampionship/NSwitch_Wrc9FiaWorldRallyChampionship_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wrc9fiaworldrallychampionship/NSwitch_Wrc9FiaWorldRallyChampionship_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wrc9fiaworldrallychampionship/NSwitch_Wrc9FiaWorldRallyChampionship_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wrc9fiaworldrallychampionship/NSwitch_Wrc9FiaWorldRallyChampionship_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wrc9fiaworldrallychampionship/NSwitch_Wrc9FiaWorldRallyChampionship_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wrc9fiaworldrallychampionship/NSwitch_Wrc9FiaWorldRallyChampionship_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/WRC-9-FIA-World-Rally-Championship-1933584.html",
+        "updatedAt": "2026-12-30T13:38:02.472Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAXS7A",
+    "nintendoOnlineRequired": true,
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_Wrc9FiaWorldRallyChampionship_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Wrc9FiaWorldRallyChampionship_image500w.jpg"
+  }
+}

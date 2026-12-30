@@ -1,0 +1,169 @@
+{
+  "id": "prd_cat_samurai-maiden",
+  "slug": "samurai-maiden",
+  "title": "Samurai Maiden",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:47:10.001Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SHADE Inc.",
+    "publisher": "D3PUBLISHER",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 10,
+    "completionExtras": 20,
+    "completionAll": 35,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/samurai-maiden-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-12-07",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.6 GB",
+    "downloadSizeGb": 3.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_SamuraiMaiden_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_samuraimaiden/NSwitchDS_SamuraiMaiden_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_samuraimaiden/NSwitchDS_SamuraiMaiden_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_samuraimaiden/NSwitchDS_SamuraiMaiden_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_samuraimaiden/NSwitchDS_SamuraiMaiden_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_samuraimaiden/NSwitchDS_SamuraiMaiden_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_samuraimaiden/NSwitchDS_SamuraiMaiden_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055414/Video/b430959a3b9279df32c880b19fa0fdc9cad9235e3ba8c4deb3cbce5ad73e5f0c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055414/Video/b430959a3b9279df32c880b19fa0fdc9cad9235e3ba8c4deb3cbce5ad73e5f0c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055414/Video/2e700ebf15c846b71ad850c60895b212b3ca6673d88c3293d0a0c206997ef08e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055414/Video/2e700ebf15c846b71ad850c60895b212b3ca6673d88c3293d0a0c206997ef08e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/SAMURAI-MAIDEN-2291159.html",
+        "updatedAt": "2026-12-29T19:29:44.131Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/samurai-maiden-switch/",
+        "updatedAt": "2026-12-29T19:29:44.131Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/samurai-maiden",
+        "updatedAt": "2026-12-29T19:29:44.131Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "SAMURAI MAIDEN DELUXE UPGRADE BUNDLE"
+      },
+      {
+        "name": "Tsumugi's Costume: Victory Swimsuit 4-Color Set"
+      },
+      {
+        "name": "Iyo's Costume: Victory Swimsuit 4-Color Set"
+      },
+      {
+        "name": "Hagane's Costume: Victory Swimsuit 4-Color Set"
+      },
+      {
+        "name": "Komimi's Costume: Victory Swimsuit 4-Color Set"
+      },
+      {
+        "name": "Tsumugi's Costume: Sengoku Samurai Girl 4-Color Set"
+      },
+      {
+        "name": "Iyo's Costume: Matching Uniform 4-Color Set"
+      },
+      {
+        "name": "Hagane's Costume: Matching Uniform 4-Color Set"
+      },
+      {
+        "name": "Komimi's Costume: Matching Uniform 4-Color Set"
+      },
+      {
+        "name": "Tsumugi's Weapon: Luminous Eliminator"
+      },
+      {
+        "name": "Extra BGM: Kotonohanisaku (Tsumugi Ver.)"
+      },
+      {
+        "name": "Extra BGM: Kotonohanisaku (Iyo Ver.)"
+      },
+      {
+        "name": "Extra BGM: Kotonohanisaku (Hagane Ver.)"
+      },
+      {
+        "name": "Extra BGM: Kotonohanisaku (Komimi Ver.)"
+      },
+      {
+        "name": "Extra BGM: Bullet Girls Special Sound Pack"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_SamuraiMaiden_image500w.jpg"
+  }
+}

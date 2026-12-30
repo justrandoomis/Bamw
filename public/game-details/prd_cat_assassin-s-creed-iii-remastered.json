@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_assassin-s-creed-iii-remastered",
+  "slug": "assassin-s-creed-iii-remastered",
+  "title": "Assassin's Creed III Remastered",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:46:43.105Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Ubisoft",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/assassins-creed-iii-remastered-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2019-05-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "14.7 GB",
+    "downloadSizeGb": 14.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_AssassinsCreedIIIDefinitiveEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_assassinscreediiidefinitiveedition/NSwitch_AssassinsCreedIIIDefinitiveEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_assassinscreediiidefinitiveedition/NSwitch_AssassinsCreedIIIDefinitiveEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_assassinscreediiidefinitiveedition/NSwitch_AssassinsCreedIIIDefinitiveEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_assassinscreediiidefinitiveedition/NSwitch_AssassinsCreedIIIDefinitiveEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_assassinscreediiidefinitiveedition/NSwitch_AssassinsCreedIIIDefinitiveEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_assassinscreediiidefinitiveedition/NSwitch_AssassinsCreedIIIDefinitiveEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Assassin-s-Creed-III-Remastered-1514676.html",
+        "updatedAt": "2026-12-29T18:21:48.531Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/assassins-creed-iii-remastered-switch/",
+        "updatedAt": "2026-12-29T18:21:48.531Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AQAJA.jpg",
+        "updatedAt": "2026-12-29T22:46:43.105Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Assassin's Creed® III Remastered - Additional Playable Missions Pack"
+      },
+      {
+        "name": "Assassin's Creed® III Remastered - French Audio Pack"
+      },
+      {
+        "name": "Assassin's Creed® III Remastered - Spanish Audio Pack"
+      },
+      {
+        "name": "Assassin's Creed® III Remastered - Brazilian Portuguese Audio Pack"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AQAJA-US-d013d5f64b09.jpg"
+  }
+}

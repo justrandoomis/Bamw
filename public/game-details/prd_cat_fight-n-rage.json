@@ -1,0 +1,145 @@
+{
+  "id": "prd_cat_fight-n-rage",
+  "slug": "fight-n-rage",
+  "title": "Fight'N Rage",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:14:24.806Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "sebagamesdev",
+    "publisher": "BlitWorks",
+    "genres": [
+      "Fighting",
+      "Arcade"
+    ],
+    "completionMain": 2.5,
+    "completionExtras": 10,
+    "completionAll": 42,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fightn-rage-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2019-09-26",
+    "supportedLanguages": "Japanese, English, Spanish, Chinese",
+    "languages": "Japanese, English, Spanish, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "463.0 MB",
+    "downloadSizeGb": 0.4521484375,
+    "numberOfPlayers": "1-3",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_FightNRage_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fightnrage/NSwitchDS_FightNRage_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fightnrage/NSwitchDS_FightNRage_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fightnrage/NSwitchDS_FightNRage_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fightnrage/NSwitchDS_FightNRage_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fightnrage/NSwitchDS_FightNRage_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020384/261d04eae6a835e277241dd7abcbd86bd525d0b6e7ea96b9317f4937951628f9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020384/d6302aec5d11e41c490981467e9428c1624930bf9d823cf0a66efa8d15d2ed68",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000020384/87a04759758d0b10776c5eb3f8ae28706f597e92ba4c2bed10c4c5385c33f8b0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020384/Video/626647cd45a3d9aa752d0071edc8746f9c1d25d0392ad38eb08845f01a9dc88a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020384/Video/626647cd45a3d9aa752d0071edc8746f9c1d25d0392ad38eb08845f01a9dc88a.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020384/Video/69ad4c970303cd817b60fec140ab8885032af82bb31051dc7060be5902bd9633.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020384/Video/69ad4c970303cd817b60fec140ab8885032af82bb31051dc7060be5902bd9633.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Fight-N-Rage-1647851.html",
+        "updatedAt": "2026-12-29T20:59:08.985Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fightn-rage-switch/",
+        "updatedAt": "2026-12-29T20:59:08.985Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fight-n-rage",
+        "updatedAt": "2026-12-29T20:59:08.985Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AUMJA.jpg",
+        "updatedAt": "2026-12-30T00:14:24.806Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAUMJA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_FightNRage_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AUMJA-US-ab97abc496b3.jpg"
+  }
+}

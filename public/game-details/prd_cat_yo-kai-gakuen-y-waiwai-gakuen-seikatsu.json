@@ -1,0 +1,78 @@
+{
+  "id": "prd_cat_yo-kai-gakuen-y-waiwai-gakuen-seikatsu",
+  "slug": "yo-kai-gakuen-y-waiwai-gakuen-seikatsu",
+  "title": "Yo-kai Gakuen Y: Waiwai Gakuen Seikatsu",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:27:54.279Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "Single System (1), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "supportedLanguages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "faq": [
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw60c87325/products/D70010000027847/heroBanner/921f69e1e6977b9e4ca8be1c0a8f16f1d583f440c26a302069ab70048ef946d2.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb6a7a897/products/D70010000027847/squareHeroBanner/9457d2f9f50e0f8b64c024a0fb16031295fa31808640c5124cb2bf581a2b3cdd.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf92a35bc/products/D70010000027847/screenShot/bd5ded32250d8c91e3cf446971f12f3f387e77651187dedc4f38ee417f812ecb.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe59025d6/products/D70010000027847/screenShot/53c90712ec4faeedf1beb5c797bd2042ed622987afba815151ac73867c18cff2.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc75c592e/products/D70010000027847/screenShot/c74c4135faee788f48825bd4f5b36bec33142a5630f578c65958c3626b5e0673.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw639efb63/products/D70010000027847/screenShot/0e6e5d982df68b93e78a0071bac5dc6f8de1f60aec5b11959c23193f5f1fac28.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbd422ec6/products/D70010000027847/screenShot/0df418889061c9976aca03b28d46b448904f0daea918fda4279330d9aca2e956.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw222edc2f/products/D70010000027847/screenShot/6e9fef4627a645b5ba6160aeb4145976fe99451059d8ce1bd334750312a14d2a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000027847",
+        "updatedAt": "2026-12-29T22:41:29.189Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_sd-shin-kamen-rider-ranbu",
+  "slug": "sd-shin-kamen-rider-ranbu",
+  "title": "SD Shin Kamen Rider Ranbu",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:31.672Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "genres": [
+      "Action"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3c7611e3/products/D70010000057453/heroBanner/97fd21d907b4dd7a7fbca20e6dfdeb38670e745fbb164ee7b15dacbb8767fac0.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4b76783c/products/D70010000057453/squareHeroBanner/52d0973b88ba399fcd95ff5658e075ae21fe1a9bd8e3d4d8096b97e645f7a108.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw40786875/products/D70010000057453/screenShot/df1a60ac5735a76065aa5b6349a97c946990db52a4b034d140860f98a0c6f8a6.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8fae33c2/products/D70010000057453/screenShot/fb6a23b382094e065d8d9af379b5fca87dfa8a0c818ff540121829031789baa3.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw069438da/products/D70010000057453/screenShot/ac864e51b9b48bdb0e11f09bd634dfdb89b8dc8beb3e94c9a0c3893c1bc373f3.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw7f185c50/products/D70010000057453/screenShot/552ea1183f1af72c932b093c80d9e2e55ac83b955547c4bd78f0b6bb18fee355.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw45db5c1f/products/D70010000057453/screenShot/da1ca99715875c237e1edec3b4569d828f5efd0fdd937eb8576e102bbd6b699e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2a15cd6a/products/D70010000057453/screenShot/5caf43eebc214f18a9ccbcae593757c2aa00a61f758d254a8a0dbb827ded0dc3.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000057453",
+        "updatedAt": "2026-12-29T22:32:41.264Z"
+      }
+    ]
+  }
+}

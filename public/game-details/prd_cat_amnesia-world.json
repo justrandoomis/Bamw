@@ -1,0 +1,20 @@
+{
+  "id": "prd_cat_amnesia-world",
+  "slug": "amnesia-world",
+  "title": "AMNESIA World",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:02:06.632Z",
+  "origin": "matched",
+  "patch": {
+    "releaseDate": "2021-08-19",
+    "completionMain": 30,
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/amnesia-world",
+        "updatedAt": "2026-12-30T00:02:06.739Z"
+      }
+    ]
+  }
+}

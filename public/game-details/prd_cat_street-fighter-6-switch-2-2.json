@@ -1,0 +1,326 @@
+{
+  "id": "prd_cat_street-fighter-6-switch-2-2",
+  "slug": "street-fighter-6-switch-2-2",
+  "title": "Street Fighter 6",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:25:15.230Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Fighting"
+    ],
+    "completionMain": 17.5,
+    "completionExtras": 34.5,
+    "completionAll": 72,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/street-fighter-6-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "66.1 GB",
+    "downloadSizeGb": 66.1,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Year 4 Character Pass"
+      },
+      {
+        "name": "Year 4 Ultimate Pass"
+      },
+      {
+        "name": "Year 3 Character Pass"
+      },
+      {
+        "name": "Year 3 Ultimate Pass"
+      },
+      {
+        "name": "Year 2 Character Pass"
+      },
+      {
+        "name": "Year 2 Ultimate Pass"
+      },
+      {
+        "name": "Year 1 Character Pass"
+      },
+      {
+        "name": "Year 1 Ultimate Pass"
+      },
+      {
+        "name": "Years 1-2 Fighters Edition Stages & Colors"
+      },
+      {
+        "name": "Additional Character - Sagat"
+      },
+      {
+        "name": "Additional Character - Sagat & Outfit 2 & Stage"
+      },
+      {
+        "name": "Additional Character - C. Viper"
+      },
+      {
+        "name": "Additional Character - C.Viper & Outfit 2"
+      },
+      {
+        "name": "Additional Character - Alex"
+      },
+      {
+        "name": "Additional Character - Alex & Outfit 2"
+      },
+      {
+        "name": "Additional Character - Ingrid"
+      },
+      {
+        "name": "Additional Character - Ingrid & Outfit 2 & Outfit 3 (Sagat, C. Viper, Alex, Ingrid)"
+      },
+      {
+        "name": "Additional Character - Yasmine"
+      },
+      {
+        "name": "Additional Character - Yasmine & Outfit 2"
+      },
+      {
+        "name": "Additional Character - Arjun"
+      },
+      {
+        "name": "Additional Character - Arjun & Outfit 2"
+      },
+      {
+        "name": "Additional Character - Tifa"
+      },
+      {
+        "name": "Additional Character - Tifa & Outfit 2"
+      },
+      {
+        "name": "Additional Character - Bosch"
+      },
+      {
+        "name": "Additional Character - Bosch & Outfit 2 & Outfit 3 (Yasmine, Arjun, Tifa, Bosch)"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/2x1_StreetFighter6_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/nswitch2_streetfighter6/StreetFighter6_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/nswitch2_streetfighter6/StreetFighter6_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/nswitch2_streetfighter6/StreetFighter6_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/nswitch2_streetfighter6/StreetFighter6_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/nswitch2_streetfighter6/StreetFighter6_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/nswitch2_streetfighter6/StreetFighter6_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095203/f17d11638cf1d532270c10b405fdf31597a95d97b3b32943a26dd8576a2e2132",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095203/244bc3f0f2859b48f293ccf6fab04ed4708187aee3ade9c59f2a79f193c98f1c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095203/ef7e6f77eea1494b42f41c4bc223a44f4287919fd051268626545e7b19dc481d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095203/95c9f337f3edd2c27edc56baaf88ef63b48cb017c513235ba5baca96027502ba",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095203/748d45d06a143faeb7571f80fe5cb9ae8d4649cff2331f0d917513a3b86ac853",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095203/a7f91fd319c61dddff1a7a3fdb3b64c7498ef4bb4e132fa0fbfef1cd10c54628",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/1x1_NSwitch2_StreetFIghter6_CMM_big.jpg",
+        "category": "art",
+        "width": 265,
+        "height": 265
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_roster_base.png",
+        "category": "art",
+        "width": 880,
+        "height": 724
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_classic_controls.png",
+        "category": "art",
+        "width": 281,
+        "height": 203
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_modern_controls.png",
+        "category": "art",
+        "width": 396,
+        "height": 264
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_commentator.png",
+        "category": "art",
+        "width": 540,
+        "height": 304
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_ss_08_image600w.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_gyro_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_story_09_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_story_04_image600w.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_bh_02_CMM_Standard_propn.jpg",
+        "category": "art",
+        "width": 458,
+        "height": 258
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_ss_04_CMM_Standard_propn.jpg",
+        "category": "art",
+        "width": 458,
+        "height": 258
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_bh_03_CMM_Standard_propn.jpg",
+        "category": "art",
+        "width": 458,
+        "height": 258
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_ss_09_CMM_Standard_propn.jpg",
+        "category": "art",
+        "width": 458,
+        "height": 258
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_crossplay_icons_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 440
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/streetfighter6/sf6_gamepage/sf6_amiibo_all_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 359
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/hpfpc4laqjxcgshkhobq.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095203/Video/5e890d2e2ea767944a32a75fc9b3d98430fcdb406e69638af44137cfcac28591.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095203/Video/5e890d2e2ea767944a32a75fc9b3d98430fcdb406e69638af44137cfcac28591.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095203/Video/291f4fa99cedb162b15c942760087752fe5569fd60514d09fc47772382f1d0db.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095203/Video/291f4fa99cedb162b15c942760087752fe5569fd60514d09fc47772382f1d0db.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095203/Video/0aaeb134d13e4f93d9a95fc5bd53ac6c45744bdd17a8b20dd0d96988ba4685f8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095203/Video/0aaeb134d13e4f93d9a95fc5bd53ac6c45744bdd17a8b20dd0d96988ba4685f8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Street-Fighter-6-2792834.html",
+        "updatedAt": "2026-12-29T22:34:51.911Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/street-fighter-6-switch-2/",
+        "updatedAt": "2026-12-29T22:34:51.911Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/street-fighter-6",
+        "updatedAt": "2026-12-29T22:34:51.911Z"
+      }
+    ]
+  }
+}

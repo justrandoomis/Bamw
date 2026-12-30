@@ -1,0 +1,137 @@
+{
+  "id": "prd_cat_the-world-of-kungfu-dragon-and-eagle",
+  "slug": "the-world-of-kungfu-dragon-and-eagle",
+  "title": "The World of Kungfu: Dragon and Eagle",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:00:59.863Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ChillyRoom",
+    "publisher": "ChillyRoom",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-world-of-kungfu-dragon-and-eagle-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-10-24",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "size": "631.0 MB",
+    "downloadSizeGb": 0.6162109375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theworldofkungfudragonandeagle/2x1_TheWorldOfKungfuDragonAndEagle_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theworldofkungfudragonandeagle/nswitchds_theworldofkungfudragonandeagle/TheWorldOfKungfuDragonAndEagle_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theworldofkungfudragonandeagle/nswitchds_theworldofkungfudragonandeagle/TheWorldOfKungfuDragonAndEagle_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theworldofkungfudragonandeagle/nswitchds_theworldofkungfudragonandeagle/TheWorldOfKungfuDragonAndEagle_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theworldofkungfudragonandeagle/nswitchds_theworldofkungfudragonandeagle/TheWorldOfKungfuDragonAndEagle_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theworldofkungfudragonandeagle/nswitchds_theworldofkungfudragonandeagle/TheWorldOfKungfuDragonAndEagle_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theworldofkungfudragonandeagle/nswitchds_theworldofkungfudragonandeagle/TheWorldOfKungfuDragonAndEagle_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086621/8b0f4b1a85d3e1ac3e7deff996a6947eed4203daa8a42b33e4bbef0aab8187c9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086621/1e02fb9a3bb936212fa654c73efd20c36574d569648870314473a324b1e69829",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086621/160fd03e72d318cb372b8f5ff8241a459c8a6dd32a1e00958cc663746c01558a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086621/Video/45b53df26f3e7b0b22eaec588d8f4770c3c5558ada392510a674c4e9de49005c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086621/Video/45b53df26f3e7b0b22eaec588d8f4770c3c5558ada392510a674c4e9de49005c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-World-of-Kungfu-Dragon-and-Eagle-2670805.html",
+        "updatedAt": "2026-12-29T19:56:26.659Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-world-of-kungfu-dragon-and-eagle-switch/",
+        "updatedAt": "2026-12-29T19:56:26.659Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-world-of-kungfu-dragon-and-eagle",
+        "updatedAt": "2026-12-29T19:56:26.659Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/theworldofkungfudragonandeagle/1x1_TheWorldOfKungfuDragonAndEagle_image500w.jpg"
+  }
+}

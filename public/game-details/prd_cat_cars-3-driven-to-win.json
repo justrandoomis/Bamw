@@ -1,0 +1,63 @@
+{
+  "id": "prd_cat_cars-3-driven-to-win",
+  "slug": "cars-3-driven-to-win",
+  "title": "Cars 3: Driven to Win",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:29:29.285Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "TT Games",
+    "publisher": "WB Games",
+    "releaseDate": "2017-06-13",
+    "genres": [
+      "Action",
+      "Racing"
+    ],
+    "completionMain": 8,
+    "completionExtras": 18.5,
+    "completionAll": 29,
+    "numberOfPlayers": "1 - 4",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Russian",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000000470/c251d4718475ca25b85275309527ef685450f1a4a8597e7b242a53f244fe830e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000000470/6570c84d3dc11da8555d003f574058470d7cabf8e2e801f24e332d8bf9984f5f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000000470/21b6540e311d31ce4c16a98fc461a903b16d59789d580a7b6353145578d4935f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000000470/5c488dcaa499d07ca6b036d8fb565ecd7e33720fcebc09a6cef025c1c750f51c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000000470/e17dee12a4d036b942331804f08407bd85eb25f2f8bcfade8c7a76209bbf00cc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cars-3-driven-to-win",
+        "updatedAt": "2026-12-29T19:07:54.829Z"
+      }
+    ]
+  }
+}

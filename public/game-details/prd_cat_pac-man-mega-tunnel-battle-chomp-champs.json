@@ -1,0 +1,65 @@
+{
+  "id": "prd_cat_pac-man-mega-tunnel-battle-chomp-champs",
+  "slug": "pac-man-mega-tunnel-battle-chomp-champs",
+  "title": "Pac-Man Mega Tunnel Battle: Chomp Champs",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:55:58.232Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Amber Studios",
+    "publisher": "BANDAI NAMCO Entertainment",
+    "releaseDate": "2024-05-08",
+    "genres": [
+      "Action"
+    ],
+    "numberOfPlayers": "Offline (1), Online (2 - 64)",
+    "supportedLanguages": "English, Spanish, Portuguese, French, German, Italian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000065691/7a260c5eef0c75ac6b7bf9a573ae4c3ffaff89dd58b464a18cb53cdfaf728d86",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000065691/39c8c338655865c384759328caf6d56585626e5e17c33c3d3a89ed4f9b4eda7a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000065691/757c82af95bbf8771036f6691be1a00c9c307809de0090b68a23ed74d0fe456b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000065691/ea35275c021195f4811c04bcf45ec15ef1f57b91b68760162ac0a23eadf0eab4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000065691/b6823ceeb4e10b5fedc5da3e4ab1929cb27e0218e62fa357c32857e40e94b094",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000065691/795efbbb4a622977190790b77a82e21a3b399b989d4a241c7d0cac2719f8749e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pac-man-mega-tunnel-battle-chomp-champs",
+        "updatedAt": "2026-12-29T19:46:27.318Z"
+      }
+    ]
+  }
+}

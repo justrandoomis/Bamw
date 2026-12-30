@@ -1,0 +1,249 @@
+{
+  "id": "prd_cat_daemon-x-machina-titanic-scion",
+  "slug": "daemon-x-machina-titanic-scion",
+  "title": "DAEMON X MACHINA: Titanic Scion",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:48:16.609Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Marvelous",
+    "publisher": "Marvelous Europe",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 16.5,
+    "completionExtras": 30.5,
+    "completionAll": 56.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/daemon-x-machina-titanic-scion-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-09-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "26.4 GB",
+    "downloadSizeGb": 26.4,
+    "numberOfPlayers": "Single System (1), Online (1-3)",
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/daemonxmachinatitanicscion/2x1_DaemonXMachinaTitanicScion_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/daemonxmachinatitanicscion/nswitch2_daemonxmachinatitanicscion/DaemonXMachinaTitanicScion_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/daemonxmachinatitanicscion/nswitch2_daemonxmachinatitanicscion/DaemonXMachinaTitanicScion_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/daemonxmachinatitanicscion/nswitch2_daemonxmachinatitanicscion/DaemonXMachinaTitanicScion_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/daemonxmachinatitanicscion/nswitch2_daemonxmachinatitanicscion/DaemonXMachinaTitanicScion_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/daemonxmachinatitanicscion/nswitch2_daemonxmachinatitanicscion/DaemonXMachinaTitanicScion_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/daemonxmachinatitanicscion/nswitch2_daemonxmachinatitanicscion/DaemonXMachinaTitanicScion_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098846/215a26619bee5346aa71c76aae6c85307bfb752d3077a78f1fc1e370c6b80ebc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ytd5frjxnbe2eobbis7l.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098846/Video/4b5c57cd5892e1282e49b3a096aec5c6af28942b8bdce3c13a64d56d91db8d1e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098846/Video/4b5c57cd5892e1282e49b3a096aec5c6af28942b8bdce3c13a64d56d91db8d1e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098846/Video/8e83fb07144d75237ae07efbb0cc62a8bc7461ed0196287bc4004ddd32cb113f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098846/Video/8e83fb07144d75237ae07efbb0cc62a8bc7461ed0196287bc4004ddd32cb113f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098846/Video/d3f395a2744f0fdf834858378381b5311155138fb20031bb8b57a150c0410bd3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098846/Video/d3f395a2744f0fdf834858378381b5311155138fb20031bb8b57a150c0410bd3.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Daemon-X-Machina-Titanic-Scion-2849025.html",
+        "updatedAt": "2026-12-29T18:25:49.391Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/daemon-x-machina-titanic-scion-switch-2/",
+        "updatedAt": "2026-12-29T18:25:49.391Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/daemon-x-machina-titanic-scion",
+        "updatedAt": "2026-12-29T18:25:49.391Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Special SFX Weapon Set"
+      },
+      {
+        "name": "Arsenal Skin Set"
+      },
+      {
+        "name": "Reclaimers Outfit Set"
+      },
+      {
+        "name": "Sovereign Axiom Outfit Set"
+      },
+      {
+        "name": "Daemon X Machina: Titanic Scion - Into the Abyss"
+      },
+      {
+        "name": "Hairstyle Set 1"
+      },
+      {
+        "name": "Hairstyle Set 2"
+      },
+      {
+        "name": "Hairstyle Set 3"
+      },
+      {
+        "name": "Hairstyle Set 4"
+      },
+      {
+        "name": "Hairstyle Set 5"
+      },
+      {
+        "name": "Hairstyle Set 6"
+      },
+      {
+        "name": "Hairstyle Set 7"
+      },
+      {
+        "name": "Hairstyle Set 8"
+      },
+      {
+        "name": "Avatar Customization Pack 1"
+      },
+      {
+        "name": "Avatar Customization Pack 2"
+      },
+      {
+        "name": "Avatar Customization Pack 3"
+      },
+      {
+        "name": "Avatar Customization Pack 4"
+      },
+      {
+        "name": "Avatar Customization Pack 5"
+      },
+      {
+        "name": "Emote Set"
+      },
+      {
+        "name": "Stamp Set"
+      },
+      {
+        "name": "Special Equipment Set"
+      },
+      {
+        "name": "Free Hairstyles"
+      },
+      {
+        "name": "Free Emotes"
+      },
+      {
+        "name": "Free Reclaimer Outfit"
+      },
+      {
+        "name": "Free Iris Outfit"
+      },
+      {
+        "name": "Free Formal Suit Outfit"
+      },
+      {
+        "name": "Free Axiom Researcher Outfit"
+      },
+      {
+        "name": "Grand Entrance Set 1"
+      },
+      {
+        "name": "Grand Entrance Set 2"
+      },
+      {
+        "name": "Vehicle Set"
+      },
+      {
+        "name": "Decal Set"
+      },
+      {
+        "name": "Metallic Equipment - Valkyrie Will (Lance)"
+      },
+      {
+        "name": "Metallic Equipment - Noxus Glitter (Laser Rifle)"
+      },
+      {
+        "name": "Metallic Equipment - Silver Raven (Machine Gun)"
+      },
+      {
+        "name": "Metallic Equipment - Grim Reaper (Assault Rifle)"
+      },
+      {
+        "name": "Metallic Equipment - Levendis (Blade)"
+      },
+      {
+        "name": "Metallic Equipment - Shiden (Tachi)"
+      },
+      {
+        "name": "Purchase Bonus Item Set"
+      },
+      {
+        "name": "Daemon X Machina: Titanic Scion Digital Art Book & Soundtrack"
+      }
+    ]
+  }
+}

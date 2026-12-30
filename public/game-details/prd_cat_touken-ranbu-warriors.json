@@ -1,0 +1,212 @@
+{
+  "id": "prd_cat_touken-ranbu-warriors",
+  "slug": "touken-ranbu-warriors",
+  "title": "Touken Ranbu Warriors",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:48:10.190Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO AMERICA",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 20.5,
+    "completionExtras": 46.5,
+    "completionAll": 63,
+    "releaseDate": "2022-05-24",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "12.57 GB",
+    "downloadSizeGb": 12.5703125,
+    "product_code": "HACPA4Z6C",
+    "nintendoGameCode": "HACPA4Z6C",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/touken-ranbu-warriors-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "American English",
+    "languages": "American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048015/9950e300a59ab49f7c280196f320466e21314157bce15a664d03d84fa87ca488",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048015/08d9361fd26ea413cb706d84a3d1a3e7e171787bdbeb87979142115371feaae5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048015/a1b18159e04a8d2d9ac6e5c8e6f69d2a27115b7d9653eb1c3ce74b75905f54fb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048015/7a0f294ff65f4edbaf81c6ec4d791f69fa59bc2859eef890afdf7ee8ac53c9d9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048015/3709d7b872370b5d9d03fcad1852cfdde5c0f2f381f56e422ce2942ff5de4f12",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048015/5433792d6409a4107c6c40f8b949d39e1b8ff5deff341feae1739e8775715e20",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048015/e291d11d1f3cb74f2723ee0891ff4cee3d9ee76cc5fb170f10316ebeaa6af419",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000048015/Video/d95f7884c8b6c353be3c5a7cf79f3e3c09462184af6a8a5ab81297735d457f58.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000048015/Video/d95f7884c8b6c353be3c5a7cf79f3e3c09462184af6a8a5ab81297735d457f58.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/touken-ranbu-warriors-switch/",
+        "updatedAt": "2026-12-29T19:32:00.828Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/touken-ranbu-warriors",
+        "updatedAt": "2026-12-29T19:32:00.828Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A4Z6C.jpg",
+        "updatedAt": "2026-12-29T23:48:10.190Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Honmaru Backdrop \"Sakura Viewing\""
+      },
+      {
+        "name": "Honmaru Backdrop \"Sakura Viewing - Nighttime\""
+      },
+      {
+        "name": "Honmaru Backdrop \"Rainy Season\""
+      },
+      {
+        "name": "Honmaru Backdrop \"Autumn Leaves\""
+      },
+      {
+        "name": "Honmaru Backdrop \"Snow Viewing\""
+      },
+      {
+        "name": "Honmaru Backdrop 5-piece Set"
+      },
+      {
+        "name": "Additional Music \"Battle - Touken Ranbu Warriors\""
+      },
+      {
+        "name": "Additional Music \"Osaka Winter Campaign - Touken Ranbu Warriors\""
+      },
+      {
+        "name": "Additional Music \"Memories of Aonohara - Touken Ranbu Warriors\""
+      },
+      {
+        "name": "Additional Music \"Honmaru - Touken Ranbu Warriors\""
+      },
+      {
+        "name": "Additional Music \"Uchiban - Touken Ranbu Warriors\""
+      },
+      {
+        "name": "Additional Music 5-piece Set"
+      },
+      {
+        "name": "Uchiban Outfit \"Mikazuki Munechika\""
+      },
+      {
+        "name": "Uchiban Outfit \"Sengo Muramasa\""
+      },
+      {
+        "name": "Uchiban Outfit \"Ichigo Hitofuri\""
+      },
+      {
+        "name": "Uchiban Outfit \"Tonbokiri\""
+      },
+      {
+        "name": "Uchiban Outfit \"Kasen Kanesada\""
+      },
+      {
+        "name": "Uchiban Outfit \"Namazuo Toushiro\""
+      },
+      {
+        "name": "Uchiban Outfit \"Hyuga Masamune\""
+      },
+      {
+        "name": "Uchiban Outfit \"Heshikiri Hasebe\""
+      },
+      {
+        "name": "Uchiban Outfit \"Yagen Toushiro\""
+      },
+      {
+        "name": "Uchiban Outfit \"Tomoegata Naginata\""
+      },
+      {
+        "name": "Uchiban Outfit \"Tsurumaru Kuninaga\""
+      },
+      {
+        "name": "Uchiban Outfit \"Shokudaikiri Mitsutada\""
+      },
+      {
+        "name": "Uchiban Outfit \"Okurikara\""
+      },
+      {
+        "name": "Uchiban Outfit \"Yamanbagiri Kunihiro\""
+      },
+      {
+        "name": "Uchiban Outfit \"Yamanbagiri Chougi\""
+      },
+      {
+        "name": "Uchiban Outfit \"Omokage\""
+      },
+      {
+        "name": "Uchiban Outfit 16-piece Set"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A4Z6C-US-f7aed1d26954.jpg"
+  }
+}

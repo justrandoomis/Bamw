@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_crow-country",
+  "slug": "crow-country",
+  "title": "Crow Country",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:52:43.750Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SFB Games",
+    "publisher": "SFB Games",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Shooter"
+    ],
+    "completionMain": 5.5,
+    "completionExtras": 6,
+    "completionAll": 8.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/crow-country-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-10-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crowcountry_/2x1_CrowCountry_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crowcountry_/nswitch_crowcountry/CrowCountry_01_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crowcountry_/nswitch_crowcountry/CrowCountry_02_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crowcountry_/nswitch_crowcountry/CrowCountry_03_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crowcountry_/nswitch_crowcountry/CrowCountry_04_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crowcountry_/nswitch_crowcountry/CrowCountry_05_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crowcountry_/nswitch_crowcountry/CrowCountry_06_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000054547/9e7ccce4477c679e1134499b3c6f2d6762ea7f2aa3d25b1aead1d5a693e89ea3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054547/Video/f8a51329c4254cd71bd4056106c9f5b2869fc1b8f0bd23d77bfc1de4e7bb9d37.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000054547/Video/f8a51329c4254cd71bd4056106c9f5b2869fc1b8f0bd23d77bfc1de4e7bb9d37.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Crow-Country-2670149.html",
+        "updatedAt": "2026-12-29T19:41:32.036Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/crow-country-switch/",
+        "updatedAt": "2026-12-29T19:41:32.036Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/crow-country",
+        "updatedAt": "2026-12-29T19:41:32.036Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/crowcountry_/1x1_CrowCountry_image500w.jpg"
+  }
+}

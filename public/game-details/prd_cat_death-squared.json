@@ -1,0 +1,150 @@
+{
+  "id": "prd_cat_death-squared",
+  "slug": "death-squared",
+  "title": "Death Squared",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:47:56.403Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SMG Studio",
+    "publisher": "SMG Studio",
+    "genres": [
+      "Party",
+      "Puzzle"
+    ],
+    "completionMain": 6,
+    "completionExtras": 8,
+    "completionAll": 10.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/death-squared-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2017-07-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "740.0 MB",
+    "downloadSizeGb": 0.72265625,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_DeathSquared_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsquared/NSwitchDS_DeathSquared_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsquared/NSwitchDS_DeathSquared_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsquared/NSwitchDS_DeathSquared_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsquared/NSwitchDS_DeathSquared_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsquared/NSwitchDS_DeathSquared_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsquared/NSwitchDS_DeathSquared_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000767/d85dd330ba6f9629eec951c8e8a9ac56bf2160b20ab1079573e10bdd4c1e0004",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000767/90b1d5e5cf587af9ac2948dacfdfdb200d79cf8fd21235bd5bb5d5cbf78cc6c2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000767/9d00e265f186789b6d0965e8820842187a9d8897a152816883d2f642c359b4ed",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000767/da9aad6ceb8589feedb9e7acb8dab0b953ce14adbb96b9b598d5646f017d7287",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000767/Video/3adb792074d57833014382772e5a35dd937d150bd61f1d5e33178c9a53b7f2aa.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000767/Video/3adb792074d57833014382772e5a35dd937d150bd61f1d5e33178c9a53b7f2aa.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000767/Video/6173ac245d5137f5bd94939feb33437bfa3162c5eace86b183b74f99a6526b1e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000767/Video/6173ac245d5137f5bd94939feb33437bfa3162c5eace86b183b74f99a6526b1e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000767/Video/c6e2c98da484687e4d5a9f08e2c743ca9d4acdcb64dd1fa31c981490bb6e50c0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000767/Video/c6e2c98da484687e4d5a9f08e2c743ca9d4acdcb64dd1fa31c981490bb6e50c0.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000767/Video/8c61881e50fbbe0beeb2ea3328fa7537cf7aeb5bd8040fe9887c1e4cdf818eed.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000000767/Video/8c61881e50fbbe0beeb2ea3328fa7537cf7aeb5bd8040fe9887c1e4cdf818eed.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Death-Squared-1243344.html",
+        "updatedAt": "2026-12-29T19:31:22.020Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/death-squared-switch/",
+        "updatedAt": "2026-12-29T19:31:22.020Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/death-squared",
+        "updatedAt": "2026-12-29T19:31:22.020Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAECTA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DeathSquared_image500w.jpg"
+  }
+}

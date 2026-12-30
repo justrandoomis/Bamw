@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_barbie-horse-trails",
+  "slug": "barbie-horse-trails",
+  "title": "Barbie Horse Trails",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:04:34.517Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Outright Games",
+    "developer": "PHL Collective",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/barbie-horse-trails-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-10-10",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/barbiehorsetrails/16x9_BarbieHorseTrails_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/barbiehorsetrails/nswitch_barbiehorsetrails/BarbieHorseTrails_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/barbiehorsetrails/nswitch_barbiehorsetrails/BarbieHorseTrails_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/barbiehorsetrails/nswitch_barbiehorsetrails/BarbieHorseTrails_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/barbiehorsetrails/nswitch_barbiehorsetrails/BarbieHorseTrails_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/barbiehorsetrails/nswitch_barbiehorsetrails/BarbieHorseTrails_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082753/8086e2576b6ed5434ff551dc10917a29cc3d4ff1f0613c8d0172a4abaf6d3b17",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082753/e7625275825633a97889f91eedbdfcd19edcca9b0c1d448d9d8157d094537106",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/u3sbaerwqwvqzlzelc0q.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082753/Video/d5fe07f58fff217ce84d48239941b9de52f3788d5ea3510451eb1c91206f524a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082753/Video/d5fe07f58fff217ce84d48239941b9de52f3788d5ea3510451eb1c91206f524a.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082753/Video/9c65cdfd6a68a0ecc647cfa100f2263506104935fc83501155020c653061c4d1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082753/Video/9c65cdfd6a68a0ecc647cfa100f2263506104935fc83501155020c653061c4d1.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Barbie-Horse-Trails-2905790.html",
+        "updatedAt": "2026-12-29T20:02:52.623Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/barbie-horse-trails-switch/",
+        "updatedAt": "2026-12-29T20:02:52.623Z"
+      }
+    ]
+  }
+}

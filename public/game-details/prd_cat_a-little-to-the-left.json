@@ -1,0 +1,75 @@
+{
+  "id": "prd_cat_a-little-to-the-left",
+  "slug": "a-little-to-the-left",
+  "title": "A Little to the Left",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:09:53.661Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Secret Mode",
+    "genres": [
+      "Puzzle"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2022-11-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_ALittleToTheLeft_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_alittletotheleft/NSwitchDS_ALittleToTheLeft_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_alittletotheleft/NSwitchDS_ALittleToTheLeft_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_alittletotheleft/NSwitchDS_ALittleToTheLeft_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_alittletotheleft/NSwitchDS_ALittleToTheLeft_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_alittletotheleft/NSwitchDS_ALittleToTheLeft_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_alittletotheleft/NSwitchDS_ALittleToTheLeft_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/thaexbswhjp6qnv0ir4a.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/A-Little-to-the-Left-2292011.html",
+        "updatedAt": "2026-12-29T21:08:42.223Z"
+      }
+    ]
+  }
+}

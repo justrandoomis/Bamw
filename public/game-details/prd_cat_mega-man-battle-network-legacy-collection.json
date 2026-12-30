@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_mega-man-battle-network-legacy-collection",
+  "slug": "mega-man-battle-network-legacy-collection",
+  "title": "Mega Man Battle Network Legacy Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:23:03.597Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "CAPCOM",
+    "genres": [
+      "Action",
+      "Strategy"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mega-man-battle-network-legacy-collection-switch/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-04-14",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MegaManBattleNetworkLegacyCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_megamanbattlenetworklegacycollection/NSwitchDS_MegaManBattleNetworkLegacyCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_megamanbattlenetworklegacycollection/NSwitchDS_MegaManBattleNetworkLegacyCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_megamanbattlenetworklegacycollection/NSwitchDS_MegaManBattleNetworkLegacyCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_megamanbattlenetworklegacycollection/NSwitchDS_MegaManBattleNetworkLegacyCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_megamanbattlenetworklegacycollection/NSwitchDS_MegaManBattleNetworkLegacyCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_megamanbattlenetworklegacycollection/NSwitchDS_MegaManBattleNetworkLegacyCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000014589/35f10493272ec7c0d8ac699ed91c9049fb64a2cb9e356620d15f60a2def06b5e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000014589/b284a03d9c5fc41b053984007675d7197903c01d4ef274c1b967ef6aff6713e9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000014589/5519d03d0dbc550042fe40970f98b65fa8f03f176354ed258e6174f34886f799",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000014589/f70f893c1386e72cef69a95007e0a7718201244ab4375a61182281a024f92f5b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000014589/715974afb52925ff7efc9d4e9d6fa3f53e4fb54105854aceac6a2922c7eaec7d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mega-Man-Battle-Network-Legacy-Collection-2232720.html",
+        "updatedAt": "2026-12-29T19:02:41.588Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mega-man-battle-network-legacy-collection-switch/",
+        "updatedAt": "2026-12-29T19:02:41.588Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mega-man-battle-network-legacy-collection",
+        "updatedAt": "2026-12-29T19:02:41.588Z"
+      }
+    ],
+    "numberOfPlayers": "1-2",
+    "nintendoGameCode": "HACYA9GMA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_MegaManBattleNetworkLegacyCollection_image500w.jpg"
+  }
+}

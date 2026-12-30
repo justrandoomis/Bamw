@@ -1,0 +1,230 @@
+{
+  "id": "prd_cat_gundam-breaker-4",
+  "slug": "gundam-breaker-4",
+  "title": "GUNDAM BREAKER 4",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:49:45.956Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CRAFTS & MEISTER",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 18.5,
+    "completionExtras": 35.5,
+    "completionAll": 64,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/gundam-breaker-4-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-08-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese",
+    "nintendoCloudSaves": true,
+    "size": "6.9 GB",
+    "downloadSizeGb": 6.9,
+    "numberOfPlayers": "Single System (1), Online (1-3)",
+    "mpOnlinePlayers": "1-3",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_GundamBreaker4_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gundambreaker4/NSwitchDS_GundamBreaker4_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gundambreaker4/NSwitchDS_GundamBreaker4_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gundambreaker4/NSwitchDS_GundamBreaker4_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gundambreaker4/NSwitchDS_GundamBreaker4_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gundambreaker4/NSwitchDS_GundamBreaker4_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072308/5246c95d0211e8fab694c0530dc1381ae7922682cd5a07f174e632dd66c41351",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072308/cc7a0093d366496a16d4bedce6bc89f69a6243c2f773a6364005c0416429c5ad",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072308/92698b08a4170f2f2088401620cb0f44acbe0a60e3212bb642c8633702d9f506",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072308/c9f300dad86f1b9183068ec381787e10e85cc4ba0457b250cf11ac0d9271130e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072308/fb1b4890020e979b832f492d26ee6d00ca85aa0e5505607e6e9a1e0e8997c96d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072308/f6aa8fafdd73f237edcd9d9fd397f07e371589bd74efc26a2dd4318c5f0ccf09",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072308/Video/e2ed2a040963fb5abac20c62e5e205940ae693d2ce4d8d415c2dc905088a56dc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072308/Video/e2ed2a040963fb5abac20c62e5e205940ae693d2ce4d8d415c2dc905088a56dc.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072308/Video/6f375c0636c410d0a8633444f8f121c86cb7397b3939bd6acf5cfd6808602a54.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072308/Video/6f375c0636c410d0a8633444f8f121c86cb7397b3939bd6acf5cfd6808602a54.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072308/Video/e64b5d946a3b0f1cf262b4577341b4eed2200870664229307dbdba2f526e5f65.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072308/Video/e64b5d946a3b0f1cf262b4577341b4eed2200870664229307dbdba2f526e5f65.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/GUNDAM-BREAKER-4-2523325.html",
+        "updatedAt": "2026-12-29T18:29:06.586Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/gundam-breaker-4-switch/",
+        "updatedAt": "2026-12-29T18:29:06.586Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/gundam-breaker-4",
+        "updatedAt": "2026-12-29T18:29:06.586Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A3QSA.jpg",
+        "updatedAt": "2026-12-29T22:49:45.956Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "GUNDAM BREAKER 4 - Deluxe Edition Bonus"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Season Pass Bonus"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Diorama Set Bonus"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Story Mission DLC 1 - GO! RESTART!!"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Story Mission DLC 2 - BRAVE DIVE"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Story Mission DLC 3 - BATTLE TOURNAMENT"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Story Mission DLC 4 - BATTLE FIERCELY"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Story Mission DLC 5 - BEYOND BORDERS"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Diorama Pack 1 - Colony Set"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Diorama Pack 2 - Mobile Weapon & Colony Laser Inner Wall"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Diorama Pack 3 - Class Room Set & Haro"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Diorama Pack 4 - Beach Set & Effect"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Breaker Booster x 100"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Breaker Booster x 500"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Season Pass"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Diorama Pack Set"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Builders' Vault Bundle"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Power-up Booster Bundle"
+      },
+      {
+        "name": "GUNDAM BREAKER 4 - Builder and Power-Up Set"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_GundamBreaker4_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A3QSA-US-b9574b9f4bf5.jpg"
+  }
+}

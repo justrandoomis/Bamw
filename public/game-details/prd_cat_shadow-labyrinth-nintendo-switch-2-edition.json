@@ -1,0 +1,98 @@
+{
+  "id": "prd_cat_shadow-labyrinth-nintendo-switch-2-edition",
+  "slug": "shadow-labyrinth-nintendo-switch-2-edition",
+  "title": "Shadow Labyrinth – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:00:09.738Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Bandai Namco Entertainment",
+    "releaseDate": "2025-07-18",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "8.10 GB",
+    "downloadSizeGb": 8.095703125,
+    "product_code": "HACPBGRBB",
+    "nintendoGameCode": "HACPBGRBB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/shadow-labyrinth-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Action"
+    ],
+    "supportedLanguages": "French, Latin American Spanish, Brazilian Portuguese, American English",
+    "languages": "French, Latin American Spanish, Brazilian Portuguese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097158/0fe91ef99db51662e2d6b7699ca7b42b6268b99778c353b29f2d194d4ca894f7",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097158/8c0ce94e9958b3be9bde58752fa635f5cdc4485a1ace5466a82e2d5d3e0ba637",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097158/990d7f19889fa30e193cef07c6948e422b5d474a69c3f57ccacfa21883375513",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097158/b3b8b1a40f9fa4e7a2855bb868466c56dc0023e2bc6a1094529677a555c0e3fe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097158/99031262e98387cd897e67b64f5c8fe5f9edfb1315cac5a724694d727c70a49f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097158/1c2e8b6a7176c1cc259b631a4efea3aa433857611e9a7859a3af76e0e027b17e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097158/54079811f55f304ff70fb8a464405f152864a238562a29595b23180dbc3eb11f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097158/Video/f6fc63bf2ea9201cdaaae624916d8e9c1f85a39b49c1824bebe799190dc34417.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097158/Video/f6fc63bf2ea9201cdaaae624916d8e9c1f85a39b49c1824bebe799190dc34417.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/shadow-labyrinth-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T19:55:12.141Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Shadow Labyrinth - Digital Artbook & Soundtrack"
+      },
+      {
+        "name": "Shadow Labyrinth - Original Arcade SFX"
+      }
+    ]
+  }
+}

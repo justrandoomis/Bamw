@@ -1,0 +1,234 @@
+{
+  "id": "prd_cat_hololive-hanafuda",
+  "title": "hololive Hanafuda",
+  "platform": "switch2",
+  "slug": "hololive-hanafuda",
+  "checkedAt": "2026-12-29T20:54:11.000Z",
+  "origin": "editorial",
+  "patch": {
+    "publisher": "Gemdrops",
+    "developer": "Gemdrops, Inc.",
+    "releaseDate": "2025-07-31",
+    "ageRating": "PEGI 3",
+    "numberOfPlayers": "Single System (1), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": "2-4",
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": "2-4",
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Party",
+      "Adventure",
+      "Board Game"
+    ],
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Selectable difficulty"
+      },
+      {
+        "value": "علامات على الأوراق تساعد المبتدئين",
+        "valueEn": "On-screen hints for beginners"
+      }
+    ],
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/holoshanafuda/16x9_HolosHanafuda_image1280w.jpg",
+    "dlc": [
+      {
+        "name": "Holo's Hanafuda DLC: Oozora Subaru & Nekomata Okayu Set"
+      },
+      {
+        "name": "Holo's Hanafuda DLC: Hoshimachi Suisei & Tokoyami Towa Set"
+      },
+      {
+        "name": "Holo's Hanafuda DLC: La+ Darknesss & Kazama Iroha Set"
+      },
+      {
+        "name": "Holo's Hanafuda DLC: Usada Pekora & Houshou Marine Set"
+      }
+    ],
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081650/a9226875d4e45cc8a5daee2d8d8e9eaccc3e7917b26bdc156f796b947ae9c821",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081650/7a9914f836380f88acd4b73c3285f69a21f6dc8e7e52e50e3899f32092fb2410",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081650/23760c94a64b2fe9d10633b9cbb771f0fafca3185d8efe96b317257c83928556",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081650/fccea522f99dbbf6f01998ae2a477506f44e47cf226f305414c8d7456fe1113f",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081650/43f40e9ab8b004ddec44f7ed9049a26b5a5e3b30ac917f155a3d7f70e943cece",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081650/2184e77740a6882fe4e297ef5461d282f998e3794d57036231ce00de58b90629",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/holoshanafuda/nswitch_holoshanafuda_gben/HolosHanafuda_01.jpg",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/holoshanafuda/nswitch_holoshanafuda_gben/HolosHanafuda_03.jpg",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://holo-no-hanafuda.com/en/images/screenshots/ss01.jpg",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://holo-no-hanafuda.com/en/images/screenshots/ss02.jpg",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://holo-no-hanafuda.com/en/images/screenshots/ss03.jpg",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://holo-no-hanafuda.com/en/images/screenshots/ss04.jpg",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://holo-no-hanafuda.com/en/images/screenshots/ss05.jpg",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "https://holo-no-hanafuda.com/en/images/screenshots/ss06.jpg",
+        "width": 960,
+        "height": 540
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=wCe3aW-GN-M",
+        "kind": "trailer",
+        "titleEn": "Opening movie",
+        "thumbnailUrl": "https://i.ytimg.com/vi/wCe3aW-GN-M/hqdefault.jpg",
+        "title": "الفيلم الافتتاحي"
+      }
+    ],
+    "description": "تخوض مباريات هانافودا بأوراق تحمل رسومات أعضاء hololive. تنقسم الأوراق إلى اثنتي عشرة مجموعة تمثل أشهر السنة، وتساعدك العلامات على الطاولة في معرفة الأوراق التي يمكن جمعها. في طور «هولو أواسي» تتيح لك مطابقة بطاقات تحمل الشخصية نفسها تفعيل مهارتها الخاصة.\n\nتعلّم القواعد خلال القصة الفردية أو افتح غرفة وادعُ أصدقاءك إلى مباراة. وبعد اللعب يمكنك إنفاق النقاط على مكونات وزينة لتصميم علبة بنتو ومشاركتها.",
+    "descriptionEn": "Play Japanese flower-card games with a deck illustrated by season and month. On-screen cues show possible matches. In Holo-Awase, a variation on koi-koi, pairing cards featuring the same hololive member activates their skill.\n\nLearn the rules in story battles, set up a lobby with friends, or spend points earned in matches on ingredients and decorations for a bento to share.",
+    "tagline": "طابق أوراق الفصول وفعّل مهارات أعضاء hololive.",
+    "taglineEn": "Match seasonal cards to trigger hololive skills.",
+    "worldSummary": "يدخل أعضاء hololive عالمًا مستوحى من الرسومات الموسمية على أوراق هانافودا. تتخلّل حواراتهم مباريات تعرّفك إلى قواعد اللعب تدريجيًا.",
+    "worldSummaryEn": "The cast steps inside the seasonal scenes depicted on hanafuda cards. Dialogue and card battles introduce the rules as the story unfolds.",
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "mpCompetitive": true,
+    "gameplayPillars": [
+      {
+        "title": "هولو أواسي",
+        "titleEn": "Holo-Awase",
+        "description": "اجمع أوراق الشخصية نفسها لتفعيل مهارة تغيّر مجرى الجولة.",
+        "descriptionEn": "Pair cards showing the same member to use their special skill."
+      },
+      {
+        "title": "مباريات الأصدقاء",
+        "titleEn": "Friend matches",
+        "description": "أنشئ غرفة على الإنترنت وادعُ أصدقاءك إلى اللعب.",
+        "descriptionEn": "Host a lobby and invite friends to a match."
+      },
+      {
+        "title": "تحضير البنتو",
+        "titleEn": "Bento making",
+        "description": "استخدم نقاط المباريات لفتح مكونات جديدة وصمّم علبة طعام يمكنك مشاركتها.",
+        "descriptionEn": "Unlock ingredients with match points and share your lunchbox design."
+      }
+    ],
+    "faq": [
+      {
+        "q": "كم لاعبًا يمكنه المشاركة؟",
+        "qEn": "How many people can play?",
+        "a": "يلعب شخص واحد على الجهاز نفسه. يمكن مشاركة لاعبين إلى أربعة عبر الاتصال اللاسلكي المحلي أو الإنترنت.",
+        "aEn": "One person plays per system. Two to four can play via local wireless or online."
+      },
+      {
+        "q": "هل أحتاج إلى معرفة القواعد مسبقًا؟",
+        "qEn": "Do I need to know the rules?",
+        "a": "تشرح القصة القواعد أثناء المباريات وتوضّح العلامات على الشاشة الأوراق التي يمكن مطابقتها.",
+        "aEn": "Story battles teach the rules and on-screen hints identify matches."
+      }
+    ],
+    "soundtrack": [
+      {
+        "title": "الموسيقى التصويرية الأصلية PLUS",
+        "titleEn": "Original Sound Track PLUS",
+        "url": "https://store.steampowered.com/app/4873210/"
+      }
+    ],
+    "soundtrackComposer": "Keita Aoki",
+    "soundtrackTrackCount": 29,
+    "patchNotes": [
+      {
+        "date": "2026-02-10",
+        "version": "1.4.1",
+        "kind": "fix",
+        "body": "أضاف التحديث مكوّنات وملصقات للبنتو وإمكانية تعديل سرعة الإعادة وشراء عدة عناصر دفعة واحدة، مع إصلاحات طفيفة.",
+        "bodyEn": "Added bento ingredients and stickers, adjustable replay speed, bulk purchases and minor fixes.",
+        "url": "https://holo-no-hanafuda.com/en/support.html"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Holo-s-Hanafuda-2877429.html",
+        "updatedAt": "2026-12-29T20:54:11.000Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hololive-holos-hanafuda-switch/",
+        "updatedAt": "2026-12-29T20:54:11.000Z"
+      },
+      {
+        "name": "الموقع الرسمي للعبة",
+        "nameEn": "Official game site",
+        "url": "https://holo-no-hanafuda.com/en/",
+        "updatedAt": "2026-12-29T20:54:11.000Z"
+      },
+      {
+        "name": "سجل التحديثات",
+        "nameEn": "Patch history",
+        "url": "https://holo-no-hanafuda.com/en/support.html",
+        "updatedAt": "2026-12-29T20:54:11.000Z"
+      },
+      {
+        "name": "ألبوم الموسيقى على Steam",
+        "nameEn": "Soundtrack on Steam",
+        "url": "https://store.steampowered.com/app/4873210/",
+        "updatedAt": "2026-12-29T20:54:11.000Z"
+      }
+    ]
+  }
+}

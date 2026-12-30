@@ -1,0 +1,108 @@
+{
+  "id": "prd_cat_mixtape",
+  "slug": "mixtape",
+  "title": "Mixtape",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:20:18.845Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Beethoven & Dinosaur",
+    "publisher": "Annapurna Interactive",
+    "genres": [
+      "Music",
+      "Adventure",
+      "Other"
+    ],
+    "completionMain": 3,
+    "completionExtras": 3.5,
+    "completionAll": 5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mixtape-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-05-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "11.1 GB",
+    "downloadSizeGb": 11.1,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mixtape/16x9_Mixtape_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113916/067770c287b6d5cde23d251681fd2898b54fff12b9297c5eee818fd921d66587",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mixtape/nswitch2_mixtape/Mixtape_01.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mixtape/nswitch2_mixtape/Mixtape_02.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mixtape/nswitch2_mixtape/Mixtape_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mixtape/nswitch2_mixtape/Mixtape_04.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mixtape/nswitch2_mixtape/Mixtape_05.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mixtape/nswitch2_mixtape/Mixtape_06.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/fttfyjgtrnewgsbs9nue.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113916/Video/45d4ec6f24059cb2f6a645f3da3cf4085765ccc5d491b73c2650aec37a7a7057.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113916/Video/45d4ec6f24059cb2f6a645f3da3cf4085765ccc5d491b73c2650aec37a7a7057.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113916/Video/cd6710ffcca15b63f42e4ee5b1a5a48ea6887b8ae64cf6622bff3c9c8bcb848f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113916/Video/cd6710ffcca15b63f42e4ee5b1a5a48ea6887b8ae64cf6622bff3c9c8bcb848f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Mixtape-3074957.html",
+        "updatedAt": "2026-12-29T18:59:15.081Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mixtape-switch-2/",
+        "updatedAt": "2026-12-29T18:59:15.081Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mixtape",
+        "updatedAt": "2026-12-29T18:59:15.081Z"
+      }
+    ]
+  }
+}

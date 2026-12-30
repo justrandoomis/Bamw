@@ -1,0 +1,75 @@
+{
+  "id": "prd_cat_sumikko-gurashi-oheya-no-sumi-de-tabi-kibun-sugoroku",
+  "slug": "sumikko-gurashi-oheya-no-sumi-de-tabi-kibun-sugoroku",
+  "title": "Sumikko Gurashi: Oheya no Sumi de Tabi Kibun Sugoroku",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:21.365Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "genres": [
+      "Party",
+      "Table"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1606f11e/products/D70010000033531/heroBanner/1518be95d99995c53ebd100ad39249358b3c8eb0138a85dd4d72923a06c860ca.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf3e510ae/products/D70010000033531/squareHeroBanner/b5924112a6feb1ac88deab9680c6c8a24dc466e0e14d66be23cd95eee9cdedf8.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8e577917/products/D70010000033531/screenShot/b67cae3e7db44037a667a52f18354ef66c9b3de820ed619f64ac23de77dbd509.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwba772e14/products/D70010000033531/screenShot/13619f29d8ae19ddd6d7b801d3bfd3122ba66fe2571d2b94a8fa1537741d2363.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw03baa381/products/D70010000033531/screenShot/99b6357faed43f7d32078742d8174345ba013efa324deee9e423c2588f8005ac.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf7ed893d/products/D70010000033531/screenShot/12108788fe0e3be2d7b39b7eb2b730f0e81d28aec57db13dab8588b533083546.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw926b9b25/products/D70010000033531/screenShot/9d1f95cc60cf08847cc6596a8c8173c79d6e7d26e15330f181e1d1a620321340.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw56671569/products/D70010000033531/screenShot/998859821f0e678e177d8cd5405967af1c4adbcbd0767cd17b0518fc9973d601.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000033531",
+        "updatedAt": "2026-12-29T22:35:20.585Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sumikko-gurashi-oheya-no-sumi-de-tabi-kibun-sugoroku",
+        "updatedAt": "2026-12-29T22:35:20.585Z"
+      }
+    ]
+  }
+}

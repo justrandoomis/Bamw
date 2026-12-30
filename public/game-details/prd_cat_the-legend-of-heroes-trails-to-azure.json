@@ -1,0 +1,152 @@
+{
+  "id": "prd_cat_the-legend-of-heroes-trails-to-azure",
+  "slug": "the-legend-of-heroes-trails-to-azure",
+  "title": "The Legend of Heroes: Trails to Azure",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:40:09.584Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Falcom",
+    "publisher": "NIS America",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 43,
+    "completionExtras": 67,
+    "completionAll": 101,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-legend-of-heroes-trails-to-azure-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2023-03-17",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.2 GB",
+    "downloadSizeGb": 6.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TheLegendOfHeroesTrailsToAzure_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailstoazure/NSwitch_TheLegendOfHeroesTrailsToAzure_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailstoazure/NSwitch_TheLegendOfHeroesTrailsToAzure_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailstoazure/NSwitch_TheLegendOfHeroesTrailsToAzure_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailstoazure/NSwitch_TheLegendOfHeroesTrailsToAzure_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailstoazure/NSwitch_TheLegendOfHeroesTrailsToAzure_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_thelegendofheroestrailstoazure/NSwitch_TheLegendOfHeroesTrailsToAzure_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043349/9a2e80c1a661fec4179c752a8286ee75a952af43ecb575c14392606556a1cb0e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043349/e34a71f04f18bf50390c262748ab479c2030af1ec45de4376ba8d6a41a3b8c99",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043349/6e1e3d07a739d689c71b54b53ca7074297100bdec9ed2edc14b89dd47d709c0b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000043349/d2b3e178cd9919b31a52b1cb3fe3c0507f274ccd0f2b4b733f1fb2c38aa61535",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043349/Video/40f47926a2ba95146f774c66f87accca1c4d655035245fc00b28bb676cdd8d93.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000043349/Video/40f47926a2ba95146f774c66f87accca1c4d655035245fc00b28bb676cdd8d93.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Legend-of-Heroes-Trails-to-Azure-2345804.html",
+        "updatedAt": "2026-12-29T19:19:25.515Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-legend-of-heroes-trails-to-azure-switch/",
+        "updatedAt": "2026-12-29T19:19:25.515Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-legend-of-heroes-trails-to-azure",
+        "updatedAt": "2026-12-29T19:19:25.515Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A5ELA.jpg",
+        "updatedAt": "2026-12-29T23:40:09.584Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA5ELA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_TheLegendOfHeroesTrailsToAzure_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A5ELA-US-acd2e8fc6b70.jpg"
+  }
+}

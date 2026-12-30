@@ -1,6 +1,6 @@
 import { useSearchOffer } from "@/components/product-details/searchOfferContext";
 import { useEffect, useMemo, useState } from "react";
-import { Bell, Check, Minus, Plus, ShoppingBag, TrendingDown } from "lucide-react";
+import { Bell, Check, ExternalLink, Minus, Plus, ShoppingBag, TrendingDown } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { Modal } from "@/hub/ui/Modal";
 import { Chip } from "@/hub/ui/Bits";
@@ -15,6 +15,7 @@ import { cn } from "@/hub/utils/cn";
 import type { CurrencyCode, GameVideo } from "@/hub/types";
 import { useCartStore } from "@/store/useCartStore";
 import { useHub } from "./hubContext";
+import { videoSource } from "./videoSource";
 import { hubOptionName } from "@/hub/optionNames";
 import { showAddToCartToast } from "@/utils/cart-toast";
 import { resolvePurchaseImage } from "@/lib/nintendoImages";
@@ -641,60 +642,63 @@ export function PriceAlertDialog({ open, onClose }: { open: boolean; onClose: ()
 /* Video player                                                               */
 /* -------------------------------------------------------------------------- */
 
-/** Extracts the YouTube id from any watch / short / embed URL shape. */
-function youtubeId(url: string): string | undefined {
-  return (
-    /(?:v=|youtu\.be\/|embed\/|shorts\/|\/v\/)([\w-]{6,})/.exec(url)?.[1] ??
-    (/^[\w-]{6,15}$/.test(url) ? url : undefined)
-  );
-}
-
 /**
  * YouTube refuses to play (error 153) when the embed is served from
  * youtube.com without an `origin`, so the player is built from the video id
  * with the privacy-enhanced host and an explicit origin every time.
  */
-function playerSrc(video: GameVideo): string | undefined {
-  const id = youtubeId(video.embedUrl);
-  if (!id) return undefined;
+function playerSrc(id: string) {
   const origin = typeof window !== "undefined" ? window.location.origin : "";
   const params = new URLSearchParams({
     autoplay: "1",
     rel: "0",
     playsinline: "1",
-    modestbranding: "1",
   });
   if (origin) params.set("origin", origin);
   return `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
 }
 
 export function VideoDialog({ video, onClose }: { video: GameVideo | null; onClose: () => void }) {
-  const src = video ? playerSrc(video) : undefined;
+  const { t } = useI18n();
+  const source = video && videoSource(video);
   return (
-    <Modal open={video !== null} onClose={onClose} size="full" bare>
-      {video && (
-        <div className="aspect-video w-full overflow-hidden rounded-2xl border border-border/70 bg-black">
-          {src ? (
+    <Modal open={video !== null} onClose={onClose} size="full" bare title={video?.title}>
+      {video && source && (
+        <div className="overflow-hidden rounded-xl bg-black text-white shadow-2xl sm:rounded-2xl">
+          {source.type === "youtube" && (
             <iframe
-              src={src}
+              src={playerSrc(source.id)}
               title={video.title}
-              className="h-full w-full border-0"
+              className="block aspect-video w-full border-0"
               referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center">
-              <a
-                href={video.embedUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-xl bg-nin px-4 py-2 text-sm font-bold text-primary-foreground"
-              >
-                YouTube
-              </a>
-            </div>
           )}
+          {source.type === "file" && (
+            <video
+              src={source.url}
+              aria-label={video.title}
+              className="block aspect-video w-full object-contain"
+              controls
+              autoPlay
+              playsInline
+            />
+          )}
+          <div className="flex h-12 items-center justify-between gap-3 bg-white/10 px-3 text-sm font-bold">
+            <span dir="auto" className="truncate">{video.title}</span>
+            {source.url && (
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-11 shrink-0 items-center gap-1.5 text-xs text-white underline underline-offset-4"
+              >
+                {source.type === "youtube" ? "YouTube" : t("media.openLink")}
+                <ExternalLink aria-hidden className="size-4" />
+              </a>
+            )}
+          </div>
         </div>
       )}
     </Modal>

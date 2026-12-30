@@ -1,0 +1,31 @@
+{
+  "id": "prd_cat_the-hungry-lamb-traveling-in-the-late-ming-dynasty",
+  "slug": "the-hungry-lamb-traveling-in-the-late-ming-dynasty",
+  "title": "The Hungry Lamb: Traveling in the Late Ming Dynasty",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:03:41.958Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "零创游戏(ZerocreationGame)",
+    "publisher": "2P Games",
+    "releaseDate": "2024-04-22",
+    "genres": [
+      "Adventure",
+      "Role-Playing"
+    ],
+    "completionMain": 8,
+    "completionExtras": 10,
+    "completionAll": 10.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Chinese (Simplified), French, Italian, Russian, Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-hungry-lamb-traveling-in-the-late-ming-dynasty",
+        "updatedAt": "2026-12-29T19:03:41.958Z"
+      }
+    ]
+  }
+}

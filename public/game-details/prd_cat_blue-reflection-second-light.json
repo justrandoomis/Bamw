@@ -1,0 +1,178 @@
+{
+  "id": "prd_cat_blue-reflection-second-light",
+  "slug": "blue-reflection-second-light",
+  "title": "BLUE REFLECTION: Second Light",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:30:06.050Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO AMERICA",
+    "genres": [
+      "Role playing"
+    ],
+    "completionMain": 34,
+    "completionExtras": 45.5,
+    "completionAll": 60.5,
+    "releaseDate": "2021-11-09",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "7.24 GB",
+    "downloadSizeGb": 7.240234375,
+    "product_code": "HACPAZ32B",
+    "nintendoGameCode": "HACPAZ32B",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/blue-reflection-second-light-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "American English",
+    "languages": "American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035039/4ab827dc6620a11021e2a3f9e23f4fa8831a8cbd87d852e5ef75e1283769082f",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035039/09ddd351f7e26892486c9ded1ed0c9f4086238d95191c46137c8a0080638bc45",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035039/45089a69001057c1b714725f3377d037323eb55de975ce654dadf230c747ec26",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035039/51651061ed1b7d60d3b2cca1d1b4c42ebacc7df042713bfafff900102b6e17a9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035039/3bd67a47d70bab4e12a0737276c69639d59bf6a9144765e9df7322faa9a2c8a5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000035039/Video/0ced087f682cba3f7c40f2c7bedbb5af00ffc5e682a32144137b2098e1fefb7e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000035039/Video/0ced087f682cba3f7c40f2c7bedbb5af00ffc5e682a32144137b2098e1fefb7e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/blue-reflection-second-light-switch/",
+        "updatedAt": "2026-12-29T19:08:12.685Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/blue-reflection-second-light",
+        "updatedAt": "2026-12-29T19:08:12.685Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Ryza's Outfit - Special Costume for Ao"
+      },
+      {
+        "name": "Summer Bikini - Costume for Ao"
+      },
+      {
+        "name": "Hoshinomiya Extreme Makeover Swimsuit - Costume Set"
+      },
+      {
+        "name": "Uniform Alt. Color - Costume Set"
+      },
+      {
+        "name": "Extreme School Makeover Kit"
+      },
+      {
+        "name": "Jump Start Fragment Set"
+      },
+      {
+        "name": "Special Photo Frame - Bulletin Board"
+      },
+      {
+        "name": "Sunflower Headband & Summer Sunglasses"
+      },
+      {
+        "name": "BLUE REFLECTION: Second Light Season Pass"
+      },
+      {
+        "name": "Hoshinomiya Uniform - Costume Set"
+      },
+      {
+        "name": "Costume Set - Hospitable Kitties"
+      },
+      {
+        "name": "Ao Costume - Hospitable Kitty"
+      },
+      {
+        "name": "Kokoro, Kirara & Hiori Costumes - Hospitable Kitties"
+      },
+      {
+        "name": "Rena, Hinako & Uta Costumes - Hospitable Kitties"
+      },
+      {
+        "name": "Yuki, Shiho & Mio Costumes - Hospitable Kitties"
+      },
+      {
+        "name": "Crafting Function - Ether Synthesis"
+      },
+      {
+        "name": "Additional Map - Hidden Southern Island"
+      },
+      {
+        "name": "Costume Set - Beachside Puppies"
+      },
+      {
+        "name": "Ao Costume - Beachside Puppy"
+      },
+      {
+        "name": "Kokoro, Kirara & Hiori Costumes - Beachside Puppies"
+      },
+      {
+        "name": "Rena, Hinako & Uta Costumes - Beachside Puppies"
+      },
+      {
+        "name": "Yuki, Shiho & Mio Costumes - Beachside Puppies"
+      },
+      {
+        "name": "School Development Facility - Summer Night Vacation"
+      },
+      {
+        "name": "Additional Map - Atelier Ryza Collab Dungeon"
+      }
+    ]
+  }
+}

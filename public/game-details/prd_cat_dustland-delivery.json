@@ -1,0 +1,119 @@
+{
+  "id": "prd_cat_dustland-delivery",
+  "slug": "dustland-delivery",
+  "title": "Dustland Delivery",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:50:18.173Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Happy Player",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dustland-delivery-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Strategy",
+      "RPG"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-01-22",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "533.0 MB",
+    "downloadSizeGb": 0.5205078125,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dustlanddelivery/16x9_DustlandDelivery_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dustlanddelivery/nswitch_dustlanddelivery/DustlandDelivery_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dustlanddelivery/nswitch_dustlanddelivery/DustlandDelivery_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dustlanddelivery/nswitch_dustlanddelivery/DustlandDelivery_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dustlanddelivery/nswitch_dustlanddelivery/DustlandDelivery_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dustlanddelivery/nswitch_dustlanddelivery/DustlandDelivery_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dustlanddelivery/nswitch_dustlanddelivery/DustlandDelivery_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000105629/595b938696997ebf0ae0cd45c391ddc92f873c377aa6c444d1be5b29d4b378f2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000105629/Video/c9a5c7be4ba200a9a8de33d77b9a4409e3fad1195183b299bf869bf5cb5c29cf.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000105629/Video/c9a5c7be4ba200a9a8de33d77b9a4409e3fad1195183b299bf869bf5cb5c29cf.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Dustland-Delivery-2985648.html",
+        "updatedAt": "2026-12-29T19:36:48.870Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dustland-delivery-switch/",
+        "updatedAt": "2026-12-29T19:36:48.870Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Sheol"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dustlanddelivery/1x1_DustlandDelivery_image500w.jpg"
+  }
+}

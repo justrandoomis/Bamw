@@ -1,0 +1,158 @@
+{
+  "id": "prd_cat_tales-of-eternia-remastered",
+  "slug": "tales-of-eternia-remastered",
+  "title": "Tales of Eternia Remastered",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:34.710Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "TOSE",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 20.5,
+    "completionExtras": 30.5,
+    "completionAll": 59.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tales-of-eternia-remastered-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-10-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.9 GB",
+    "downloadSizeGb": 5.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "dlc": [
+      {
+        "name": "Tales of Eternia Remastered - Deluxe Upgrade Pack"
+      },
+      {
+        "name": "Tales of Eternia Remastered - Super Growth Support Item Set"
+      },
+      {
+        "name": "Tales of Eternia Remastered - Battle BGM pack"
+      },
+      {
+        "name": "Tales of Eternia Remastered - Lv. Up+5 (1)"
+      },
+      {
+        "name": "Tales of Eternia Remastered - Lv. Up+5 (2)"
+      },
+      {
+        "name": "Tales of Eternia Remastered - Lv. Up+5 (3)"
+      },
+      {
+        "name": "Tales of Eternia Remastered - Lv. Up+5 (4)"
+      },
+      {
+        "name": "Tales of Eternia Remastered - Lv. Up+10 (1)"
+      },
+      {
+        "name": "Tales of Eternia Remastered - Lv. Up+10 (2)"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/tmlz5iknqies7ivxmhdr",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/mkxvcpf2g4xlvpfnbnwp",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/jk7xtashny6a1yigjosr",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/gdleibwstdd0vxp5lthp",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ojx47ihmickhow0xpjxe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/lhy1irccwpsukiqiik74",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/xsfokjmzex5jbbm0zouu",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110874/ace28f99baebd6ff78a5d69c225cd9661f8ee750aa1fa296d2a83ba072267b7d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000110874/eb636033d1c89cddaf59db67bf3fb55433deed47530ebaece2d3fae97d414064",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Tales-of-Eternia-Remastered-3155263.html",
+        "updatedAt": "2026-12-29T22:36:00.496Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tales-of-eternia-remastered-switch/",
+        "updatedAt": "2026-12-29T22:36:00.496Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tales-of-eternia-remastered",
+        "updatedAt": "2026-12-29T22:36:00.496Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_moonshine-inc",
+  "slug": "moonshine-inc",
+  "title": "Moonshine Inc.",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:16:03.035Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Klabater",
+    "publisher": "Klabater",
+    "genres": [
+      "Simulation",
+      "Strategy",
+      "Other",
+      "Lifestyle"
+    ],
+    "completionMain": 11.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/moonshine-inc-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-07-11",
+    "supportedLanguages": "Japanese, English, German, Russian, Chinese",
+    "languages": "Japanese, English, German, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.5 GB",
+    "downloadSizeGb": 4.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_MoonshineInc_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonshineinc/NSwitchDS_MoonshineInc_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonshineinc/NSwitchDS_MoonshineInc_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonshineinc/NSwitchDS_MoonshineInc_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonshineinc/NSwitchDS_MoonshineInc_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonshineinc/NSwitchDS_MoonshineInc_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_moonshineinc/NSwitchDS_MoonshineInc_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/upwsy5cotvrvgaqlssdw.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055276/Video/429ddc0a06ba9dca5b5e56628686999f2966afb07017d18608e3e904129f96c7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055276/Video/429ddc0a06ba9dca5b5e56628686999f2966afb07017d18608e3e904129f96c7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Moonshine-Inc-2604087.html",
+        "updatedAt": "2026-12-29T21:02:26.304Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/moonshine-inc-switch/",
+        "updatedAt": "2026-12-29T21:02:26.304Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/moonshine-inc",
+        "updatedAt": "2026-12-29T21:02:26.304Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_MoonshineInc_image500w.jpg"
+  }
+}

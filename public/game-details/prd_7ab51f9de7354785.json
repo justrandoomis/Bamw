@@ -1,0 +1,74 @@
+{
+  "id": "prd_7ab51f9de7354785",
+  "slug": "zettai-kaikyuu-gakuen",
+  "title": "Zettai Kaikyuu Gakuen ~Eden with roses and phantasm~",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:47.404Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "(株)プロトタイプ",
+    "genres": [
+      "Adventure"
+    ],
+    "completionExtras": 28.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw30b40df9/products/D70010000022991/heroBanner/97e39d288fa475005ac8fba9a6fc1885f2f925a5539cd479b5ada569c160b2ed.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw77d1bd10/products/D70010000022991/squareHeroBanner/51bf0e82268226156642370470857e0e96670d2787be63cdcd8385ca1e9c1bb8.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe2e18316/products/D70010000022991/screenShot/d103fed8efdf7d80f009740dd4e91e54bfa76b64922ae2825dc2ab072e7de59b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4733bc7c/products/D70010000022991/screenShot/c49c8e88c43c8613650f7e095e484156937b927159cd6ef856d7495059401832.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4e506622/products/D70010000022991/screenShot/d6eeb12e196c3d5ee3c94774d050646a8bfee1d2b794119f978cfe177244c439.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwaad4d821/products/D70010000022991/screenShot/2e2bea0a88f6482331979a1627e8c828af77d921d3e2c2220f0af8b4aad6308f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb3958c93/products/D70010000022991/screenShot/1b8473c466c12ea8a599a43ed4a47312ebee3f4ed4ef330700f339897f9f289f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfeac1ff4/products/D70010000022991/screenShot/5efb80e286fd67b4d00698a9c3edf51efc8b5a18d6351832a2cf8bb7f2302d6f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000022991",
+        "updatedAt": "2026-12-29T18:39:08.068Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/zettai-kaikyuu-gakuen-eden-with-roses-and-phantasm",
+        "updatedAt": "2026-12-29T18:39:08.068Z"
+      }
+    ]
+  }
+}

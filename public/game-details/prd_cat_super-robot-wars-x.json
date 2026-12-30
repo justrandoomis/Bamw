@@ -1,0 +1,29 @@
+{
+  "id": "prd_cat_super-robot-wars-x",
+  "slug": "super-robot-wars-x",
+  "title": "Super Robot Wars X",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:56:43.827Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bandai Namco Forge Digitals",
+    "publisher": "Bandai Namco Entertainment",
+    "releaseDate": "2020-01-09",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 45.5,
+    "completionExtras": 57,
+    "completionAll": 118.5,
+    "numberOfPlayers": "1",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-robot-wars-x",
+        "updatedAt": "2026-12-29T23:56:43.931Z"
+      }
+    ]
+  }
+}

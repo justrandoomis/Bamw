@@ -1,0 +1,74 @@
+{
+  "id": "prd_cat_cendrillon-palika",
+  "slug": "cendrillon-palika",
+  "title": "Cendrillon palikA",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:46:08.006Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "アイディアファクトリー",
+    "completionAll": 34,
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw990d6a91/products/D70010000009807/heroBanner/9d5b0c802a1db91b2d90e856ef1f21e598a14a1e4e4d59b262d42851d28c2315.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw66d87617/products/D70010000009807/squareHeroBanner/9b494af3c38462b7d53def346cedde769639168d6b36a41e891612ffdccce0c1.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw063fcbbf/products/D70010000009807/screenShot/d59bfc00645d3ee786d5ef5cd6d268a2516626149c2d563a4b70accb31a733f2.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa84356f0/products/D70010000009807/screenShot/39655d6f8d2ad10195a0be49f9cdd2b908b14993c965521e750d1872933b6e21.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwce6e9fbf/products/D70010000009807/screenShot/e0fb13d9acacc4fbbb119b043b1796d4858e29447ac15b6eb151f1e321f43d8f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwddbaf83e/products/D70010000009807/screenShot/3f1214a8a32a6e7cc77515a564be28548aab310c773a29ed01793392e1bc8735.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3cd1bbe3/products/D70010000009807/screenShot/4ed3ccbb8ab2518400602ec6b333531505858e0b15f57bea73cfcc7bc764f4b7.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw75302e1e/products/D70010000009807/screenShot/1f92a4ae8755e0912f58781a0c8f208192e11b26f9700bcd703a544e19e6f3b9.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000009807",
+        "updatedAt": "2026-12-29T18:19:18.613Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cendrillon-palika",
+        "updatedAt": "2026-12-29T18:19:18.613Z"
+      }
+    ]
+  }
+}

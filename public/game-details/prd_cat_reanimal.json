@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_reanimal",
+  "slug": "reanimal",
+  "title": "REANIMAL",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:52:52.694Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Tarsier Studios",
+    "publisher": "THQ Nordic",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Other"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 5.5,
+    "completionAll": 8,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/reanimal-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-02-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "9.0 GB",
+    "downloadSizeGb": 9,
+    "numberOfPlayers": "Single System (1-2), Online (1-2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-2",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/reanimal/16x9_Reanimal_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/reanimal/nswitch2_reanimal/Reanimal_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/reanimal/nswitch2_reanimal/Reanimal_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/reanimal/nswitch2_reanimal/Reanimal_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/reanimal/nswitch2_reanimal/Reanimal_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/reanimal/nswitch2_reanimal/Reanimal_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/reanimal/nswitch2_reanimal/Reanimal_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000109876/Video/efc071860d54e374641d46f2e8d865952f7edb30330d23b9fb5273a66f49636a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000109876/Video/efc071860d54e374641d46f2e8d865952f7edb30330d23b9fb5273a66f49636a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/REANIMAL-2994010.html",
+        "updatedAt": "2026-12-29T18:34:25.942Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/reanimal-switch-2/",
+        "updatedAt": "2026-12-29T18:34:25.942Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/reanimal",
+        "updatedAt": "2026-12-29T18:34:25.942Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "REANIMAL - Foxhead and Muttonhead Masks"
+      },
+      {
+        "name": "REANIMAL: The Prisoner"
+      },
+      {
+        "name": "REANIMAL: Red Flags"
+      },
+      {
+        "name": "REANIMAL: The Expanded World - Chapter 3"
+      },
+      {
+        "name": "REANIMAL - Season Pass"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/reanimal/1x1_Reanimal_image500w.jpg"
+  }
+}

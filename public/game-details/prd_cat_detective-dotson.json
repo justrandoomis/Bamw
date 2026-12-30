@@ -1,0 +1,151 @@
+{
+  "id": "prd_cat_detective-dotson",
+  "slug": "detective-dotson",
+  "title": "Detective Dotson",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:15:22.036Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Masala Games",
+    "publisher": "Rainy Frog",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 3,
+    "completionExtras": 6,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/detective-dotson-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-10-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.5 GB",
+    "downloadSizeGb": 1.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/detectivedotson/16x9_DetectiveDotson_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/detectivedotson/nswitch_detectivedotson/DetectiveDotson_01_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/detectivedotson/nswitch_detectivedotson/DetectiveDotson_02_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/detectivedotson/nswitch_detectivedotson/DetectiveDotson_03_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/detectivedotson/nswitch_detectivedotson/DetectiveDotson_04_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/detectivedotson/nswitch_detectivedotson/DetectiveDotson_05_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/detectivedotson/nswitch_detectivedotson/DetectiveDotson_06_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100634/2676cb7aafd674ff70fc91152a0fdadbe6b16e2ada851b1559ee3bbb7b379cc9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100634/4db267d2646ef0db4951bffc27ff8a8a04cb353fc566a57747c43af21d822c31",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100634/dd5a8377460dfaab6058db507a885bcf756ecf8ddeb7f142bd6a5bc9ccb25c05",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100634/21a90f237fb259440791bec26f87a75f9051cc59f0426b4bdffd692442cd5392",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100634/10f5de94f779924b3681701fce36a52f00e2d76d6849d734adf50ba50e3c73d7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/p4jbdiswasykj329yekw.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000100634/Video/2f1299f890fb88a9b08d5b8f2388653473b3356f9167199569b31e64650dbf40.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000100634/Video/2f1299f890fb88a9b08d5b8f2388653473b3356f9167199569b31e64650dbf40.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Detective-Dotson-2925734.html",
+        "updatedAt": "2026-12-29T21:15:09.739Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/detective-dotson-switch/",
+        "updatedAt": "2026-12-29T21:15:09.739Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/detective-dotson",
+        "updatedAt": "2026-12-29T21:15:09.739Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/detectivedotson/1x1_DetectiveDotson_image500w.jpg"
+  }
+}

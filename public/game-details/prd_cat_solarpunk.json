@@ -1,0 +1,121 @@
+{
+  "id": "prd_cat_solarpunk",
+  "slug": "solarpunk",
+  "title": "Solarpunk",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:44:02.800Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Cyberwave",
+    "publisher": "Rokaplay",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Lifestyle"
+    ],
+    "completionMain": 17.5,
+    "completionAll": 25,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/solarpunk-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-06-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "721.0 MB",
+    "downloadSizeGb": 0.7041015625,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/solarpunk/16x9_Solarpunk_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000118060/11644c69c7c0e5dea44e01f4f87053ab7e174a3f56f5364481c0725d8d5ff274",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/solarpunk/nswitch2_solarpunk/Solarpunk_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/solarpunk/nswitch2_solarpunk/Solarpunk_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/solarpunk/nswitch2_solarpunk/Solarpunk_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/solarpunk/nswitch2_solarpunk/Solarpunk_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/solarpunk/nswitch2_solarpunk/Solarpunk_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/solarpunk/nswitch2_solarpunk/Solarpunk_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118060/24cc9fd96424d3427f9b3c66eae722d31824f63c3f4369acd33b3d43530cece4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ygwnaiwxmkwbencjoqtf.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118060/Video/0768caa294785e2ff1d3a563ce9887de46efde59b7c8a2fd145a995491fd7513.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118060/Video/0768caa294785e2ff1d3a563ce9887de46efde59b7c8a2fd145a995491fd7513.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118060/Video/827b0e73b8c50f53dafb490592aec1539b6cb0a88612994d190ccad6f37a9ceb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118060/Video/827b0e73b8c50f53dafb490592aec1539b6cb0a88612994d190ccad6f37a9ceb.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Solarpunk-3104696.html",
+        "updatedAt": "2026-12-29T19:24:24.152Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/solarpunk-switch-2/",
+        "updatedAt": "2026-12-29T19:24:24.152Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/solarpunk",
+        "updatedAt": "2026-12-29T19:24:24.152Z"
+      }
+    ],
+    "nintendoOnlineRequired": true
+  }
+}

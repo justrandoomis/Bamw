@@ -1,0 +1,76 @@
+{
+  "id": "prd_cat_snoopy-the-great-mystery-club",
+  "slug": "snoopy-the-great-mystery-club",
+  "title": "Snoopy: The Great Mystery Club",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:49:42.899Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Game Mill",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-03-17",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch",
+    "languages": "English, Spanish, French, German, Italian, Dutch",
+    "nintendoCloudSaves": true,
+    "size": "2.4 GB",
+    "downloadSizeGb": 2.4,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/snoopythegreatmysteryclub/16x9_SnoopyTheGreatMysteryClub_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/snoopythegreatmysteryclub/nswitch2_snoopythegreatmysteryclub/SnoopyTheGreatMysteryClub_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/snoopythegreatmysteryclub/nswitch2_snoopythegreatmysteryclub/SnoopyTheGreatMysteryClub_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/snoopythegreatmysteryclub/nswitch2_snoopythegreatmysteryclub/SnoopyTheGreatMysteryClub_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/snoopythegreatmysteryclub/nswitch2_snoopythegreatmysteryclub/SnoopyTheGreatMysteryClub_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/snoopythegreatmysteryclub/nswitch2_snoopythegreatmysteryclub/SnoopyTheGreatMysteryClub_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/snoopythegreatmysteryclub/nswitch2_snoopythegreatmysteryclub/SnoopyTheGreatMysteryClub_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/gf0tnkej4b3mgvlkpnp8.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Snoopy-The-Great-Mystery-Club-3009480.html",
+        "updatedAt": "2026-12-29T19:35:17.192Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "prd_cat_pikmin-4-nintendo-switch-2-edition-dandori-academy",
+  "slug": "pikmin-4-nintendo-switch-2-edition-dandori-academy",
+  "title": "Pikmin 4 – Nintendo Switch 2 Edition + Dandori Academy",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:23:40.553Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "releaseDate": "2026-11-12",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1-2), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "12.80 GB",
+    "downloadSizeGb": 12.7958984375,
+    "product_code": "HACPAMPYA",
+    "nintendoGameCode": "HACPAMPYA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pikmin-4-nintendo-switch-2-edition-plus-dandori-academy-switch-2/",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Strategy"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode, 3002, 3003",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135059/0570495cf4662da29c5af864da6c1180830fd7dd4a94764dcff6786a385dcfb0",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000135059/a11858d1cda9e1760a7360a0613a382c8e38e2d53cc4162916d7c96151e0b30a",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135059/137df644ef89884c55808e4a001c3716974afb8c6783fc82d7886722752017e8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135059/c0ae5f0edf442120a640cf44272860ec98b19c68d1453935729b22c5b250a80d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135059/04326c511d4cd6428ab0fdd61157de38aaef79d0b8d2cb43e99b61c1c672d933",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135059/b996acba5b80be38b8764c3be9ee88395a2589a9a74662f1f80a1ea6605c4fc4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135059/e9872285522859caecbef7ab0ede2ea20d0c57602ac0ca9a0ce52958d09d90c9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000135059/fd2810b81a19d991762f532cae24777ee41c0c80c55f3f0ed81dd9e9086fba1a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000135059/Video/1f16fb766f09c85f2c2ffbe8f49ea3857b2a9f2f311ac78fedbfeb0112bbe307.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000135059/Video/1f16fb766f09c85f2c2ffbe8f49ea3857b2a9f2f311ac78fedbfeb0112bbe307.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pikmin-4-nintendo-switch-2-edition-plus-dandori-academy-switch-2/",
+        "updatedAt": "2026-12-29T22:29:31.225Z"
+      }
+    ]
+  }
+}

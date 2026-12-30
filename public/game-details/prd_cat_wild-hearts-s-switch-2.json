@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_wild-hearts-s-switch-2",
+  "slug": "wild-hearts-s-switch-2",
+  "title": "WILD HEARTS S",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:27:40.255Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KOEI TECMO EUROPE",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/wild-hearts-s-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-07-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "33.4 GB",
+    "downloadSizeGb": 33.4,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": "1-4",
+    "mpOnlinePlayers": "1-4",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wildheartss/2x1_WildHeartsS_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wildheartss/nswitch2_wildheartss/WildHeartsS_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wildheartss/nswitch2_wildheartss/WildHeartsS_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wildheartss/nswitch2_wildheartss/WildHeartsS_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wildheartss/nswitch2_wildheartss/WildHeartsS_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wildheartss/nswitch2_wildheartss/WildHeartsS_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wildheartss/nswitch2_wildheartss/WildHeartsS_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/uhfqihoakinctuwilqfo.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097419/Video/5403c0b5b22321d01a8a704e4068c81c2a4466692dc7e74fc359a8b9aa222d4d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097419/Video/5403c0b5b22321d01a8a704e4068c81c2a4466692dc7e74fc359a8b9aa222d4d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097419/Video/0f2f56d173739379448a552747317d2c9155271608ea889ef523d069abd25fec.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000097419/Video/0f2f56d173739379448a552747317d2c9155271608ea889ef523d069abd25fec.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/WILD-HEARTS-S-2848001.html",
+        "updatedAt": "2026-12-29T22:40:53.077Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/wild-hearts-s-switch-2/",
+        "updatedAt": "2026-12-29T22:40:53.077Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/wild-hearts-s",
+        "updatedAt": "2026-12-29T22:40:53.077Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wildheartss/1x1_WildHeartsS_image500w.jpg"
+  }
+}

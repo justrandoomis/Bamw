@@ -1,0 +1,102 @@
+{
+  "id": "prd_0acfbb9a3c5546d7",
+  "slug": "gear-club-unlimited-3",
+  "title": "Gear.Club Unlimited 3",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:02:08.144Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nacon",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/gear-club-unlimited-3-switch-2/",
+    "genres": [
+      "Simulation",
+      "Sports",
+      "Racing"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-02-19",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "45.2 GB",
+    "downloadSizeGb": 45.2,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/gearclubunlimited3/16x9_GearClubUnlimited3_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/gearclubunlimited3/nswitch2_gearclubunlimited3/GearClubUnlimited3_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/gearclubunlimited3/nswitch2_gearclubunlimited3/GearClubUnlimited3_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/gearclubunlimited3/nswitch2_gearclubunlimited3/GearClubUnlimited3_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/gearclubunlimited3/nswitch2_gearclubunlimited3/GearClubUnlimited3_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/gearclubunlimited3/nswitch2_gearclubunlimited3/GearClubUnlimited3_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100541/dbea893fe714b5dbff1711ff8cf9e29f0118fb56026651de1a020b37dee878df",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Gear-Club-Unlimited-3-2986004.html",
+        "updatedAt": "2026-12-29T18:47:18.720Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/gear-club-unlimited-3-switch-2/",
+        "updatedAt": "2026-12-29T18:47:18.720Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Gear.Club Unlimited 3 - Performance Cars Pack"
+      },
+      {
+        "name": "Gear.Club Unlimited 3 - Customization Pack"
+      },
+      {
+        "name": "Gear.Club Unlimited 3 - Career Start Pack"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/gearclubunlimited3/1x1_GearClubUnlimited3_image500w.jpg"
+  }
+}

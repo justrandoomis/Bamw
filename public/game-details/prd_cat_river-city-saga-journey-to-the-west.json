@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_river-city-saga-journey-to-the-west",
+  "slug": "river-city-saga-journey-to-the-west",
+  "title": "River City Saga: Journey to the West",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:11.281Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Arc System Works , UnitePlus",
+    "publisher": "ARC SYSTEM WORKS",
+    "genres": [
+      "Action",
+      "Other"
+    ],
+    "completionExtras": 4.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/river-city-saga-journey-to-the-west-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-06-03",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "686.0 MB",
+    "downloadSizeGb": 0.669921875,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagajourneytothewest/16x9_RiverCitySagaJourneyToTheWest_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagajourneytothewest/nswitch_rivercitysagajourneytothewest/RiverCitySagaJourneyToTheWest_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagajourneytothewest/nswitch_rivercitysagajourneytothewest/RiverCitySagaJourneyToTheWest_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagajourneytothewest/nswitch_rivercitysagajourneytothewest/RiverCitySagaJourneyToTheWest_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagajourneytothewest/nswitch_rivercitysagajourneytothewest/RiverCitySagaJourneyToTheWest_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rivercitysagajourneytothewest/nswitch_rivercitysagajourneytothewest/RiverCitySagaJourneyToTheWest_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000113590/bc43702e2a6091ba4fd1b4d665c8d1694b79196e05d868e367e796b42477fb9d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000113590/d1cb6d21031527843856bdb6a8d0e961c710e4166df44338d4fd248ffc3c47c7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000113590/417f1d1fbcc5bfe786b92292c913fe6fc0deba53a645b0ffee02b25e537473b2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/River-City-Saga-Journey-to-the-West-3108701.html",
+        "updatedAt": "2026-12-29T22:31:46.205Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/river-city-saga-journey-to-the-west-switch/",
+        "updatedAt": "2026-12-29T22:31:46.205Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/river-city-saga-journey-to-the-west",
+        "updatedAt": "2026-12-29T22:31:46.205Z"
+      }
+    ]
+  }
+}

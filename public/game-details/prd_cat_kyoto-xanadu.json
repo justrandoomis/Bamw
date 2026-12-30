@@ -1,0 +1,30 @@
+{
+  "id": "prd_cat_kyoto-xanadu",
+  "slug": "kyoto-xanadu",
+  "title": "Kyoto Xanadu",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T19:04:50.800Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nihon Falcom",
+    "publisher": "NIHON FALCOM",
+    "releaseDate": "2026-01-16",
+    "genres": [
+      "Action",
+      "Role-Playing"
+    ],
+    "completionExtras": 46.5,
+    "completionAll": 64,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kyoto-xanadu",
+        "updatedAt": "2026-12-29T19:04:50.800Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "prd_cat_farming-simulator-signature-edition",
+  "slug": "farming-simulator-signature-edition",
+  "title": "Farming Simulator: Signature Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:45:30.974Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "GIANTS Software",
+    "genres": [
+      "Simulation"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/farming-simulator-signature-edition-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-12-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "22.7 GB",
+    "downloadSizeGb": 22.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/farmingsimulatorsignatureedition/16x9_FarmingSimulatorSignatureEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/farmingsimulatorsignatureedition/nswitch2_farmingsimulatorsignatureedition/FarmingSimulatorSignatureEdition_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/farmingsimulatorsignatureedition/nswitch2_farmingsimulatorsignatureedition/FarmingSimulatorSignatureEdition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/farmingsimulatorsignatureedition/nswitch2_farmingsimulatorsignatureedition/FarmingSimulatorSignatureEdition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/farmingsimulatorsignatureedition/nswitch2_farmingsimulatorsignatureedition/FarmingSimulatorSignatureEdition_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/farmingsimulatorsignatureedition/nswitch2_farmingsimulatorsignatureedition/FarmingSimulatorSignatureEdition_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/farmingsimulatorsignatureedition/nswitch2_farmingsimulatorsignatureedition/FarmingSimulatorSignatureEdition_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099920/2cea8319c446b3a1c6dc732cc3e027e114487dfb6f2efaf1a6a81b0733da6595",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099920/0fff7cae964d6493fb696cf6c63804eb11e20a5bb2c1901fbadbdbb14d689df9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099920/5e0d99b3208a4f09e02dd4494fb06d9637b2ef29a5e71093558eaa7747358226",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099920/1c9d5d1e91871d1631a7f0b4128daa339eb346d026edd47e54b519d5291d16ac",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099920/5f0dd7f1610efd4d3ef3be2df93b4a18039453859045f011cb2833992b471f78",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099920/89867f56c4e5f5b744a2b45f59b93912d1b84ccf6fe0873f77bc93579fd1d435",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ourqnevqepukc7nvofa3.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099920/Video/fe14fc3016d591f955108c277b2a3e61f681e70e1e9a81db13ff28e062ded5e4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099920/Video/fe14fc3016d591f955108c277b2a3e61f681e70e1e9a81db13ff28e062ded5e4.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099920/Video/e19469e72211b1024cde36d049799fe8bc6ea71ef6f5c72c0fd8846cc024baf1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099920/Video/e19469e72211b1024cde36d049799fe8bc6ea71ef6f5c72c0fd8846cc024baf1.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Farming-Simulator-Signature-Edition-2933918.html",
+        "updatedAt": "2026-12-29T19:26:52.283Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/farming-simulator-signature-edition-switch-2/",
+        "updatedAt": "2026-12-29T19:26:52.283Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/farming-simulator-signature-edition",
+        "updatedAt": "2026-12-29T19:26:52.283Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/farmingsimulatorsignatureedition/1x1_FarmingSimulatorSignatureEdition_image500w.jpg"
+  }
+}

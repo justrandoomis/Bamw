@@ -1,0 +1,135 @@
+{
+  "id": "prd_cat_tails-of-iron",
+  "slug": "tails-of-iron",
+  "title": "Tails of Iron",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:04:05.640Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "CI Games",
+    "developer": "Odd Bug Studio",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tails-of-iron-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2021-09-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TailsOfIron_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tailsofiron_1/NSwitch_TailsOfIron_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tailsofiron_1/NSwitch_TailsOfIron_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tailsofiron_1/NSwitch_TailsOfIron_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tailsofiron_1/NSwitch_TailsOfIron_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tailsofiron_1/NSwitch_TailsOfIron_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_tailsofiron_1/NSwitch_TailsOfIron_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037532/Video/4b88ce4f2d01fb982ac92715b7000e5ec94c8f26249042f3f71990d1ab106f07.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037532/Video/4b88ce4f2d01fb982ac92715b7000e5ec94c8f26249042f3f71990d1ab106f07.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037532/Video/0e028291ecd1e0f815e78b87bcb46f8564177a79925732c34a01b238dbaac701.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037532/Video/0e028291ecd1e0f815e78b87bcb46f8564177a79925732c34a01b238dbaac701.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037532/Video/6557012a886fce4f73521e4e61201ff3151207ec793a94901b368767b9fc701b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037532/Video/6557012a886fce4f73521e4e61201ff3151207ec793a94901b368767b9fc701b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037532/Video/6dc7108382fd9ad2396ac932c813921b1e8676a76a6545641b2eb98c70105877.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037532/Video/6dc7108382fd9ad2396ac932c813921b1e8676a76a6545641b2eb98c70105877.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037532/Video/6728eeaad20673af7bf53357449d317693dbe1fdc0033aa57d3d2793e95b9b86.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037532/Video/6728eeaad20673af7bf53357449d317693dbe1fdc0033aa57d3d2793e95b9b86.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Tails-Of-Iron-2029347.html",
+        "updatedAt": "2026-12-29T20:01:37.988Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tails-of-iron-switch/",
+        "updatedAt": "2026-12-29T20:01:37.988Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A26CA.jpg",
+        "updatedAt": "2026-12-30T00:04:05.640Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Crimson Knight DLC"
+      }
+    ],
+    "nintendoGameCode": "HACPA26CA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_TailsOfIron_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_TailsOfIron_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A26CA-US-22c053266f65.jpg"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_bravely-default-ii",
+  "slug": "bravely-default-ii",
+  "title": "BRAVELY DEFAULT II",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:43:50.749Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "releaseDate": "2021-02-26",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "12.40 GB",
+    "downloadSizeGb": 12.4033203125,
+    "product_code": "HACPAR5SB",
+    "nintendoGameCode": "HACPAR5SB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bravely-default-ii-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Role playing"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028643/f169aecd33e7fc087f6aec75372abe7fe32bb8a7258571fb973597856e7d4605",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028643/c81531cbc6509556ea8b30a603fc10010c46948b0c97b4c06dca9938f7159be5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028643/9f2fc8c4cf2b0a7d71023eaf86c510386bb2ef7986fdf437614f7be74321face",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028643/33a132488c0fa98172d15a593f02fc59542283f710032e624dfcd6b6d3f5972f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028643/b99b5447fd9a4c1ea776bfbac921e57a27eec4b5eaa4ab8fee6a4616d71d723d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028643/47a41aa3b40c3b0ee9c964a97df9321f0be8f34ce84e1810dcdf0e51ca593511",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028643/93147243151cf5a5a9567db836980993425e943cbdaa9eaab41907bfe8d42390",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028643/Video/72101080d3f0053ce47bd766173753755ca1b5fe78461b6027d02e5636a2cf36.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028643/Video/72101080d3f0053ce47bd766173753755ca1b5fe78461b6027d02e5636a2cf36.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bravely-default-ii-switch/",
+        "updatedAt": "2026-12-29T19:24:13.862Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/BRAVELY-DEFAULT-II-1698006.html",
+        "updatedAt": "2026-12-29T23:43:50.749Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AR5SB.jpg",
+        "updatedAt": "2026-12-29T23:43:50.749Z"
+      }
+    ],
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_BravelyDefault2_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_BravelyDefaultII_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AR5SB-US-962938d4f089.jpg"
+  }
+}

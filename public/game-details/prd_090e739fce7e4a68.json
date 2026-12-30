@@ -1,0 +1,127 @@
+{
+  "id": "prd_090e739fce7e4a68",
+  "slug": "tales-of-vesperia-definitive-edition",
+  "title": "Tales of Vesperia: Definitive Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:54:55.269Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Originally Developed by BANDAI NAMCO Studios",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "completionMain": 45.5,
+    "completionExtras": 69,
+    "completionAll": 145,
+    "releaseDate": "2019-01-11",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "size": "13.11 GB",
+    "downloadSizeGb": 13.10546875,
+    "product_code": "HACPAL7WA",
+    "nintendoGameCode": "HACPAL7WA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tales-of-vesperia-definitive-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Portuguese, Russian, Latin American Spanish, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Portuguese, Russian, Latin American Spanish, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000004645/d98a54a3c9d0c24b1d62c6fbb7f309528d3ac0cb52da2e86ea53636affb60f39",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000004645/92e8bd428ee995d36be2da44b2331a7851ba430434cf98781e7841fab80ef453",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000004645/36878ca57f8726ca325a0ff1f92e0d492e9e41cf527b2a7bc845a48a5b4f6b8c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000004645/e35867bafe798c7277b4c1c713c9864a2316462cedeea4f10c0ec49b78871736",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000004645/4be544319b2c6ca25856f360335b9d612de0d3ab20efabb78c81a599a6dc6498",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000004645/9b21725debf3d0964807fde2364abb5dce755984ea3869a92616ffef002d8bed",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000004645/Video/5e3941a5b838e9e6f9b4d4a68ebf2e3bd19fc0ba11321b4d8bcac38582448691.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000004645/Video/5e3941a5b838e9e6f9b4d4a68ebf2e3bd19fc0ba11321b4d8bcac38582448691.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tales-of-vesperia-definitive-edition-switch/",
+        "updatedAt": "2026-12-29T18:38:08.240Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tales-of-vesperia-definitive-edition",
+        "updatedAt": "2026-12-29T18:38:08.240Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AL7WA.jpg",
+        "updatedAt": "2026-12-29T22:54:55.269Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Tales of Vesperia™: Definitive Edition Adventurer Starter Pack"
+      },
+      {
+        "name": "Tales of Vesperia™: Definitive Edition Costume Pack"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AL7WA-EN-c70595283b43.jpg"
+  }
+}

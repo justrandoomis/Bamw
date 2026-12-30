@@ -1,0 +1,189 @@
+{
+  "id": "prd_cat_story-of-seasons-pioneers-of-olive-town",
+  "slug": "story-of-seasons-pioneers-of-olive-town",
+  "title": "Story of Seasons: Pioneers of Olive Town",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:47:25.268Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Marvelous Inc.",
+    "publisher": "Marvelous Europe",
+    "genres": [
+      "Simulation",
+      "RPG",
+      "Lifestyle"
+    ],
+    "completionMain": 45,
+    "completionExtras": 80.5,
+    "completionAll": 148,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/story-of-seasons-pioneers-of-olive-town-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-03-26",
+    "supportedLanguages": "English, Spanish, French, German",
+    "languages": "English, Spanish, French, German",
+    "nintendoCloudSaves": true,
+    "size": "3.4 GB",
+    "downloadSizeGb": 3.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_StoryOfSeasonsPioneersOfOliveTown_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonspioneersofolivetown/NSwitch_StoryOfSeasonsPioneersOfOliveTown_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonspioneersofolivetown/NSwitch_StoryOfSeasonsPioneersOfOliveTown_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonspioneersofolivetown/NSwitch_StoryOfSeasonsPioneersOfOliveTown_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonspioneersofolivetown/NSwitch_StoryOfSeasonsPioneersOfOliveTown_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonspioneersofolivetown/NSwitch_StoryOfSeasonsPioneersOfOliveTown_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_storyofseasonspioneersofolivetown/NSwitch_StoryOfSeasonsPioneersOfOliveTown_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/gxocmglufpyfjh87oyjd.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000033305/Video/4cd8a672d4f4a16a3fea3cbbf3fa47e510a2b84cc3074e82145b682fcd2fac02.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000033305/Video/4cd8a672d4f4a16a3fea3cbbf3fa47e510a2b84cc3074e82145b682fcd2fac02.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000033305/Video/e7a275f2d38b02254db20de326e458180a6a137e487f5170ed0c008df8922487.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000033305/Video/e7a275f2d38b02254db20de326e458180a6a137e487f5170ed0c008df8922487.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/STORY-OF-SEASONS-Pioneers-of-Olive-Town-1864880.html",
+        "updatedAt": "2026-12-29T19:30:20.528Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/story-of-seasons-pioneers-of-olive-town-switch/",
+        "updatedAt": "2026-12-29T19:30:20.528Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/story-of-seasons-pioneers-of-olive-town",
+        "updatedAt": "2026-12-29T19:30:20.528Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Buffalo Costume"
+      },
+      {
+        "name": "Henry and Holly's Western Attire"
+      },
+      {
+        "name": "Pete and Claire's Overalls"
+      },
+      {
+        "name": "Yuto and Naomi's Hoodies"
+      },
+      {
+        "name": "Animal Attire (Protagonists)"
+      },
+      {
+        "name": "Animal Attire (Marriage Candidates)"
+      },
+      {
+        "name": "Olive Town Mystery Files"
+      },
+      {
+        "name": "Windswept Falls Expansion Pack"
+      },
+      {
+        "name": "School Uniforms (Protagonists)"
+      },
+      {
+        "name": "School Uniforms (Marriage Candidates)"
+      },
+      {
+        "name": "Terracotta Oasis Expansion Pack"
+      },
+      {
+        "name": "Yukata Set (Protagonists)"
+      },
+      {
+        "name": "Yukata Set (Marriage Candidates)"
+      },
+      {
+        "name": "The Legendary Sprite Dance"
+      },
+      {
+        "name": "Twilight Isle Expansion Pack"
+      },
+      {
+        "name": "STORY OF SEASONS: Pioneers of Olive Town Expansion Pass"
+      },
+      {
+        "name": "Neil's Jacket"
+      },
+      {
+        "name": "Fox Costume"
+      }
+    ],
+    "nintendoGameCode": "HACPAWDGD",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_StoryOfSeasonsPioneersOfOliveTown_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_StoryOfSeasonsPioneersOfOliveTown_image500w.jpg"
+  }
+}

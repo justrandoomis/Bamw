@@ -1,0 +1,73 @@
+{
+  "id": "prd_cat_clock-zero-shuuen-no-ichibyou-devote",
+  "slug": "clock-zero-shuuen-no-ichibyou-devote",
+  "title": "CLOCK ZERO ~Shuuen no Ichibyou~ Devote",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:14:22.838Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "アイディアファクトリー",
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe8ec5970/products/D70010000016154/heroBanner/340cbf1ffeb4deff83493494f3a61e888fef70eb4fdec6b5049ef42a9f6faee9.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4599fdb4/products/D70010000016154/squareHeroBanner/c4ce6abad7e3b41915e1f1f06930b25832ee91f034d3315633a547c41f8f2e40.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0c304df6/products/D70010000016154/screenShot/8ad5a8a8fad4086db76ee982df1ae6ab30af74e139ca24ee9672eb2a33797af3.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw631d2343/products/D70010000016154/screenShot/e856b34dd3c85ee4e28153f00f29968bc0fb028d4f4184be23a7ddb0c57d6420.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw63c7d7c4/products/D70010000016154/screenShot/4ec146c55da120e1530b8e27f31ed3f48f7f322594c0f545c6c748b989bf874b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwdb5f1ca9/products/D70010000016154/screenShot/f0a15c1f9e35d6e3100825038d6934eb2d5971e7608af9e42cf1386d2a00f169.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa997f841/products/D70010000016154/screenShot/241b7853caf9e9b42a158864d1c39b7630f5f58fb1b98d4063f0e15e602e0996.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf9616b6f/products/D70010000016154/screenShot/6320d0ff5fe875b2569fcc12eb296d957273d0f5d6bc50ee227dac23046a4e66.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000016154",
+        "updatedAt": "2026-12-29T21:13:40.372Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/clock-zero-shuuen-no-ichibyou-devote",
+        "updatedAt": "2026-12-29T21:13:40.372Z"
+      }
+    ]
+  }
+}

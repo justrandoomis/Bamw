@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_hone-hone-saurus-x-super-combo-build-battle",
+  "slug": "hone-hone-saurus-x-super-combo-build-battle",
+  "title": "Hone Hone Saurus X: Super Combo! Build & Battle",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:14.295Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Action"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw264b0753/products/D70010000084544/heroBanner/b6f43199dd13f25e4682239604c60a0049930703e17b9bf645cb3d4c1aa45946.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0c0368f6/products/D70010000084544/squareHeroBanner/30b1718b2778b229c35c081945a0c23a3fdb11c529e34ef9b3407f40bf2c45d8.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0ed67261/products/D70010000084544/screenShot/c1cd6b67a8c0fe983abdee1d7490c143cc1ec0f413daca6fde6b536981e99b03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf2bfaeb8/products/D70010000084544/screenShot/5eb198247d873cf4504405352e824d0b43748ceee0f86e3a014e3e8588d10808.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2f82cadd/products/D70010000084544/screenShot/dc54b6cc8f185ff0c5444556bc2ae5f6fdfeccdc8de930ff118de31ea11a7f59.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4074fb72/products/D70010000084544/screenShot/433572cd33655134d07343dd31d4f9b282cf408c06888019260ebdf92044e966.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw94e06fd4/products/D70010000084544/screenShot/7ad587bcf325e491af081e5211dd9c146cdf9bd7e5acdf844f36ea5bdda4fe8a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4d65ec76/products/D70010000084544/screenShot/795c947c0b6b48b4490b8dbfebc6f3fb611d975d98dc94fea6772a31f9ef8070.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000084544",
+        "updatedAt": "2026-12-29T22:20:09.175Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_tokyo-24-ku-inori",
+  "slug": "tokyo-24-ku-inori",
+  "title": "Tokyo 24-ku: Inori",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:26:24.339Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwdf808630/products/D70010000041480/heroBanner/f9d42a9f83dfcdf511c0f1866d6d36c936baf12a225d81b113ed5c2a338a7875.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw31f426b5/products/D70010000041480/squareHeroBanner/6125e4e4046eac69177905d1d8957fbf4fdfd368dd975febb69f12bbdc7f876c.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw47761f0b/products/D70010000041480/screenShot/9c3a52a8b2a2a31e4458fb21c8f9e42922630e9e779673c5bb20ed50743c6dc4.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw65e76152/products/D70010000041480/screenShot/0948868f2bf6c25a4806850e968f1f0b58572c86d29783d686acc39ffc755a9b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9ddda8bb/products/D70010000041480/screenShot/9627ac5de66b40b957f0bb279bad1c982b2f4415b110555e722f82166b921b54.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwde1ea3ab/products/D70010000041480/screenShot/729a6195b9bf9797d20d9b5ab085ac3b5fa52d7308171d35a431e303d5b2292c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw12435039/products/D70010000041480/screenShot/48f945a59125d177171cb8e1546e814b604c18a4d5814bc478b3c77bfd63f80d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5719ea34/products/D70010000041480/screenShot/e0791282caa92d4a4523acbc63880921c5d440f9ee7d134094a54d246c04afba.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000041480",
+        "updatedAt": "2026-12-29T22:38:26.504Z"
+      }
+    ]
+  }
+}

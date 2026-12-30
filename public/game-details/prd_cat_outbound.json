@@ -1,0 +1,169 @@
+{
+  "id": "prd_cat_outbound",
+  "slug": "outbound",
+  "title": "Outbound",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:06:47.362Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Square Glade Games",
+    "publisher": "Silver Lining Interactive",
+    "genres": [
+      "Simulation",
+      "Other",
+      "Lifestyle"
+    ],
+    "completionMain": 19,
+    "completionExtras": 19,
+    "completionAll": 26,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/outbound-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-05-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "features": [
+      {
+        "value": "إعداد الأطباق",
+        "valueEn": "Cooking"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/outbound/16x9_Outbound_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/outbound/nswitch2_outbound/Outbound_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/outbound/nswitch2_outbound/Outbound_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/outbound/nswitch2_outbound/Outbound_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/outbound/nswitch2_outbound/Outbound_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/outbound/nswitch2_outbound/Outbound_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/outbound/nswitch2_outbound/Outbound_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104048/183f9d40d54db32b3a66d83eb4d35f47c0ef09df6440018da871057c396ef681",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000104048/5741f405427b07f3c1354a3e593a948ac30ef2ba994c8116e7979dbcb1926068",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000104051/f33183db09edd52f964a5cc0cf3ca4b890a9ae10c93d5aa0b529c833cf236da5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000104051/5266116eda9f9d7775692686d339ea3a23ab4a7410a536ca498cadcb9a536b17",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000104051/10f9f45d19ac7fd0c72009eabc3a871f6fba949fd015ea4b99b65535be85302b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000104051/081878138773faede6840c9a71922805ed1827043f9883f779fdab6f7cc93616",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000104051/0d3614720074454b0e2dd4a49595fbd3517cb6cf128eabc9094f90942fbf2537",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000104051/a9d75b91e53f648d704debb9c99766bcec034ee89cf0deab1baa04aa9af369bf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/zxtfww094qi31loa9pmr.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104048/Video/34b3fd7b647b3a105c57a4aac9e0739a016b5b71885152299cd3fe537c0158d0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104048/Video/34b3fd7b647b3a105c57a4aac9e0739a016b5b71885152299cd3fe537c0158d0.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104048/Video/f2cec7637b214d1ef877bf540f35d109653368b755088b360fc85e81c87c0723.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000104048/Video/f2cec7637b214d1ef877bf540f35d109653368b755088b360fc85e81c87c0723.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Outbound-3037837.html",
+        "updatedAt": "2026-12-29T20:07:26.054Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/outbound-switch-2/",
+        "updatedAt": "2026-12-29T20:07:26.054Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/outbound",
+        "updatedAt": "2026-12-29T20:07:26.054Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Outbound - Schoolbus Adventures DLC"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/outbound/1x1_Outbound_image500w.jpg"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_mouse-p-i-for-hire",
+  "slug": "mouse-p-i-for-hire",
+  "title": "MOUSE: P.I. For Hire",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:51:32.953Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Fumi Games",
+    "publisher": "PlaySide",
+    "genres": [
+      "Action",
+      "First-Person Shooter",
+      "Adventure",
+      "Shooter"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 16,
+    "completionAll": 22.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mouse-p-i-for-hire-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-04-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "10.6 GB",
+    "downloadSizeGb": 10.6,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mousepiforhire/16x9_MousePIForHire_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mousepiforhire/nswitch2_mousepiforhire/MousePIForHire_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mousepiforhire/nswitch2_mousepiforhire/MousePIForHire_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mousepiforhire/nswitch2_mousepiforhire/MousePIForHire_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mousepiforhire/nswitch2_mousepiforhire/MousePIForHire_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mousepiforhire/nswitch2_mousepiforhire/MousePIForHire_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mousepiforhire/nswitch2_mousepiforhire/MousePIForHire_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/rpultesyn1pvsel25brr.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000101091/Video/d382df53568b2fe2c52d695a2dae46ad7de02ee00127a9538fff4d6d2f53587f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000101091/Video/d382df53568b2fe2c52d695a2dae46ad7de02ee00127a9538fff4d6d2f53587f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/MOUSE-P-I-For-Hire-3060226.html",
+        "updatedAt": "2026-12-29T18:31:48.506Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mouse-p-i-for-hire-switch-2/",
+        "updatedAt": "2026-12-29T18:31:48.506Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mouse-p-i-for-hire",
+        "updatedAt": "2026-12-29T18:31:48.506Z"
+      }
+    ]
+  }
+}

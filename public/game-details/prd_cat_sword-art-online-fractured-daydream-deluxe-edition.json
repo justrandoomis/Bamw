@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_sword-art-online-fractured-daydream-deluxe-edition",
+  "slug": "sword-art-online-fractured-daydream-deluxe-edition",
+  "title": "SWORD ART ONLINE Fractured Daydream – Deluxe Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:53:33.561Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Dimps",
+    "publisher": "Bandai Namco Entertainment",
+    "releaseDate": "2024-10-01",
+    "genres": [
+      "Action",
+      "Shooter",
+      "Role-Playing"
+    ],
+    "numberOfPlayers": "Offline (1), Online (1 - 20)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000023016/9bcb1b9eb410e28e01dc15e1918fa1ebdc2efd1d4188d391f167c4b82c56c172",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000023016/9fe49dca4bd911b28f881ae3e2c1325f503b5c5deb75cd7dbfb414680c5388b6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000023016/909c26fc204646337476538ba278ce5f8c02365d5be7fffa9d7a15cefd3d81f1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000023016/17c2aa7c2174bff86187dc58cd638d9006dadabd83b00da6ef53904bdc5c55b7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000023016/c1be09f286804a066dfdcec37d8ba859f5750b10977face45df9d8d2e1d641b3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000023016/9d4c26e88845c7cc75fddfcee147f58d7cdb3031a76b1d36b26b6297a5b88a54",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sword-art-online-fractured-daydream-deluxe-edition",
+        "updatedAt": "2026-12-29T22:53:33.669Z"
+      }
+    ]
+  }
+}

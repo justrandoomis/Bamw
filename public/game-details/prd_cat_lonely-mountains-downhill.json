@@ -1,0 +1,134 @@
+{
+  "id": "prd_cat_lonely-mountains-downhill",
+  "slug": "lonely-mountains-downhill",
+  "title": "Lonely Mountains: Downhill",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:57:31.822Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Megagon Industries",
+    "publisher": "Megagon Industries",
+    "genres": [
+      "Simulation",
+      "Sports",
+      "Racing",
+      "Arcade"
+    ],
+    "completionMain": 6,
+    "completionExtras": 12,
+    "completionAll": 37,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/lonely-mountains-downhill-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2020-05-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_LonelyMountainsDownhill_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_lonelymountainsdownhill/NSwitchDS_LonelyMountainsDownhill_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_lonelymountainsdownhill/NSwitchDS_LonelyMountainsDownhill_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_lonelymountainsdownhill/NSwitchDS_LonelyMountainsDownhill_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_lonelymountainsdownhill/NSwitchDS_LonelyMountainsDownhill_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_lonelymountainsdownhill/NSwitchDS_LonelyMountainsDownhill_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_lonelymountainsdownhill/NSwitchDS_LonelyMountainsDownhill_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019471/Video/8b9dd016f9688c4ad7ccff2183d70dfd8f7eefddd1d895ee8b85b00c43fa7008.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019471/Video/8b9dd016f9688c4ad7ccff2183d70dfd8f7eefddd1d895ee8b85b00c43fa7008.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019471/Video/44bfe67e30cc8f98edc3063fc0b08fb74a0167344bbc7d72d0992a14693bf90f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019471/Video/44bfe67e30cc8f98edc3063fc0b08fb74a0167344bbc7d72d0992a14693bf90f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Lonely-Mountains-Downhill-1774212.html",
+        "updatedAt": "2026-12-29T19:49:20.036Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/lonely-mountains-downhill-switch/",
+        "updatedAt": "2026-12-29T19:49:20.036Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lonely-mountains-downhill",
+        "updatedAt": "2026-12-29T19:49:20.036Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Lonely Mountains: Downhill - Eldfjall Island"
+      },
+      {
+        "name": "Riley's Return"
+      },
+      {
+        "name": "Lonely Mountains: Downhill - Misty Peak"
+      },
+      {
+        "name": "Lonely Mountains: Downhill - Redmoor Falls"
+      },
+      {
+        "name": "Lonely Mountains: Downhill - Rivera's Revenge"
+      }
+    ],
+    "nintendoGameCode": "HACPAT5QA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_LonelyMountainsDownhill_image500w.jpg"
+  }
+}

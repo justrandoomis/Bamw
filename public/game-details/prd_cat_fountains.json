@@ -1,0 +1,65 @@
+{
+  "id": "prd_cat_fountains",
+  "slug": "fountains",
+  "title": "Fountains",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:49:42.949Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "John Pywell",
+    "publisher": "Crunching Koalas",
+    "genres": [
+      "Action"
+    ],
+    "completionExtras": 12,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Russian, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138479/e4845a5c9df53ff16e55fe7c41060e43428a4ac0fb6b18fccc32f689536945fe",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138479/b233f62afbfb5754954b9f128b44a8cf17c2980fc538da69320627eec0b9b8ff",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138479/cd6035d79d47ff0109980293bfd7baf90e2d77d2382f977fa3288720e0ca9d8c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138479/52416115df962e5e82a7aea1869972fabf52c3dcc039820d40ed858ce832565b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138479/7c72cdaa56e4c73fefe4d3b3234cbc56d575ee35e32e169c605bcdd9e7d5c011",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138479/b5fcabb2206937c860ec638ff3431dbfbfd821518b4d6730f24af1aa544df232",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fountains",
+        "updatedAt": "2026-12-29T18:28:58.806Z"
+      }
+    ]
+  }
+}

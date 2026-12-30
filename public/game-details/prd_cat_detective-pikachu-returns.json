@@ -1,0 +1,404 @@
+{
+  "id": "prd_cat_detective-pikachu-returns",
+  "slug": "detective-pikachu-returns",
+  "title": "Detective Pikachu Returns",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:48:02.092Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Creatures Inc.",
+    "publisher": "Nintendo",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 12,
+    "completionExtras": 14.5,
+    "completionAll": 14.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/detective-pikachu-returns-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-10-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "9.0 GB",
+    "downloadSizeGb": 9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_DetectivePikachuReturns_GBen_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_17.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_28.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_27.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_35.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_36.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_37.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_38.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_39.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_40.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_41.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_42.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_43.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_44.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_45.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_46.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_47.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068693/77dac747b4e85df28a484838ba93625715a5b1e3e62c75c33873e6be106f965e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068693/babbba586f6d80c82a4b167bd766b7c0a0827c7b22283bd568164130aba5de47",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068693/c47c3ff4c765f247e15338144021d38c86a0d25e2f86e6b413260de654c168f2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_detectivepikachureturns/CI_NSwitch_DetectivePikachuReturns_Pikachu_03_CMM_big.png",
+        "category": "art",
+        "width": 265,
+        "height": 265
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_33_CMM_big.jpg",
+        "category": "art",
+        "width": 265,
+        "height": 149
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_34_CMM_big.jpg",
+        "category": "art",
+        "width": 265,
+        "height": 149
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/zpun2btyl3z6jsnbegyb.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_detectivepikachureturns/CI_NSwitch_DetectivePikachuReturns_MagnifyingGlassPikachu.png",
+        "category": "art",
+        "width": 300,
+        "height": 307
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_31_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_32_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_29_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_26_GBen_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_detectivepikachureturns/CI_NSwitch_DetectivePikachuReturns_Growlithe_CMM_big.png",
+        "category": "art",
+        "width": 265,
+        "height": 265
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_detectivepikachureturns/NSwitch_DetectivePikachuReturns_28_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=HJyZxPCQOcg",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/HJyZxPCQOcg/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068693/Video/028ad088a9227f42a9c7c45dcb7928539d95a3c7799959914095529acdd69af6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068693/Video/028ad088a9227f42a9c7c45dcb7928539d95a3c7799959914095529acdd69af6.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068693/Video/b85cdef0c76f25950013f7c6b09b5a16ef91e45629ac16de3975054677f4b86d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068693/Video/b85cdef0c76f25950013f7c6b09b5a16ef91e45629ac16de3975054677f4b86d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068693/Video/72afd54868b90dc949f23dfdebcb8df4411c1edfb9794a1f69bc6607f9b28502.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068693/Video/72afd54868b90dc949f23dfdebcb8df4411c1edfb9794a1f69bc6607f9b28502.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068693/Video/d114471f925a702632389fa8ec4b25356e923f3943bcb5c0d6e40ac1675a002d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068693/Video/d114471f925a702632389fa8ec4b25356e923f3943bcb5c0d6e40ac1675a002d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068693/Video/2891bf0bd12047b51a2b518cf81bae75d5b27cd7059b495d10da67bad365b859.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068693/Video/2891bf0bd12047b51a2b518cf81bae75d5b27cd7059b495d10da67bad365b859.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Detective-Pikachu-Returns-2403487.html",
+        "updatedAt": "2026-12-29T19:31:32.758Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/detective-pikachu-returns-switch/",
+        "updatedAt": "2026-12-29T19:31:32.758Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/detective-pikachu-returns",
+        "updatedAt": "2026-12-29T19:31:32.758Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AVHMA.jpg",
+        "updatedAt": "2026-12-29T23:48:02.092Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_DetectivePikachuReturns_GBen_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AVHMA-US-0a70de0a60eb.jpg"
+  }
+}

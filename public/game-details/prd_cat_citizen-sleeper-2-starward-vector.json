@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_citizen-sleeper-2-starward-vector",
+  "slug": "citizen-sleeper-2-starward-vector",
+  "title": "Citizen Sleeper 2: Starward Vector",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:04:17.481Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Jump Over the Age",
+    "publisher": "Fellow Traveller",
+    "genres": [
+      "Narrative Adventure"
+    ],
+    "completionMain": 10,
+    "completionExtras": 15,
+    "completionAll": 18,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, French, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000125791/2f4f6f291d22016b5003f145cfb80fb2f3097a995ad5846dc1df7700c6d781fe",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000125791/6f7222994a351a5f6bfbe4769c03109819db2e2ac3bd2aa3b19c40adeb75bb95",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000125791/0aa03bec37f10a64bad65baad308e01ec4d87fc1861e1ec1d25070ab55f9383d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000125791/4d6533cc97f02dded52c15db4bf23f6c264a95968e55461dd861f45c4b2abe49",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000125791/7d577041e61d25e78d74505680e3a5f1bf6afecaa158f1ea8a074e8accafa2de",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000125791/6e87a470e002f2bb770156269ce7370df48e11af99ae3db1bc8987e4cee0806c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/citizen-sleeper-2-starward-vector",
+        "updatedAt": "2026-12-29T20:01:54.022Z"
+      }
+    ]
+  }
+}

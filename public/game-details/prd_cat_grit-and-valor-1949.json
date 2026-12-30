@@ -1,0 +1,137 @@
+{
+  "id": "prd_cat_grit-and-valor-1949",
+  "slug": "grit-and-valor-1949",
+  "title": "Grit and Valor – 1949",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:55:06.264Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Megabit Publishing",
+    "developer": "Milky Tea",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/grit-and-valor-1949-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-08-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.6 GB",
+    "downloadSizeGb": 3.6,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gritandvalor1949/16x9_GritAndValor1949_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gritandvalor1949/nswitch_gritandvalor1949/GritAndValor1949_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gritandvalor1949/nswitch_gritandvalor1949/GritAndValor1949_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gritandvalor1949/nswitch_gritandvalor1949/GritAndValor1949_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gritandvalor1949/nswitch_gritandvalor1949/GritAndValor1949_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gritandvalor1949/nswitch_gritandvalor1949/GritAndValor1949_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gritandvalor1949/nswitch_gritandvalor1949/GritAndValor1949_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088557/2ada97bfb58af48134fcd34620dba8fe7ba19756880a9377c0a3d2d081967267",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088557/10e89e55c5f123985bbef6c4bd6e6c03a4d608f0619dbd027c75a731469752c3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088557/ce8af6593b04e7285af89da645d9abf4bc4f332111a1c4ec518b809a71fba4af",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088557/2881954e4f018d2e2bc46e8266abb0e5a763f01e76773ee19dea5d9b894a9c19",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088557/afda341c71f66476b1ccf43426a7a214c9b201635688b67663caccb3e531c926",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000088557/Video/3835b4784a608f917e122c813056311d0094073cbbf2cd73390cc922037f5a07.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000088557/Video/3835b4784a608f917e122c813056311d0094073cbbf2cd73390cc922037f5a07.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Grit-and-Valor-1949-2890956.html",
+        "updatedAt": "2026-12-29T19:45:26.984Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/grit-and-valor-1949-switch/",
+        "updatedAt": "2026-12-29T19:45:26.984Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gritandvalor1949/1x1_GritAndValor1949_image500w.jpg"
+  }
+}

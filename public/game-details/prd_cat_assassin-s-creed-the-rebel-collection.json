@@ -1,0 +1,154 @@
+{
+  "id": "prd_cat_assassin-s-creed-the-rebel-collection",
+  "slug": "assassin-s-creed-the-rebel-collection",
+  "title": "Assassin's Creed: The Rebel Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:46:49.319Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Ubisoft",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/assassins-creed-the-rebel-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2019-12-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "11.9 GB",
+    "downloadSizeGb": 11.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_AssassinsCreedTheRebelCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_assassinscreedthe_rebelcollection/NSwitch_AssassinsCreedThe_RebelCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_assassinscreedthe_rebelcollection/NSwitch_AssassinsCreedThe_RebelCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_assassinscreedthe_rebelcollection/NSwitch_AssassinsCreedThe_RebelCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_assassinscreedthe_rebelcollection/NSwitch_AssassinsCreedThe_RebelCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_assassinscreedthe_rebelcollection/NSwitch_AssassinsCreedThe_RebelCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019188/3d0d13312b810fa653e1e3339afacd8666a7347dfc081c89d334b8707b4fbdef",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019188/Video/034c9862426bd016302fd01ca528be115aac290a78ab2560ebc85a42f17d905e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019188/Video/034c9862426bd016302fd01ca528be115aac290a78ab2560ebc85a42f17d905e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019188/Video/388800f70f6e9a9c357291b6568fafee30bc015a4ad483291f4978a8a3e81738.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019188/Video/388800f70f6e9a9c357291b6568fafee30bc015a4ad483291f4978a8a3e81738.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Assassin-s-Creed-The-Rebel-Collection-1683980.html",
+        "updatedAt": "2026-12-29T18:21:54.120Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/assassins-creed-the-rebel-collection-switch/",
+        "updatedAt": "2026-12-29T18:21:54.120Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/assassins-creed-the-rebel-collection",
+        "updatedAt": "2026-12-29T18:21:54.120Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ATXEA.jpg",
+        "updatedAt": "2026-12-29T22:46:49.319Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Assassin's Creed®: The Rebel Collection – French Audio Pack"
+      },
+      {
+        "name": "Assassin's Creed®: The Rebel Collection – Spanish Audio Pack"
+      },
+      {
+        "name": "Assassin's Creed®: The Rebel Collection – Portuguese Audio Pack"
+      },
+      {
+        "name": "Assassin’s Creed® Rogue"
+      },
+      {
+        "name": "Assassin's Creed® The Rebel Collection - German Audio Pack"
+      },
+      {
+        "name": "Assassin's Creed® The Rebel Collection - Italian Audio Pack"
+      },
+      {
+        "name": "Assassin's Creed® The Rebel Collection - Russian Audio Pack"
+      },
+      {
+        "name": "Assassin's Creed® The Rebel Collection - Japanese Audio Pack"
+      },
+      {
+        "name": "Assassin's Creed®: The Rebel Collection – Extra Content"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/ATXEA-US-93077eefad44.jpg"
+  }
+}

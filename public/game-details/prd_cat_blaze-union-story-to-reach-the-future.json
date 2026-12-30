@@ -1,0 +1,21 @@
+{
+  "id": "prd_cat_blaze-union-story-to-reach-the-future",
+  "slug": "blaze-union-story-to-reach-the-future",
+  "title": "Blaze Union: Story to Reach the Future",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:15:09.420Z",
+  "origin": "matched",
+  "patch": {
+    "releaseDate": "2023-04-27",
+    "completionExtras": 20.5,
+    "completionAll": 32,
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/blaze-union-story-to-reach-the-future",
+        "updatedAt": "2026-12-30T00:15:09.524Z"
+      }
+    ]
+  }
+}

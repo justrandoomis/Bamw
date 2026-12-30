@@ -1,0 +1,96 @@
+{
+  "id": "prd_cat_granblue-fantasy-relink-endless-ragnarok-switch-2",
+  "slug": "granblue-fantasy-relink-endless-ragnarok-switch-2",
+  "title": "Granblue Fantasy: Relink - Endless Ragnarok",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:20:17.584Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Cygames",
+    "publisher": "Cygames",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 17.5,
+    "completionExtras": 87.5,
+    "completionAll": 295.5,
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-07-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "size": "41.0 GB",
+    "downloadSizeGb": 41,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "faq": [
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/granbluefantasyrelinkendlessragnarok/16x9_GranblueFantasyRelinkEndlessRagnarok_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/granbluefantasyrelinkendlessragnarok/nswitch2_granbluefantasyrelinkendlessragnarok/GranblueFantasyRelinkEndlessRagnarok_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/granbluefantasyrelinkendlessragnarok/nswitch2_granbluefantasyrelinkendlessragnarok/GranblueFantasyRelinkEndlessRagnarok_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/granbluefantasyrelinkendlessragnarok/nswitch2_granbluefantasyrelinkendlessragnarok/GranblueFantasyRelinkEndlessRagnarok_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/granbluefantasyrelinkendlessragnarok/nswitch2_granbluefantasyrelinkendlessragnarok/GranblueFantasyRelinkEndlessRagnarok_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/granbluefantasyrelinkendlessragnarok/nswitch2_granbluefantasyrelinkendlessragnarok/GranblueFantasyRelinkEndlessRagnarok_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/granbluefantasyrelinkendlessragnarok/nswitch2_granbluefantasyrelinkendlessragnarok/GranblueFantasyRelinkEndlessRagnarok_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ydttavcajv8qwrmnlagq.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Granblue-Fantasy-Relink-Endless-Ragnarok-3017587.html",
+        "updatedAt": "2026-12-29T22:18:06.102Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/granblue-fantasy-relink-endless-ragnarok",
+        "updatedAt": "2026-12-29T22:18:06.102Z"
+      }
+    ]
+  }
+}

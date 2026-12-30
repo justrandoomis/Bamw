@@ -1,0 +1,191 @@
+{
+  "id": "prd_2fc942f8c6314b12",
+  "slug": "onimusha-way-of-the-sword",
+  "title": "Onimusha: Way of the Sword",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:55:04.604Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM CO., LTD.",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 23,
+    "completionExtras": 30.5,
+    "completionAll": 50,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/onimusha-way-of-the-sword-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-09-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "32.0 GB",
+    "downloadSizeGb": 32,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onimushawayofthesword/16x9_OnimushaWayOfTheSword_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000112820/9e887de670e6023d5e5a335362f71fe076fddd691cdf5d243e8a32bcf80f3fb2",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onimushawayofthesword/nswitch2_onimushawayofthesword/OnimushaWayOfTheSword_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onimushawayofthesword/nswitch2_onimushawayofthesword/OnimushaWayOfTheSword_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onimushawayofthesword/nswitch2_onimushawayofthesword/OnimushaWayOfTheSword_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onimushawayofthesword/nswitch2_onimushawayofthesword/OnimushaWayOfTheSword_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onimushawayofthesword/nswitch2_onimushawayofthesword/OnimushaWayOfTheSword_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000112820/e770eb6d1850e854ba881ec7a395ba0f34188637ccb3158d3a5e64f6426ad0f8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Onimusha-Way-of-the-Sword-3109216.html",
+        "updatedAt": "2026-12-29T18:38:17.902Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/onimusha-way-of-the-sword-switch-2/",
+        "updatedAt": "2026-12-29T18:38:17.902Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/onimusha-way-of-the-sword",
+        "updatedAt": "2026-12-29T18:38:17.902Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Onimusha: WotS - Premium Deluxe Kit"
+      },
+      {
+        "name": "Onimusha: WotS - Premium Kit"
+      },
+      {
+        "name": "Onimusha: WotS - Deluxe Kit"
+      },
+      {
+        "name": "Onimusha: WotS - Oni Gauntlet: Crimson Lotus"
+      },
+      {
+        "name": "Onimusha: WotS - Charm: Oni Lady"
+      },
+      {
+        "name": "Onimusha: WotS - Charm: Little Dancer"
+      },
+      {
+        "name": "Onimusha: WotS - Charm: Mentor"
+      },
+      {
+        "name": "Onimusha: WotS - Sword Appearance: Bamboo & Panda"
+      },
+      {
+        "name": "Onimusha: WotS - Sword Appearance: Whittled Oar"
+      },
+      {
+        "name": "Onimusha: WotS - Sword Appearance: Raizan"
+      },
+      {
+        "name": "Onimusha: WotS - Sword Appearance: Enryuu"
+      },
+      {
+        "name": "Onimusha: WotS - Hellfire Haori"
+      },
+      {
+        "name": "Onimusha: WotS - Moonlight Haori"
+      },
+      {
+        "name": "Onimusha: WotS - Cloudbiter Haori"
+      },
+      {
+        "name": "Onimusha: WotS - Outfit for Musashi: Red Armor"
+      },
+      {
+        "name": "Onimusha: WotS - Outfit for Okuni: Flower Dance"
+      },
+      {
+        "name": "Onimusha: WotS - Outfit for Okuni: Goldfish Dance"
+      },
+      {
+        "name": "Onimusha: WotS - Outfit for Okuni: Oni Dance"
+      },
+      {
+        "name": "Onimusha: WotS - Outfit for the Oni Lady: Bird Call"
+      },
+      {
+        "name": "Onimusha: WotS - Outfit for the Oni Lady: Snow Camellia"
+      },
+      {
+        "name": "Onimusha: WotS - Outfit for the Oni Lady: Elegance"
+      },
+      {
+        "name": "Onimusha: WotS - In-Game Mini Digital Soundtrack"
+      },
+      {
+        "name": "Onimusha: WotS - Materials Pack: Red Souls I"
+      },
+      {
+        "name": "Onimusha: WotS - Outfit for Okuni: Yomogi's Dance"
+      },
+      {
+        "name": "Onimusha: WotS - Outfit for the Oni Lady: Hinoa"
+      },
+      {
+        "name": "Onimusha: WotS - Outfit for Musashi: Oni Heavy Armor"
+      },
+      {
+        "name": "Onimusha: WotS - Materials Pack: Offerings I"
+      },
+      {
+        "name": "Onimusha: WotS - Materials Pack: Enhancements I"
+      }
+    ]
+  }
+}

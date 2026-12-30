@@ -1,0 +1,80 @@
+{
+  "id": "prd_cat_tony-hawk-s-pro-skater-3-4",
+  "slug": "tony-hawk-s-pro-skater-3-4",
+  "title": "Tony Hawk's Pro Skater 3 + 4",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:39:36.549Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Activision",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tony-hawks-pro-skater-3-plus-4-switch-2/",
+    "genres": [
+      "Action",
+      "Sports",
+      "Other"
+    ],
+    "ageRating": "PEGI 12",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "Single System (1-2), Online (1-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Tony Hawk's™ Pro Skater™ 3 + 4 - Deluxe Edition Upgrade"
+      },
+      {
+        "name": "Tony Hawk's™ Pro Skater™ 3 + 4 - Wireframe Tony Shader"
+      },
+      {
+        "name": "Tony Hawk's™ Pro Skater™ 3 + 4 - Content Pack"
+      },
+      {
+        "name": "Tony Hawk's™ Pro Skater™ 3 + 4 - Deluxe Edition Content"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tonyhawkproskater3plus4/2x1_TonyHawksProSkater3Plus4_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tonyhawkproskater3plus4/nswitch2_tonyhawksproskater3plus4/TonyHawksProSkater3Plus4_01_New.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tonyhawkproskater3plus4/nswitch2_tonyhawksproskater3plus4/TonyHawksProSkater3Plus4_02_New.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/tonyhawkproskater3plus4/nswitch2_tonyhawksproskater3plus4/TonyHawksProSkater3Plus4_03_New.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Tony-Hawk-s-Pro-Skater-3-4-2797120.html",
+        "updatedAt": "2026-12-29T23:39:36.653Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tony-hawks-pro-skater-3-plus-4-switch-2/",
+        "updatedAt": "2026-12-29T23:39:36.653Z"
+      }
+    ]
+  }
+}

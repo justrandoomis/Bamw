@@ -1,0 +1,130 @@
+{
+  "id": "prd_cat_sympathy-kiss",
+  "slug": "sympathy-kiss",
+  "title": "Sympathy Kiss",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:44:37.233Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Reef Entertainment",
+    "developer": "Idea Factory/Compile Heart",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sympathy-kiss-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Other"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-02-27",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "4.5 GB",
+    "downloadSizeGb": 4.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_SympathyKiss_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sympathykiss/NSwitch_SympathyKiss_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sympathykiss/NSwitch_SympathyKiss_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sympathykiss/NSwitch_SympathyKiss_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sympathykiss/NSwitch_SympathyKiss_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sympathykiss/NSwitch_SympathyKiss_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_sympathykiss/NSwitch_SympathyKiss_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068584/757a818cde900dce0a58fb0960e232e59cb00447be8d4c4bb5176e1c75247091",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068584/ce4dece71ee90807c8af13203f53c792b0740266b3b47d1d6bdcbe9802844a67",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068584/12a3e2f3d9a9c2392fba8dc060ed903ab547feee7813fbdf46ee4a0cc6020cad",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068584/28e46de7f21247c80fed0be24f94884bb6cc75c0ab2827c881f784a505671bf8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068584/Video/df4b16ec5d45238bfc763cd52ab0e173a62cffbff7bcb80c5933a21bbe09ea23.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068584/Video/df4b16ec5d45238bfc763cd52ab0e173a62cffbff7bcb80c5933a21bbe09ea23.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Sympathy-Kiss-2502246.html",
+        "updatedAt": "2026-12-29T19:25:27.011Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sympathy-kiss-switch/",
+        "updatedAt": "2026-12-29T19:25:27.011Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A8ZHB.jpg",
+        "updatedAt": "2026-12-29T23:44:37.233Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_SympathyKiss_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A8ZHB-US-a8c364b93aef.jpg"
+  }
+}

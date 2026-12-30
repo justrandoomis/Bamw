@@ -1,0 +1,118 @@
+{
+  "id": "prd_cat_construction-simulator-4",
+  "slug": "construction-simulator-4",
+  "title": "Construction Simulator 4",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:14:28.576Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "astragon Entertainment GmbH",
+    "publisher": "astragon",
+    "genres": [
+      "Simulation"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/construction-simulator-4-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-05-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "Single System (1), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": "2-2",
+    "mpOnlinePlayers": "2-2",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "المركبات",
+        "titleEn": "Vehicles",
+        "description": "تضم اللعبة 80 مركبة على الأقل.",
+        "descriptionEn": "The game includes at least 80 vehicles."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_ConstructionSimulator4_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_constructionsimulator4/NSwitchDS_ConstructionSimulator4_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_constructionsimulator4/NSwitchDS_ConstructionSimulator4_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_constructionsimulator4/NSwitchDS_ConstructionSimulator4_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_constructionsimulator4/NSwitchDS_ConstructionSimulator4_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_constructionsimulator4/NSwitchDS_ConstructionSimulator4_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_constructionsimulator4/NSwitchDS_ConstructionSimulator4_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Construction-Simulator-4-2531448.html",
+        "updatedAt": "2026-12-29T21:13:56.690Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/construction-simulator-4-switch/",
+        "updatedAt": "2026-12-29T21:13:56.690Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/construction-simulator-4",
+        "updatedAt": "2026-12-29T21:13:56.690Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BCYAA.jpg",
+        "updatedAt": "2026-12-30T13:14:28.576Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBCYAA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_ConstructionSimulator4_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BCYAA-US-75b582adbdec.jpg"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "id": "prd_81d7e7d737804445",
+  "slug": "hogwarts-legacy-switch-2",
+  "title": "Hogwarts Legacy",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:58:54.332Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Avalanche Software",
+    "publisher": "WB Games",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 27,
+    "completionExtras": 45.5,
+    "completionAll": 72.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hogwarts-legacy-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "23.1 GB",
+    "downloadSizeGb": 23.1,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "استكشاف عالم مفتوح",
+        "valueEn": "Open-world exploration"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hogwartslegacy/2x1_NSwitch2_HogwartsLegacy_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000095417/6e62d1f95a19794e12abe514fd863037efed20d7543a4ec9db98692d7afdbdbd",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hogwartslegacy/nswitch2_hogwartslegacy/HogwartsLegacy_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hogwartslegacy/nswitch2_hogwartslegacy/HogwartsLegacy_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hogwartslegacy/nswitch2_hogwartslegacy/HogwartsLegacy_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hogwartslegacy/nswitch2_hogwartslegacy/HogwartsLegacy_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hogwartslegacy/nswitch2_hogwartslegacy/HogwartsLegacy_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hogwartslegacy/nswitch2_hogwartslegacy/HogwartsLegacy_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000014724/68bc1a465ee619467161e8a732ed751600c27be9661e550e3baa423cf1f66436",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000014724/1c464bc8423a698e0f56b5177604f79ff18c331bf843522c6ba49d7e5f7e10fe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000014724/e9ee7c65cc10edc4ff13381aed5632d36c1597572f9bdcb8d85a6729d72cc9c3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000014724/0d5311f16b6831dc6a1437a2ce4245c5f512d96c08c78d9ae01f5372a71484c3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000014724/cd6d7e979efb9721795b9c82faa1c75b8fc0dcab8c515cb402c603f4d5eaeac7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000014724/804ce4db6ad21936da44956435edd0dde6edbf2e0ecc5a868edf499e3e884ac3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=qGA9XrgiKHs",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/qGA9XrgiKHs/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095417/Video/03a641601d1362e4afd39af0ba4e2c82820021743b1e0fda70763d6bcb7d5101.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095417/Video/03a641601d1362e4afd39af0ba4e2c82820021743b1e0fda70763d6bcb7d5101.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Hogwarts-Legacy-2797135.html",
+        "updatedAt": "2026-12-29T18:44:09.500Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hogwarts-legacy-switch-2/",
+        "updatedAt": "2026-12-29T18:44:09.500Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hogwarts-legacy",
+        "updatedAt": "2026-12-29T18:44:09.500Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Hogwarts Legacy: Onyx Hippogriff Mount"
+      },
+      {
+        "name": "Hogwarts Legacy: Dark Arts Pack"
+      },
+      {
+        "name": "Hogwarts Legacy: Dark Arts Garrison Hat"
+      },
+      {
+        "name": "Hogwarts Legacy: German Language Pack"
+      },
+      {
+        "name": "Hogwarts Legacy: Spanish Language Pack"
+      },
+      {
+        "name": "Hogwarts Legacy: Spanish (Mexico) Language Pack"
+      },
+      {
+        "name": "Hogwarts Legacy: French Language Pack"
+      },
+      {
+        "name": "Hogwarts Legacy: Italian Language Pack"
+      },
+      {
+        "name": "Hogwarts Legacy: Japanese Language Pack"
+      },
+      {
+        "name": "Hogwarts Legacy: Portuguese (Brazil) Language Pack"
+      }
+    ]
+  }
+}

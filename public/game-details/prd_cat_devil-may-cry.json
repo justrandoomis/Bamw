@@ -1,0 +1,92 @@
+{
+  "id": "prd_cat_devil-may-cry",
+  "slug": "devil-may-cry",
+  "title": "Devil May Cry",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:26:57.260Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "CAPCOM",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 6,
+    "completionExtras": 8.5,
+    "completionAll": 19,
+    "releaseDate": "2019-06-24",
+    "ageRating": "ESRB Mature",
+    "numberOfPlayers": "1",
+    "size": "9.22 GB",
+    "downloadSizeGb": 9.2236328125,
+    "product_code": "HACPAS8PA",
+    "nintendoGameCode": "HACPAS8PA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/devil-may-cry-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017205/bbb89e6316321c6ace1090b8005769f011d3313e6fe34a61108f863f06d32f3e",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017205/197ed9d968d7a25575517d3b8a7566c3d675f16fa359b8da1543a6f081cf7cc5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000017205/1f387a884cb696605b7f86af3752eb18cfab47df42d4672f64ab0207ce3b7554",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000017205/Video/bb119384499464add95cce9883d8d9d4aef663eb42ac26a09bf4f0a0655e79b4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000017205/Video/bb119384499464add95cce9883d8d9d4aef663eb42ac26a09bf4f0a0655e79b4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/devil-may-cry-switch/",
+        "updatedAt": "2026-12-29T19:06:41.137Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/devil-may-cry",
+        "updatedAt": "2026-12-29T19:06:41.137Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Devil-May-Cry-1584058.html",
+        "updatedAt": "2026-12-29T23:26:57.260Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DevilMayCry_image500w.jpg"
+  }
+}

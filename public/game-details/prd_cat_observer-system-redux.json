@@ -1,0 +1,113 @@
+{
+  "id": "prd_cat_observer-system-redux",
+  "slug": "observer-system-redux",
+  "title": "Observer: System Redux",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:04:49.550Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bloober Team",
+    "publisher": "Bloober Team",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Other"
+    ],
+    "completionMain": 7,
+    "completionExtras": 9,
+    "completionAll": 14.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/observer-system-redux-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-06-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "12.7 GB",
+    "downloadSizeGb": 12.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/observersystemredux/16x9_ObserverSystemRedux_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000118365/1ba95e9b7fc82514a00e0fac58ba7e5b896b540e5cec296aa3ee1dc9ec105352",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/observersystemredux/nswitch2_observersystemredux/ObserverSystemRedux_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/observersystemredux/nswitch2_observersystemredux/ObserverSystemRedux_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/observersystemredux/nswitch2_observersystemredux/ObserverSystemRedux_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/observersystemredux/nswitch2_observersystemredux/ObserverSystemRedux_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/observersystemredux/nswitch2_observersystemredux/ObserverSystemRedux_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/observersystemredux/nswitch2_observersystemredux/ObserverSystemRedux_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ih6flal7rmn6x33tawzq.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118365/Video/2d49d14adc5aa32d93d3e169c3b071b8b39b07aa6cbc62cfbff64917d5f47512.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118365/Video/2d49d14adc5aa32d93d3e169c3b071b8b39b07aa6cbc62cfbff64917d5f47512.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Observer-System-Redux-3110802.html",
+        "updatedAt": "2026-12-29T20:03:23.479Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/observer-system-redux-switch-2/",
+        "updatedAt": "2026-12-29T20:03:23.479Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/observer-system-redux",
+        "updatedAt": "2026-12-29T20:03:23.479Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

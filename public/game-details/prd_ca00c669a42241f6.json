@@ -1,0 +1,502 @@
+{
+  "id": "prd_ca00c669a42241f6",
+  "slug": "splatoon-raiders-switch-2",
+  "title": "Splatoon Raiders",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:05:32.903Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Shooter"
+    ],
+    "completionMain": 15,
+    "completionExtras": 21,
+    "completionAll": 43,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/splatoon-raiders-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-07-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "13.2 GB",
+    "downloadSizeGb": 13.2,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/16x9_NSwitch2_SplatoonRaiders_BASE_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122824/e56c36f0003e34317af479a3add74afde332659b3a0c89455621f2e8ac535388",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/NSwitch2_SplatoonRaiders_01.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/NSwitch2_SplatoonRaiders_Mechanic_02.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/NSwitch2_SplatoonRaiders_Gadget_04.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/NSwitch2_SplatoonRaiders_06.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/NSwitch2_SplatoonRaiders_Gadget_03.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122824/75002eca12da1b8a345ef023464242c51ae8a6e3aa50c29dea05ac6c84837d8a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122824/4e189b3a29faa8d723a3d578f07a7c6ac097a220ef3bd3cd4b548e0afb76bbe1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122824/2df5c209e5e765630bd9a5946107b40db652fea6838ad17e3dcd4009b86614c7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122824/36cdb9d8f92eef60aeea6c9147176b4a0cf469c2613245696c40a14273d20020",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122824/a864a8505bd11fd6d9404bf8b9166cd33f360f9c4858de3b30ea25a8f4d18256",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000122824/d4a5160b5ba6dfb0a1d1088d6fe1e78bd00494e1fc4c1544c8ef54e13a6b19b2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_demo_artwork.webp",
+        "category": "art",
+        "width": 662,
+        "height": 551
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_gear_artwork_01.png",
+        "category": "art",
+        "width": 546,
+        "height": 443
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_gear_artwork_02.png",
+        "category": "art",
+        "width": 616,
+        "height": 365
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_splat_artwork.png",
+        "category": "art",
+        "width": 435,
+        "height": 491
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_splat_carousel_sideimg_01.png",
+        "category": "art",
+        "width": 465,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_splat_carousel_scr_01.png",
+        "category": "screenshot",
+        "width": 698,
+        "height": 425
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_splat_carousel_sideimg_02.png",
+        "category": "art",
+        "width": 376,
+        "height": 460
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_splat_carousel_scr_02.png",
+        "category": "screenshot",
+        "width": 698,
+        "height": 425
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_splat_carousel_sideimg_03.png",
+        "category": "art",
+        "width": 620,
+        "height": 590
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_splat_carousel_scr_03.png",
+        "category": "screenshot",
+        "width": 698,
+        "height": 425
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_research_scr_01.jpg",
+        "category": "screenshot",
+        "width": 615,
+        "height": 367
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_research_scr_02.jpg",
+        "category": "screenshot",
+        "width": 615,
+        "height": 367
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_research_scr_07.jpg",
+        "category": "screenshot",
+        "width": 615,
+        "height": 367
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_research_scr_03.jpg",
+        "category": "screenshot",
+        "width": 615,
+        "height": 367
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_research_scr_04.jpg",
+        "category": "screenshot",
+        "width": 615,
+        "height": 367
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_research_scr_05.jpg",
+        "category": "screenshot",
+        "width": 615,
+        "height": 367
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_research_scr_08.jpg",
+        "category": "screenshot",
+        "width": 615,
+        "height": 367
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_research_scr_09.jpg",
+        "category": "screenshot",
+        "width": 615,
+        "height": 367
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_research_scr_06.jpg",
+        "category": "screenshot",
+        "width": 615,
+        "height": 367
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_research_salmonid_02.png",
+        "category": "art",
+        "width": 359,
+        "height": 512
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_research_salmonid_01.png",
+        "category": "art",
+        "width": 566,
+        "height": 554
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_01.jpg",
+        "category": "screenshot",
+        "width": 1349,
+        "height": 581
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_04.jpg",
+        "category": "screenshot",
+        "width": 1349,
+        "height": 581
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_02.jpg",
+        "category": "screenshot",
+        "width": 1349,
+        "height": 581
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_05.jpg",
+        "category": "screenshot",
+        "width": 1349,
+        "height": 581
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_03.jpg",
+        "category": "screenshot",
+        "width": 1349,
+        "height": 581
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_06.jpg",
+        "category": "screenshot",
+        "width": 1349,
+        "height": 581
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_01_mob.jpg",
+        "category": "screenshot",
+        "width": 700,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_04_mob.jpg",
+        "category": "screenshot",
+        "width": 700,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_02_mob.jpg",
+        "category": "screenshot",
+        "width": 700,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_05_mob.jpg",
+        "category": "screenshot",
+        "width": 700,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_03_mob.jpg",
+        "category": "screenshot",
+        "width": 700,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_lands_scr_06_mob.jpg",
+        "category": "screenshot",
+        "width": 700,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_construction_sideimg.png",
+        "category": "art",
+        "width": 339,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_gadget_sideimg.png",
+        "category": "art",
+        "width": 425,
+        "height": 336
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_squad_artwork.png",
+        "category": "art",
+        "width": 660,
+        "height": 482
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/others_2/nintendo_switch_and_switch_2_parental_controls/CI_NSwitch_NintendoSwitchOnline_SmartphoneApp_DownloadApple_enGB.png",
+        "category": "art",
+        "width": 499,
+        "height": 167
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/others_2/nintendo_switch_and_switch_2_parental_controls/CI_NSwitch_NintendoSwitchOnline_SmartphoneApp_DownloadGoogle_enGB.png",
+        "category": "art",
+        "width": 564,
+        "height": 168
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_amiibo_shiver.png",
+        "category": "art",
+        "width": 295,
+        "height": 426
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_amiibo_bigman.png",
+        "category": "art",
+        "width": 561,
+        "height": 463
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_amiibo_frye.png",
+        "category": "art",
+        "width": 295,
+        "height": 384
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_amiibo_deco_01.png",
+        "category": "art",
+        "width": 330,
+        "height": 325
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_overlay_dirt_black.png",
+        "category": "art",
+        "width": 544,
+        "height": 1258
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_overlay_dirt_gray.png",
+        "category": "art",
+        "width": 544,
+        "height": 1258
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_overlay_dirt_orange.png",
+        "category": "art",
+        "width": 544,
+        "height": 1258
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_overlay_dots.png",
+        "category": "art",
+        "width": 1451,
+        "height": 1463
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_Mask_Contentbox.png",
+        "category": "art",
+        "width": 1258,
+        "height": 732
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_splat_carousel_spritesheet.png",
+        "category": "art",
+        "width": 717,
+        "height": 522
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_storm_dustcloud.png",
+        "category": "art",
+        "width": 1350,
+        "height": 414
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_storm_dusvortex.png",
+        "category": "art",
+        "width": 562,
+        "height": 219
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_splatfest_deco_03.png",
+        "category": "art",
+        "width": 259,
+        "height": 460
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_gadget_blueprints.png",
+        "category": "art",
+        "width": 1353,
+        "height": 776
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_video_thumb_01.jpg",
+        "category": "art",
+        "width": 930,
+        "height": 522
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/SplatoonRaiders_video_thumb_02_EN.jpg",
+        "category": "art",
+        "width": 763,
+        "height": 429
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=Cx_SQKEiTsE",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/splatoonraiders/16x9_NSwitch2_SplatoonRaiders_BASE_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122824/Video/5bc35c758ea90d9657ea984280ee637026e6434c017e588e21c1c384b19aca78.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122824/Video/5bc35c758ea90d9657ea984280ee637026e6434c017e588e21c1c384b19aca78.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122824/Video/53fea54b441fe78373b185a3b789d247256d7b2a4fca8915d7967ff9179faafa.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122824/Video/53fea54b441fe78373b185a3b789d247256d7b2a4fca8915d7967ff9179faafa.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122824/Video/e6826c3563988bb249b86ca4e72f538ba94d3c7c9f2ce4ba0f4b4c42defe7543.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122824/Video/e6826c3563988bb249b86ca4e72f538ba94d3c7c9f2ce4ba0f4b4c42defe7543.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122824/Video/1babdde3f7013ed6438c4a95af6784baf663c8489d0663cdd51411733ebcf9ad.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000122824/Video/1babdde3f7013ed6438c4a95af6784baf663c8489d0663cdd51411733ebcf9ad.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Splatoon-Raiders-2846969.html",
+        "updatedAt": "2026-12-29T18:51:41.544Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/splatoon-raiders-switch-2/",
+        "updatedAt": "2026-12-29T18:51:41.544Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/splatoon-raiders",
+        "updatedAt": "2026-12-29T18:51:41.544Z"
+      }
+    ],
+    "numberOfPlayers": "1-4",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

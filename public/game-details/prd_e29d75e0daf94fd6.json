@@ -1,0 +1,454 @@
+{
+  "id": "prd_e29d75e0daf94fd6",
+  "slug": "paper-mario-the-thousand-year-door-switch-1",
+  "title": "Paper Mario: The Thousand-Year Door",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:01:43.150Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 31,
+    "completionExtras": 38,
+    "completionAll": 53,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/paper-mario-the-thousand-year-door-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-05-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "5.1 GB",
+    "downloadSizeGb": 5.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_PaperMarioTheThousandYearDoor_GB_en_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariothethousandyeardoor/NSwitch_PaperMarioTheThousandYearDoor_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariothethousandyeardoor/NSwitch_PaperMarioTheThousandYearDoor_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariothethousandyeardoor/NSwitch_PaperMarioTheThousandYearDoor_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariothethousandyeardoor/NSwitch_PaperMarioTheThousandYearDoor_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariothethousandyeardoor/NSwitch_PaperMarioTheThousandYearDoor_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariothethousandyeardoor/NSwitch_PaperMarioTheThousandYearDoor_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariothethousandyeardoor/NSwitch_PaperMarioTheThousandYearDoor_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariothethousandyeardoor/NSwitch_PaperMarioTheThousandYearDoor_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_papermariothethousandyeardoor/NSwitch_PaperMarioTheThousandYearDoor_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072957/a99700700483e5f8b14cbff4693843503c7d007c8332d574a4cc76a037aa4843",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072957/003a7c28435db6efe0a3fa83a900f36ce7b494e811b73844c6f5923aedf6cd98",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072957/1270d1fc2312cd1fdeeff4845cb812531ab9f3a06e0ae9f1f7cac26a58c706c0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072957/60ac2e24dd6bb93adee264161f259d4ced43711ad6c365febd99d49451d54721",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072957/c24881011ba3bbb6f6c78a4bb1b7e04a457594b462cfaddcdc2faa85bacf0c36",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072957/9f5e069de49fa3644732f1c7073dea13a059a86e433da60e042d4f0f35b165bb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Adventure_Goombella.png",
+        "category": "art",
+        "width": 240,
+        "height": 222
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Adventure_Mario.png",
+        "category": "art",
+        "width": 240,
+        "height": 306
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Scr_Rogueport.png",
+        "category": "screenshot",
+        "width": 1068,
+        "height": 607
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Scr_Compilation.png",
+        "category": "screenshot",
+        "width": 1152,
+        "height": 298
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Scr_Compilation_01.png",
+        "category": "screenshot",
+        "width": 910,
+        "height": 566
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Scr_Compilation_02.png",
+        "category": "screenshot",
+        "width": 910,
+        "height": 566
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Scr_Compilation_03.png",
+        "category": "screenshot",
+        "width": 900,
+        "height": 566
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Mario.png",
+        "category": "art",
+        "width": 254,
+        "height": 295
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Koops.png",
+        "category": "art",
+        "width": 244,
+        "height": 316
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Scr_01.jpg",
+        "category": "screenshot",
+        "width": 1004,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Scr_02.jpg",
+        "category": "screenshot",
+        "width": 1004,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Scr_03.jpg",
+        "category": "screenshot",
+        "width": 1004,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Scr_04.jpg",
+        "category": "screenshot",
+        "width": 1004,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Yore_Scr_05.jpg",
+        "category": "screenshot",
+        "width": 1004,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Pals_Charousel_Img_Mario.png",
+        "category": "art",
+        "width": 351,
+        "height": 352
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Pals_Charousel_Img_Peach.png",
+        "category": "art",
+        "width": 351,
+        "height": 352
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Pals_Charousel_Img_GrodusXNauts.png",
+        "category": "art",
+        "width": 351,
+        "height": 352
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Pals_Charousel_Img_Goombella.png",
+        "category": "art",
+        "width": 351,
+        "height": 352
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Pals_Charousel_Img_Koops.png",
+        "category": "art",
+        "width": 351,
+        "height": 352
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Pals_Charousel_Img_MadameFlurrie.png",
+        "category": "art",
+        "width": 351,
+        "height": 352
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Pals_Charousel_Img_Yoshi.png",
+        "category": "art",
+        "width": 351,
+        "height": 352
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Pals_Charousel_Img_Vivian.png",
+        "category": "art",
+        "width": 351,
+        "height": 352
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Pals_Charousel_Img_Bobbery.png",
+        "category": "art",
+        "width": 351,
+        "height": 352
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Pals_Charousel_Img_More.png",
+        "category": "art",
+        "width": 351,
+        "height": 352
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_World_Star.png",
+        "category": "art",
+        "width": 414,
+        "height": 401
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_World_Star_Mario.png",
+        "category": "art",
+        "width": 414,
+        "height": 401
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_World_Mario.png",
+        "category": "art",
+        "width": 306,
+        "height": 143
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_World_MadameFlurrie.png",
+        "category": "art",
+        "width": 399,
+        "height": 344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Beat_Carousel_Img_01.jpg",
+        "category": "art",
+        "width": 1005,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Beat_Carousel_Img_02.jpg",
+        "category": "art",
+        "width": 1005,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Beat_Carousel_Img_03.jpg",
+        "category": "art",
+        "width": 1005,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Beat_Carousel_Img_04.jpg",
+        "category": "art",
+        "width": 1005,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Beat_Carousel_Img_05.jpg",
+        "category": "art",
+        "width": 1005,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Beat_Carousel_Img_06.jpg",
+        "category": "art",
+        "width": 1005,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Beat_Carousel_Img_07.jpg",
+        "category": "art",
+        "width": 1005,
+        "height": 565
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_New_SideImg_Left_03.png",
+        "category": "art",
+        "width": 283,
+        "height": 686
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_New_SideImg_Right_01.png",
+        "category": "art",
+        "width": 273,
+        "height": 489
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_New_Star.png",
+        "category": "art",
+        "width": 414,
+        "height": 399
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_New_Star_BattleMaster.png",
+        "category": "art",
+        "width": 414,
+        "height": 399
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_MarioHub_Img.png",
+        "category": "art",
+        "width": 344,
+        "height": 344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Border_White.png",
+        "category": "art",
+        "width": 1066,
+        "height": 613
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_papermariothethousandyeardoor/PaperMarioTheThousandYearDoor_Pals_Charousel_Bullets.png",
+        "category": "art",
+        "width": 970,
+        "height": 438
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=nZRHe2IWxCs",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/nZRHe2IWxCs/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4p2fyyz49Fs",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_PaperMarioTheThousandYearDoor_GB_en_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=gFDizf_f_L0",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/gFDizf_f_L0/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072957/Video/de98f06d356a27e8aacac48b073668b6f54be22dc05ef454dba68215527005c6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072957/Video/de98f06d356a27e8aacac48b073668b6f54be22dc05ef454dba68215527005c6.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072957/Video/7e72b7237d79d02a523ae31c3db2b2f91b8b90f887930ba1b4989baf44341016.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072957/Video/7e72b7237d79d02a523ae31c3db2b2f91b8b90f887930ba1b4989baf44341016.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072957/Video/691f96ed3e9f68a89d6832b1ced622a2ad456630c45b0d352d3a2f2351e9c13e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072957/Video/691f96ed3e9f68a89d6832b1ced622a2ad456630c45b0d352d3a2f2351e9c13e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072957/Video/b487ff8353ef85553c4b22b22613967f65134c4644c322999bed3cb65566795c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072957/Video/b487ff8353ef85553c4b22b22613967f65134c4644c322999bed3cb65566795c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Paper-Mario-The-Thousand-Year-Door-2445545.html",
+        "updatedAt": "2026-12-29T18:46:56.009Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/paper-mario-the-thousand-year-door-switch/",
+        "updatedAt": "2026-12-29T18:46:56.009Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/paper-mario-the-thousand-year-door",
+        "updatedAt": "2026-12-29T18:46:56.009Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/A9QDA.jpg",
+        "updatedAt": "2026-12-29T23:01:43.150Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A9QDA-EN-a7939fc9706f.jpg"
+  }
+}

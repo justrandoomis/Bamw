@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_ninja-baseball-bat-man-bases-loaded-switch-2",
+  "slug": "ninja-baseball-bat-man-bases-loaded-switch-2",
+  "title": "Ninja Baseball Bat Man Bases Loaded",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:23:00.557Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "genres": [
+      "Action",
+      "Sports"
+    ],
+    "supportedLanguages": "Japanese, English, French, Spanish",
+    "languages": "Japanese, English, French, Spanish",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5b98bd26/products/D70010000131664/heroBanner/567df1095f4db35020427d52564630499e85a9819472cad0b384f3f010111ff2.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw17747e72/products/D70010000131664/squareHeroBanner/a34586d6c24b35d7f93d8f7925ff7b14ac72fedfe059289a19138029fa43ad0d.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbcbe2b86/products/D70010000131664/screenShot/6b39c4f873890c31b075cd31faa9b28edb61981853c51dc8976227bcfbf4defc.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw38855d61/products/D70010000131664/screenShot/8368bc944a3070409fe562699ee643e79ba9c9883778b622b77d051e2d9c833d.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa923a537/products/D70010000131664/screenShot/d2b3b1d7721f1da9aab887a7e712b5ffb3caaead1dc8be70f62c8205ffe18103.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb4f7113b/products/D70010000131664/screenShot/8357ba6750856f4307544c930f454acf17c02094eb9aeb38b13379c7d4b8f4c4.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw24358b4a/products/D70010000131664/screenShot/16fdfb3c21e76b220e9b0664f9dd97113a5257844a1b2d54bf2b5564763e5b5c.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd941e921/products/D70010000131664/screenShot/bd6ba76d9b759d205d52d1cd719d38c357b958badea6c6a7c62fab0aa27d9574.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000131664",
+        "updatedAt": "2026-12-29T22:27:07.516Z"
+      }
+    ]
+  }
+}

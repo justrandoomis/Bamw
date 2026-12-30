@@ -203,6 +203,95 @@ describe("gameFromProduct trailer", () => {
   });
 });
 
+describe("gameFromProduct media", () => {
+  it("keeps the editor's order and fills in unique screenshots from legacy fields", () => {
+    const game = gameFromProduct(
+      {
+        id: "gallery",
+        title: "Title",
+        galleryImages: [
+          { url: "/b.jpg", altEn: "World", category: "world", thumbUrl: "/thumb.jpg" },
+          " /a.jpg ",
+          { url: "/a.jpg" },
+        ],
+        gallery: [{ url: "/b.jpg", title: "Older caption" }, "/c.jpg"],
+        galleryDetails: [{ imageUrl: "/d.jpg", description: "Scene" }],
+        screenshots: [null, { src: "/e.jpg" }],
+        metadata: { images: { screenshots: [{ imageUrl: "/f.jpg" }, "/c.jpg"] } },
+      },
+      "en",
+    );
+    expect(game.images?.map((image) => image.url)).toEqual([
+      "/b.jpg",
+      "/a.jpg",
+      "/c.jpg",
+      "/d.jpg",
+      "/e.jpg",
+      "/f.jpg",
+    ]);
+    expect(game.images?.[0]).toMatchObject({
+      alt: "World",
+      category: "world",
+      thumbUrl: "/thumb.jpg",
+    });
+    expect(game.images?.[3]?.alt).toBe("Scene");
+  });
+
+  it("leads with the trailer once, preserving custom posters and distinct clips", () => {
+    const game = gameFromProduct(
+      {
+        id: "clips",
+        youtubeTrailer: "https://youtu.be/trailer1234",
+        videos: [
+          { youtubeUrl: "https://youtu.be/review12345", type: "review", duration: "123" },
+          { url: "https://www.youtube.com/watch?v=trailer1234", thumbnail: "/poster.jpg" },
+          { url: "https://www.youtube.com/shorts/review12345" },
+          { url: "/second.mp4?hd=1", kind: "tips" },
+        ],
+      },
+      "ar",
+    );
+    expect(game.videos?.map((video) => video.kind)).toEqual(["trailer", "review", "tips"]);
+    expect(game.videos?.[0]).toMatchObject({
+      title: "الإعلان الرسمي",
+      thumbnailUrl: "/poster.jpg",
+    });
+    expect(game.videos?.[1]).toMatchObject({
+      duration: 123,
+      thumbnailUrl: "https://img.youtube.com/vi/review12345/hqdefault.jpg",
+    });
+    expect(game.videos?.[2]?.embedUrl).toBe("/second.mp4?hd=1");
+  });
+
+  it("keeps direct trailers while ignoring non-video reference links in video lists", () => {
+    const url = "https://video.example/store_trailers/movie_max_vp9.webm?t=1718760084";
+    const game = gameFromProduct(
+      {
+        id: "direct",
+        trailer_url: url,
+        videos: [{ url: "https://shop.example/review" }, { url }, null],
+      },
+      "en",
+    );
+    expect(game.videos).toHaveLength(1);
+    expect(game.videos?.[0]).toMatchObject({ kind: "trailer", embedUrl: url });
+    expect(game.videos?.[0]?.thumbnailUrl).toBeUndefined();
+  });
+
+  it("omits sections when the record has no usable media", () => {
+    const game = gameFromProduct(
+      {
+        id: "empty",
+        gallery: ["", null, { title: "Missing file" }],
+        videos: [{ url: "https://example.com" }, { url: "javascript:unsafe.mp4" }],
+      },
+      "ar",
+    );
+    expect(game.images).toBeUndefined();
+    expect(game.videos).toBeUndefined();
+  });
+});
+
 describe("gameFromProduct user score", () => {
   it("halves an imported 0-10 player score into the site's 5-star scale", () => {
     const game = gameFromProduct({ id: "u1", title: "T", userScore: 8.1 }, "ar");
@@ -253,7 +342,27 @@ describe("gameFromProduct sale prices", () => {
   });
 });
 
+describe("player counts", () => {
+  it("keeps mode-specific limits together instead of using the first as the overall limit", () => {
+    const limits = "1–4 local; 2–8 local wireless; 2–12 online";
+    const modes = gameFromProduct({ numberOfPlayers: limits }).multiplayer;
+    expect(modes?.notes).toBe(limits);
+    expect(modes?.players).toBeUndefined();
+    expect(gameFromProduct({ numberOfPlayers: "1-4" }).multiplayer?.players).toEqual({ min: 1, max: 4 });
+  });
+});
+
 describe("gameFromProduct languages", () => {
+  it("keeps language names separate and leaves out sound descriptions", () => {
+    const game = gameFromProduct({
+      languagesAudio: ["Character vocalizations", "Race announcer / character voices"],
+      languagesText: ["Japanese / English", "French / German"],
+    });
+    expect(game.languages?.map((language) => language.name)).toEqual([
+      "Japanese", "English", "French", "German",
+    ]);
+  });
+
   it("reads the array-valued audio/text language fields the importer writes", () => {
     const game = gameFromProduct(
       {
@@ -271,13 +380,13 @@ describe("gameFromProduct languages", () => {
     expect(english?.channels).toContain("subtitles");
   });
 
-  it("falls back to the free-text supported languages list", () => {
+  it("keeps the general list without claiming any particular language channel", () => {
     const game = gameFromProduct(
       { id: "g2", title: "Game", supportedLanguages: "English, French, German" },
       "ar",
     );
     expect((game.languages ?? []).map((l) => l.name)).toEqual(["English", "French", "German"]);
-    expect(game.languages?.[0]?.channels).toEqual(["interface"]);
+    expect(game.languages?.[0]?.channels).toEqual([]);
   });
 
   it("does not render referral sentences as languages", () => {

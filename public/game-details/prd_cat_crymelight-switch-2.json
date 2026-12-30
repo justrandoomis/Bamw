@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_crymelight-switch-2",
+  "slug": "crymelight-switch-2",
+  "title": "CRYMELIGHT",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:14:46.885Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "FURYU GAMES , Winning Entertainment Group",
+    "publisher": "FURYU Corporation",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Other",
+      "RPG"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 10.5,
+    "completionAll": 22,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/crymelight-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-11-04",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "7.0 GB",
+    "downloadSizeGb": 7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/hvis9q6akwxa4tfwdulg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/x2xvjrslygkikqvh4lvu",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/uskakw8oh95pq0h608ci",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/wbjdxyivjjlepmzvm1hb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/pregbtdtnzn73bhabe2s",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dhaue57wkrstrpgu2lnv",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ltjc8poxsqoqlhhwznxd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/uc2s5pmvw9vfxd9jf1zn.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000125081/Video/ae56efa7d2bc48af7cc7caf6c31518f062d2d2b139059764588052e31512f771.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000125081/Video/ae56efa7d2bc48af7cc7caf6c31518f062d2d2b139059764588052e31512f771.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/CRYMELIGHT-3199777.html",
+        "updatedAt": "2026-12-29T21:14:20.372Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/crymelight-switch-2/",
+        "updatedAt": "2026-12-29T21:14:20.372Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/crymelight",
+        "updatedAt": "2026-12-29T21:14:20.372Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "CRYMELIGHT - 6-Item DLC Set"
+      },
+      {
+        "name": "CRYMELIGHT - \"Garden of Witches\" Collab DLC"
+      },
+      {
+        "name": "CRYMELIGHT - \"Magical Princess\" Collab DLC"
+      }
+    ],
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/dpalq0bx9axnt2db2dpi"
+  }
+}

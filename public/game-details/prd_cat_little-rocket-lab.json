@@ -1,0 +1,69 @@
+{
+  "id": "prd_cat_little-rocket-lab",
+  "slug": "little-rocket-lab",
+  "title": "Little Rocket Lab",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:13:10.880Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Teenage Astronauts",
+    "publisher": "No More Robots",
+    "releaseDate": "2025-12-10",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "completionMain": 41.5,
+    "completionExtras": 40,
+    "completionAll": 45.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Chinese (Simplified), Thai, Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113232/f82ad4f211132cdf4935aa0d56f0273735fc3313f8e1dcf449e3d8ef3500e259",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113232/22038040cadb4b2285de8cf7be10629d7e57711a330f1f63c89a97ebf07e7f57",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113232/034c52fdc30022dab6f33cef9b8c69b304d9023cb6177c39a72423132dc62f8f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113232/34c132c2284f780a2658488d446bfff0dd9fa651bfd8db2a02688e619f159cc4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113232/8b8ecc5f7bb1fabb945db92b29059d9e8ece8b169a322c845c334c32c79c6d35",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113232/a5ddab10227fab5d22b3230910d9931e21efa7998cd88018a85960c11db321a4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/little-rocket-lab",
+        "updatedAt": "2026-12-29T20:21:26.848Z"
+      }
+    ]
+  }
+}

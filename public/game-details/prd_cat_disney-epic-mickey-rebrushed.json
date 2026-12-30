@@ -1,0 +1,146 @@
+{
+  "id": "prd_cat_disney-epic-mickey-rebrushed",
+  "slug": "disney-epic-mickey-rebrushed",
+  "title": "Disney Epic Mickey: Rebrushed",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:39:27.734Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "THQ Nordic",
+    "developer": "Purple Lamp GmbH",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/disney-epic-mickey-rebrushed-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-09-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "11.7 GB",
+    "downloadSizeGb": 11.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_DisneyEpicMickeyRebrushed_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disneyepicmickeyrebrushed/NSwitch_DisneyEpicMickeyRebrushed_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disneyepicmickeyrebrushed/NSwitch_DisneyEpicMickeyRebrushed_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disneyepicmickeyrebrushed/NSwitch_DisneyEpicMickeyRebrushed_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disneyepicmickeyrebrushed/NSwitch_DisneyEpicMickeyRebrushed_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disneyepicmickeyrebrushed/NSwitch_DisneyEpicMickeyRebrushed_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_disneyepicmickeyrebrushed/NSwitch_DisneyEpicMickeyRebrushed_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065853/656a32b1e25581389716da4990d16d334557794acb8f14244559cf6e0f74f970",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065853/b1f521860d6d6a6f932fa890cbf80fc6d72ce966dad7f9ec354abba640a8c829",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065853/fe9d573d829d162b29cf22976256fbd359933d20c2b43e2fe72b2388b97d8269",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065853/7e3f509b0f3bd4aadc4877e69672040e2379cadee571a06052d10987b5a7a413",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065853/a24b2fee3dab2f09a76303a23b2495c90aa48778dcc52d5ed6adfddea6309398",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Disney-Epic-Mickey-Rebrushed-2523455.html",
+        "updatedAt": "2026-12-29T19:18:23.134Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/disney-epic-mickey-rebrushed-switch/",
+        "updatedAt": "2026-12-29T19:18:23.134Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BCKSA.jpg",
+        "updatedAt": "2026-12-29T23:39:27.734Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Disney Epic Mickey: Rebrushed - Costume Pack"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_DisneyEpicMickeyRebrushed_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BCKSA-US-3285e38fd4dd.jpg"
+  }
+}

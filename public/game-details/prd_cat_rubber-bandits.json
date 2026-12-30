@@ -1,0 +1,136 @@
+{
+  "id": "prd_cat_rubber-bandits",
+  "slug": "rubber-bandits",
+  "title": "Rubber Bandits",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:07:13.334Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Flashbulb",
+    "developer": "Flashbulb Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/rubber-bandits-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Party",
+      "Fighting"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-01-19",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.8 GB",
+    "downloadSizeGb": 1.8,
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-4",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "الأسلحة",
+        "titleEn": "Weapons",
+        "description": "تضم اللعبة 20 سلاحًا.",
+        "descriptionEn": "The game includes 20 weapons."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_RubberBandits_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rubberbandits/NSwitchDS_RubberBandits_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rubberbandits/NSwitchDS_RubberBandits_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rubberbandits/NSwitchDS_RubberBandits_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rubberbandits/NSwitchDS_RubberBandits_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rubberbandits/NSwitchDS_RubberBandits_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rubberbandits/NSwitchDS_RubberBandits_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/twbtbklipfrctblrsjrp.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000053648/Video/55820fcfd3366051068f4fa4dc9f5c9a4afbeb10f301adc17b745f74c5ca27ce.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000053648/Video/55820fcfd3366051068f4fa4dc9f5c9a4afbeb10f301adc17b745f74c5ca27ce.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Rubber-Bandits-2320509.html",
+        "updatedAt": "2026-12-29T20:08:04.859Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/rubber-bandits-switch/",
+        "updatedAt": "2026-12-29T20:08:04.859Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Rubber Bandits: Supporter Pack"
+      },
+      {
+        "name": "Rubber Bandits: Go Wild Pack"
+      },
+      {
+        "name": "Rubber Bandits: Fur Party Pack"
+      },
+      {
+        "name": "Rubber Bandits: Animal Bandits Bundle"
+      },
+      {
+        "name": "Rubber Bandits: Supporter Bundle"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_RubberBandits_image500w.jpg"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "prd_cat_the-wandering-village",
+  "slug": "the-wandering-village",
+  "title": "The Wandering Village",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:04:50.087Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Stray Fawn",
+    "developer": "Stray Fawn Studio",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-wandering-village-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-07-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thewanderingvillage/2x1_TheWanderingVillage_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thewanderingvillage/nswitchds_thewanderingvillage/TheWanderingVillage_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thewanderingvillage/nswitchds_thewanderingvillage/TheWanderingVillage_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thewanderingvillage/nswitchds_thewanderingvillage/TheWanderingVillage_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thewanderingvillage/nswitchds_thewanderingvillage/TheWanderingVillage_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thewanderingvillage/nswitchds_thewanderingvillage/TheWanderingVillage_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thewanderingvillage/nswitchds_thewanderingvillage/TheWanderingVillage_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082515/9ddf9f3073d7409a8ab37f2f395b5cee59d3e939cfb1bc1d772906c7ccd87816",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082515/2661803cecde2a0ec2cd0b38cc624e6d90ee091c62f57749c17908fbbe82f980",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000082515/4c6e02616a1c5a5b7c019374c656a46454f5cdca3833f2d4c42d66aa8fad5347",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/vg9arcnpxzt2pspxufdi.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/vg9arcnpxzt2pspxufdi.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082515/Video/a0a9beeeca4d451ff7f8a374f79e49321fe097ad57c69179a7afcfcf81bc17d4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000082515/Video/a0a9beeeca4d451ff7f8a374f79e49321fe097ad57c69179a7afcfcf81bc17d4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Wandering-Village-2796034.html",
+        "updatedAt": "2026-12-29T20:03:39.778Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-wandering-village-switch/",
+        "updatedAt": "2026-12-29T20:03:39.778Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "The Wandering Village: Onbu Skin Pack"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thewanderingvillage/1x1_TheWanderingVillage_image500w.jpg"
+  }
+}

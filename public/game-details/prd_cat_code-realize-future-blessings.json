@@ -1,0 +1,119 @@
+{
+  "id": "prd_cat_code-realize-future-blessings",
+  "slug": "code-realize-future-blessings",
+  "title": "Code: Realize ~Future Blessings~",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:06:27.427Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Aksys Games",
+    "developer": "Idea Factory",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/code-realize-future-blessings-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2020-04-23",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "5.8 GB",
+    "downloadSizeGb": 5.8,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_CodeRealizeFutureBlessings_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizefutureblessings/NSwitch_CodeRealizeFutureBlessings_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizefutureblessings/NSwitch_CodeRealizeFutureBlessings_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizefutureblessings/NSwitch_CodeRealizeFutureBlessings_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizefutureblessings/NSwitch_CodeRealizeFutureBlessings_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizefutureblessings/NSwitch_CodeRealizeFutureBlessings_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizefutureblessings/NSwitch_CodeRealizeFutureBlessings_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000022646/c640a57748dab4a19666ae4fc3f3a638a6a761f5ec222bccd49031aecbf38915",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000022646/c7ed07779b26988e78065129bd0697293f66b9608abeaba505c4646f4e57d898",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/is2ybr9pry7jctvoxfbt.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000022646/Video/73afbe5c8531711bc12c5c0dc9249a7b2a6c336217687c6cab7db89209d7a370.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000022646/Video/73afbe5c8531711bc12c5c0dc9249a7b2a6c336217687c6cab7db89209d7a370.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Code-Realize-Future-Blessings--1752654.html",
+        "updatedAt": "2026-12-29T20:06:35.697Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/code-realize-future-blessings-switch/",
+        "updatedAt": "2026-12-29T20:06:35.697Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAVMDB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_CodeRealizeFutureBlessings_image500w.jpg"
+  }
+}

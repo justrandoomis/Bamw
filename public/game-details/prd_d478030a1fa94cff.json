@@ -1,0 +1,118 @@
+{
+  "id": "prd_d478030a1fa94cff",
+  "slug": "star-fox",
+  "title": "Star Fox",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:56:05.918Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Shooting"
+    ],
+    "completionMain": 2,
+    "completionExtras": 7,
+    "completionAll": 28.5,
+    "releaseDate": "2026-06-25",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1-4), Online (1-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "size": "15.62 GB",
+    "downloadSizeGb": 15.6181640625,
+    "product_code": "BEEPABGWA",
+    "nintendoGameCode": "BEEPABGWA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/star-fox-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode, 3001, 3002, 3003",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123167/53252d090153a002caa2cd44e8d16cd5d8e138a71fdee7c2b11533cc4eea0780",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000123167/7307f5e1cb8c3e44216438037fa0071836849dfa890a9426b7e66f1176007a11",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123167/acdd6b0d6e37582de62b66d9cefa1d48957e632a6d16fa971eeebaaaaa21f4f8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123167/6320f30f53fc45fb3e33f7ecb8ec33b4a952225d1836423d25569723a2133e5d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123167/b4f4267062945f9c21fea1bafd675850c85b2c01b27840a938f077092566cc0c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123167/1e1846da9c874aaba9974666ee0017360d5bd49e86d116b1add540e58485c30f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123167/bb91b661beb6e39801eeece4d4f0a6c35d133f9807a3be53afcb3ab4ddd5dd78",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123167/12e013a858e03612c17d2bfbb11a5901b557efc0dcfdb8e9819399aae3f4df4a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123167/Video/d622dafdd2b48125e4313a84805a7b34b81f7ae58425796388c9ec236539bb88.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123167/Video/d622dafdd2b48125e4313a84805a7b34b81f7ae58425796388c9ec236539bb88.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123167/Video/43e22b273d368044224d8e4918cf2fac316af4d03c1d553e97d450f9517c029e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123167/Video/43e22b273d368044224d8e4918cf2fac316af4d03c1d553e97d450f9517c029e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123167/Video/463e6726e133048cb18c60b8000432ff41bbbbb33c8ad75ed8ba67f134a87074.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123167/Video/463e6726e133048cb18c60b8000432ff41bbbbb33c8ad75ed8ba67f134a87074.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123167/Video/3584e8898a8882d664e39e4729f26256bb9514415851899fb035081d543b3cf4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000123167/Video/3584e8898a8882d664e39e4729f26256bb9514415851899fb035081d543b3cf4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/star-fox-switch-2/",
+        "updatedAt": "2026-12-29T18:39:54.679Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/star-fox",
+        "updatedAt": "2026-12-29T18:39:54.679Z"
+      }
+    ]
+  }
+}

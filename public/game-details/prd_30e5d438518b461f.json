@@ -1,0 +1,85 @@
+{
+  "id": "prd_30e5d438518b461f",
+  "slug": "go-go-town-switch-1",
+  "title": "Go-Go Town!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:56:37.042Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Prideful Sloth",
+    "publisher": "Prideful Sloth",
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "completionMain": 15,
+    "completionExtras": 22,
+    "completionAll": 31,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-07-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "Single System (1-2), Online (1-2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-2",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gogotown/16x9_GoGoTown_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000128076/6e64b346f155eb21756733977fb97f35b3a876c0ae695f053967efc8c776e56d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000128076/4100fc83452e98122beb8c8cb49e5a709183d89231b4facbffdf2150f5ae7918",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000128076/f6991fe59baa5cec82ee69f196b28caaaf8fd0370cbc910396c5fa450a2ddf3d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000128076/0e5e8f176fe1c3fd0420b519f263f0e5647553a16aa2fb42026b2ed888f4e220",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000128076/b792257248384f6d47e9bdd8ff740b8659bfcee8b0f9877676c46f87b4bd3c65",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000128076/5e5bea6a831f93662d07929d5043cc32d7471c43637273710a6db63dc11df975",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Go-Go-Town--3115281.html",
+        "updatedAt": "2026-12-29T18:41:28.949Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/go-go-town",
+        "updatedAt": "2026-12-29T18:41:28.949Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/gogotown/1x1_GoGoTown_image500w.jpg"
+  }
+}

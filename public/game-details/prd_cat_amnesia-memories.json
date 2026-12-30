@@ -1,0 +1,131 @@
+{
+  "id": "prd_cat_amnesia-memories",
+  "slug": "amnesia-memories",
+  "title": "Amnesia: Memories",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:10:58.233Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Idea Factory",
+    "publisher": "Reef Entertainment",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Lifestyle"
+    ],
+    "completionMain": 8,
+    "completionExtras": 24,
+    "completionAll": 34.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/amnesia-memories-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-09-20",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "3.7 GB",
+    "downloadSizeGb": 3.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "النهايات",
+        "titleEn": "Endings",
+        "description": "تضم اللعبة أكثر من 20 نهاية.",
+        "descriptionEn": "The game includes more than 20 endings."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_AmnesiaMemories_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_amnesiamemories/NSwitch_AmnesiaMemories_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_amnesiamemories/NSwitch_AmnesiaMemories_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_amnesiamemories/NSwitch_AmnesiaMemories_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_amnesiamemories/NSwitch_AmnesiaMemories_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_amnesiamemories/NSwitch_AmnesiaMemories_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_amnesiamemories/NSwitch_AmnesiaMemories_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047818/0f127802b5f3933300a4ea729232afc3c2862a7a54066e918140ace7fe40ff23",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047818/a2e5e1165cc6e4a7408949eb31062d563768b2e9056d10d74261db8bc30d47de",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Amnesia-Memories-2264356.html",
+        "updatedAt": "2026-12-29T21:09:59.653Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/amnesia-memories-switch/",
+        "updatedAt": "2026-12-29T21:09:59.653Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/amnesia-memories",
+        "updatedAt": "2026-12-29T21:09:59.653Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ARQRC.jpg",
+        "updatedAt": "2026-12-30T13:10:58.233Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_AmnesiaMemories_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_AmnesiaMemories_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ARQRC-US-a4c491959afd.jpg"
+  }
+}

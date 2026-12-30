@@ -1,0 +1,156 @@
+{
+  "id": "prd_cat_harvest-moon-the-winds-of-anthos",
+  "slug": "harvest-moon-the-winds-of-anthos",
+  "title": "Harvest Moon: The Winds of Anthos",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:11:22.705Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "APPCI",
+    "publisher": "Natsume Inc.",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "RPG",
+      "Lifestyle"
+    ],
+    "completionMain": 42,
+    "completionExtras": 58,
+    "completionAll": 150,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/harvest-moon-the-winds-of-anthos-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-10-06",
+    "supportedLanguages": "English, Spanish, French, German, Chinese",
+    "languages": "English, Spanish, French, German, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.0 GB",
+    "downloadSizeGb": 3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_HarvestMoonTheWindsOfAnthos_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestmoonthewindsofanthos/NSwitch_HarvestMoonTheWindsOfAnthos_01_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestmoonthewindsofanthos/NSwitch_HarvestMoonTheWindsOfAnthos_02_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestmoonthewindsofanthos/NSwitch_HarvestMoonTheWindsOfAnthos_03_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestmoonthewindsofanthos/NSwitch_HarvestMoonTheWindsOfAnthos_04_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestmoonthewindsofanthos/NSwitch_HarvestMoonTheWindsOfAnthos_05_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_harvestmoonthewindsofanthos/NSwitch_HarvestMoonTheWindsOfAnthos_06_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053606/034d87c20a2e9fc82449ecc57f8a074b48775207d650e240a038e1948621e8c4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/u37vzuulxjaoyoqvcqap.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000053606/Video/d4db8ebc9265b1a655e618b57f4b66e0b1523e84a91c05f9c1ef15c3a8b3e561.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000053606/Video/d4db8ebc9265b1a655e618b57f4b66e0b1523e84a91c05f9c1ef15c3a8b3e561.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Harvest-Moon-The-Winds-of-Anthos-2431244.html",
+        "updatedAt": "2026-12-29T20:17:04.454Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/harvest-moon-the-winds-of-anthos-switch/",
+        "updatedAt": "2026-12-29T20:17:04.454Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/harvest-moon-the-winds-of-anthos",
+        "updatedAt": "2026-12-29T20:17:04.454Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A8U3A.jpg",
+        "updatedAt": "2026-12-30T00:11:22.705Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Visitors From Afar Pack"
+      },
+      {
+        "name": "Animal Avalanche Pack"
+      },
+      {
+        "name": "Tool Upgrade & New Interior Designs Pack"
+      },
+      {
+        "name": "New Crops, Fish, and Recipes Pack"
+      },
+      {
+        "name": "The Great Outdoors Pack"
+      },
+      {
+        "name": "Harvest Moon: The Winds of Anthos Season Pass"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_HarvestMoonTheWindsOfAnthos_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A8U3A-US-fec0bade843d.jpg"
+  }
+}

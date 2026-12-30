@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { Game, GameVideo, RegionCode } from "@/hub/types";
+import type { Game, GameImage, GameVideo, RegionCode } from "@/hub/types";
 import { HubProvider, type HubActions } from "./hubContext";
 import { BuySheet, FollowDialog, PriceAlertDialog, VideoDialog } from "./Dialogs";
 import { Lightbox } from "./Lightbox";
@@ -39,7 +39,10 @@ export function HubShell({
   const [alertOpen, setAlertOpen] = useState(false);
   const [followOpen, setFollowOpen] = useState(false);
   const [video, setVideo] = useState<GameVideo | null>(null);
-  const [lightboxId, setLightboxId] = useState<string | null>(null);
+  const [lightbox, setLightbox] = useState<{
+    id: string;
+    selection?: GameImage[] | undefined;
+  } | null>(null);
   const [guideSlug, setGuideSlug] = useState<string | null>(null);
   const [releaseOpen, setReleaseOpen] = useState(false);
 
@@ -78,7 +81,7 @@ export function HubShell({
       },
       openAlert: () => setAlertOpen(true),
       openVideo: setVideo,
-      openLightbox: setLightboxId,
+      openLightbox: (id, selection) => setLightbox({ id, selection }),
       // Guides read in-page by default. A host that routes imperatively can
       // still take over by passing `onNavigateGuide`.
       openGuide: (slug) => (onNavigateGuide ? onNavigateGuide(slug) : setGuideSlug(slug)),
@@ -118,9 +121,9 @@ export function HubShell({
       <VideoDialog video={video} onClose={() => setVideo(null)} />
       <GuideModal game={game} guide={activeGuide} onClose={() => setGuideSlug(null)} />
       <Lightbox
-        images={game.images ?? []}
-        startId={lightboxId}
-        onClose={() => setLightboxId(null)}
+        images={lightbox?.selection ?? game.images ?? []}
+        startId={lightbox?.id ?? null}
+        onClose={() => setLightbox(null)}
       />
     </HubProvider>
   );

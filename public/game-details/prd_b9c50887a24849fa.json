@@ -1,0 +1,324 @@
+{
+  "id": "prd_b9c50887a24849fa",
+  "slug": "super-smash-bros-ultimate",
+  "title": "Super Smash Bros. Ultimate",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:00:40.947Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo , Sora , BANDAI NAMCO Studios",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Fighting",
+      "Party"
+    ],
+    "completionMain": 24,
+    "completionExtras": 43,
+    "completionAll": 76.5,
+    "releaseDate": "2018-12-07",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1-8), Local Wireless (2-8), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "17.31 GB",
+    "downloadSizeGb": 17.3076171875,
+    "product_code": "HACPAAABA",
+    "nintendoGameCode": "HACPAAABA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/super-smash-bros-ultimate-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Russian, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Russian, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012332/ac4d1fc9824876ce756406f0525d50c57ded4b2a666f6dfe40a6ac5c3563fad9",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012332/8b42e00012633320624f3894179b5d6bec44c255998a58ceb54e07bd352df171",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012332/245420c78ce40337bdca7ce9c2dd819bd4ae33b022da9b922c0710b8420b59dd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012332/0a381c9a157deda7997e47a40ebedf5d6357daa54eadb8747c85535247b5966a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012332/039c33416d22f81d72efa2f1646bb97627f2be0a0bfaea7f4a3638ce0ce73eba",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012332/4a0b002c60e6fd1cbbf3165fb666fde994decf73d60902957963f7d17113a3e5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012332/a1194f11c5397e5134cad94a723d9afb2c9ab274ee5d824aa80c6ea4d60f0dc7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/super-smash-bros-ultimate-switch/",
+        "updatedAt": "2026-12-29T18:46:18.655Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-smash-bros-ultimate",
+        "updatedAt": "2026-12-29T18:46:18.655Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AAABA.jpg",
+        "updatedAt": "2026-12-29T23:00:40.947Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Super Smash Bros.™ Ultimate: Fighters Pass Vol. 2"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Challenger Pack 11"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Challenger Pack 10"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Challenger Pack 9"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Challenger Pack 8"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Challenger Pack 7"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Challenger Pack 6"
+      },
+      {
+        "name": "Fighters Pass Bonus Mii Fighter Costume (Ancient Soldier)"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Fighters Pass"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Challenger Pack 5"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Challenger Pack 4"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Challenger Pack 3"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Challenger Pack 2"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Challenger Pack 1"
+      },
+      {
+        "name": "Super Smash Bros. Ultimate Fighters Pass Bonus Mii Fighter Costume (Rex)"
+      },
+      {
+        "name": "Super Smash Bros.™ Ultimate: Piranha Plant Standalone Fighter"
+      },
+      {
+        "name": "【Costume】Judd Hat"
+      },
+      {
+        "name": "【Costume】Octoling Wig"
+      },
+      {
+        "name": "【Costume】Doom Slayer's Armor and Helmet"
+      },
+      {
+        "name": "【Costume】Dante Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Shantae Outfit, Wig, and Song"
+      },
+      {
+        "name": "【Costume】Dragonborn Outfit and Helm"
+      },
+      {
+        "name": "【Costume】Lloyd Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Arthur's Armor and Helm"
+      },
+      {
+        "name": "【Costume】Felyne Hat"
+      },
+      {
+        "name": "【Costume】Hunter's Mail and Helm"
+      },
+      {
+        "name": "【Costume】Rathalos Mail and Helm"
+      },
+      {
+        "name": "【Costume】Barret's Outfit"
+      },
+      {
+        "name": "【Costume】Tifa's Outfit"
+      },
+      {
+        "name": "【Costume】Aerith's Outfit"
+      },
+      {
+        "name": "【Costume】Chocobo Hat"
+      },
+      {
+        "name": "【Costume】Geno Hat + Outfit"
+      },
+      {
+        "name": "【Costume】Creeper Outfit and Mask"
+      },
+      {
+        "name": "【Costume】Pig Outfit and Mask"
+      },
+      {
+        "name": "【Costume】Diamond Armor and Helmet"
+      },
+      {
+        "name": "【Costume】Travis Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Persona 4 Protagonist Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Bomberman Outfit and Mask"
+      },
+      {
+        "name": "【Costume】Gil's Armor and Helmet"
+      },
+      {
+        "name": "【Costume】Persona 3 Protagonist Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Teddie Hat"
+      },
+      {
+        "name": "【Costume】Morgana Hat"
+      },
+      {
+        "name": "【Costume】Tails Outfit and Hat"
+      },
+      {
+        "name": "【Costume】Knuckles Outfit and Hat"
+      },
+      {
+        "name": "【Costume】Erdrick's Armor and Helmet"
+      },
+      {
+        "name": "【Costume】Martial Artist Gi and Wig"
+      },
+      {
+        "name": "【Costume】Veronica's Outfit and Hat"
+      },
+      {
+        "name": "【Costume】Slime Hat"
+      },
+      {
+        "name": "【Costume】Team Rocket Outfit and Hat"
+      },
+      {
+        "name": "【Costume】Goemon Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Sans Outfit and Mask"
+      },
+      {
+        "name": "【Costume】Proto Man's Armor and Helmet"
+      },
+      {
+        "name": "【Costume】Zero's Armor and Helmet"
+      },
+      {
+        "name": "【Costume】Ryo Sakazaki Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Nakoruru Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Iori Yagami Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Akira Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Jacky's Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Cuphead Outfit and Hat"
+      },
+      {
+        "name": "【Costume】Altaïr Outfit and Hood"
+      },
+      {
+        "name": "【Costume】Rabbids Hat"
+      },
+      {
+        "name": "【Costume】X's Armor and Helmet"
+      },
+      {
+        "name": "【Costume】MegaMan.EXE's Armor and Helmet"
+      },
+      {
+        "name": "【Costume】Ninjara Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Callie Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Marie Outfit and Wig"
+      },
+      {
+        "name": "【Costume】Vault Boy Outfit and Mask"
+      },
+      {
+        "name": "【Costume】Heihachi Outfit and Wig"
+      },
+      {
+        "name": "Spirit Booster Bundle #2 - Reaching Lv. MAX"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AAABA-EN-61123f890490.jpg"
+  }
+}

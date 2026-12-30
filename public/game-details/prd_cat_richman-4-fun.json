@@ -1,0 +1,210 @@
+{
+  "id": "prd_cat_richman-4-fun",
+  "slug": "richman-4-fun",
+  "title": "Richman 4 fun",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:33:10.917Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SOFTSTAR ENTERTAINMENT",
+    "developer": "Webi & Neti Internet Services Inc.",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/richman-4-fun-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Party",
+      "Puzzle",
+      "Board Game",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-07-06",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "674.0 MB",
+    "downloadSizeGb": 0.658203125,
+    "numberOfPlayers": "1-6",
+    "mpLocalPlayers": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_RichMan4Fun_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_richman4fun/NSwitchDS_RichMan4Fun_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_richman4fun/NSwitchDS_RichMan4Fun_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_richman4fun/NSwitchDS_RichMan4Fun_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_richman4fun/NSwitchDS_RichMan4Fun_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_richman4fun/NSwitchDS_RichMan4Fun_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_richman4fun/NSwitchDS_RichMan4Fun_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056888/7da45ca16c8382b40ba4b1d0849508513b623a3ee1bdd3276a455ebefcf6872b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056888/96fde2580326596afab64bf2b5a58e0fc05f656dc25c3777eb465632eb2489ca",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056888/a4432c21cb11cb12c2d7ad39491d4b1c73f4ff88fb741932101050cdbc803c72",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/RichMan-4-Fun-2411057.html",
+        "updatedAt": "2026-12-29T19:11:34.363Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/richman-4-fun-switch/",
+        "updatedAt": "2026-12-29T19:11:34.363Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "World Tour Traffic Pack"
+      },
+      {
+        "name": "Swimwear Clothes Pack"
+      },
+      {
+        "name": "Undersea Clothes Pack"
+      },
+      {
+        "name": "Pirate Clothes Pack"
+      },
+      {
+        "name": "Treasure Island Map Pack"
+      },
+      {
+        "name": "Water World Map Pack"
+      },
+      {
+        "name": "Undersea World Map Pack"
+      },
+      {
+        "name": "Sun Hsiao Mei's Map Bundle"
+      },
+      {
+        "name": "Shushan Map Pack"
+      },
+      {
+        "name": "Spirit Island Map Pack"
+      },
+      {
+        "name": "Taishan Map Pack"
+      },
+      {
+        "name": "Rainbow Island Map Pack"
+      },
+      {
+        "name": "Chinese Paladin Series Map Bundle"
+      },
+      {
+        "name": "European Style Map Pack"
+      },
+      {
+        "name": "Polar Map Pack"
+      },
+      {
+        "name": "Paradise Map Pack"
+      },
+      {
+        "name": "Style Series Map Bundle"
+      },
+      {
+        "name": "Fairy Island Map Pack"
+      },
+      {
+        "name": "Fairy Clothes Pack"
+      },
+      {
+        "name": "Empire of Angels Map Pack"
+      },
+      {
+        "name": "Christmas Clothes Pack(1)"
+      },
+      {
+        "name": "Christmas Clothes Pack(2)"
+      },
+      {
+        "name": "New Year Clothes Pack(1)"
+      },
+      {
+        "name": "New Year Clothes Pack(2)"
+      },
+      {
+        "name": "Bad Guys Pack"
+      },
+      {
+        "name": "Lawless Bundle"
+      },
+      {
+        "name": "World Tour Traffic Pack(2)"
+      },
+      {
+        "name": "Ruins Explorer Map Package"
+      },
+      {
+        "name": "Fantasy Kingdom Bundle"
+      },
+      {
+        "name": "New Year Clothes Pack(3)"
+      },
+      {
+        "name": "Christmas Clothes Pack(3)"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_RichMan4Fun_image500w.jpg"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prd_cat_the-legend-of-heroes-trails-of-cold-steel",
+  "slug": "the-legend-of-heroes-trails-of-cold-steel",
+  "title": "The Legend of Heroes: Trails of Cold Steel",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:38:30.204Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nihon Falcom",
+    "publisher": "Marvelous USA (XSEED)",
+    "genres": [
+      "Role-Playing"
+    ],
+    "completionMain": 58.5,
+    "completionExtras": 78,
+    "completionAll": 108.5,
+    "numberOfPlayers": "1",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-legend-of-heroes-trails-of-cold-steel",
+        "updatedAt": "2026-12-29T23:38:30.307Z"
+      }
+    ]
+  }
+}

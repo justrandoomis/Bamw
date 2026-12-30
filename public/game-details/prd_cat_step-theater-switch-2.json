@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_step-theater-switch-2",
+  "slug": "step-theater-switch-2",
+  "title": "STEP THEATER",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:36.484Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Pixel Smile",
+    "publisher": "NB Games",
+    "genres": [
+      "Action"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/step-theater-switch-2/",
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, English, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1aff7696/products/D70010000136333/heroBanner/feed1fb9b32e7f16b76d57bbccf880b60f4056c7273e716e613e7f1d80fad803.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw459d8be9/products/D70010000136333/squareHeroBanner/69d7635e8cf24e14eea4b5c1cff804368d20d5efc18b2fde3256a05d89b68565.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000136331/febae95e4d8b8fb21da84ffa26fcc592e2939f61500cd82a6533a7739d631efe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000136331/553369045112479cdb58d8969f00a6dda2bab3d9d62eae788f7e63a0e2e86838",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000136331/f0ad1eaaaea9596a1add3d769acffd48803735e746364ecc699bf4aff37f10d2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000136331/8d9f041dde80b42bc404a97064f88a151ec7740e2c4603919e89b6d6b23950e5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000136331/25cb0166323a9e0e34f1f0271faae0cd89c2fee37057003ce4290809869ccd14",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000136331/6054d0b1aa0c0824b8d498eae6986f9c077c34c27024fa5447c504867dd5247b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw30719316/products/D70010000136333/screenShot/f325dbe82c328d2dc33737b011e56d5d14b8a538177fc59214c6827787377732.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5cc01b1b/products/D70010000136333/screenShot/0bca67d733fdf99f3184de9271e43b0a6f9c1a0085c04960a542b9674e756fc9.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw699c827f/products/D70010000136333/screenShot/f3914fcc9e71dd6df696f1976b3216ff077116843275ea6f7d9ae2d37c9f0e48.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw15c2fafa/products/D70010000136333/screenShot/e939d6d872cd4b064a4bbb0f80947725ffa29d8997ed364162c29384c5aa7abd.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2ce81182/products/D70010000136333/screenShot/79238f9281565409ac680c96cd36c31190ebfa48ce8e83661e99e1426645a228.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9ef66eb1/products/D70010000136333/screenShot/a11b9e916e98aa31da8865b2d7bfd915399c05a9db169568f99ed654210bfd3f.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/step-theater-switch-2/",
+        "updatedAt": "2026-12-29T18:21:01.362Z"
+      },
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000136333",
+        "updatedAt": "2026-12-29T18:21:01.362Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/step-theater",
+        "updatedAt": "2026-12-29T18:21:01.362Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "prd_cat_the-game-of-life-for-nintendo-switch-jinsei-game-2023",
+  "slug": "the-game-of-life-for-nintendo-switch-jinsei-game-2023",
+  "title": "The Game of Life for Nintendo Switch (Jinsei Game, 2023)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:55.975Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "genres": [
+      "Party",
+      "Table"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9928bb1e/products/D70010000052256/heroBanner/fe722b95d114dce063a0fb3a40dec35fdc1767af53615a2c6041d1b34dc17335.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfea746f6/products/D70010000052256/squareHeroBanner/9c3ddda8f9c8106311f41ab7c6e0cfe3abc0d8f6d7c234f9dd5cb236b432521d.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb42eb011/products/D70010000052256/screenShot/e01da611c640a671977ce60321ca0ca45d04b7f6ff3d73618f67f169ebfafc13.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw623931ca/products/D70010000052256/screenShot/49a30dd990bc4ac6ddd93bffeff61470d50d4dedeb698509efa0e3497967ba09.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0a34294c/products/D70010000052256/screenShot/c542551f8a92ad3c8c90c62c9b7360f8e8ef8665d1c7c3934024577d80fe139e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1bd75670/products/D70010000052256/screenShot/779b87c9c2375432a1f446ebcb692f6af35d81f70bd61da9e60ab27c6e2bba77.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw84a4251d/products/D70010000052256/screenShot/d622c7e5cb5ac2c57de38e78161c06aa0c29a0930c1e8c213f1f0477f12636c0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9c3e5dcd/products/D70010000052256/screenShot/612d7e78fa17ee7832d0eb6082c59d9a6e7afd30333b8725111c4c04f16ec295.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000052256",
+        "updatedAt": "2026-12-29T22:36:58.218Z"
+      }
+    ]
+  }
+}

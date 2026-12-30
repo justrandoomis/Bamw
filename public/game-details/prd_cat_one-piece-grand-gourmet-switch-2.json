@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_one-piece-grand-gourmet-switch-2",
+  "slug": "one-piece-grand-gourmet-switch-2",
+  "title": "ONE PIECE: Grand Gourmet [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:37.153Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Kairosoft",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 21.5,
+    "completionExtras": 31.5,
+    "completionAll": 35,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/one-piece-grand-gourmet-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-10-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese, Thai",
+    "size": "292.0 MB",
+    "downloadSizeGb": 0.28515625,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "إعداد الأطباق",
+        "valueEn": "Cooking"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onepiecegrandgourmet/16x9_OnePieceGrandGourmet_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000110983/681ab982c0e64bb3138b6aa33b6cc7dfa86c0f7dd5dde4405b27eabd8a2b32eb",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onepiecegrandgourmet/nswitch2_onepiecegrandgourmet/OnePieceGrandGourmet_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onepiecegrandgourmet/nswitch2_onepiecegrandgourmet/OnePieceGrandGourmet_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onepiecegrandgourmet/nswitch2_onepiecegrandgourmet/OnePieceGrandGourmet_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onepiecegrandgourmet/nswitch2_onepiecegrandgourmet/OnePieceGrandGourmet_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110983/2e1ee4698f2043923f1d454d6600ae366f23ff19eb5207bd3d2e1097346dbb14",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onepiecegrandgourmet/nswitch2_onepiecegrandgourmet/OnePieceGrandGourmet_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110983/bd81dbf57dd3b237f974b97cda12fb4449e3e11952588671ee9f0b7af01317b1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110983/e1eb66af4aa9148b211b7dfd1ca0edc016b61cde7ec9fd000358fe045af5e2e0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110983/528585fe781e790a39b40a3614f65a8c2e597dd78085a57f31157b4e1129a0b9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110983/08a476b105f45a022050aaa314100683f4c67e06b918a905f992d659fd0b4c62",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000110983/39f4d8f6e5c5cbd7b2228db93899a16cf69238256227e7db2b1975890796fa77",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/ONE-PIECE-Grand-Gourmet-3110869.html",
+        "updatedAt": "2026-12-29T22:43:10.666Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/one-piece-grand-gourmet-switch-2/",
+        "updatedAt": "2026-12-29T22:43:10.666Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/one-piece-grand-gourmet",
+        "updatedAt": "2026-12-29T22:43:10.666Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

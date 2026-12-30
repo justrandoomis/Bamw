@@ -1,0 +1,76 @@
+{
+  "id": "prd_cat_taiko-risshiden-v-dx",
+  "slug": "taiko-risshiden-v-dx",
+  "title": "Taiko Risshiden V DX",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:30.872Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO GAMES",
+    "genres": [
+      "Role playing",
+      "Simulation"
+    ],
+    "completionAll": 207,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw80ee4cd4/products/D70010000049289/heroBanner/7c301b0d7d3388a3d4d2b16e312ad838336059a3e4057af352c3d398e30e1d21.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw00e0bc03/products/D70010000049289/squareHeroBanner/603c4c5232d48ef384fd87441d9ea272af7c5b26e6a9c3f42e231b3a84f622eb.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwed439bb3/products/D70010000049289/screenShot/a63068cb1397e9e3c3af8b59d8875b7861ac8f4057531b221d508b42472f52cb.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw566731f9/products/D70010000049289/screenShot/09d6bc35a26fa6dfd41c67433c37f3e81d4662446892b13e254a96e4dfd5eaa8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc18333ea/products/D70010000049289/screenShot/2b640170f9625d3236e3f7eee30a17d43d70696813827f92e91cdf9522cad113.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw172a0705/products/D70010000049289/screenShot/fee0e7fa43dfc0b12966d2a5d14748cd36e3d5bd0106f1beab7e348249737ac4.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwddee01ad/products/D70010000049289/screenShot/bdccbc08463b4a4b67d8a3945651d9d161d8fa70462d7865fe7ae8e48449914e.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw75dae60c/products/D70010000049289/screenShot/c3cfc9a752d38dd672b05138bfc321f58d6425c8e706d3bcab7a82786fbe1e6d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000049289",
+        "updatedAt": "2026-12-29T22:35:52.018Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/taiko-risshiden-v-dx",
+        "updatedAt": "2026-12-29T22:35:52.018Z"
+      }
+    ]
+  }
+}

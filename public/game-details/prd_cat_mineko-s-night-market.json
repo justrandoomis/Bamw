@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_mineko-s-night-market",
+  "slug": "mineko-s-night-market",
+  "title": "Mineko's Night Market",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:12:15.451Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Meowza Games",
+    "publisher": "Balor Games",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 18.5,
+    "completionExtras": 24,
+    "completionAll": 34,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/minekos-night-market-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-09-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "950.0 MB",
+    "downloadSizeGb": 0.927734375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MinekosNightMarket_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_minekosnightmarket/NSwitch_MinekosNightMarket_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_minekosnightmarket/NSwitch_MinekosNightMarket_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_minekosnightmarket/NSwitch_MinekosNightMarket_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_minekosnightmarket/NSwitch_MinekosNightMarket_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_minekosnightmarket/NSwitch_MinekosNightMarket_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_minekosnightmarket/NSwitch_MinekosNightMarket_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012385/0b3b1e1b1cdcda1b09cbc38be02c9dfe10a111a03804a922ab544a7aafdfa104",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/c8vqwvw4wtsljqnph3pm.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000012385/Video/d6614982ef78050bf832d38082caeac04a99a011aea539ebb440cba2bb79afe0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000012385/Video/d6614982ef78050bf832d38082caeac04a99a011aea539ebb440cba2bb79afe0.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Mineko-s-Night-Market-1436984.html",
+        "updatedAt": "2026-12-29T20:19:06.568Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/minekos-night-market-switch/",
+        "updatedAt": "2026-12-29T20:19:06.568Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/minekos-night-market",
+        "updatedAt": "2026-12-29T20:19:06.568Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AQ38A.jpg",
+        "updatedAt": "2026-12-30T00:12:15.451Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_MinekosNightMarket_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AQ38A-US-5a1d323c59a6.jpg"
+  }
+}

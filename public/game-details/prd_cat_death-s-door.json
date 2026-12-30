@@ -1,0 +1,146 @@
+{
+  "id": "prd_cat_death-s-door",
+  "slug": "death-s-door",
+  "title": "Death's Door",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:07:34.666Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Acid Nerve",
+    "publisher": "Devolver Digital",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Arcade"
+    ],
+    "completionMain": 9,
+    "completionExtras": 12,
+    "completionAll": 16,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/deaths-door-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-11-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.7 GB",
+    "downloadSizeGb": 2.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_DeathsDoor_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsdoor/NSwitchDS_DeathsDoor_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsdoor/NSwitchDS_DeathsDoor_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsdoor/NSwitchDS_DeathsDoor_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsdoor/NSwitchDS_DeathsDoor_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsdoor/NSwitchDS_DeathsDoor_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_deathsdoor/NSwitchDS_DeathsDoor_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/xfeanxpy7kzzdvacht5z.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/u1hxoaefyrtnf8upt3fn.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/kkgupxflqckwkfiqcgjh.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046941/Video/e8c84e432ad37b0c1d13790a35e75b79b2f41e031da0dca0ce1161e5c037c08b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046941/Video/e8c84e432ad37b0c1d13790a35e75b79b2f41e031da0dca0ce1161e5c037c08b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046941/Video/855a20521fa4d3f9fbda9d63a22756d662df98b842c70e3b438f1733ec97ea0d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046941/Video/855a20521fa4d3f9fbda9d63a22756d662df98b842c70e3b438f1733ec97ea0d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046941/Video/792f5807aacf882a90a564fdbb3ec07f105d089a6a01761a2fe5cd567b4afa7e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046941/Video/792f5807aacf882a90a564fdbb3ec07f105d089a6a01761a2fe5cd567b4afa7e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Death-s-Door-2076629.html",
+        "updatedAt": "2026-12-29T20:09:08.638Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/deaths-door-switch/",
+        "updatedAt": "2026-12-29T20:09:08.638Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/deaths-door",
+        "updatedAt": "2026-12-29T20:09:08.638Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A5LFA.jpg",
+        "updatedAt": "2026-12-30T00:07:34.666Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA5LFA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_DeathsDoor_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A5LFA-US-5d02f111242a.jpg"
+  }
+}

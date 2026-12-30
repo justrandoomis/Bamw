@@ -1,0 +1,452 @@
+{
+  "id": "prd_cat_game-builder-garage",
+  "slug": "game-builder-garage",
+  "title": "Game Builder Garage",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:34:25.181Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Education"
+    ],
+    "completionMain": 9,
+    "completionExtras": 15,
+    "completionAll": 16.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/game-builder-garage-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2021-06-11",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.0 GB",
+    "downloadSizeGb": 1,
+    "numberOfPlayers": "Single System (1), Local Wireless (2-8), Online (1)",
+    "mpLocalPlayers": "2-8",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_GameBuilderGarage_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_01_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_02_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_03_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_04_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_05_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_06_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_07_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_08_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_09_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_10_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_11_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_12_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_13_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_14_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gamebuildergarage_engb/NSwitchDS_GameBuilderGarage_15_enGB.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041267/a638f5cafe20bc2869d8275a3a7a2260c1ae4792d146b02a66a19049711ead3a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041267/7d557f603e9098e20a084ff6dbfa4f91a7705af376aebe71a8ea617b8e7e76a0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041267/0fd4c04e722c7783001d63675b65e93294abcade1c68dffb7f1b79eb61235aa3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041267/82d6969223bb03fb0df9e8f3e9e3f910c0fbe1aac8b69f2ad0b24556177ccb82",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041267/e9ee697d666907757275b430c0cb3b0fb23a1aa962a13e4441cf5ba7a6169d0d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041267/fa690b301ea0e717977a39585d7f17796f57ab1b92e65c5b8a24aa95ca70b23d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen1.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen2.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen3.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen4.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen5.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen6.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen7.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen8.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen9.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen10.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen11.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen12.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/human_kick.png",
+        "category": "art",
+        "width": 960,
+        "height": 1042
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/ufo_move.png",
+        "category": "art",
+        "width": 432,
+        "height": 470
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/learn_basics_screenshot1.jpg",
+        "category": "screenshot",
+        "width": 1000,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/learn_basics_screenshot2.jpg",
+        "category": "screenshot",
+        "width": 1000,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/nodon_bottom_round.png",
+        "category": "art",
+        "width": 594,
+        "height": 594
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/human_turn.png",
+        "category": "art",
+        "width": 934,
+        "height": 1004
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbg_left.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbg_right.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/human_did_it.png",
+        "category": "art",
+        "width": 934,
+        "height": 1064
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen20.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen21.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen22.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen23.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen24.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen25.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen26.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen27.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen28.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen29.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen30.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/gbgslider_screen31.jpg",
+        "category": "screenshot",
+        "width": 320,
+        "height": 180
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/human_punch.png",
+        "category": "art",
+        "width": 986,
+        "height": 918
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/squaresh_yellow.png",
+        "category": "art",
+        "width": 2788,
+        "height": 1311
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/squaresc_yellow.png",
+        "category": "art",
+        "width": 1664,
+        "height": 1664
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_download_software_3/nswitchds_gamebuildergarage/squaresh_grey.png",
+        "category": "art",
+        "width": 2789,
+        "height": 1311
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=i9qGeKuJGpY",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_GameBuilderGarage_enGB_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041267/Video/5beb80f25ead6685e97634699918287b37556a4d677a9d2338ebe47ab39a6742.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041267/Video/5beb80f25ead6685e97634699918287b37556a4d677a9d2338ebe47ab39a6742.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041267/Video/85ac1938c31eb4ded2329d4d540edfe72aa3c889f5f91efca115a035ddc49c41.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041267/Video/85ac1938c31eb4ded2329d4d540edfe72aa3c889f5f91efca115a035ddc49c41.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041267/Video/8b1ec993df47ea359df3f8aeefcc4228f576586cc8a40aa8e5a397f2fc926746.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041267/Video/8b1ec993df47ea359df3f8aeefcc4228f576586cc8a40aa8e5a397f2fc926746.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Game-Builder-Garage-1964648.html",
+        "updatedAt": "2026-12-29T19:13:35.032Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/game-builder-garage-switch/",
+        "updatedAt": "2026-12-29T19:13:35.032Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/game-builder-garage",
+        "updatedAt": "2026-12-29T19:13:35.032Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AWUXA.jpg",
+        "updatedAt": "2026-12-29T23:34:25.181Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAWUXA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_GameBuilderGarage_enGB_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GameBuilderGarage_enGB_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AWUXA-US-54dbbcd8fea9.jpg"
+  }
+}

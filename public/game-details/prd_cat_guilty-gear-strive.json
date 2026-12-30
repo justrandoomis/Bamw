@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_guilty-gear-strive",
+  "slug": "guilty-gear-strive",
+  "title": "Guilty Gear -Strive-",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:44:58.653Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ARC SYSTEM WORKS",
+    "publisher": "ARC SYSTEM WORKS",
+    "releaseDate": "2025-01-23",
+    "genres": [
+      "Fighting"
+    ],
+    "completionMain": 5,
+    "completionExtras": 28.5,
+    "completionAll": 63.5,
+    "numberOfPlayers": "Offline (1 - 2), Online (2)",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000081021/f0ee8f8466e61a8e50034e6c4ce5ef0ef9451c8bb40195f27e0bf720855ea1ef",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000081021/27c43a4d62ab02bc49ca9b7427cfe65a5a3ca4192cef2b99858329fd25310f2d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000081021/9bd5b1a7e845994cfa3243018a27c3a07f5c851c1569aff40938cf0420ff3f44",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000081021/c5e2818ee15ae1c2ed96671ed4cd5b2916be6d4092d7bfe258898d8b0cb481cd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000081021/8b834cd58cac65611036b8f684ffc3f59057389310fb7c315c8f77cdb5a6f228",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000081021/096fcfdeb4d2567221e6f303390cfaa92334475d8b6b3b99f0ef1053b13378ec",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/guilty-gear-strive",
+        "updatedAt": "2026-12-29T23:44:58.759Z"
+      }
+    ]
+  }
+}

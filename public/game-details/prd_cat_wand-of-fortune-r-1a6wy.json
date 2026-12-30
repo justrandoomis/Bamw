@@ -1,0 +1,19 @@
+{
+  "id": "prd_cat_wand-of-fortune-r-1a6wy",
+  "slug": "wand-of-fortune-r-1a6wy",
+  "title": "Wand of Fortune R",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T20:00:34.448Z",
+  "origin": "matched",
+  "patch": {
+    "releaseDate": "2023-05-18",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/wand-of-fortune-r",
+        "updatedAt": "2026-12-29T20:00:34.448Z"
+      }
+    ]
+  }
+}

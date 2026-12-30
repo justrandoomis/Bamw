@@ -1,0 +1,202 @@
+{
+  "id": "prd_cat_streets-of-rage-4",
+  "slug": "streets-of-rage-4",
+  "title": "Streets of Rage 4",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:23:13.018Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Dotemu, Lizardcube, Guard Crush Games",
+    "publisher": "Dotemu",
+    "genres": [
+      "Action",
+      "Fighting",
+      "Arcade"
+    ],
+    "completionMain": 3,
+    "completionExtras": 6.5,
+    "completionAll": 31,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/streets-of-rage-4-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2020-04-30",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.9 GB",
+    "downloadSizeGb": 3.9,
+    "numberOfPlayers": "Single System (1-4), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-2",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "لعب تعاوني",
+        "valueEn": "Cooperative play"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "المراحل",
+        "titleEn": "Stages",
+        "description": "تضم اللعبة 12 مرحلة.",
+        "descriptionEn": "The game includes 12 stages."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_StreetsOfRage4_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_streetsofrage4/NSwitchDS_StreetsOfRage4_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_streetsofrage4/NSwitchDS_StreetsOfRage4_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_streetsofrage4/NSwitchDS_StreetsOfRage4_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_streetsofrage4/NSwitchDS_StreetsOfRage4_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_streetsofrage4/NSwitchDS_StreetsOfRage4_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000026150/1d76495c06e990add01bf7b961f075bf7129732b2a5e49e2438edf8d8f3f18d2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000026150/9d4aead43f53d0a05f064c12baad22813e0a0ebaa27a2b4ed97ca0a391eb5c61",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000026150/7f76e1d960ced672523addae55460b5af22769b273e68bff945d15355cd4977a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000026150/2025310e3b53b7a141d2ca638ae599e28c5ccab0cd4634d4c88c4494be616242",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000026150/51fa3331bffb9c1efeb11041bfadec1b0b9c48578842c3e548438e0c44b14039",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ofoh8nnlfac8rlfpwh7t.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/adyux6poygs3qk2tjacb.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jolt1v7kggcyfqlfbbs8.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ygcprrwdy3dglwsobd3k.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000026150/Video/f1616e5fc0eae282e4e97856e18c634d4093e2d42d2c67213cfa856f6cbb0ee3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000026150/Video/f1616e5fc0eae282e4e97856e18c634d4093e2d42d2c67213cfa856f6cbb0ee3.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000026150/Video/581983685b037334437697f80d8bb95bad37ac68fb3bddb03aac315c4979740b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000026150/Video/581983685b037334437697f80d8bb95bad37ac68fb3bddb03aac315c4979740b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000026150/Video/0459a03ec624c9938a15f5601afe5207d411273b2f06fe9af52b3cc9f62ba70c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000026150/Video/0459a03ec624c9938a15f5601afe5207d411273b2f06fe9af52b3cc9f62ba70c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000026150/Video/25ad4a2fc9ba851ec402f9508e189ff6a43efb838f5858f4a4bc0e293ff0b523.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000026150/Video/25ad4a2fc9ba851ec402f9508e189ff6a43efb838f5858f4a4bc0e293ff0b523.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Streets-of-Rage-4-1695263.html",
+        "updatedAt": "2026-12-29T19:02:52.711Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/streets-of-rage-4-switch/",
+        "updatedAt": "2026-12-29T19:02:52.711Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/streets-of-rage-4",
+        "updatedAt": "2026-12-29T19:02:52.711Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AWGWA.jpg",
+        "updatedAt": "2026-12-29T23:23:13.018Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAWGWA",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_StreetsOfRage4_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AWGWA-EN-ea7ee9dc7329.jpg"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "prd_cat_mewgenics-switch-2",
+  "slug": "mewgenics-switch-2",
+  "title": "Mewgenics",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:22:23.867Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Edmund McMillen Games",
+    "publisher": "Nicalis",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 85.5,
+    "completionExtras": 135,
+    "completionAll": 285.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mewgenics-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-09-08",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "6.2 GB",
+    "downloadSizeGb": 6.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fpzxboiw1d5mgkrntt5b",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126905/36e4906a934edcb47a2bb0958967304997e445362cedde0bd3ae0dedbf83fbb5",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dvk95svbkemlvcdnbv3z",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/iknjtnmnkm48zsvlpua0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/k05kavxeoocxe1h50cng",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/yaw3nowsy4vcvhpp9kwi",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/jjugredge1ffeld1bstg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/mue9wccc7hkwppgdkcke",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Mewgenics-3181504.html",
+        "updatedAt": "2026-12-29T22:24:54.341Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mewgenics-switch-2/",
+        "updatedAt": "2026-12-29T22:24:54.341Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mewgenics",
+        "updatedAt": "2026-12-29T22:24:54.341Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

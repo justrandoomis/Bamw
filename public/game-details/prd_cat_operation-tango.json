@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_operation-tango",
+  "slug": "operation-tango",
+  "title": "Operation: Tango",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:09:46.796Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Clever Plays Studio Inc",
+    "publisher": "Team17",
+    "genres": [
+      "Puzzle",
+      "Communication",
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/operation-tango-switch/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-08-01",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "Single System (1), Online (2)",
+    "mpOnlinePlayers": "2-2",
+    "features": [
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_OperationTango_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_operationtango/NSwitchDS_OperationTango_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_operationtango/NSwitchDS_OperationTango_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_operationtango/NSwitchDS_OperationTango_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_operationtango/NSwitchDS_OperationTango_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_operationtango/NSwitchDS_OperationTango_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_operationtango/NSwitchDS_OperationTango_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075135/7aec3d82dd9e6eee0d18d9e48884bd35bde7438240dffcfe2268d451dcb33c9a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/heek9fx47xzvrbryvxso.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075135/Video/264a21e6a7abc8d7585369f0db5e93aaf125cd0b25c0b76dbc9b76311dd31726.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075135/Video/264a21e6a7abc8d7585369f0db5e93aaf125cd0b25c0b76dbc9b76311dd31726.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Operation-Tango-2620773.html",
+        "updatedAt": "2026-12-29T20:14:10.932Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/operation-tango-switch/",
+        "updatedAt": "2026-12-29T20:14:10.932Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/operation-tango",
+        "updatedAt": "2026-12-29T20:14:10.932Z"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل يتطلّب اللعب اتصالًا بالإنترنت؟",
+        "qEn": "Do I need an internet connection?",
+        "a": "تدرج نينتندو الاتصال بالإنترنت ضمن متطلبات هذا الإصدار.",
+        "aEn": "Nintendo lists an internet connection as a requirement for this release."
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_OperationTango_image500w.jpg"
+  }
+}

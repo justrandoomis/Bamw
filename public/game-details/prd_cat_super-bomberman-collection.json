@@ -1,0 +1,69 @@
+{
+  "id": "prd_cat_super-bomberman-collection",
+  "slug": "super-bomberman-collection",
+  "title": "SUPER BOMBERMAN COLLECTION",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:26:48.989Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Red Art Games",
+    "publisher": "KONAMI",
+    "releaseDate": "2026-02-05",
+    "genres": [
+      "Action",
+      "Party"
+    ],
+    "completionMain": 5.5,
+    "completionExtras": 7,
+    "completionAll": 25,
+    "numberOfPlayers": "1 - 5",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113451/35e901ab5cece58a66e2808a857c65ee15cbc658f414dd564b83854c1720fe4a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113451/76ddb275c0f01100ea55b35cebf6d77c4816792b5217dbdcaefc0013b0d35780",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113451/36b22446be36fb8a784af707664aa736c4f5790f4eb5a0c69a55ecf5d7fd1c91",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113451/b3ad18df2c5f3fca0c54e26d2a9fab632ac2fc3b4efe461407c25d9c277fe75b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113451/38efd171c149c71405d6c1a307b6258677191771f8c6276244e027cfde35be2c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113451/ad7a3ec415eca4cb9c0165180b3eeb857fb0a84921044e6dc4acb46607944480",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-bomberman-collection",
+        "updatedAt": "2026-12-29T19:06:28.695Z"
+      }
+    ]
+  }
+}

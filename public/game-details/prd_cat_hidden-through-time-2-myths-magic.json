@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_hidden-through-time-2-myths-magic",
+  "slug": "hidden-through-time-2-myths-magic",
+  "title": "Hidden Through Time 2: Myths & Magic",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:20:59.137Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Rogueside",
+    "publisher": "Rogueside",
+    "genres": [
+      "Puzzle",
+      "Education"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 6,
+    "completionAll": 6.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hidden-through-time-2-myths-and-magic-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-01-25",
+    "supportedLanguages": "Japanese, English, Spanish, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "714.0 MB",
+    "downloadSizeGb": 0.697265625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_HiddenThroughTime2MythsAndMagic_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hiddenthroughtime2mythsandmagic/NSwitchDS_HiddenThroughTime2MythsAndMagic_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hiddenthroughtime2mythsandmagic/NSwitchDS_HiddenThroughTime2MythsAndMagic_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hiddenthroughtime2mythsandmagic/NSwitchDS_HiddenThroughTime2MythsAndMagic_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hiddenthroughtime2mythsandmagic/NSwitchDS_HiddenThroughTime2MythsAndMagic_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hiddenthroughtime2mythsandmagic/NSwitchDS_HiddenThroughTime2MythsAndMagic_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hiddenthroughtime2mythsandmagic/NSwitchDS_HiddenThroughTime2MythsAndMagic_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/psz0xhvpbnrkzcagtmbh.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067115/Video/d22c224fa4cd7fd03a6edd2ad780f1727659ec640ab8c72e3f2dd1e8f7138940.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067115/Video/d22c224fa4cd7fd03a6edd2ad780f1727659ec640ab8c72e3f2dd1e8f7138940.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hidden-Through-Time-2-Myths-Magic-2501718.html",
+        "updatedAt": "2026-12-30T13:20:59.235Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hidden-through-time-2-myths-and-magic-switch/",
+        "updatedAt": "2026-12-30T13:20:59.235Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hidden-through-time-2",
+        "updatedAt": "2026-12-30T13:20:59.235Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_HiddenThroughTime2MythsAndMagic_image500w.jpg"
+  }
+}

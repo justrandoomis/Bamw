@@ -1,0 +1,190 @@
+{
+  "id": "prd_cat_lego-star-wars-the-skywalker-saga",
+  "slug": "lego-star-wars-the-skywalker-saga",
+  "title": "LEGO Star Wars: The Skywalker Saga",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:51:05.926Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "TT Games",
+    "publisher": "WB Games",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 18.5,
+    "completionExtras": 35,
+    "completionAll": 90,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/lego-star-wars-the-skywalker-saga-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-04-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "15.8 GB",
+    "downloadSizeGb": 15.8,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_LegoStarWarsTheSkywalkerSaga_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_legostarwarstheskywalkersaga_1/NSwitch_LegoStarWarsTheSkywalkerSaga_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_legostarwarstheskywalkersaga_1/NSwitch_LegoStarWarsTheSkywalkerSaga_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_legostarwarstheskywalkersaga_1/NSwitch_LegoStarWarsTheSkywalkerSaga_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_legostarwarstheskywalkersaga_1/NSwitch_LegoStarWarsTheSkywalkerSaga_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_legostarwarstheskywalkersaga_1/NSwitch_LegoStarWarsTheSkywalkerSaga_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_legostarwarstheskywalkersaga_1/NSwitch_LegoStarWarsTheSkywalkerSaga_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018041/896815ae3045a495c9ec22e47503629ed2cd18eb095267c8970041ae4800b551",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/LEGO-Star-Wars-The-Skywalker-Saga-2157160.html",
+        "updatedAt": "2026-12-29T18:30:48.722Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/lego-star-wars-the-skywalker-saga-switch/",
+        "updatedAt": "2026-12-29T18:30:48.722Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lego-star-wars-the-skywalker-saga",
+        "updatedAt": "2026-12-29T18:30:48.722Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ATHJA.jpg",
+        "updatedAt": "2026-12-29T22:51:05.926Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Character Collection 1 & 2"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Character Collection 2"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Character Collection 1"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Summer Vacation Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga The Clone Wars Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Obi-Wan Kenobi Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Rebels Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Book of Boba Fett Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Andor Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Mandalorian Season 1 Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: Solo: A Star Wars Story Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Classic Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: Rogue One: A Star Wars Story Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Bad Batch Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Mandalorian Season 2 Character Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Trooper Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Mumble Mode Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Spanish (Mexico) Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™:Skywalker Saga Portuguese (Brazil) Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga French Language Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga German Language Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Italian Language Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Spanish Language Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Polish Language Pack"
+      },
+      {
+        "name": "LEGO® Star Wars™: The Skywalker Saga Japanese Language Pack"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/ATHJA-US-5f56d3a9bbac.jpg"
+  }
+}

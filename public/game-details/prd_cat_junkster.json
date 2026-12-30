@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_junkster",
+  "slug": "junkster",
+  "title": "Junkster",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:45:52.511Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Stormcloud Games Limited",
+    "publisher": "Stormcloud Games",
+    "genres": [
+      "Action",
+      "Platformer"
+    ],
+    "completionMain": 6,
+    "completionExtras": 7,
+    "completionAll": 9,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/junkster-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-06-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "8.6 GB",
+    "downloadSizeGb": 8.6,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/junkster/16x9_Junkster_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000118764/3ad927fd40c913a0c4bc0e76511d0b176b5fc2c8a81077859e4a10c7cb9a0fc7",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/junkster/nswitch2_junkster/Junkster_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/junkster/nswitch2_junkster/Junkster_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/junkster/nswitch2_junkster/Junkster_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/junkster/nswitch2_junkster/Junkster_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/junkster/nswitch2_junkster/Junkster_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/junkster/nswitch2_junkster/Junkster_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118764/024639e4fe895bca331139deb34eb15141d52301d5fe7868ac72d9017a2c2214",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118764/Video/c6fbb78f45a099662d00185b400248c8b5342c993b63c2f4e5f7f86f10fbc4c4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118764/Video/c6fbb78f45a099662d00185b400248c8b5342c993b63c2f4e5f7f86f10fbc4c4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Junkster-3110189.html",
+        "updatedAt": "2026-12-29T19:27:21.310Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/junkster-switch-2/",
+        "updatedAt": "2026-12-29T19:27:21.310Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/junkster",
+        "updatedAt": "2026-12-29T19:27:21.310Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

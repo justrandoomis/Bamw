@@ -1,0 +1,154 @@
+{
+  "id": "prd_cat_metaphor-refantazio-switch-2",
+  "slug": "metaphor-refantazio-switch-2",
+  "title": "Metaphor: ReFantazio",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:22:17.891Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ATLUS",
+    "publisher": "SEGA",
+    "genres": [
+      "Role playing"
+    ],
+    "completionMain": 65.5,
+    "completionExtras": 88.5,
+    "completionAll": 109,
+    "releaseDate": "2026-11-12",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "49.56 GB",
+    "downloadSizeGb": 49.5615234375,
+    "product_code": "BEEPABC2A",
+    "nintendoGameCode": "BEEPABC2A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/metaphor-refantazio-switch-2/",
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "dlc": [
+      {
+        "name": "Metaphor: ReFantazio Atlus 35th Digital Anniversary Edition Upgrade"
+      },
+      {
+        "name": "Metaphor: ReFantazio Guidebook Edition Upgrade"
+      },
+      {
+        "name": "Metaphor: ReFantazio: Shujin Academy School Uniform (7), Battle BGM & Battle Jingle Set"
+      },
+      {
+        "name": "Metaphor: ReFantazio: Jouin High School Uniform (7), Battle BGM & Battle Jingle Set"
+      },
+      {
+        "name": "Metaphor: ReFantazio: Etrian Odyssey Class Costumes (7), Battle BGM & Battle Jingle Set"
+      },
+      {
+        "name": "Metaphor: ReFantazio: Gekkoukan High School Uniform (7), Battle BGM & Battle Jingle Set"
+      },
+      {
+        "name": "Metaphor: ReFantazio: Samurai Garb (7), Battle BGM & Battle Jingle Set"
+      },
+      {
+        "name": "Metaphor: ReFantazio: Seven Sisters High School Uniform (7), Battle BGM & Battle Jingle Set"
+      },
+      {
+        "name": "Metaphor: ReFantazio: St. Hermelin High School Uniform (7), Battle BGM & Battle Jingle Set"
+      },
+      {
+        "name": "Metaphor: ReFantazio: Yasogami High School Uniform (7), Battle BGM & Battle Jingle Set"
+      },
+      {
+        "name": "Metaphor: ReFantazio - Essential Digital Strategy Guide"
+      },
+      {
+        "name": "Metaphor: ReFantazio Digital Artbook"
+      },
+      {
+        "name": "Metaphor: ReFantazio Digital Soundtrack"
+      },
+      {
+        "name": "Atlus 35th Digital History Book"
+      },
+      {
+        "name": "Atlus 35th Digital All-Time Best Soundtrack"
+      },
+      {
+        "name": "Metaphor: ReFantazio Traveller's Send-Off Gift"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105915/adb6c4603740468d9845a1937973ab2436e5f54e475dd504a15984a964f2f4ab",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105915/0f5874d364377a4acfde5a8ed55cb41d7afaf0956f322470e79dce3d252e6522",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105915/89d6bdb9bb3dd1f27502173daa84ca821cc9477d99d45e5e420db649204e983d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105915/00feb434632116bcc18650b8c001d59e67a600da0b2924d67323be41f2b1a26e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105915/da7854eacad2b4dba85d82d40c291d345af82331b80f342d2ad2cd9b60865048",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105915/48791a9d8fe67eb8bdf394103b926cf3d46030ad36e60eae55209ffdb27a7953",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105915/be982b76395464a3817c3cb018eacc51668783661ce86e8e6838ab892dab9912",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105915/f498db9ce9262e43c8906e9300942b36e767d1d2c3efe59f6e8ba0688ea7d982",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105915/Video/e89cdad0a9728e26a0c80cb5cfef07ae1eefa13dd7079fb159af972e1f8d8d9b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105915/Video/e89cdad0a9728e26a0c80cb5cfef07ae1eefa13dd7079fb159af972e1f8d8d9b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/metaphor-refantazio-switch-2/",
+        "updatedAt": "2026-12-29T22:24:41.778Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/metaphor-refantazio",
+        "updatedAt": "2026-12-29T22:24:41.778Z"
+      }
+    ]
+  }
+}

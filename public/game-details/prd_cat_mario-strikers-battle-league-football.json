@@ -1,0 +1,315 @@
+{
+  "id": "prd_cat_mario-strikers-battle-league-football",
+  "slug": "mario-strikers-battle-league-football",
+  "title": "Mario Strikers: Battle League Football",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:07.247Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Party",
+      "Sports",
+      "Football"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-06-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.8 GB",
+    "downloadSizeGb": 2.8,
+    "numberOfPlayers": "Single System (1-8), Local Wireless (2-8), Online (1-8)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MarioStrikersBattleLeagueFootball_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariostrikersbattleleaguefootball/NSwitch_MarioStrikersBattleLeagueFootball_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_AnythingGoes_Characters.png",
+        "category": "characters",
+        "width": 772,
+        "height": 745
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Introducing_Characters.png",
+        "category": "characters",
+        "width": 714,
+        "height": 686
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Mario.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Peach.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Luigi.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Toad.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Bowser.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Rosalina.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Yoshi.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_DonkeyKong.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Wario.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Waluigi.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_BoomBoom.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Daisy.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_ShyGuy.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Pauline.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_DiddyKong.png",
+        "category": "art",
+        "width": 720,
+        "height": 690
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_BowserJr.png",
+        "category": "art",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Slider_Birdo.png",
+        "category": "art",
+        "width": 814,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_Screen_GearSettings_enGB.png",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Items_Star.png",
+        "category": "art",
+        "width": 700,
+        "height": 640
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Items_GreenShell.png",
+        "category": "art",
+        "width": 700,
+        "height": 640
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Items_Banana.png",
+        "category": "art",
+        "width": 700,
+        "height": 640
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Items_Mushroom.png",
+        "category": "art",
+        "width": 700,
+        "height": 640
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Items_BobOmb.png",
+        "category": "art",
+        "width": 700,
+        "height": 640
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Items_RedShell.png",
+        "category": "art",
+        "width": 700,
+        "height": 640
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_Screen_Teamwork_01.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_Screen_Teamwork_02.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_AW_Teamwork_Characters.png",
+        "category": "characters",
+        "width": 687,
+        "height": 522
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_Screen_StrikersClub_01_enGB.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_Screen_StrikersClub_02_enGB.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariostrikersbattleleaguefootball_1/CI_NSwitch_MarioStrikersBLF_Screen_StrikersClub_03_enGB.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=WPajJE6KUrs",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MarioStrikersBattleLeagueFootball_image1280w.jpg",
+        "kind": "trailer"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mario-Strikers-Battle-League-Football-2169139.html",
+        "updatedAt": "2026-12-29T22:23:46.932Z"
+      }
+    ]
+  }
+}

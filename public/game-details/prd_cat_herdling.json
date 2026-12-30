@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_herdling",
+  "slug": "herdling",
+  "title": "Herdling",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:06:27.065Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Okomotive",
+    "publisher": "Panic",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 3.5,
+    "completionAll": 4.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional), Polish",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139323/deeb3978dd8134ae3a2adb179ca035b8707dc5a8ac7816a6beeea4dd8dbb77dd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139323/e6449fc2fd7eea4e1ae4129ad3138ce5f73a944f8a4093f3a6c0e225a08c83ce",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139323/303b170b8bf417bb5d2c526357dccd1b33c68616bfc19635468a2c93a4ac4680",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139323/99a06441921fedf67bcc345af946cfba063daae59c20623b23451746ff07fa41",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139323/7c5604a1219ffa85560ee42f32efd98b240d18c7648510fab1c1d4da1c84038a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000139323/3f84c917bd0239418461e89154667fe904354578b57cdcf62ee5f1b82b9a5f76",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/herdling",
+        "updatedAt": "2026-12-29T20:06:32.274Z"
+      }
+    ]
+  }
+}

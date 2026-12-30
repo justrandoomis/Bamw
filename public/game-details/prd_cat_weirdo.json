@@ -1,0 +1,132 @@
+{
+  "id": "prd_cat_weirdo",
+  "slug": "weirdo",
+  "title": "Weirdo",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:09:38.334Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CASCHA GAMES",
+    "publisher": "CASCHA GAMES",
+    "genres": [
+      "Adventure",
+      "Other",
+      "Lifestyle"
+    ],
+    "completionMain": 5.5,
+    "completionAll": 11,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/weirdo-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-05-22",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.8 GB",
+    "downloadSizeGb": 1.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/weirdo/2x1_Weirdo_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/weirdo/nswitch_weirdo/Weirdo_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/weirdo/nswitch_weirdo/Weirdo_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/weirdo/nswitch_weirdo/Weirdo_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/weirdo/nswitch_weirdo/Weirdo_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/weirdo/nswitch_weirdo/Weirdo_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000098035/73bbc1d8355475ee141c37335aa3560ad0cd3c620a58d2e8a6acf18a37dc897f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000098035/00ff876cd5df02eae0bd30fc3991df62ff064390cff4dae1df6b010ed87cc218",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000098035/5de79496616c59b59a9d0114820ba25cc2281417f4460b09179271a72bb3dd08",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000098035/20cd8135bc71c9d293089a85a1e9626598bd25c3dee58e5230af661875cfdb6a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000098035/e3176098393a1652762b8d79d02dec6eefebe32c9735dd07bf0a047daa053395",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000098035/ab4e545e083cdce30708923f5ca7d40546b92bba3c2e1c30e199738e997c30f7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Weirdo-2830813.html",
+        "updatedAt": "2026-12-29T21:08:25.604Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/weirdo-switch/",
+        "updatedAt": "2026-12-29T21:08:25.604Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/weirdo",
+        "updatedAt": "2026-12-29T21:08:25.604Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/weirdo/1x1_Weirdo_image500w.jpg"
+  }
+}

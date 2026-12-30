@@ -1,0 +1,97 @@
+{
+  "id": "prd_cat_valiant-hearts-the-collection",
+  "slug": "valiant-hearts-the-collection",
+  "title": "Valiant Hearts: The Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:41:20.550Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft Da Nang , Ubisoft Montpellier",
+    "publisher": "Ubisoft",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/valiant-hearts-the-collection-switch/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-03-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_ValiantHeartsTheCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_valiantheartsthecollection/NSwitchDS_ValiantHeartsTheCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_valiantheartsthecollection/NSwitchDS_ValiantHeartsTheCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_valiantheartsthecollection/NSwitchDS_ValiantHeartsTheCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000020037/c8a6e01d5bc867b6a6bebdb62a596339932e65c505fc70de8bf5cca95aad1cb8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000020037/33c3c06a0fe507d8cd9f239e61e0e187e8fa07495483a5764bf2d1047812e59a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000020037/9d71cfe159f190e9eb6ea9f9a235f5a87ffaa2f9a4044132fb6afcb364fa6824",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000020037/0b99a7c781f36a418e1439b7892432916e156b7c3ab098b351d1a34ad986ae20",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Valiant-Hearts-The-Collection-2538160.html",
+        "updatedAt": "2026-12-29T19:21:43.739Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/valiant-hearts-the-collection-switch/",
+        "updatedAt": "2026-12-29T19:21:43.739Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/valiant-hearts-the-collection",
+        "updatedAt": "2026-12-29T19:21:43.739Z"
+      }
+    ],
+    "nintendoGameCode": "HACYBF54A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_ValiantHeartsTheCollection_image500w.jpg"
+  }
+}

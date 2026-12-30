@@ -1,0 +1,203 @@
+{
+  "id": "prd_cat_the-legend-of-heroes-trails-beyond-the-horizon",
+  "slug": "the-legend-of-heroes-trails-beyond-the-horizon",
+  "title": "The Legend of Heroes: Trails beyond the Horizon",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:54:16.207Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nihon Falcom , PH3",
+    "publisher": "NIS America",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 53.5,
+    "completionExtras": 86.5,
+    "completionAll": 109.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-legend-of-heroes-trails-beyond-the-horizon-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2026-01-15",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "25.6 GB",
+    "downloadSizeGb": 25.6,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thelegendofheroestrailsbeyondthehorizon/16x9_TheLegendOfHeroesTrailsBeyondTheHorizon_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thelegendofheroestrailsbeyondthehorizon/nswitch2_thelegendofheroestrailsbeyondthehorizon/TheLegendOfHeroesTrailsBeyondTheHorizon_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thelegendofheroestrailsbeyondthehorizon/nswitch2_thelegendofheroestrailsbeyondthehorizon/TheLegendOfHeroesTrailsBeyondTheHorizon_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thelegendofheroestrailsbeyondthehorizon/nswitch2_thelegendofheroestrailsbeyondthehorizon/TheLegendOfHeroesTrailsBeyondTheHorizon_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thelegendofheroestrailsbeyondthehorizon/nswitch2_thelegendofheroestrailsbeyondthehorizon/TheLegendOfHeroesTrailsBeyondTheHorizon_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thelegendofheroestrailsbeyondthehorizon/nswitch2_thelegendofheroestrailsbeyondthehorizon/TheLegendOfHeroesTrailsBeyondTheHorizon_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thelegendofheroestrailsbeyondthehorizon/nswitch2_thelegendofheroestrailsbeyondthehorizon/TheLegendOfHeroesTrailsBeyondTheHorizon_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100738/9434258bc5ca2e38b8a01bd5fb0918f2890ef3ed519e4b9bec6c74a619774759",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000090109/9e7e7d451d98ee97948591164ecc4d9d879d77852e6acb74c02ea3a993985e73",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000090109/9f3eac901bb0c68650091c79521c511a1a4e3eea986b45e15d6a97428b79636d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000090109/f7176b0a3e17f104012f904d04d572da8610ad33935ea1efa4f796335d4edcc6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000090109/3166fccf107b2a7aa8282ab3800d743fb0bc1c05fd45c67eab012fc48b7531ea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000090109/0ee789f7fbcc2aa65a0504812afab49fc6e4bcc3cbdcc38499fd3019540d07d0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000090109/b0cf9ae2b4424f316268c2e2016bce9d357416870e24a221fcae5078856fa8eb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/The-Legend-of-Heroes-Trails-beyond-the-Horizon-2992855.html",
+        "updatedAt": "2026-12-29T18:36:45.397Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-legend-of-heroes-trails-beyond-the-horizon-switch-2/",
+        "updatedAt": "2026-12-29T18:36:45.397Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-legend-of-heroes-trails-beyond-the-horizon",
+        "updatedAt": "2026-12-29T18:36:45.397Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Trails beyond the Horizon - Deluxe Service Pack"
+      },
+      {
+        "name": "Trails beyond the Horizon - Deluxe+ Service Pack"
+      },
+      {
+        "name": "Trails beyond the Horizon - Ultimate Service Pack"
+      },
+      {
+        "name": "Trails beyond the Horizon - Rean Schwarzer's Instructor Apparel"
+      },
+      {
+        "name": "Trails beyond the Horizon - Zemuria BGM Collection"
+      },
+      {
+        "name": "Trails beyond the Horizon - Black Mask & Rosenberg Dress"
+      },
+      {
+        "name": "Trails beyond the Horizon - Altina's Travel Outfit"
+      },
+      {
+        "name": "Trails beyond the Horizon - Silver Xiongshou Garb"
+      },
+      {
+        "name": "Trails beyond the Horizon - Marduk Survival Kit"
+      },
+      {
+        "name": "Trails beyond the Horizon - Agnès' Pink Lapine Attire"
+      },
+      {
+        "name": "Trails beyond the Horizon - Free Sample Set"
+      },
+      {
+        "name": "Trails beyond the Horizon - Costumes & Colors Vol. 1"
+      },
+      {
+        "name": "Trails beyond the Horizon - Costumes & Colors Vol. 2"
+      },
+      {
+        "name": "Trails beyond the Horizon - Costumes & Colors Vol. 3"
+      },
+      {
+        "name": "Trails beyond the Horizon - Accessories Pack"
+      },
+      {
+        "name": "Trails beyond the Horizon - 4SPG UNITED Attire Set"
+      },
+      {
+        "name": "Trails beyond the Horizon - BGM Pack"
+      },
+      {
+        "name": "Trails beyond the Horizon - Starter Pack"
+      },
+      {
+        "name": "Trails beyond the Horizon - Advanced Pack"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/thelegendofheroestrailsbeyondthehorizon/1x1_TheLegendOfHeroesTrailsBeyondTheHorizon_image500w.jpg"
+  }
+}

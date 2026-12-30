@@ -1,0 +1,675 @@
+{
+  "id": "prd_ffdd17fc7ef14e0f",
+  "slug": "pikmin-4-switch",
+  "title": "Pikmin 4",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:00:23.052Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 17.5,
+    "completionExtras": 29,
+    "completionAll": 40,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-07-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "11.2 GB",
+    "downloadSizeGb": 11.2,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_Pikmin4_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_17.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_29.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_30.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_31.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_32.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_33.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_34.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_35.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_36.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_37.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_25.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_26.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_27.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_28.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_38.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_39.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_40.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_41.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_01.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_02.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_03.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pikmin4/NSwitch_Pikmin4_05.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000005308/fd2810b81a19d991762f532cae24777ee41c0c80c55f3f0ed81dd9e9086fba1a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000005308/80c1aebefcbd876b57394f60d151678bd9aac3ca509710ec24f8038052bb4f2b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_oatchi.png",
+        "category": "art",
+        "width": 744,
+        "height": 618
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_pikmin_stone.png",
+        "category": "art",
+        "width": 314,
+        "height": 318
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_scr01.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_scr02.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_scr03.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_scr04.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_scr05.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_scr06.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_look_scr01.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_look_scr02.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_look_scr03.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_look_scr04.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_look_scr05.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_intro_look_scr06.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_oatchi_scr01.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_oatchi_scr02.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_oatchi_scr03.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_crsl_01.png",
+        "category": "art",
+        "width": 518,
+        "height": 884
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_crsl_02.png",
+        "category": "art",
+        "width": 518,
+        "height": 884
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_crsl_04.png",
+        "category": "art",
+        "width": 518,
+        "height": 884
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_crsl_03.png",
+        "category": "art",
+        "width": 518,
+        "height": 884
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_crsl_05.png",
+        "category": "art",
+        "width": 518,
+        "height": 884
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_crsl_06spacer.png",
+        "category": "art",
+        "width": 518,
+        "height": 884
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_crsl_07.png",
+        "category": "art",
+        "width": 518,
+        "height": 884
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_crsl_08.png",
+        "category": "art",
+        "width": 518,
+        "height": 884
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_crsl_09.png",
+        "category": "art",
+        "width": 518,
+        "height": 884
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_hunt_scr01.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_hunt_scr02.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_hunt_scr03.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_hunt_scr04.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_hunt_scr05.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_hunt_scr06.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_hunt_ship.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 676
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_hunt_treasure.png",
+        "category": "art",
+        "width": 409,
+        "height": 221
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_cave_scr1.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_night_scr01.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_night_scr02.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_night_scr03.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_efficiency_scr01.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_efficiency_scr02.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_efficiency_scr03.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_row_07.png",
+        "category": "art",
+        "width": 230,
+        "height": 235
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_row_09.png",
+        "category": "art",
+        "width": 460,
+        "height": 275
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_adventurebg.jpg",
+        "category": "art",
+        "width": 1907,
+        "height": 1067
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_tile01b.jpg",
+        "category": "art",
+        "width": 354,
+        "height": 177
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_tile03b.jpg",
+        "category": "art",
+        "width": 354,
+        "height": 177
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_tile04b.jpg",
+        "category": "art",
+        "width": 355,
+        "height": 177
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_tile_wood.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_cloth_tile.png",
+        "category": "art",
+        "width": 300,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_flwr_dbl.png",
+        "category": "art",
+        "width": 355,
+        "height": 281
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_flwr_5th.png",
+        "category": "art",
+        "width": 709,
+        "height": 263
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_flwr_triple.png",
+        "category": "art",
+        "width": 248,
+        "height": 322
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_shape_large.png",
+        "category": "art",
+        "width": 2106,
+        "height": 789
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_shape1.png",
+        "category": "art",
+        "width": 300,
+        "height": 282
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_shape2.png",
+        "category": "art",
+        "width": 888,
+        "height": 777
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_cherry.png",
+        "category": "art",
+        "width": 306,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_hunt_two.png",
+        "category": "art",
+        "width": 247,
+        "height": 192
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_oatchi_top.jpg",
+        "category": "art",
+        "width": 1576,
+        "height": 575
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_nightbg.jpg",
+        "category": "art",
+        "width": 1367,
+        "height": 1324
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pikmin4/CI_NSwitch_Pikmin4_crsl_06.png",
+        "category": "art",
+        "width": 518,
+        "height": 691
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=1_NMhOY_eW4",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/1_NMhOY_eW4/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=0g9XqTfTDw0",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/0g9XqTfTDw0/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Pikmin-4-2267217.html",
+        "updatedAt": "2026-12-29T18:45:54.970Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pikmin-4",
+        "updatedAt": "2026-12-29T18:45:54.970Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_Pikmin4_image500w.jpg"
+  }
+}

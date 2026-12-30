@@ -1,0 +1,26 @@
+{
+  "id": "prd_cat_lego-batman-legacy-of-the-dark-knight-deluxe-edition",
+  "slug": "lego-batman-legacy-of-the-dark-knight-deluxe-edition",
+  "title": "LEGO Batman: Legacy of the Dark Knight – Deluxe Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:50:58.417Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "TT Games",
+    "publisher": "WB Games",
+    "releaseDate": "2026-09-18",
+    "genres": [
+      "Action"
+    ],
+    "numberOfPlayers": "1 - 2",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lego-batman-legacy-of-the-dark-knight-deluxe-edition",
+        "updatedAt": "2026-12-29T22:50:58.533Z"
+      }
+    ]
+  }
+}

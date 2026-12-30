@@ -1,0 +1,88 @@
+{
+  "id": "prd_cat_hello-kitty-island-adventure",
+  "slug": "hello-kitty-island-adventure",
+  "title": "Hello Kitty Island Adventure",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:26:27.786Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Sunblink",
+    "publisher": "Sunblink",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Lifestyle"
+    ],
+    "completionMain": 26,
+    "completionExtras": 74,
+    "completionAll": 215,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-01-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "4.9 GB",
+    "downloadSizeGb": 4.9,
+    "numberOfPlayers": "Single System (1), Online (1-2)",
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hellokittyislandadventure/2x1_HelloKittyIslandAdventure_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hellokittyislandadventure/nswitchds_hellokittyislandadventure/HelloKittyIslandAdventure_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109159/1e4f4a9b17bcbe2f2b0ff4cdc3cbffedc86fc6378a69009067a5b4a0371eaa90",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109159/d90032d33a19100a6ab97184f990376d99f2ec5bb25b31c93c1f42e032d5c170",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109159/f2b8fa984d0b07808d671f4e58c094bc459fe94fb20fae582a014df176e51b04",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109159/c845d4b53cbc629d215847d8cbc3aca9411f235b48ea8813d150d88e61d4c48f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109159/527875949fca13e022fac0c628a32119067d24d5403c451dd6c848adb1eb5e17",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000109159/d5f3b3754ce2b014ff31ed0f74c2daba91f560b11c78ad7526c493cd8520ae26",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hello-Kitty-Island-Adventure-2720061.html",
+        "updatedAt": "2026-12-29T19:06:09.542Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hello-kitty-island-adventure",
+        "updatedAt": "2026-12-29T19:06:09.542Z"
+      }
+    ]
+  }
+}

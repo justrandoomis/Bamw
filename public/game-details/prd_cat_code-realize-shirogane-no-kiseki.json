@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_code-realize-shirogane-no-kiseki",
+  "slug": "code-realize-shirogane-no-kiseki",
+  "title": "Code: Realize ~Shirogane no Kiseki~",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:14:28.233Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf29d35b2/products/D70010000028276/heroBanner/f2689cafb46c81f4bd08390ff0cf23b6efd8923b030f2a083295b106545a88a4.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe5e66cd9/products/D70010000028276/squareHeroBanner/e6d1c39472dc79f72eb07232e5c975d68ae5f15ad25b9ee0f2447aa1ee5d691e.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa680b697/products/D70010000028276/screenShot/8186f8898ab79e1103b8103aefd74e3e8eeb12e7506153483116fb44831f6bea.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw7735b807/products/D70010000028276/screenShot/7602417398bc6b41661e352826947f452d39559f149d3a2e42535d1206688e16.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa83101a7/products/D70010000028276/screenShot/d8cbda5b781f44012f5aa44ace9dfe56bfe2d143388a78e3cf27b6646c624ab5.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0ce6417a/products/D70010000028276/screenShot/d3366bec1bc7788381900ce5851d295e7741de232613f48e453adc5f2ad9e52b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe347f926/products/D70010000028276/screenShot/40fc5fadb260a6a21e618c911c555401bed005601a0aee00922f1610c9986da0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5b20ef30/products/D70010000028276/screenShot/b57b0af705db26220b0d9854d148ce70f5ee930b3d38592562ba9bb4f0d4ca24.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000028276",
+        "updatedAt": "2026-12-29T21:13:53.454Z"
+      }
+    ]
+  }
+}

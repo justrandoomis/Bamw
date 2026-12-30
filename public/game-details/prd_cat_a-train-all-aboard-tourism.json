@@ -1,0 +1,65 @@
+{
+  "id": "prd_cat_a-train-all-aboard-tourism",
+  "slug": "a-train-all-aboard-tourism",
+  "title": "A-Train: All Aboard! Tourism",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:25:21.043Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ARTDINK",
+    "publisher": "ARTDINK",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 65,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104151/0789bd356b897074e1833736eeea614f0c391b5c040d13d7faf8208f88b3a360",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104151/4446c5163f66d3050fef5ac3c7667582616a3031d587d36618d7167450adab6b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104151/50b2f2c34eb40b5fa4ac7dbdd6e19f761fa5938e31837b9ecdd81ccdcd1d5b43",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104151/579a56733b9dae57b0c3c51588c55032a5587feb0d8c78358d3f652814acebf3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104151/dcde3dd66a2633bb416249dbd8062242be0c647cc12a8a674affe044de7fbcfd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104151/c07e4fb046aedf6cf40c44edaf7896e56af89a18558441130d04f7048847cbcc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/a-train-all-aboard-tourism",
+        "updatedAt": "2026-12-29T19:05:06.097Z"
+      }
+    ]
+  }
+}

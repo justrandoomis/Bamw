@@ -1,0 +1,153 @@
+{
+  "id": "prd_cat_code-realize-wintertide-miracles",
+  "slug": "code-realize-wintertide-miracles",
+  "title": "Code: Realize ~Wintertide Miracles~",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:13:12.481Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Idea Factory",
+    "publisher": "Aksys Games",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 22,
+    "completionAll": 27,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/code-realize-wintertide-miracles-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-02-25",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "5.1 GB",
+    "downloadSizeGb": 5.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_CodeRealizeWintertideMiracles_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizewintertidemiracles/NSwitch_CodeRealizeWintertideMiracles_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizewintertidemiracles/NSwitch_CodeRealizeWintertideMiracles_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizewintertidemiracles/NSwitch_CodeRealizeWintertideMiracles_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizewintertidemiracles/NSwitch_CodeRealizeWintertideMiracles_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizewintertidemiracles/NSwitch_CodeRealizeWintertideMiracles_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizewintertidemiracles/NSwitch_CodeRealizeWintertideMiracles_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035592/3c82c3624e3516850febd1962e3835e0cf585f2198de4e026bb1fb0a16c4103d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035592/f11dda481d8ad225414ea04a6b4a2e27d59ca3baf4c06039cbb7c7295a53fdba",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035592/3bb9ba70c6dc9efa554c340aa2ca904dbf7e77755b7111d5ff9f6366c3dc99d3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035592/e9687bfacd339eaec23ab951de375fa7209d9e257be1f34c0a97b7f76011e284",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035592/0417fa3566bc1f3788f95e67b02c82d691086f60732f1bb0e5868bd52f88bed8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jufzruhp3oou82lp78gw.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000035592/Video/e28f4c2c3ac1b0f5576b086b41aaef492b4a79634542aab4460f682f8dff0257.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000035592/Video/e28f4c2c3ac1b0f5576b086b41aaef492b4a79634542aab4460f682f8dff0257.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Code-Realize-Wintertide-Miracles--1910448.html",
+        "updatedAt": "2026-12-29T20:54:23.658Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/code-realize-wintertide-miracles-switch/",
+        "updatedAt": "2026-12-29T20:54:23.658Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/code-realize-wintertide-miracles",
+        "updatedAt": "2026-12-29T20:54:23.658Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A2DHA.jpg",
+        "updatedAt": "2026-12-30T00:13:12.481Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA2DHB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_CodeRealizeWintertideMiracles_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_CodeRealizeWintertideMiracles_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A2DHA-US-0cc8c40ce0a5.jpg"
+  }
+}

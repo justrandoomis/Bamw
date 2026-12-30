@@ -1,0 +1,87 @@
+{
+  "id": "prd_cat_moomin-midsummer-madness-switch-2",
+  "slug": "moomin-midsummer-madness-switch-2",
+  "title": "Moomin: Midsummer Madness [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:30.060Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Crossbridge Game Studios",
+    "publisher": "Shochiku",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionAll": 5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/moomin-midsummer-madness-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-11-12",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "799.0 MB",
+    "downloadSizeGb": 0.7802734375,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/byrmegmgfbx5e9qtrvtg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132135/079bfe9de195e144c5f0af2547c1dba3c10bbdc75cf6aac2b62d389ac33f6e5f",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/xco0bmgiaetbcgmxr9il",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/wjahuqzfe7z9zm5jljpx",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ta85m2y4ia4kwixy543o",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/optyrds07z6egmeuwnrg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/xwl2xszhnvbvlau0odcx",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/qurgceexotv60signbtv",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Moomin-Midsummer-Madness-3216822.html",
+        "updatedAt": "2026-12-29T22:42:58.253Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/moomin-midsummer-madness-switch-2/",
+        "updatedAt": "2026-12-29T22:42:58.253Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/moomin-midsummer-madness",
+        "updatedAt": "2026-12-29T22:42:58.253Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

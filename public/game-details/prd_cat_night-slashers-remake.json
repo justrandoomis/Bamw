@@ -1,0 +1,139 @@
+{
+  "id": "prd_cat_night-slashers-remake",
+  "slug": "night-slashers-remake",
+  "title": "Night Slashers: Remake",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:47:44.218Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Storm Trident",
+    "publisher": "Forever Entertainment",
+    "genres": [
+      "Action",
+      "Fighting"
+    ],
+    "completionMain": 1,
+    "completionExtras": 1,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/night-slashers-remake-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-09-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_NightSlashersRemake_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_nightslashersremake/NSwitchDS_NightSlashersRemake_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_nightslashersremake/NSwitchDS_NightSlashersRemake_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_nightslashersremake/NSwitchDS_NightSlashersRemake_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_nightslashersremake/NSwitchDS_NightSlashersRemake_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084429/8ea7421966830f39e8f13d0506697b2f77ca04263c955e9ed31166ab72fa43f1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084429/29afaea5a416053b91843e6ffd522fcf770e513aa76d52b05c7bc23bee913531",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084429/d01fe9eeb38eb6cb4430ea491c36c0641175ec67e88f316541e0e01da7c06aea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084429/68b5e2e7df3b5759d8aed3c26e37ea6ab61a20df764dcb75a55331e67b38dd16",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084429/Video/cb84fcdcac6bed4dc75a44f91af1a93a774b2e95cce220d42215ff3304e03d70.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084429/Video/cb84fcdcac6bed4dc75a44f91af1a93a774b2e95cce220d42215ff3304e03d70.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084429/Video/461ba77b39b897f78f0bb50ac4fa93de4deabd2723baa65288fad0937da642e1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084429/Video/461ba77b39b897f78f0bb50ac4fa93de4deabd2723baa65288fad0937da642e1.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Night-Slashers-Remake-2657714.html",
+        "updatedAt": "2026-12-29T19:31:02.617Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/night-slashers-remake-switch/",
+        "updatedAt": "2026-12-29T19:31:02.617Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/night-slashers-remake",
+        "updatedAt": "2026-12-29T19:31:02.617Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (JA)",
+        "nameEn": "GameTDB sleeve (JA)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/JA/BKNNA.jpg",
+        "updatedAt": "2026-12-29T23:47:44.218Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_NightSlashersRemake_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BKNNA-JA-d68b9390ca48.jpg"
+  }
+}

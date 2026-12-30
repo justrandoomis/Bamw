@@ -1,0 +1,70 @@
+{
+  "id": "prd_cat_rune-factory-guardians-of-azuma",
+  "slug": "rune-factory-guardians-of-azuma",
+  "title": "Rune Factory: Guardians of Azuma",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:52:59.239Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Marvelous",
+    "publisher": "Marvelous",
+    "releaseDate": "2025-06-05",
+    "genres": [
+      "Action",
+      "Role-Playing",
+      "Simulation"
+    ],
+    "completionMain": 36.5,
+    "completionExtras": 59,
+    "completionAll": 85.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000096463/7b456e75067543bbb0b0cff09396bd4e413eaa1af3dfbbe0ebb23b17b3440c53",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000096463/c9a497ae82ed2ad7355e4c7539914de071d10ad99be62755e9f164a5fbcd1f35",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000096463/62fef91722be16eaee51cad215e518c63ba17107d8b748ff6aa314f8d733271c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000096463/5e79e91fa8109ac445bc0d7d953270ed649141a0a313de86971ad9308461abd1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000096463/5e9e243cfd93f132715c2fb3c04d183755d54e5467aee74a9d295d7c40eefd23",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000096463/6ac0332f4f955e9293562ece1842313fd7075e2e9a8cd13e052db213e3c95567",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rune-factory-guardians-of-azuma",
+        "updatedAt": "2026-12-29T18:34:37.828Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,612 @@
+{
+  "id": "prd_cat_warioware-move-it",
+  "slug": "warioware-move-it",
+  "title": "WarioWare: Move It!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:54:27.968Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Party"
+    ],
+    "completionMain": 2,
+    "completionExtras": 3.5,
+    "completionAll": 6,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/warioware-move-it-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-11-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoPlayModes": "Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_WarioWareMoveIt_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wariowaremoveit/NSwitch_WarioWareMoveIt_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068678/4f203474c3b2718f3abdc92dc0ac8593a78840f68a1350c981a955a3680d7d67",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068678/b89ff84b30d9e99465c55be6a3c81c516852e63b6c071360efbdabfc3a272afd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068678/7a3d80e1755e311465293e1b9883202d3e6b48d2f82d717d958d8a4e3911b98b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068678/308c0d791075fd4fddbc754662572e4b76c8e257f71bec4127cdac932f20c692",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068678/f9078164d66520f35a30bb6f8010a30bde26eed68492f6d86943d01d6ed0f952",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068678/b34905c7c96b2b225959f86badb068056a0b3acdda1bb84fbaac1c8ab975ddd1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/char_wario1.png",
+        "category": "characters",
+        "width": 1000,
+        "height": 1000
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/Coop_05.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/Coop_07.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/mgame_xs_punch.jpg",
+        "category": "art",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/Coop_01.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/Coop_13.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/path10275.png",
+        "category": "art",
+        "width": 1342,
+        "height": 1342
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char_6.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char_1.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char9.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char17.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char14.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char_7.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char_2.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char15.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char18.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char16.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char8.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char_3.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char_4.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char11.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char_5.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char12.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char13.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/ticker_char10.png",
+        "category": "characters",
+        "width": 400,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_Locomotion_03.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_SuperMario3_02.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_Shell_Shine_01.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_Safe_knacker_02.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_Thigh_fishing_01.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_wiper_wave.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_batter_up.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_Nintendogs.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_comedy_of_manners.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_broom_ride.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_hour_hands.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_Fresh_squeezed.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_lowball_glass.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_Obedience_school.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_plain_dealer.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_Air_guitarist.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_Spirit_sense.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_UK_Plugging_the_leaks.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/char6.png",
+        "category": "characters",
+        "width": 312,
+        "height": 312
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/strapin.jpg",
+        "category": "art",
+        "width": 331,
+        "height": 331
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/char2.png",
+        "category": "characters",
+        "width": 309,
+        "height": 305
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/char3.png",
+        "category": "characters",
+        "width": 498,
+        "height": 567
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_NotAQuietHoliday.jpg",
+        "category": "art",
+        "width": 820,
+        "height": 461
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/Coop_03.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_PartyMode_Doctor_06.jpg",
+        "category": "art",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_PartyMode_Galactic_conquest_06.jpg",
+        "category": "art",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_PartyMode_Go_the_distance_02.jpg",
+        "category": "art",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_PartyMode_Medusa_march_10.jpg",
+        "category": "art",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/char4.png",
+        "category": "characters",
+        "width": 462,
+        "height": 462
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_Megagame_muscle_01.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_Switching_gear_01.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_Showdown_05.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_Copycat_03.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/WarioWareMI_Double_act_03.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/mgame_lg_rope.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/mgame_lg_prison.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_wariowariomoveit/char5.png",
+        "category": "characters",
+        "width": 560,
+        "height": 498
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=XQIEA6dAYYU",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/XQIEA6dAYYU/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=8sUP7pZJNM8",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_WarioWareMoveIt_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068678/Video/e7b98cb81abcdc95daa356bd2b97bcc0d2f7bd54d7fea437501eda6c8b089760.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068678/Video/e7b98cb81abcdc95daa356bd2b97bcc0d2f7bd54d7fea437501eda6c8b089760.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068678/Video/19ffef174994d59e734f9614aa46e40b2f2251c102635d6a332f3e79408c2757.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068678/Video/19ffef174994d59e734f9614aa46e40b2f2251c102635d6a332f3e79408c2757.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068678/Video/a646c0f3d378337b27e8f25aada52d51cf33bb065c49e0357363642c37364a49.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068678/Video/a646c0f3d378337b27e8f25aada52d51cf33bb065c49e0357363642c37364a49.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/WarioWare-Move-It--2403866.html",
+        "updatedAt": "2026-12-29T18:37:13.622Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/warioware-move-it-switch/",
+        "updatedAt": "2026-12-29T18:37:13.622Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/warioware-move-it",
+        "updatedAt": "2026-12-29T18:37:13.622Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A9QEA.jpg",
+        "updatedAt": "2026-12-29T22:54:27.968Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA9QEA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_WarioWareMoveIt_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A9QEA-US-5b4f3cdb4206.jpg"
+  }
+}

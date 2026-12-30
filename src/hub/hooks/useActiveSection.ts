@@ -1,38 +1,41 @@
 import { useEffect, useState } from "react";
 
-/**
- * Tracks which section is currently under the sticky nav so the section rail
- * can highlight it. Uses a top-anchored root margin rather than midpoint
- * detection, which keeps the highlight in step with what the user reads.
- */
-export function useActiveSection(ids: string[], offset = 120): string | null {
+/** Use current positions, including short sections, loader layout shifts and the page end. */
+export function useActiveSection(ids: string[], offset = 128): string | null {
   const [active, setActive] = useState<string | null>(ids[0] ?? null);
 
   useEffect(() => {
-    if (ids.length === 0 || typeof IntersectionObserver === "undefined") return;
-
-    const visible = new Map<string, number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.set(entry.target.id, entry.boundingClientRect.top);
-          else visible.delete(entry.target.id);
-        }
-        if (visible.size === 0) return;
-        // Closest to the top edge of the reading area wins.
-        const next = [...visible.entries()].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]))[0];
-        if (next) setActive(next[0]);
-      },
-      { rootMargin: `-${offset}px 0px -55% 0px`, threshold: [0, 0.15] },
-    );
-
-    const nodes = ids
+    const sections = ids
       .map((id) => document.getElementById(id))
-      .filter((node): node is HTMLElement => Boolean(node));
-    nodes.forEach((node) => observer.observe(node));
-
-    return () => observer.disconnect();
+      .filter((el): el is HTMLElement => !!el);
+    if (!sections.length) return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const atBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atBottom
+        ? sections[sections.length - 1]
+        : ([...sections].reverse().find((el) => el.getBoundingClientRect().top <= offset) ??
+          sections[0]);
+      setActive(current?.id ?? null);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : undefined;
+    sections.forEach((section) => observer?.observe(section));
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer?.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [ids, offset]);
 
-  return active;
+  return active && ids.includes(active) ? active : (ids[0] ?? null);
 }

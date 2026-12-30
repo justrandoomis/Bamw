@@ -1,0 +1,144 @@
+{
+  "id": "prd_cat_human-fall-flat",
+  "slug": "human-fall-flat",
+  "title": "Human: Fall Flat",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:50:07.468Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "No Brakes Games",
+    "publisher": "Curve Digital",
+    "genres": [
+      "Puzzle",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 12.5,
+    "completionAll": 26,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2017-12-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.2 GB",
+    "downloadSizeGb": 2.2,
+    "numberOfPlayers": "Single System (1-2), Local Wireless (1-8), Online (1-8)",
+    "mpLocalPlayers": "1-8",
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": "1-8",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_HumanFallFlat_V2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_humanfallflat/NSwitch_HumanFallFlat_07.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_humanfallflat/NSwitch_HumanFallFlat_08.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_humanfallflat/NSwitch_HumanFallFlat_09.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_humanfallflat/NSwitch_HumanFallFlat_10.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_humanfallflat/NSwitch_HumanFallFlat_11.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_humanfallflat/NSwitch_HumanFallFlat_12.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122064/f50443b8c423e9b74121a66530ccbf761cb08d2edea0720a419906c56e787a2c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122064/46c603c5f09918805590d27e4e4a29f7d0897a650e511348a83fb162e21b229f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122064/3bcdc6a860ba5e34761ad1e2aa864b6777cfab8b1b3584792d1193cb82a06c7f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122064/fbf9143058ef830588e7465b03d25b419de78f295fbf55c4e4637d7354f6004b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122064/dd1d8a92c4fc8f2e0ed49df1058c8b8582955ef916dd4d651bc849d126ce91ce",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122064/c7ca233b67d325d0e2512eb30cfb20d27c9726b239c9d66455a554b81a38727e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/fdeftsvbpkclrx8dillz.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/o25r3cbq4xmiuzcofwbm.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Human-Fall-Flat-1313380.html",
+        "updatedAt": "2026-12-29T18:29:32.340Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/human-fall-flat",
+        "updatedAt": "2026-12-29T18:29:32.340Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AFJWA.jpg",
+        "updatedAt": "2026-12-29T22:50:07.468Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAFJWA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_HumanFallFlat_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_HumanFallFlat_V2_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AFJWA-US-858fb82b5bfc.jpg"
+  }
+}

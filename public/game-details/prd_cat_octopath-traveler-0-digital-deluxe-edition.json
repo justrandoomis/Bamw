@@ -1,0 +1,65 @@
+{
+  "id": "prd_cat_octopath-traveler-0-digital-deluxe-edition",
+  "slug": "octopath-traveler-0-digital-deluxe-edition",
+  "title": "OCTOPATH TRAVELER 0 – Digital Deluxe Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:15:06.594Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "DOKIDOKI GROOVE WORKS , Square Enix",
+    "publisher": "SQUARE ENIX",
+    "releaseDate": "2025-12-04",
+    "genres": [
+      "Role-Playing"
+    ],
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000030244/1ebdcd5de694e7141134e63157632e0de916abba183ece712338b805d9f62c9f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000030244/048c4f242bb259fa24ab343e48502908e74bbe9b67184e1120448c8bf4bce003",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000030244/c75283af27dc2d7f03c4644b187362bf9326e7dcce9fa0d6c856e027f82cfa79",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000030244/0c25f72af35d25194c8b46dde8bfdbbb0890d7b61263b3092d12b8a3c4ba9230",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000030244/76162761988e49ab122e60b5d2fbb767ae8f91de39a1c6b843a86730b7c5ecf1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000030244/65146327d8195518feba3b11ce0e111c5d31710d1f134da61db8b22e3e4c86d7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/octopath-traveler-0-digital-deluxe-edition",
+        "updatedAt": "2026-12-29T18:56:21.669Z"
+      }
+    ]
+  }
+}

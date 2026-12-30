@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_cross-channel-for-all-people",
+  "slug": "cross-channel-for-all-people",
+  "title": "CROSS CHANNEL: For all people",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:14:46.478Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw69b9aa38/products/D70010000033351/heroBanner/d5407f0502f53137b29c5b7633a84301876950ff3f9a9d5b0431d02cf448282f.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2cb9b62f/products/D70010000033351/squareHeroBanner/b875e6e08f346f670637aad5f7872a6786183710179c4f5cc05bec13e7349853.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwee43ef4a/products/D70010000033351/screenShot/405554a3c279c5ad871d4b9d5423a27d7b1188f7545c9021ed5cad38ce6c6f7b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9c1e8b79/products/D70010000033351/screenShot/0f31fc020be890d1d1f55f5852f258c2939d6255d1223c14d3dfc9ea38e0c1a7.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwece66f39/products/D70010000033351/screenShot/9ea714c80b6d254303be1b90bc5a95a72cfb4ee58e9feb161cba4003e523d667.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd662c6c8/products/D70010000033351/screenShot/c3c6b2cbe983de6889208eff6cd111d2059c275a7d5c0ff1c9dda01494b91a78.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0a748a52/products/D70010000033351/screenShot/54b1d634b8f9edbb38df46aeac41cbee1ed0df37c587607ec67ab5c3bca7dd15.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa1aa1d50/products/D70010000033351/screenShot/33a9252d7af963bae0cac0a6b2b562c22f5614e0e40230a66e750ac12e8797b6.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000033351",
+        "updatedAt": "2026-12-29T21:14:17.036Z"
+      }
+    ]
+  }
+}

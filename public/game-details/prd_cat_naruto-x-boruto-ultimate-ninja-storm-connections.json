@@ -1,0 +1,204 @@
+{
+  "id": "prd_cat_naruto-x-boruto-ultimate-ninja-storm-connections",
+  "slug": "naruto-x-boruto-ultimate-ninja-storm-connections",
+  "title": "NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:51:43.655Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CyberConnect2 Co., Ltd.",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fighting"
+    ],
+    "completionMain": 8.5,
+    "completionExtras": 17.5,
+    "completionAll": 29,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/naruto-x-boruto-ultimate-ninja-storm-connections-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-11-17",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Russian",
+    "languages": "English, Spanish, French, German, Italian, Russian",
+    "nintendoCloudSaves": true,
+    "size": "16.6 GB",
+    "downloadSizeGb": 16.6,
+    "numberOfPlayers": "Single System (1-2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-2",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_NarutoXBorutoUltimateNinjaStormConnections_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_narutoxborutoultimateninjastormconnections/NSwitch_NarutoXBorutoUltimateNinjaStormConnections_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_narutoxborutoultimateninjastormconnections/NSwitch_NarutoXBorutoUltimateNinjaStormConnections_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_narutoxborutoultimateninjastormconnections/NSwitch_NarutoXBorutoUltimateNinjaStormConnections_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_narutoxborutoultimateninjastormconnections/NSwitch_NarutoXBorutoUltimateNinjaStormConnections_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_narutoxborutoultimateninjastormconnections/NSwitch_NarutoXBorutoUltimateNinjaStormConnections_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_narutoxborutoultimateninjastormconnections/NSwitch_NarutoXBorutoUltimateNinjaStormConnections_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056876/4cc02c2e2200851e805ae3a46245a3eabd35f19d94bfa3d7750cb4c8cbcca9fb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056876/1d2bcc3b1d98fd494130e5281bce8741698c0d3f19e796ddb2b4ef1e151b7f5d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056876/438ea4f25e925132a3a0df3f4986d9c7e74e0d56911fd9d95ea02779a52b997d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056876/fa9d408934e64f3b411d65722bc36178494e31e26f852cc531ce4286e6ff5949",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056876/3e44d246b34fb8c34d48aebfdd10a29f65c61a1aede897e95337378570f9845a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056876/Video/70ac6df0d113e65fe852e634b95985e0ab1676954fedc77254095405423c8531.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000056876/Video/70ac6df0d113e65fe852e634b95985e0ab1676954fedc77254095405423c8531.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/NARUTO-X-BORUTO-ULTIMATE-NINJA-STORM-CONNECTIONS-2448517.html",
+        "updatedAt": "2026-12-29T18:32:08.393Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/naruto-x-boruto-ultimate-ninja-storm-connections-switch/",
+        "updatedAt": "2026-12-29T18:32:08.393Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/naruto-x-boruto-ultimate-ninja-storm-connections",
+        "updatedAt": "2026-12-29T18:32:08.393Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A9VZB.jpg",
+        "updatedAt": "2026-12-29T22:51:43.655Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "NBUNSC - Pre-Order Pack"
+      },
+      {
+        "name": "NBUNSC - Naruto Uzumaki (The Great Ninja War: End)"
+      },
+      {
+        "name": "NBUNSC - Kakashi Hatake (Maskless)"
+      },
+      {
+        "name": "NBUNSC - Costume & Accessory Pack"
+      },
+      {
+        "name": "NBUNSC - DLC Pack 1"
+      },
+      {
+        "name": "NBUNSC - DLC Pack 2"
+      },
+      {
+        "name": "NBUNSC - DLC Pack 3"
+      },
+      {
+        "name": "NBUNSC - DLC Pack 4"
+      },
+      {
+        "name": "NBUNSC - DLC Pack 5"
+      },
+      {
+        "name": "NBUNSC - Nostalgic Anime Song & Item Pack"
+      },
+      {
+        "name": "NBUNSC - Voice Over Pack - Brazilian Portuguese"
+      },
+      {
+        "name": "NBUNSC - Voice Over Pack - Neutral Spanish"
+      },
+      {
+        "name": "NBUNSC - Voice Over Pack - French"
+      },
+      {
+        "name": "NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS - Season Pass"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_NarutoXBorutoUltimateNinjaStormConnections_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A9VZB-US-4b017d68cab1.jpg"
+  }
+}

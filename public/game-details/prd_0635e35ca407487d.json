@@ -1,0 +1,160 @@
+{
+  "id": "prd_0635e35ca407487d",
+  "slug": "persona-4-golden",
+  "title": "Persona 4 Golden",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:01:57.155Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ATLUS",
+    "publisher": "SEGA",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 67,
+    "completionExtras": 84.5,
+    "completionAll": 133,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/persona-4-golden-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2023-01-19",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "9.1 GB",
+    "downloadSizeGb": 9.1,
+    "numberOfPlayers": "Single System (1), Online (1-40)",
+    "mpOnlinePlayers": "1-40",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_Persona4Golden_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4golden/NSwitchDS_Persona4Golden_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4golden/NSwitchDS_Persona4Golden_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4golden/NSwitchDS_Persona4Golden_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4golden/NSwitchDS_Persona4Golden_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4golden/NSwitchDS_Persona4Golden_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_persona4golden/NSwitchDS_Persona4Golden_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060320/5b479ce03c4a76b85d82ce2ad2440469fbf7b870025f6fca067f2f263e67a069",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060320/affbe8cca2be4901b6c273bcb5fdd90f693f5747b9d8563c630a099f74721311",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060320/d989ab83178e5fd8db6e1f4a53b71d80d99851e40716e47018a165ccb303d6ef",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060320/86cf9a569ef5e609a353d87a948a1f1827d874244ef4df93884aa1af3649e81e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000060320/67129d60e90c62e1b8fc3dd9f488e1e8abcbc706f9b45d0432e22532dc28dee2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000060320/Video/5e04b42c5b57c31b8102691d14b2bfc57c50e26e1e54f4b13ffeb88748351b66.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000060320/Video/5e04b42c5b57c31b8102691d14b2bfc57c50e26e1e54f4b13ffeb88748351b66.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Persona-4-Golden-2232935.html",
+        "updatedAt": "2026-12-29T18:47:10.743Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/persona-4-golden-switch/",
+        "updatedAt": "2026-12-29T18:47:10.743Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/persona-4-golden",
+        "updatedAt": "2026-12-29T18:47:10.743Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A4TQA.jpg",
+        "updatedAt": "2026-12-29T23:01:57.155Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA4TQA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_Persona4Golden_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A4TQA-US-2dcc4669c0d2.jpg"
+  }
+}

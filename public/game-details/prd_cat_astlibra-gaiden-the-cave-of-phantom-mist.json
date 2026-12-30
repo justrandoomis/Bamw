@@ -1,0 +1,149 @@
+{
+  "id": "prd_cat_astlibra-gaiden-the-cave-of-phantom-mist",
+  "slug": "astlibra-gaiden-the-cave-of-phantom-mist",
+  "title": "ASTLIBRA Gaiden: The Cave of Phantom Mist",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:11:28.242Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Treasure Boy",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 19,
+    "completionExtras": 22,
+    "completionAll": 23.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/astlibra-gaiden-the-cave-of-phantom-mist-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-10-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/astlibragaidenthecaveofphantommist/2x1_AstlibraGaidenTheCaveOfPhantomMist_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/astlibragaidenthecaveofphantommist/nswitchds_astlibragaidenthecaveofphantommist/AstlibraGaidenTheCaveOfPhantomMist_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/astlibragaidenthecaveofphantommist/nswitchds_astlibragaidenthecaveofphantommist/AstlibraGaidenTheCaveOfPhantomMist_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/astlibragaidenthecaveofphantommist/nswitchds_astlibragaidenthecaveofphantommist/AstlibraGaidenTheCaveOfPhantomMist_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/astlibragaidenthecaveofphantommist/nswitchds_astlibragaidenthecaveofphantommist/AstlibraGaidenTheCaveOfPhantomMist_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/astlibragaidenthecaveofphantommist/nswitchds_astlibragaidenthecaveofphantommist/AstlibraGaidenTheCaveOfPhantomMist_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/astlibragaidenthecaveofphantommist/nswitchds_astlibragaidenthecaveofphantommist/AstlibraGaidenTheCaveOfPhantomMist_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079265/2425a35a333e4946cfe1d6956065d98321d2347bc8b1bacba7df89dd89bf89da",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079265/93c5347a4e48b84e169337f7a05ce55a5f67422c9bcd948a1ef3be62982a5a5f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079265/3050078903e59fffeacca4ac10df15c026a83efbd3c6b316446c1e52ce3892ef",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/qo54pzrdubo6xsuaxx33.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/qo54pzrdubo6xsuaxx33.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/ASTLIBRA-Gaiden-The-Cave-of-Phantom-Mist-2670553.html",
+        "updatedAt": "2026-12-29T21:10:37.154Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/astlibra-gaiden-the-cave-of-phantom-mist-switch/",
+        "updatedAt": "2026-12-29T21:10:37.154Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/astlibra-gaiden-the-cave-of-phantom-mist",
+        "updatedAt": "2026-12-29T21:10:37.154Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/astlibragaidenthecaveofphantommist/1x1_AstlibraGaidenTheCaveOfPhantomMist_image500w.jpg"
+  }
+}

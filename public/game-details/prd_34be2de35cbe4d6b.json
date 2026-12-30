@@ -1,0 +1,658 @@
+{
+  "id": "prd_34be2de35cbe4d6b",
+  "slug": "mario-kart-world",
+  "title": "Mario Kart World [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:13:45.423Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Party",
+      "Racing"
+    ],
+    "completionMain": 4,
+    "completionExtras": 16.5,
+    "completionAll": 56.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mario-kart-world-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "nintendoCloudSaves": true,
+    "size": "22.3 GB",
+    "downloadSizeGb": 22.3,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-8), Online (2-24)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/16x9_MarioKartWorld_image1280w.png",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_01.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_02.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_03.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_04.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_05.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_06.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_07.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_08.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_09.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_10.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_11.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_12.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_13.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_14.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_15.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_16.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_17.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_18.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_19.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_20.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_21.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_22.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_23.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_24.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_25.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_26.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_27.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_28.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_29.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_30.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_31.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_32.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_33.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_34.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_35.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_36.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/nswitch2_mariokartworld/MarioKartWorld_37.jpg",
+        "width": 3840,
+        "height": 2160,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Intro_Sideimg_01.webp",
+        "category": "art",
+        "width": 700,
+        "height": 651
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Intro_Sideimg_02.webp",
+        "category": "art",
+        "width": 611,
+        "height": 936
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Headline_EN.webp",
+        "category": "art",
+        "width": 672,
+        "height": 189
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Scr_01.webp",
+        "category": "screenshot",
+        "width": 475,
+        "height": 261
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Scr_02.webp",
+        "category": "screenshot",
+        "width": 475,
+        "height": 261
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Scr_03.webp",
+        "category": "screenshot",
+        "width": 475,
+        "height": 261
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Scr_04.webp",
+        "category": "screenshot",
+        "width": 475,
+        "height": 261
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Map_Full.webp",
+        "category": "art",
+        "width": 1160,
+        "height": 1153
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Sideimg_01.webp",
+        "category": "art",
+        "width": 1169,
+        "height": 759
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Map_Inner.webp",
+        "category": "art",
+        "width": 2674,
+        "height": 2339
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Map_Stages.webp",
+        "category": "art",
+        "width": 2674,
+        "height": 2339
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Sideimg_02.webp",
+        "category": "art",
+        "width": 485,
+        "height": 517
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Map_Roads.webp",
+        "category": "art",
+        "width": 2674,
+        "height": 2339
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Beyond_Route_02.gif",
+        "category": "art",
+        "width": 330,
+        "height": 640
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_World_Beyond_Route_03.gif",
+        "category": "art",
+        "width": 326,
+        "height": 703
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_Sideimg.webp",
+        "category": "art",
+        "width": 642,
+        "height": 765
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_Headline_EN_NL.webp",
+        "category": "art",
+        "width": 508,
+        "height": 147
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_GrandPrix_Video_Square_01.webp",
+        "category": "art",
+        "width": 376,
+        "height": 259
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_GrandPrix_Video_Square_02.gif",
+        "category": "art",
+        "width": 376,
+        "height": 259
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_GrandPrix_Video_Square_03.gif",
+        "category": "art",
+        "width": 376,
+        "height": 259
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_GrandPrix_Video_Square_04.gif",
+        "category": "art",
+        "width": 376,
+        "height": 259
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_KnockoutTour_Video_Square_01.gif",
+        "category": "art",
+        "width": 376,
+        "height": 259
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_KnockoutTour_Video_Square_02.gif",
+        "category": "art",
+        "width": 376,
+        "height": 259
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_KnockoutTour_Video_Square_03.gif",
+        "category": "art",
+        "width": 376,
+        "height": 259
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_KnockoutTour_Video_Square_04.gif",
+        "category": "art",
+        "width": 376,
+        "height": 259
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_KnockoutTour_Video_Square_05.gif",
+        "category": "art",
+        "width": 376,
+        "height": 259
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Roam_Scr_02.webp",
+        "category": "screenshot",
+        "width": 367,
+        "height": 228
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Roam_Scr_03.webp",
+        "category": "screenshot",
+        "width": 367,
+        "height": 228
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Roam_Scr_04.webp",
+        "category": "screenshot",
+        "width": 367,
+        "height": 228
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Racer_Mario.webp",
+        "category": "art",
+        "width": 1024,
+        "height": 1058
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Drivers_Headline_EN.webp",
+        "category": "art",
+        "width": 708,
+        "height": 277
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Item_Sideimg_01.webp",
+        "category": "art",
+        "width": 264,
+        "height": 254
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Item_Sideimg_02.webp",
+        "category": "art",
+        "width": 264,
+        "height": 254
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Items_Headline_EN_mobile.webp",
+        "category": "art",
+        "width": 671,
+        "height": 247
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Play_Sideimg.webp",
+        "category": "art",
+        "width": 890,
+        "height": 859
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Play_Headline_EN.webp",
+        "category": "art",
+        "width": 720,
+        "height": 285
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Play_Scr_01.webp",
+        "category": "screenshot",
+        "width": 695,
+        "height": 547
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Hardware_Sideimg_01.webp",
+        "category": "art",
+        "width": 501,
+        "height": 237
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Play_Scr_04.webp",
+        "category": "screenshot",
+        "width": 704,
+        "height": 389
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Play_Scr_02.webp",
+        "category": "screenshot",
+        "width": 575,
+        "height": 378
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Play_Scr_03.webp",
+        "category": "screenshot",
+        "width": 695,
+        "height": 429
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Hardware_Sideimg_05.webp",
+        "category": "art",
+        "width": 479,
+        "height": 374
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Hardware_Sideimg_03.webp",
+        "category": "art",
+        "width": 370,
+        "height": 205
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/1x1_NSwitch2_MarioKartWorld.jpg",
+        "category": "art",
+        "width": 380,
+        "height": 380
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Roam_GalleryStrip_Mobile.webp",
+        "category": "art",
+        "width": 1147,
+        "height": 277
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_HeadlineStroke_Flame.webp",
+        "category": "art",
+        "width": 637,
+        "height": 155
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/MarioKartWorld_Modes_Vid_Sqr_Border.webp",
+        "category": "art",
+        "width": 413,
+        "height": 294
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=RLogERrKOrU",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariokartworld/16x9_MarioKartWorld_image1280w.png",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/p6quv2bfegzz4gdy03f2.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/qnjhatgqv7a0xmm408wp.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/vsxm3mnhe73h8hywrzuh.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/olcugtfrm3zozjbfaba5.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/xjbdcksnybrkrf4dfcfl.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/bnrkemyvxoertjt915kj.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/pyxfu76wun406bhcsfqz.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/bqiihn9ygpa7ec2bnwtl.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/ahwskkgd5i593vimprq6.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/rcny97se6j72kzwjfacz.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/i74inkksida1ufyba4nz.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/yfartxcpuuzso70umklg.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/ildrmfr1sggoacu5dlex.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/owzljpfkxb4tageexvr1.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/ruuaqgazt8xgeyvlbjfm.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/q_auto/f_auto/jlmynughzsuf3htugruf.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto/v1748423440/ihvvlwexq3hbk7wbk4dj.mp4#t=0.001",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095431/Video/edaafe8cf9163f9487f6cbc0b90a284a0a61ac85829fda0cc41f6f356cfed7f8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095431/Video/edaafe8cf9163f9487f6cbc0b90a284a0a61ac85829fda0cc41f6f356cfed7f8.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095431/Video/8efaed4c7433c40e7f516d6ddf3a920c2e2dc073bcad7776f04f97e25b6f0678.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095431/Video/8efaed4c7433c40e7f516d6ddf3a920c2e2dc073bcad7776f04f97e25b6f0678.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095431/Video/5e846126e2956d06d373814218a0f11b61ad6368406386fecaf69618c0b17ed6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095431/Video/5e846126e2956d06d373814218a0f11b61ad6368406386fecaf69618c0b17ed6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Mario-Kart-World-2790000.html",
+        "updatedAt": "2026-12-29T18:54:50.247Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mario-kart-world-switch-2/",
+        "updatedAt": "2026-12-29T18:54:50.247Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mario-kart-world",
+        "updatedAt": "2026-12-29T18:54:50.247Z"
+      }
+    ]
+  }
+}

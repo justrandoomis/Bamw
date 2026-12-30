@@ -1,0 +1,159 @@
+{
+  "id": "prd_cat_remnant-from-the-ashes",
+  "slug": "remnant-from-the-ashes",
+  "title": "Remnant: From the Ashes",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:34:51.909Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Gunfire Games & Saber",
+    "publisher": "THQ Nordic",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Shooter"
+    ],
+    "completionMain": 13.5,
+    "completionExtras": 21,
+    "completionAll": 60,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/remnant-from-the-ashes-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2023-03-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "8.1 GB",
+    "downloadSizeGb": 8.1,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-3), Online (1-3)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_RemnantFromTheAshes_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_remnantfromtheashes/NSwitch_RemnantFromTheAshes_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_remnantfromtheashes/NSwitch_RemnantFromTheAshes_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_remnantfromtheashes/NSwitch_RemnantFromTheAshes_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_remnantfromtheashes/NSwitch_RemnantFromTheAshes_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_remnantfromtheashes/NSwitch_RemnantFromTheAshes_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_remnantfromtheashes/NSwitch_RemnantFromTheAshes_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038005/Video/0515e814b44a131adec20d660590e61eb60f2694507332064d1e0eb63fa51a1f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038005/Video/0515e814b44a131adec20d660590e61eb60f2694507332064d1e0eb63fa51a1f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Remnant-From-the-Ashes-2338729.html",
+        "updatedAt": "2026-12-29T19:14:19.729Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/remnant-from-the-ashes-switch/",
+        "updatedAt": "2026-12-29T19:14:19.729Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/remnant-from-the-ashes",
+        "updatedAt": "2026-12-29T19:14:19.729Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A3C7A.jpg",
+        "updatedAt": "2026-12-29T23:34:51.909Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Remnant: From the Ashes - French Language Pack"
+      },
+      {
+        "name": "Remnant: From the Ashes - Italian Language Pack"
+      },
+      {
+        "name": "Remnant: From the Ashes - German Language Pack"
+      },
+      {
+        "name": "Remnant: From the Ashes - Spanish Language Pack"
+      },
+      {
+        "name": "Remnant: From the Ashes - Japanese Language Pack"
+      },
+      {
+        "name": "Remnant: From the Ashes - Russian Language Pack"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A3C7A-US-dc168a162a75.jpg"
+  }
+}

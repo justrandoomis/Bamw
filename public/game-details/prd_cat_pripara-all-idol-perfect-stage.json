@@ -1,0 +1,22 @@
+{
+  "id": "prd_cat_pripara-all-idol-perfect-stage",
+  "slug": "pripara-all-idol-perfect-stage",
+  "title": "PriPara: All Idol Perfect Stage!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T18:55:36.546Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "タカラトミーアーツ",
+    "releaseDate": "2018-03-22",
+    "numberOfPlayers": "1",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pripara-all-idol-perfect-stage",
+        "updatedAt": "2026-12-29T18:55:36.546Z"
+      }
+    ]
+  }
+}

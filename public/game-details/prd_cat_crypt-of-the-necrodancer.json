@@ -1,0 +1,138 @@
+{
+  "id": "prd_cat_crypt-of-the-necrodancer",
+  "slug": "crypt-of-the-necrodancer",
+  "title": "Crypt of the NecroDancer",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:44:10.463Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Brace Yourself Games",
+    "publisher": "Brace Yourself Games",
+    "genres": [
+      "Action",
+      "Music",
+      "RPG"
+    ],
+    "completionMain": 14,
+    "completionExtras": 26,
+    "completionAll": 393.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/crypt-of-the-necrodancer-nintendo-switch-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2018-02-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Crypt of the NecroDancer: SYNCHRONY"
+      },
+      {
+        "name": "Crypt of the NecroDancer: Hatsune Miku Character DLC"
+      },
+      {
+        "name": "Crypt of the NecroDancer: Shovel Knight Character DLC"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_CryptOfTheNecroDancerNintendoSwitchEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cryptofthenecrodancernintendoswitchedition/NSwitchDS_CryptOfTheNecrodancerNintendoSwitchEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cryptofthenecrodancernintendoswitchedition/NSwitchDS_CryptOfTheNecrodancerNintendoSwitchEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cryptofthenecrodancernintendoswitchedition/NSwitchDS_CryptOfTheNecrodancerNintendoSwitchEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cryptofthenecrodancernintendoswitchedition/NSwitchDS_CryptOfTheNecrodancerNintendoSwitchEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cryptofthenecrodancernintendoswitchedition/NSwitchDS_CryptOfTheNecrodancerNintendoSwitchEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003787/e5026c09c44f45eb7450c7e1e46e787a41d22e77690216b0021d71acb5538b66",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003787/feec219c5a2547bd7294d6f6ddbc16d45431af8badf5e1aefacd255addecebcc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/khhz9hxhpcgvzfmjvofl.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000003787/Video/604c78839fc6cda4075643774115f9df916620477ccfdcb126d3c3f41b93ad94.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000003787/Video/604c78839fc6cda4075643774115f9df916620477ccfdcb126d3c3f41b93ad94.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Crypt-of-the-NecroDancer-Nintendo-Switch-Edition-1337079.html",
+        "updatedAt": "2026-12-30T13:44:20.092Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/crypt-of-the-necrodancer-nintendo-switch-edition-switch/",
+        "updatedAt": "2026-12-30T13:44:20.092Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/crypt-of-the-necrodancer-nintendo-switch-edition",
+        "updatedAt": "2026-12-30T13:44:20.092Z"
+      }
+    ]
+  }
+}

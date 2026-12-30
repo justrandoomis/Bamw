@@ -1,0 +1,163 @@
+{
+  "id": "prd_cat_sun-haven",
+  "slug": "sun-haven",
+  "title": "Sun Haven",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:07:20.598Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Pixel Sprout Studios",
+    "publisher": "Pixel Sprout Studios",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Other",
+      "RPG"
+    ],
+    "completionMain": 44,
+    "completionExtras": 77,
+    "completionAll": 173.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sun-haven-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-12-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.7 GB",
+    "downloadSizeGb": 2.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sunhaven/2x1_SunHaven_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sunhaven/nswitchds_sunhaven/SunHaven_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sunhaven/nswitchds_sunhaven/SunHaven_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sunhaven/nswitchds_sunhaven/SunHaven_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sunhaven/nswitchds_sunhaven/SunHaven_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sunhaven/nswitchds_sunhaven/SunHaven_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sunhaven/nswitchds_sunhaven/SunHaven_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073883/08f64327c5f3a0865a945f08c0f1cfabcc88c6e188756e7c98e868af2279908c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073883/16dfcb011830db31645236a3d554b521379a3f1988cf8c5152a4a6ba9a3fabc1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073883/e00e05ecd958eddfc8af28a102b005eeef500250b2168040d38604614b76b220",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073883/11d921940a3b97c4a820665b98d18cffec1e7b242a5beacf309a189405cb17a9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073883/bfc1a6492cb436235fb2ca551f98e26e4cf9cee3dc0aad72b6b89a23950ffeb3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/gt4n07yfsohdvuguzfkv.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/gt4n07yfsohdvuguzfkv.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000073883/Video/a3495540ddc82602db707a6cfb5f5c1ccafbe6fbd1926b1a8e8dac2f91d62958.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000073883/Video/a3495540ddc82602db707a6cfb5f5c1ccafbe6fbd1926b1a8e8dac2f91d62958.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Sun-Haven-2715065.html",
+        "updatedAt": "2026-12-29T20:08:20.547Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sun-haven-switch/",
+        "updatedAt": "2026-12-29T20:08:20.547Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sun-haven",
+        "updatedAt": "2026-12-29T20:08:20.547Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sunhaven/1x1_SunHaven_image500w.jpg"
+  }
+}

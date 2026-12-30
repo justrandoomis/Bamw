@@ -1,0 +1,129 @@
+{
+  "id": "prd_cat_earthion",
+  "slug": "earthion",
+  "title": "Earthion",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:17:44.487Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ancient , Bitwave Games",
+    "publisher": "Limited Run Games",
+    "genres": [
+      "Arcade",
+      "Shooter"
+    ],
+    "completionMain": 1.5,
+    "completionExtras": 3.5,
+    "completionAll": 16,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/earthion-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "releaseDate": "2025-09-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "93.0 MB",
+    "downloadSizeGb": 0.0908203125,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/earthion/16x9_Earthion_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/earthion/nswitch_earthion/Earthion_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/earthion/nswitch_earthion/Earthion_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/earthion/nswitch_earthion/Earthion_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/earthion/nswitch_earthion/Earthion_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/earthion/nswitch_earthion/Earthion_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/earthion/nswitch_earthion/Earthion_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092962/fd4bea836283c6511924a895342b73bfe357a6dabbceb36bf6c6ec89116ab6e2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092962/553b9602d2574ba2ff5cda6d577b0171fcd97eecd8c043e76be8cb6c3df03d33",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092962/b610bd1608f1790fdaebd6b7e08c2a3e87a1945e8982e818d9d05d4c35f8431d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Earthion-2922793.html",
+        "updatedAt": "2026-12-29T21:46:35.942Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/earthion-switch/",
+        "updatedAt": "2026-12-29T21:46:35.942Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/earthion",
+        "updatedAt": "2026-12-29T21:46:35.942Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/earthion/1x1_Earthion_image500w.jpg"
+  }
+}

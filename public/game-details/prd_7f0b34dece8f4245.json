@@ -1,0 +1,164 @@
+{
+  "id": "prd_7f0b34dece8f4245",
+  "slug": "raidou-remastered-the-mystery-of-the-soulless-army",
+  "title": "RAIDOU Remastered: The Mystery of the Soulless Army",
+  "platform": "both",
+  "checkedAt": "2026-12-29T23:04:19.528Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ATLUS",
+    "publisher": "SEGA",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 19,
+    "completionExtras": 27,
+    "completionAll": 37.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/raidou-remastered-the-mystery-of-the-soulless-army-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-06-19",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "12.1 GB",
+    "downloadSizeGb": 12.1,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/raidouremasteredthemysteryofthesoullessarmy/2x1_RaidouRemasteredTheMysteryOfTheSoullessArmy_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/raidouremasteredthemysteryofthesoullessarmy/nswitchds_raidouremasteredthemysteryofthesoullessarmy/RaidouRemasteredTheMysteryOfTheSoullessArmy_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/raidouremasteredthemysteryofthesoullessarmy/nswitchds_raidouremasteredthemysteryofthesoullessarmy/RaidouRemasteredTheMysteryOfTheSoullessArmy_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/raidouremasteredthemysteryofthesoullessarmy/nswitchds_raidouremasteredthemysteryofthesoullessarmy/RaidouRemasteredTheMysteryOfTheSoullessArmy_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/raidouremasteredthemysteryofthesoullessarmy/nswitchds_raidouremasteredthemysteryofthesoullessarmy/RaidouRemasteredTheMysteryOfTheSoullessArmy_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/raidouremasteredthemysteryofthesoullessarmy/nswitchds_raidouremasteredthemysteryofthesoullessarmy/RaidouRemasteredTheMysteryOfTheSoullessArmy_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/raidouremasteredthemysteryofthesoullessarmy/nswitchds_raidouremasteredthemysteryofthesoullessarmy/RaidouRemasteredTheMysteryOfTheSoullessArmy_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065251/Video/8cd439fe9b41c8070184b9abcfcbd40e6051eb968b67005ed132bd6e2660287c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065251/Video/8cd439fe9b41c8070184b9abcfcbd40e6051eb968b67005ed132bd6e2660287c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065251/Video/3de02c07790baae5117a112b8c2d2c5000da325919e846ad874666d5de131f2e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065251/Video/3de02c07790baae5117a112b8c2d2c5000da325919e846ad874666d5de131f2e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065251/Video/e165d2864eeb39b3453c1cde0c69038a7ab59d8d7155354952fe2a80d0c31d87.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065251/Video/e165d2864eeb39b3453c1cde0c69038a7ab59d8d7155354952fe2a80d0c31d87.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/RAIDOU-Remastered-The-Mystery-of-the-Soulless-Army-2777747.html",
+        "updatedAt": "2026-12-29T18:50:05.816Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/raidou-remastered-the-mystery-of-the-soulless-army-switch/",
+        "updatedAt": "2026-12-29T18:50:05.816Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/raidou-remastered-the-mystery-of-the-soulless-army",
+        "updatedAt": "2026-12-29T18:50:05.816Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BCB9C.jpg",
+        "updatedAt": "2026-12-29T23:04:19.528Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Kuzunoha Village Trainings"
+      },
+      {
+        "name": "Demons of the Aril Rift"
+      },
+      {
+        "name": "Guest Demons Pack"
+      },
+      {
+        "name": "Skill Book Pack"
+      },
+      {
+        "name": "Survival Pack"
+      },
+      {
+        "name": "Demonic Designations: Summoner Titles"
+      },
+      {
+        "name": "A Special Briefing"
+      },
+      {
+        "name": "Raidou Glasses"
+      },
+      {
+        "name": "Devil Summoner Ultimate Bundle"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BCB9C-US-cf13da4d156d.jpg"
+  }
+}

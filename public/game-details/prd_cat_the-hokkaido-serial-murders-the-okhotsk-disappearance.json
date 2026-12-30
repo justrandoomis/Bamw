@@ -1,0 +1,129 @@
+{
+  "id": "prd_cat_the-hokkaido-serial-murders-the-okhotsk-disappearance",
+  "slug": "the-hokkaido-serial-murders-the-okhotsk-disappearance",
+  "title": "The Hokkaido Serial Murders: The Okhotsk Disappearance",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:43:15.910Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "G-MODE , room6",
+    "publisher": "G-MODE",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 9,
+    "completionExtras": 11,
+    "completionAll": 13,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-hokkaido-serial-murder-case-the-okhotsk-disappearance-memories-in-ice-tearful-figurine-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2024-09-12",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.1 GB",
+    "downloadSizeGb": 1.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_TheHokkaidoSerialMurderCaseTheOkhotskDisappearance_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thehokkaidoserialmurdercasetheokhotskdisappearance/NSwitchDS_TheHokkaidoSerialMurderCaseTheOkhotskDisappearance_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thehokkaidoserialmurdercasetheokhotskdisappearance/NSwitchDS_TheHokkaidoSerialMurderCaseTheOkhotskDisappearance_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thehokkaidoserialmurdercasetheokhotskdisappearance/NSwitchDS_TheHokkaidoSerialMurderCaseTheOkhotskDisappearance_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thehokkaidoserialmurdercasetheokhotskdisappearance/NSwitchDS_TheHokkaidoSerialMurderCaseTheOkhotskDisappearance_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thehokkaidoserialmurdercasetheokhotskdisappearance/NSwitchDS_TheHokkaidoSerialMurderCaseTheOkhotskDisappearance_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thehokkaidoserialmurdercasetheokhotskdisappearance/NSwitchDS_TheHokkaidoSerialMurderCaseTheOkhotskDisappearance_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079260/cb76068e86a34b60c0166ea7a92b935cf8d01d932a784761be8c84c0d65dddd2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079260/d2bf2c01f638357c5f58d8e89fed4a4d6445680871d2d7c61e6bfe0e4973da78",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079260/fffb6670732943df6a2f6fb4f001863e5e67eb44c16913fee6f92146799f695f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079260/ca7cf943d24996af21c89f2d61fa1c496b363c0f28346d07c175657760014815",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079260/cb3ea3acbebefef93d6bc25e8c3f7c03bb0cf21dadb7b9bc89cb7275913e732d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Hokkaido-Serial-Murder-Case-The-Okhotsk-Disappearance-Memories-in-Ice-Tearful-Figurine--2616423.html",
+        "updatedAt": "2026-12-30T13:43:16.189Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-hokkaido-serial-murder-case-the-okhotsk-disappearance-memories-in-ice-tearful-figurine-switch/",
+        "updatedAt": "2026-12-30T13:43:16.189Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-hokkaido-serial-murder-case-the-okhotsk-disappearance-memories-in-ice-tearful-figurine",
+        "updatedAt": "2026-12-30T13:43:16.189Z"
+      }
+    ]
+  }
+}

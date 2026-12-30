@@ -1,0 +1,111 @@
+{
+  "id": "prd_cat_wargroove-2",
+  "slug": "wargroove-2",
+  "title": "Wargroove 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:46:57.800Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Chucklefish, Robotality",
+    "publisher": "Chucklefish",
+    "genres": [
+      "Strategy"
+    ],
+    "completionMain": 18.5,
+    "completionExtras": 23.5,
+    "releaseDate": "2023-10-05",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "size": "1.24 GB",
+    "downloadSizeGb": 1.2392578125,
+    "product_code": "HACPBBF3A",
+    "nintendoGameCode": "HACPBBF3A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/wargroove-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "British English, French, German, Spanish, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese",
+    "languages": "British English, French, German, Spanish, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062112/8926b8856a604f1df86ee94e21dff4c45b5fdc2da92373ffc57c8fcc44803a4a",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062112/190538cb973bf68ca5a7199e3cae63966c7f630a2b9d5db549036a5646dd92ef",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062112/01dbee118076e23ee1f1520a57db0a9dad3eb0a0ca4f5f0e3dc3d91013a91185",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062112/1fcedfd310fb69ee89fa58f0e17a1ecc2f1c321d4d52912151219c5b8125762b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062112/5aeb18a36268dd5e40cc54b2b08bd88792a48eb974e7aa4858cfd65c004a1b5a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062112/9a71f75e29d287699b12919145bed093e98c03e283c2a38c3b18b036342e1f13",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062112/009979ec5d9916993d4ecdb1188ce7d0764149babfc3226dd32bf3b5ec22b5c6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062112/Video/bb411ce18558b78dcd0d7a9d197fdb325b37c895ae10626dd515917a9bff2e28.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062112/Video/bb411ce18558b78dcd0d7a9d197fdb325b37c895ae10626dd515917a9bff2e28.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/wargroove-2-switch/",
+        "updatedAt": "2026-12-29T19:29:14.312Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/wargroove-2",
+        "updatedAt": "2026-12-29T19:29:14.312Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "prd_cat_maestro-switch-2",
+  "slug": "maestro-switch-2",
+  "title": "Maestro [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:29.377Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Suncrest Games",
+    "publisher": "Suncrest Games",
+    "genres": [
+      "Music"
+    ],
+    "completionMain": 2.5,
+    "completionExtras": 3.5,
+    "completionAll": 4.5,
+    "releaseDate": "2026-09-17",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1",
+    "size": "4.55 GB",
+    "downloadSizeGb": 4.548828125,
+    "product_code": "BEEPACLZA",
+    "nintendoGameCode": "BEEPACLZA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/maestro-switch-2/",
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Attack on Titan"
+      },
+      {
+        "name": "All Aboard!"
+      },
+      {
+        "name": "Songs of the Path"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129780/630f57042083c8b533a1c8b7564b447a06075a7b7a26b5b8ef83e7fb038d8956",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129780/fd0cafa087ca34601f9fa1be80d39caf23df2636776be83cd73c177222782672",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129780/d9e5ff3579159c59c0dd4a5bfa446385165feff6f2f19687a7eda4043c0a18e0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129780/ca812af9f3d4c7e04fcfa47db08d281a9754aa6a749a30469cb05467d2191ab0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129780/2535158138ef2dc3a8186cb39daca64f12a63ef0e4331148f7f1f23ad55b47b8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129780/fa2ad0a8bd20f6acac5535f3ffa1035673bda9f318fb58c333c64dd2ba4e462d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000129780/d9402ab8111eaac4604ccb9052799c57c745d53661b59aff0d1d05df1ffdcc1f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000110142/3da11a72aa9f3c8e66283ef54559147f99cde1e0ce20c499fad372aa61be9253",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000129780/Video/4d39544a250e1bbd038936946cddce4158cf421fb0098aa2d08f274d557c61f5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000129780/Video/4d39544a250e1bbd038936946cddce4158cf421fb0098aa2d08f274d557c61f5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/maestro-switch-2/",
+        "updatedAt": "2026-12-29T22:42:51.685Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/maestro",
+        "updatedAt": "2026-12-29T22:42:51.685Z"
+      }
+    ]
+  }
+}

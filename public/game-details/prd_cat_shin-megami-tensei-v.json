@@ -1,0 +1,254 @@
+{
+  "id": "prd_cat_shin-megami-tensei-v",
+  "slug": "shin-megami-tensei-v",
+  "title": "Shin Megami Tensei V",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:53:07.810Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ATLUS",
+    "publisher": "Nintendo",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 46.5,
+    "completionExtras": 69.5,
+    "completionAll": 97,
+    "ageRating": "PEGI 16",
+    "releaseDate": "2021-11-12",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "size": "13237.00 MB",
+    "downloadSizeGb": 12.9267578125,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_ShinMegamiTenseiV_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_07.jpg",
+        "width": 1440,
+        "height": 810,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_08.jpg",
+        "width": 1152,
+        "height": 649,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_09.jpg",
+        "width": 1440,
+        "height": 810,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/ncom/software/switch/70010000033857/95f2cd1e724c98d68ea27b845b935fec3c96a630026ac00a8763a2649bde0bae",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_02_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_07_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_08_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 535
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_11_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shinmegamitenseiv/NSwitch_ShinMegamiTenseiV_12_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/GamePage_GlowingEye_Demons_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_JackFrost_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_Amanozako_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_CaitSith_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_Inugami_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_MothMan_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_Kodama_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_Agathion_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_JackOLantern_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_Sandman_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_Hayataro_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_Pixie_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_shinmegamitenseiv/SQ_NSwitch_ShinMegamiTensieV_Onmoroki_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=YxqXs-lM4JU",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_ShinMegamiTenseiV_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=6dAnUPM4qZY",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/6dAnUPM4qZY/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=M73XsKD6-Jg",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/M73XsKD6-Jg/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=jP3TZX911XE",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/jP3TZX911XE/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Ei2yC80NnTY",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/Ei2yC80NnTY/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4odfAv9T5bM",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/4odfAv9T5bM/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Shin-Megami-Tensei-V-1987419.html",
+        "updatedAt": "2026-12-29T18:34:58.261Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/shin-megami-tensei-v",
+        "updatedAt": "2026-12-29T18:34:58.261Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "prd_cat_sword-art-online-fatal-bullet-complete-edition",
+  "slug": "sword-art-online-fatal-bullet-complete-edition",
+  "title": "Sword Art Online: Fatal Bullet – Complete Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:28:05.892Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "DIMPS",
+    "publisher": "BANDAI NAMCO Entertainment",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sword-art-online-fatal-bullet-complete-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2019-08-09",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoCloudSaves": true,
+    "size": "8.8 GB",
+    "downloadSizeGb": 8.8,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-8), Online (1-8)",
+    "mpLocalPlayers": "1-8",
+    "mpOnlinePlayers": "1-8",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_SwordArtOnlineFatalBulletCompleteEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinefatalbulletcompleteedition/NSwitch_SwordArtOnlineFatalBulletCompleteEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinefatalbulletcompleteedition/NSwitch_SwordArtOnlineFatalBulletCompleteEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinefatalbulletcompleteedition/NSwitch_SwordArtOnlineFatalBulletCompleteEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinefatalbulletcompleteedition/NSwitch_SwordArtOnlineFatalBulletCompleteEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinefatalbulletcompleteedition/NSwitch_SwordArtOnlineFatalBulletCompleteEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_swordartonlinefatalbulletcompleteedition/NSwitch_SwordArtOnlineFatalBulletCompleteEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018852/b912dadccdb2fc210389c85666a8d1a4e15189051707e05e477e29265d7d7a2b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018852/223cf4e7e53f887c2cdd531ced4062a2e112fe7387437b99977b20d3c3dcdb9f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018852/1c49f0d2f81ac36818f2ccc2c83d3fce865014dbb527fb346750686e74ebd68c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018852/9ad5f0ce6fcef8084f7ed7a3108d544e215572f84edf411725e815c135d11672",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018852/9d7190a4896a4c1ab6cf92069822ee2b2eb39eaacaf0e3216710fe4b09996617",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000018852/Video/34267cba0d88cf64689ea4041172f34e765d171bd143e69d2ad436f58f546c0a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000018852/Video/34267cba0d88cf64689ea4041172f34e765d171bd143e69d2ad436f58f546c0a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SWORD-ART-ONLINE-FATAL-BULLET-Complete-Edition-1616386.html",
+        "updatedAt": "2026-12-29T19:07:25.862Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sword-art-online-fatal-bullet-complete-edition-switch/",
+        "updatedAt": "2026-12-29T19:07:25.862Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sword-art-online-fatal-bullet-complete-edition",
+        "updatedAt": "2026-12-29T19:07:25.862Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAR2PB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_SwordArtOnlineFatalBulletCompleteEdition_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_SwordArtOnlineFatalBulletCompleteEdition_image500w.jpg"
+  }
+}

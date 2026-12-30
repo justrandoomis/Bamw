@@ -1,0 +1,30 @@
+{
+  "id": "prd_cat_just-dance-2017",
+  "slug": "just-dance-2017",
+  "title": "JUST DANCE 2017",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T20:58:16.178Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft Paris",
+    "publisher": "Ubisoft",
+    "releaseDate": "2017-03-03",
+    "genres": [
+      "Music",
+      "Party"
+    ],
+    "completionMain": 5,
+    "completionAll": 39,
+    "numberOfPlayers": "Offline (2 - 6), Online (2 - 8)",
+    "supportedLanguages": "German, English, Spanish, French, Italian, Dutch, Portuguese, Russian",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/just-dance-2017",
+        "updatedAt": "2026-12-29T20:58:16.178Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "prd_cat_everlasting-flowers-where-there-is-a-will-there-is-a-way",
+  "slug": "everlasting-flowers-where-there-is-a-will-there-is-a-way",
+  "title": "Everlasting Flowers - Where there is a will, there is a way",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:17:59.989Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "sprite , flowers.studio",
+    "publisher": "RIGHTWAY",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 4,
+    "completionExtras": 4,
+    "completionAll": 6.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, English, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw680d68b1/products/D70010000077716/heroBanner/cc16eb11c49566548db9fc4794cc0a798c525b87f41593355f416f1194b6fdb2.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw64b8d566/products/D70010000077716/squareHeroBanner/eb4d774be6e05b28ce0d0a4a68d1ffe5fdbef173d6931b261d8c63cc8492252d.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6e078f35/products/D70010000077716/screenShot/2b179aafbf0cd318f474c22715181c0426d6594dffbf091e13c0387b8a3edba6.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf2daa5a9/products/D70010000077716/screenShot/358afba95f1cd6f1e7736926017e4a15b9c626ae231a502952a8a2a37ef50910.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc3133da5/products/D70010000077716/screenShot/0496474d55567d8ba214ba74ccb99adf0ced8e0ff76dc07c80d86d2c30e1815b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw38d44321/products/D70010000077716/screenShot/d08d93180adadb4ef8d6f110c6ba00acdd399fd09ee862e056d9ba7cace25ac6.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3935c88d/products/D70010000077716/screenShot/ee4e3080db7876847e8768fb22fc2e11ba0dd269cfef258709b770ad76a2f925.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw71a81771/products/D70010000077716/screenShot/3b493fb78cbfe33e13c2213d9fd48ab6c628f9057f9154c773126095483754f1.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000077716",
+        "updatedAt": "2026-12-29T21:47:15.493Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/everlasting-flowers",
+        "updatedAt": "2026-12-29T21:47:15.493Z"
+      }
+    ]
+  }
+}

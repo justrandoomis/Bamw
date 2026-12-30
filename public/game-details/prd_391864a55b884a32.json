@@ -1,0 +1,72 @@
+{
+  "id": "prd_391864a55b884a32",
+  "slug": "ea-sports-fc-26-switch-2",
+  "title": "EA SPORTS FC 26 switch 2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:56:42.010Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Electronic Arts",
+    "genres": [
+      "Simulation",
+      "Sports"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-09-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "size": "74.8 GB",
+    "downloadSizeGb": 74.8,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2), Online (2-22)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/easportsfc26/16x9_NSwitch2_EaSportsFC26_202606_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/easportsfc26/nswitch2_easportsfc26_202606/NSwitch2_EaSportsFC26_01_05_202606.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/easportsfc26/nswitch2_easportsfc26_202606/NSwitch2_EaSportsFC26_01_202606.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/easportsfc26/nswitch2_easportsfc26_202606/NSwitch2_EaSportsFC26_02_202606.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/easportsfc26/nswitch2_easportsfc26_202606/NSwitch2_EaSportsFC26_03_202606.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/easportsfc26/nswitch2_easportsfc26_202606/NSwitch2_EaSportsFC26_04_202606.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/easportsfc26/nswitch2_easportsfc26_202606/NSwitch2_EaSportsFC26_06_202606.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/EA-SPORTS-FC-26-2873781.html",
+        "updatedAt": "2026-12-29T18:42:10.763Z"
+      }
+    ]
+  }
+}

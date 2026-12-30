@@ -1,0 +1,139 @@
+{
+  "id": "prd_cat_my-friend-pedro",
+  "slug": "my-friend-pedro",
+  "title": "My Friend Pedro",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:31:54.407Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Deadtoast",
+    "publisher": "Devolver Digital",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "Arcade"
+    ],
+    "completionMain": 4,
+    "completionExtras": 5,
+    "completionAll": 9,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/my-friend-pedro-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2019-06-20",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.9 GB",
+    "downloadSizeGb": 5.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_MyFriendPedro_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012124/3a5c1bdfc5c88ccb71645f40400699eab63665c40393d70d8cf51236fb6d77fc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012124/d9cb20113fde16d35c73e4af238ee8900b13e54c1aedc3503d574618d4e382ec",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012124/8dfea90615b7f966d82e0b6592c6e976017ba885f4729c727eef017a7849ba34",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012124/bdf868ecc2fe0ca3dab29db593de43165669ded272005638ab83607c15ae3e8d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012124/24b76dbf0586e9bfcaeb3f6032959bce09a6168e446c9c221c4644559d66d6a2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012124/b7637da20ba14c9cda2d589a73b5570f3c17dd636a019fbc7a32a2971a50ca16",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000012124/Video/7d0d92864a4b0cc7274ced6da33bb03141fb46221eda0527df974838d9406f6f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000012124/Video/7d0d92864a4b0cc7274ced6da33bb03141fb46221eda0527df974838d9406f6f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000012124/Video/00967ba417ee1329f8f6096539501171b0262c84f6ec8181160036c34442f863.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000012124/Video/00967ba417ee1329f8f6096539501171b0262c84f6ec8181160036c34442f863.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000012124/Video/bcdf0ec6aaa1d9d2bb68348af86d9c3cb82ff3a7eeb907cf748130dfef56d92c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000012124/Video/bcdf0ec6aaa1d9d2bb68348af86d9c3cb82ff3a7eeb907cf748130dfef56d92c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/My-Friend-Pedro-1532970.html",
+        "updatedAt": "2026-12-29T19:09:22.107Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/my-friend-pedro-switch/",
+        "updatedAt": "2026-12-29T19:09:22.107Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/my-friend-pedro",
+        "updatedAt": "2026-12-29T19:09:22.107Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AQZQA.jpg",
+        "updatedAt": "2026-12-29T23:31:54.407Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAQZQA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_MyFriendPedro_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AQZQA-US-40f626dc430f.jpg"
+  }
+}

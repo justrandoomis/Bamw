@@ -1,0 +1,166 @@
+{
+  "id": "prd_4018250b73734b81",
+  "slug": "the-outer-worlds",
+  "title": "The Outer Worlds",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:14.981Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Obsidian Entertainment",
+    "publisher": "Microsoft Studios",
+    "genres": [
+      "Action",
+      "First-Person Shooter",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 13.5,
+    "completionExtras": 26.5,
+    "completionAll": 40.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-outer-worlds-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2020-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "17.3 GB",
+    "downloadSizeGb": 17.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_TheOuterWorlds_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_theouterworlds/NSwitch_TheOuterWorlds_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_theouterworlds/NSwitch_TheOuterWorlds_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_theouterworlds/NSwitch_TheOuterWorlds_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_theouterworlds/NSwitch_TheOuterWorlds_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_theouterworlds/NSwitch_TheOuterWorlds_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_theouterworlds/NSwitch_TheOuterWorlds_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028872/527437af20560722586d47e92eb11752dd94818769ca6776e9b974cf3c7ff87e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jyleaja9krb6mv2vkjjn.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/j98nwjvcdsrbgaafmjhf.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=MqA9ts_hfMQ",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/MqA9ts_hfMQ/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028872/Video/f63b915f82d1ba3c43a01968b59259f2990d93be9f196b5a46981ab604dde0ba.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028872/Video/f63b915f82d1ba3c43a01968b59259f2990d93be9f196b5a46981ab604dde0ba.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/The-Outer-Worlds-1611883.html",
+        "updatedAt": "2026-12-29T18:38:26.344Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-outer-worlds-switch/",
+        "updatedAt": "2026-12-29T18:38:26.344Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-outer-worlds",
+        "updatedAt": "2026-12-29T18:38:26.344Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AXQPA.jpg",
+        "updatedAt": "2026-12-29T22:55:14.981Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "The Outer Worlds: Peril on Gorgon"
+      },
+      {
+        "name": "The Outer Worlds: Murder on Eridanos"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AXQPA-US-5ff002afc19a.jpg"
+  }
+}

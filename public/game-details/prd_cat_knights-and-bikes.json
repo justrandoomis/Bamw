@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_knights-and-bikes",
+  "slug": "knights-and-bikes",
+  "title": "Knights and Bikes",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:12:19.875Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Foam Sword",
+    "developer": "Foam Sword Games",
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/knights-and-bikes-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2020-02-06",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.6 GB",
+    "downloadSizeGb": 3.6,
+    "numberOfPlayers": "Single System (1-2), Local Wireless (1-2), Online (1-2)",
+    "mpLocalPlayers": "1-2",
+    "mpOnlinePlayers": "1-2",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_KnightsAndBikes_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_knightsandbikes/NSwitchDS_KnightsAndBikes_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_knightsandbikes/NSwitchDS_KnightsAndBikes_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_knightsandbikes/NSwitchDS_KnightsAndBikes_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_knightsandbikes/NSwitchDS_KnightsAndBikes_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_knightsandbikes/NSwitchDS_KnightsAndBikes_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_knightsandbikes/NSwitchDS_KnightsAndBikes_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020674/21b0fd3643756ec29e399376e5a2ebd9a65569be5e0a85d8a340b782ed9efff9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/he5jmekftjwmr9n0xsy6.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020674/Video/6cb7ee22960b26447ea311474ed8a7247ced880900ad6b04ef147dc77615495f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020674/Video/6cb7ee22960b26447ea311474ed8a7247ced880900ad6b04ef147dc77615495f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Knights-and-Bikes-1711262.html",
+        "updatedAt": "2026-12-29T20:19:10.453Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/knights-and-bikes-switch/",
+        "updatedAt": "2026-12-29T20:19:10.453Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AUQHA.jpg",
+        "updatedAt": "2026-12-30T00:12:19.875Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAUQHA",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_KnightsAndBikes_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AUQHA-US-c0622130e0ec.jpg"
+  }
+}

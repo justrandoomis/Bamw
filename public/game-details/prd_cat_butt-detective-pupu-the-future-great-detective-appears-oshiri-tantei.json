@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_butt-detective-pupu-the-future-great-detective-appears-oshiri-tantei",
+  "slug": "butt-detective-pupu-the-future-great-detective-appears-oshiri-tantei",
+  "title": "Butt Detective: Pupu, the Future Great Detective Appears! (Oshiri Tantei)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:13:54.196Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc8249d1f/products/D70010000038795/heroBanner/9351b4a64992e8b9b23264c388a0f5add8bbe0c8117c27030ee7076b19d9f180.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw59bfd6e6/products/D70010000038795/squareHeroBanner/14a84c16f3bcf6615bae6290d473b99346999f85c84110b41ecb1950d00e234a.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw916353d6/products/D70010000038795/screenShot/db1b0d02cc921d1ca69e9391051e1063fed935be28b0d51d600cc13e946e8d19.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1c022831/products/D70010000038795/screenShot/57cca9c5495cba37a8a7f383c6e4e7e98c4bd5e3016e3113620e8232382b17b4.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb1b0e747/products/D70010000038795/screenShot/53bf20795490ba27f9db1cbcc481d2fc23662b18348f8a9c6fe9d9d20e6b4536.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw77904c3d/products/D70010000038795/screenShot/bcacf0a810cc7ae93ed6327ad7daa33789545e632d68c2d0119c8d46f2eb2b13.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc8fdcc59/products/D70010000038795/screenShot/67603a4cef23ca5b6ab67cca7cc5a5a5ddeee931e67964fea986066192b2c966.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd0e08762/products/D70010000038795/screenShot/66e14feb2fb72c38b86f314e92d1fb68291de23786b7df8211d44d35f76398d4.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000038795",
+        "updatedAt": "2026-12-29T21:12:54.008Z"
+      }
+    ]
+  }
+}

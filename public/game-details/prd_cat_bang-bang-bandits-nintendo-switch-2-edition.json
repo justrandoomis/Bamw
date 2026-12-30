@@ -1,0 +1,119 @@
+{
+  "id": "prd_cat_bang-bang-bandits-nintendo-switch-2-edition",
+  "slug": "bang-bang-bandits-nintendo-switch-2-edition",
+  "title": "BANG! BANG! BANDITS Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:12:26.523Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "NIPPON COLUMBIA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bang-bang-bandits-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Party",
+      "Shooter"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-03-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bangbangbanditsnintendoswitch2edition/16x9_BangBangBanditsNintendoSwitch2Edition_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000108838/1dc16e70e8d53ec70dd0bc1a46dde6078b54dcf23e091236ac8dd9315274e56d",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bangbangbanditsnintendoswitch2edition/nswitch2_bangbangbanditsnintendoswitch2edition/BangBangBanditsNintendoSwitch2Edition_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bangbangbanditsnintendoswitch2edition/nswitch2_bangbangbanditsnintendoswitch2edition/BangBangBanditsNintendoSwitch2Edition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bangbangbanditsnintendoswitch2edition/nswitch2_bangbangbanditsnintendoswitch2edition/BangBangBanditsNintendoSwitch2Edition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bangbangbanditsnintendoswitch2edition/nswitch2_bangbangbanditsnintendoswitch2edition/BangBangBanditsNintendoSwitch2Edition_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bangbangbanditsnintendoswitch2edition/nswitch2_bangbangbanditsnintendoswitch2edition/BangBangBanditsNintendoSwitch2Edition_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bangbangbanditsnintendoswitch2edition/nswitch2_bangbangbanditsnintendoswitch2edition/BangBangBanditsNintendoSwitch2Edition_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000108838/7bc4e1120917cbcce5868493063e99b9993d01851e01dc120b5c7b45f9aacefa",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000108838/fee89ef71321a06288ac6667e4ed8c6be5ab3249071fe323aeb1a259cb5bd7a2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000108838/9a6a7e7ae9447f9ada6a27afeba861faea00bcb04b51a9f99d141f445cb807cc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wcboo6llqft3rko5ugnw.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000108838/Video/fe863429f827898c7c658f49d324debf5880a7e2727d04f49909a135d495ffe3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000108838/Video/fe863429f827898c7c658f49d324debf5880a7e2727d04f49909a135d495ffe3.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/BANG-BANG-BANDITS-Nintendo-Switch-2-Edition-3047115.html",
+        "updatedAt": "2026-12-29T21:11:37.342Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bang-bang-bandits-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T21:11:37.342Z"
+      }
+    ]
+  }
+}

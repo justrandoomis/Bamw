@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_blair-witch",
+  "slug": "blair-witch",
+  "title": "Blair Witch",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:44:49.568Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bloober Team",
+    "publisher": "Bloober Team NA",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 5,
+    "completionExtras": 6,
+    "completionAll": 10.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/blair-witch-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2020-06-25",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoCloudSaves": true,
+    "size": "7.0 GB",
+    "downloadSizeGb": 7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_BlairWitch_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blairwitch/NSwitchDS_BlairWitch_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blairwitch/NSwitchDS_BlairWitch_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blairwitch/NSwitchDS_BlairWitch_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blairwitch/NSwitchDS_BlairWitch_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blairwitch/NSwitchDS_BlairWitch_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blairwitch/NSwitchDS_BlairWitch_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/yab9d9irli8iirlch2hf.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/mybdlaefpatiqzjgpxq9.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029154/Video/2ffc3aaf32f305e807999a376390fbd6f67a7c14b2338d02a5c758a364fe63b2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029154/Video/2ffc3aaf32f305e807999a376390fbd6f67a7c14b2338d02a5c758a364fe63b2.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029154/Video/ba3ec704f7ac97c112651dbafcefdf69d32b9586ed96e7c44ea5ae1d8674b0f9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029154/Video/ba3ec704f7ac97c112651dbafcefdf69d32b9586ed96e7c44ea5ae1d8674b0f9.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Blair-Witch-1742950.html",
+        "updatedAt": "2026-12-29T19:25:46.384Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/blair-witch-switch/",
+        "updatedAt": "2026-12-29T19:25:46.384Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/blair-witch",
+        "updatedAt": "2026-12-29T19:25:46.384Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAXUGA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_BlairWitch_image500w.jpg"
+  }
+}

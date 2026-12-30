@@ -1,0 +1,61 @@
+{
+  "id": "prd_cat_sid-meier-s-civilization-vii",
+  "slug": "sid-meier-s-civilization-vii",
+  "title": "Sid Meier's Civilization VII",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:53:11.969Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Firaxis Games",
+    "publisher": "2K",
+    "genres": [
+      "Strategy"
+    ],
+    "completionMain": 19,
+    "completionExtras": 31,
+    "completionAll": 103.5,
+    "numberOfPlayers": "Offline (1), Online (2 - 8)",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097159/f0c5024c33cc07a18a2dbd55b62596a522f0a1fcd3988db564774f159134b7cf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097159/c9cee6145468f21a748da44ba118813e886607828e4604bfecf09d4d2bbb9943",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097159/90e427fa14abd22c34de5e94d1467dd9519c101fa6048c9f5664904cfd1806ed",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097159/8c1143ff1fb74c8a4993d5e52fb859e29c2c8545d10a5fd81c1fe83f42d56598",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097159/94a3c272b671fe43e2c050f196a8a7dd88e9a1d9537e0d7b1becd3cf37f01792",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sid-meiers-civilization-vii",
+        "updatedAt": "2026-12-29T18:35:07.357Z"
+      }
+    ]
+  }
+}

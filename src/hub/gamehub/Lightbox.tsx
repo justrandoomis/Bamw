@@ -1,194 +1,231 @@
-import { useCallback, useEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
-import { AnimatePresence, m } from "motion/react";
-import { createPortal } from "react-dom";
 import type { GameImage } from "@/hub/types";
 import { useI18n } from "@/hub/i18n";
 import { cn } from "@/hub/utils/cn";
 import { cdnImage } from "@/lib/img";
 
-/**
- * Fullscreen image viewer: arrow-key navigation, zoom, and a filmstrip.
- *
- * Kept separate from `Modal` because it needs edge-to-edge presentation and its
- * own keyboard map, and because both the hero and the gallery open it.
- */
-export function Lightbox({
-  images,
-  startId,
-  onClose,
-}: {
+interface LightboxProps {
   images: GameImage[];
   startId: string | null;
   onClose: () => void;
-}) {
+}
+
+export function Lightbox({ images, startId, onClose }: LightboxProps) {
+  if (startId === null || !images.length) return null;
+  return <Viewer key={startId} images={images} startId={startId} onClose={onClose} />;
+}
+
+const control =
+  "grid size-11 shrink-0 place-items-center rounded-full bg-black/60 text-white ring-1 ring-white/25 hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-white";
+
+function Viewer({ images, startId, onClose }: LightboxProps) {
   const { t, isRtl } = useI18n();
-  const [index, setIndex] = useState(0);
-  const [zoomed, setZoomed] = useState(false);
-
-  const open = startId !== null;
-
-  useEffect(() => {
-    if (!startId) return;
-    const found = images.findIndex((image) => image.id === startId);
-    setIndex(found >= 0 ? found : 0);
-    setZoomed(false);
-  }, [startId, images]);
-
-  const go = useCallback(
-    (delta: number) => {
-      setZoomed(false);
-      setIndex((current) => (current + delta + images.length) % images.length);
-    },
-    [images.length],
+  const [selected, setSelected] = useState(startId);
+  const [zoomWidth, setZoomWidth] = useState(0);
+  const index = Math.max(
+    0,
+    images.findIndex((item) => item.id === selected),
   );
+  const image = images[index]!;
+  const direction = isRtl ? -1 : 1;
+  const dialog = useRef<HTMLDialogElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const photo = useRef<HTMLImageElement>(null);
+  const currentThumb = useRef<HTMLButtonElement>(null);
+  const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
 
-  useEffect(() => {
-    if (!open) return;
-
+  // A modal dialog contains focus, handles Escape, and returns focus on close.
+  useLayoutEffect(() => {
+    const node = dialog.current!;
     const { overflow } = document.body.style;
+    node.showModal();
     document.body.style.overflow = "hidden";
-
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-      // Arrow semantics follow reading direction.
-      if (event.key === "ArrowRight") go(isRtl ? -1 : 1);
-      if (event.key === "ArrowLeft") go(isRtl ? 1 : -1);
-    };
-
-    document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("keydown", onKey);
+      node.close();
       document.body.style.overflow = overflow;
     };
-  }, [open, onClose, go, isRtl]);
+  }, []);
 
-  if (typeof document === "undefined") return null;
+  useLayoutEffect(() => {
+    const active = currentThumb.current;
+    const rail = active?.parentElement;
+    if (!active || !rail) return;
+    const frame = rail.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    // Only move the filmstrip. scrollIntoView may scroll the page behind it.
+    rail.scrollLeft += item.left + item.width / 2 - (frame.left + frame.width / 2);
+    if (rail.contains(document.activeElement)) active.focus({ preventScroll: true });
+  }, [index, images.length]);
 
-  const image = images[index];
+  useLayoutEffect(() => {
+    const node = viewport.current!;
+    node.scrollLeft = (node.scrollWidth - node.clientWidth) / 2;
+    node.scrollTop = (node.scrollHeight - node.clientHeight) / 2;
+  }, [zoomWidth]);
 
-  return createPortal(
-    <AnimatePresence>
-      {open && image && (
-        <m.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[75] flex flex-col bg-black/95 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label={t("media.gallery")}
-        >
-          <div className="flex items-center justify-between gap-4 px-4 py-3">
-            <span className="min-w-0 text-xs muted">
-              <span className="font-bold text-white">
-                {index + 1} / {images.length}
-              </span>
-              <span className="ms-3 truncate">{image.alt}</span>
+  function go(delta: number) {
+    if (images.length < 2) return;
+    setSelected(images[(index + delta + images.length) % images.length]!.id);
+    setZoomWidth(0);
+  }
+
+  function toggleZoom() {
+    setZoomWidth(zoomWidth ? 0 : (photo.current?.clientWidth ?? 0) * 2);
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      dir={isRtl ? "rtl" : "ltr"}
+      aria-label={t("media.gallery")}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onKeyDown={(event) => {
+        if (zoomWidth && event.target === viewport.current) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        go(event.key === "ArrowRight" ? direction : -direction);
+      }}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-black/95 p-0 text-white backdrop:bg-black/70"
+    >
+      <div className="flex h-full flex-col pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]">
+        <div className="flex shrink-0 items-center gap-3 px-4 py-2">
+          <div aria-live="polite" className="flex min-w-0 flex-1 items-center gap-3 text-sm">
+            <span dir="ltr" className="shrink-0 font-bold tabular-nums">
+              {index + 1} / {images.length}
             </span>
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setZoomed((v) => !v)}
-                aria-label={zoomed ? "Zoom out" : "Zoom in"}
-                className="rounded-lg p-2 muted transition-colors hover:bg-white/10 hover:text-white"
-              >
-                {zoomed ? <ZoomOut className="h-5 w-5" /> : <ZoomIn className="h-5 w-5" />}
-              </button>
-              <button
-                onClick={onClose}
-                aria-label={t("common.close")}
-                className="rounded-lg p-2 muted transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+            <span dir="auto" className="truncate text-white/90">
+              {image.alt}
+            </span>
           </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t("common.close")}
+            className={control}
+          >
+            <X className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={toggleZoom}
+            aria-label={t(zoomWidth ? "media.zoomOut" : "media.zoomIn")}
+            className={control}
+          >
+            {zoomWidth ? <ZoomOut className="size-5" /> : <ZoomIn className="size-5" />}
+          </button>
+        </div>
 
-          <div className="relative flex min-h-0 flex-1 items-center justify-center px-2">
-            <AnimatePresence mode="wait" initial={false}>
-              <m.img
-                key={image.id}
-                src={cdnImage(image.url)}
-                alt={image.alt}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.99 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                onClick={() => setZoomed((v) => !v)}
-                className={cn(
-                  "max-h-full max-w-full select-none",
-                  zoomed
-                    ? "h-auto w-auto max-w-none cursor-zoom-out object-none"
-                    : "cursor-zoom-in object-contain",
-                )}
-              />
-            </AnimatePresence>
-
-            {images.length > 1 && (
-              <>
-                <NavButton
-                  side="start"
-                  onClick={() => go(isRtl ? 1 : -1)}
-                  label={t("media.previous")}
-                />
-                <NavButton side="end" onClick={() => go(isRtl ? -1 : 1)} label={t("media.next")} />
-              </>
+        <div className="relative min-h-0 flex-1">
+          <div
+            ref={viewport}
+            dir="ltr"
+            tabIndex={zoomWidth ? 0 : -1}
+            className={cn(
+              "flex h-full select-none overscroll-contain",
+              zoomWidth
+                ? "overflow-auto cursor-grab active:cursor-grabbing"
+                : "touch-pan-y touch-pinch-zoom overflow-hidden",
             )}
+            onPointerDown={(event) => {
+              if (!event.isPrimary || event.button !== 0) return;
+              const node = event.currentTarget;
+              node.setPointerCapture(event.pointerId);
+              drag.current = {
+                x: event.clientX,
+                y: event.clientY,
+                left: node.scrollLeft,
+                top: node.scrollTop,
+              };
+            }}
+            onPointerMove={(event) => {
+              const start = drag.current;
+              // Touch panning uses the browser's own momentum and bounds.
+              if (!zoomWidth || !start || event.pointerType !== "mouse") return;
+              event.currentTarget.scrollLeft = start.left + start.x - event.clientX;
+              event.currentTarget.scrollTop = start.top + start.y - event.clientY;
+            }}
+            onPointerCancel={() => {
+              drag.current = null;
+            }}
+            onPointerUp={(event) => {
+              const start = drag.current;
+              if (!start || !event.isPrimary) return;
+              drag.current = null;
+              const dx = event.clientX - start.x;
+              const dy = event.clientY - start.y;
+              if (Math.hypot(dx, dy) < 6) toggleZoom();
+              else if (!zoomWidth && Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.3)) {
+                go(dx < 0 ? direction : -direction);
+              }
+            }}
+          >
+            <img
+              key={image.id}
+              ref={photo}
+              src={cdnImage(image.url)}
+              alt={image.alt}
+              draggable={false}
+              style={zoomWidth ? { width: zoomWidth } : undefined}
+              className={cn(
+                "m-auto h-auto shrink-0 motion-safe:animate-in motion-safe:fade-in",
+                zoomWidth ? "max-w-none" : "max-h-full max-w-full cursor-zoom-in object-contain",
+              )}
+            />
           </div>
 
           {images.length > 1 && (
-            <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 py-3">
-              {images.map((thumb, thumbIndex) => (
-                <button
-                  key={thumb.id}
-                  onClick={() => {
-                    setIndex(thumbIndex);
-                    setZoomed(false);
-                  }}
-                  aria-label={thumb.alt}
-                  className={cn(
-                    "h-12 w-20 shrink-0 overflow-hidden rounded-md transition-all",
-                    thumbIndex === index ? "ring-2 ring-nin" : "opacity-45 hover:opacity-80",
-                  )}
-                >
-                  <img
-                    src={cdnImage(thumb.thumbUrl ?? thumb.url)}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </button>
-              ))}
-            </div>
+            <>
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label={t("media.previous")}
+                className={cn(control, "absolute start-3 top-1/2 -translate-y-1/2")}
+              >
+                <ChevronLeft className="size-6 rtl:rotate-180" />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label={t("media.next")}
+                className={cn(control, "absolute end-3 top-1/2 -translate-y-1/2")}
+              >
+                <ChevronRight className="size-6 rtl:rotate-180" />
+              </button>
+            </>
           )}
-        </m.div>
-      )}
-    </AnimatePresence>,
-    document.body,
-  );
-}
+        </div>
 
-function NavButton({
-  side,
-  onClick,
-  label,
-}: {
-  side: "start" | "end";
-  onClick: () => void;
-  label: string;
-}) {
-  const Icon = side === "start" ? ChevronLeft : ChevronRight;
-  return (
-    <button
-      onClick={onClick}
-      aria-label={label}
-      className={cn(
-        "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors hover:bg-nin",
-        side === "start" ? "left-3" : "right-3",
-      )}
-    >
-      <Icon className="h-6 w-6" />
-    </button>
+        {images.length > 1 && (
+          <div className="no-scrollbar mx-auto flex max-w-full shrink-0 gap-2 overflow-x-auto px-4 py-3">
+            {images.map((thumb, i) => (
+              <button
+                key={thumb.id}
+                type="button"
+                ref={i === index ? currentThumb : undefined}
+                onClick={() => go(i - index)}
+                aria-current={i === index ? "true" : undefined}
+                tabIndex={i === index ? 0 : -1}
+                aria-label={`${i + 1} / ${images.length} · ${thumb.alt}`}
+                className={cn(
+                  "h-12 w-20 shrink-0 overflow-hidden rounded-md focus-visible:outline-2 focus-visible:outline-white",
+                  i === index ? "ring-2 ring-nin" : "opacity-60 hover:opacity-100",
+                )}
+              >
+                <img
+                  src={cdnImage(thumb.thumbUrl ?? thumb.url, { width: 160 })}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </dialog>
   );
 }

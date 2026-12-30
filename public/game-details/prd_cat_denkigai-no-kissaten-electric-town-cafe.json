@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_denkigai-no-kissaten-electric-town-cafe",
+  "slug": "denkigai-no-kissaten-electric-town-cafe",
+  "title": "Denkigai no Kissaten (Electric Town Cafe)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:28:57.182Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese, English, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, English, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw7f3bbca9/products/D70010000100615/heroBanner/9aca4ea509b5881459e8592bac3847b5c6d3919c8d7508e078cd07bcf306a3e2.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbfb4be83/products/D70010000100615/squareHeroBanner/b1627c9807b1bf9102fd80b330f6145d2407a99b57393a3253b190e6d37bb368.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbb0168c6/products/D70010000100615/screenShot/cdf8df73c80f31c4be94f5b63d9a9b1a0758c78fa409e7e11e00dbb0d7e0cb12.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwcf4ed082/products/D70010000100615/screenShot/7096c320732da47d14666653aaa55ed048fcf39fcd2ecd14ad27318113f3d66a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwcb4c0aec/products/D70010000100615/screenShot/7e1bbd380f6f6fc4c6b72aa0d525bbe0f4d90e8398b2f68776bc0e917ae6911d.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw3e052f2b/products/D70010000100615/screenShot/485fede67d9375969dc22bbb76e27982f3910291a51c41c8433fde05a8083259.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw30e664cc/products/D70010000100615/screenShot/550bc2a4529639a27e6382d4db0667000a0e98eff32d590628d09e0c8052d2ad.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4a88745d/products/D70010000100615/screenShot/a3cd56b24823e7213c5dcbe674e581fe81a1f7d19c1241900f0f344a66f62f97.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000100615",
+        "updatedAt": "2026-12-29T22:44:16.305Z"
+      }
+    ]
+  }
+}

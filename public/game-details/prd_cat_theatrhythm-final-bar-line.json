@@ -1,0 +1,167 @@
+{
+  "id": "prd_cat_theatrhythm-final-bar-line",
+  "slug": "theatrhythm-final-bar-line",
+  "title": "Theatrhythm Final Bar Line",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:15:54.398Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SQUARE ENIX",
+    "releaseDate": "2023-02-16",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "Single System (1-2), Online (2-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "size": "6.94 GB",
+    "downloadSizeGb": 6.943359375,
+    "product_code": "HACPA7QPA",
+    "nintendoGameCode": "HACPA7QPA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/theatrhythm-final-bar-line-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Music"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056360/47c3fdb4931de69435b6993b17602838378fbcb0816c1dfca0b83df4151d36d6",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056360/a4faf6e4d8c12aef48690009948c6df8a10ab32ddf4922a754073cbc2f8e9d6e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056360/59e4d9111b14ce9b4fa44d8bdde13a0f9417391f1dd84f5c34e8e2c947dae985",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056360/ff3bdb21fdc0fb4260e8326367a340a49f7c7baa4eccf8b980c298c3441d6cc0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056360/053f9ebaceb9bc3efd2ca71d8d996efe1825ba9f6d0b3f9054c25c7d8a475e05",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056360/75870a479009aaa3edfffa9e4ae7a6d0baaafafd622f2d8e8a3e2fd276428239",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056360/bb3fb7df9387a8580966aeab46939fc9daa51d0010569b58103af55ccff6a01e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/theatrhythm-final-bar-line-switch/",
+        "updatedAt": "2026-12-29T21:02:21.378Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A7QPA.jpg",
+        "updatedAt": "2026-12-30T00:15:54.398Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "THEATRHYTHM FBL SaGa Pack"
+      },
+      {
+        "name": "THEATRHYTHM FBL SaGa Pack Vol. 2"
+      },
+      {
+        "name": "THEATRHYTHM FBL SaGa Pack Vol. 3"
+      },
+      {
+        "name": "THEATRHYTHM FBL FINAL FANTASY XVI Pack"
+      },
+      {
+        "name": "THEATRHYTHM FBL Mana Pack"
+      },
+      {
+        "name": "THEATRHYTHM FBL Mana Pack Vol. 2"
+      },
+      {
+        "name": "THEATRHYTHM FBL CHRONO Pack"
+      },
+      {
+        "name": "THEATRHYTHM FBL CHRONO Pack Vol. 2"
+      },
+      {
+        "name": "THEATRHYTHM FBL The World Ends with You Pack"
+      },
+      {
+        "name": "THEATRHYTHM FBL BRAVELY DEFAULT Pack"
+      },
+      {
+        "name": "THEATRHYTHM FBL NieR Pack"
+      },
+      {
+        "name": "THEATRHYTHM FBL NieR Pack Vol. 2"
+      },
+      {
+        "name": "THEATRHYTHM FBL OCTOPATH TRAVELER Pack"
+      },
+      {
+        "name": "THEATRHYTHM FBL LIVE A LIVE Pack"
+      },
+      {
+        "name": "THEATRHYTHM FBL Xenogears Pack"
+      },
+      {
+        "name": "Digital Deluxe Edition Data"
+      },
+      {
+        "name": "Premium Digital Deluxe Edition Data"
+      },
+      {
+        "name": "THEATRHYTHM FINAL BAR LINE Season Pass Vol. 1"
+      },
+      {
+        "name": "THEATRHYTHM FINAL BAR LINE Season Pass Vol. 2"
+      },
+      {
+        "name": "THEATRHYTHM FINAL BAR LINE Season Pass Vol. 3"
+      },
+      {
+        "name": "THEATRHYTHM FINAL BAR LINE Digital Deluxe Upgrade"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A7QPA-US-9a6ccaf43bf0.jpg"
+  }
+}

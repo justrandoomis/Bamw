@@ -1,0 +1,260 @@
+{
+  "id": "prd_cat_dragon-ball-fighterz",
+  "slug": "dragon-ball-fighterz",
+  "title": "DRAGON BALL FighterZ",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:38:01.533Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Arc System Works",
+    "publisher": "BANDAI NAMCO Entertainment",
+    "genres": [
+      "Fighting"
+    ],
+    "completionMain": 12,
+    "completionExtras": 22.5,
+    "completionAll": 51,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dragon-ball-fighterz-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2018-09-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "10.1 GB",
+    "downloadSizeGb": 10.1,
+    "numberOfPlayers": "Single System (1-6), Local Wireless (2-6), Online (2-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DragonBallFighterZ_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dragonballfighterz/NSwitch_DragonBallFighterZ_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dragonballfighterz/NSwitch_DragonBallFighterZ_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dragonballfighterz/NSwitch_DragonBallFighterZ_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dragonballfighterz/NSwitch_DragonBallFighterZ_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dragonballfighterz/NSwitch_DragonBallFighterZ_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000006225/faefef34906e0fcff26ab06885f3e1f82615385aded820dbdf1f2800895f424c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000006225/21b501ab52fecb5769d877494747460ee0b128d6a168c0a14c9399c0cd868c90",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000006225/9770fa2c4cda03bd48f119c281625d8cfd918e29ed3dfd3267fe53963dfc18fb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000006225/a04f01f927615222dd28a6e837101144b259ce240c50d2d96233f985a4c88736",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000006225/f440d2b00341b6a54e2208e2533e5be0bb8433ecbb12b5c67f7b7dea129017ea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000006225/45fa7c1f3a995ed1e29ebba418db29465f0f2a899ca54a8aa6af5da4d29d294b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000006225/Video/bbeaee997f808e1b922e5fe67d75b1ac08600234e5e6765ebc20478cc3c57c6e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000006225/Video/bbeaee997f808e1b922e5fe67d75b1ac08600234e5e6765ebc20478cc3c57c6e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/DRAGON-BALL-FighterZ-1388874.html",
+        "updatedAt": "2026-12-29T19:15:45.652Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dragon-ball-fighterz-switch/",
+        "updatedAt": "2026-12-29T19:15:45.652Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dragon-ball-fighterz",
+        "updatedAt": "2026-12-29T19:15:45.652Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AM5WA.jpg",
+        "updatedAt": "2026-12-29T23:38:01.533Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "DRAGON BALL FighterZ - DAIMA Pack"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - FighterZ Pass 3"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Android 21 (Lab Coat)"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Gogeta (SS4)"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Super Baby 2"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Master Roshi"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Goku (Ultra Instinct)"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Kefla"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - FighterZ Pass 2"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Broly (DBS)"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Gogeta (SSGSS)"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Janemba"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Goku (GT)"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Videl"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Jiren"
+      },
+      {
+        "name": "DRAGON BALL FighterZ – Anime Music Pack 2"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Bardock"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Broly"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Zamasu (Fused)"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Vegito (SSGSS)"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Goku"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Vegeta"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Android 17"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Cooler"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Android 21 Unlock"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Anime Music Pack"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Commentator Voice Pack"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Exclusive SS Goku Lobby Avatar"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - SSGSS Goku and SSGSS Vegeta Unlock"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - SSGSS Lobby Avatars"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Stamps: Girls Pack"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Commentator Voice Pack 2"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Commentator Voice Pack 3"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - Commentator Voice Pack 4"
+      },
+      {
+        "name": "DRAGON BALL FighterZ - FighterZ Pass"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AM5WA-US-7da78407fcf5.jpg"
+  }
+}

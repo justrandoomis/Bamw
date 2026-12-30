@@ -1,0 +1,29 @@
+{
+  "id": "prd_cat_sd-gundam-g-generation-cross-rays",
+  "slug": "sd-gundam-g-generation-cross-rays",
+  "title": "SD GUNDAM G GENERATION CROSS RAYS",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:15:13.597Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "TOM CREATE , 株式会社トムクリエイト",
+    "publisher": "Bandai Namco Entertainment",
+    "releaseDate": "2019-11-27",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 112.5,
+    "completionExtras": 127,
+    "completionAll": 173,
+    "numberOfPlayers": "1",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sd-gundam-g-generation-cross-rays",
+        "updatedAt": "2026-12-29T19:15:13.597Z"
+      }
+    ]
+  }
+}

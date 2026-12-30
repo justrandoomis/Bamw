@@ -1,0 +1,70 @@
+{
+  "id": "prd_e5d365e777e043dd",
+  "slug": "xenoblade-chronicles-definitive-edition-switch",
+  "title": "Xenoblade Chronicles: Definitive Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:06:13.488Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MONOLITH SOFT",
+    "publisher": "Nintendo",
+    "releaseDate": "2020-05-29",
+    "genres": [
+      "Action",
+      "Role-Playing"
+    ],
+    "ageRating": "ESRB Teen",
+    "completionMain": 50.5,
+    "completionExtras": 77.5,
+    "completionAll": 133.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000029711/49efd052a4d8778d98a0337b86a9c89408f5fc6453e35cd0cdf91d8734e6ea35",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000029711/84970b80dc13a98cd389cf0e68ed1ed1dae571b7adbafa58588f0438a4202708",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000029711/37173d7f0b5b5fe1c586aaf9572510daf25292b7427a274e2760c08b3b433f72",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000029711/d6bbe3b7eaddadc827d994fc79dda65c1556e4dc7b97f8001373f175012f5564",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000029711/b7021497da254503844e542fe2ec9d276ce33694da4a4d729f417a43e2a590f0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000029711/f7d32fd2c563cdc060e7dd7e81c64a1768e4dae499964878f8dd157569d5fc32",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/xenoblade-chronicles-definitive-edition",
+        "updatedAt": "2026-12-29T18:52:15.946Z"
+      }
+    ]
+  }
+}

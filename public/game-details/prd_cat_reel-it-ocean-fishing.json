@@ -1,0 +1,133 @@
+{
+  "id": "prd_cat_reel-it-ocean-fishing",
+  "slug": "reel-it-ocean-fishing",
+  "title": "Reel It! Ocean Fishing",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:01:08.693Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SAT-BOX",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/reel-it-ocean-fishing-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Party",
+      "Communication",
+      "Sports"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-09-04",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "861.0 MB",
+    "downloadSizeGb": 0.8408203125,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/reelitoceanfishing/16x9_ReelItOceanFishing_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/reelitoceanfishing/nswitch_reelitoceanfishing/ReelItOceanFishing_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/reelitoceanfishing/nswitch_reelitoceanfishing/ReelItOceanFishing_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/reelitoceanfishing/nswitch_reelitoceanfishing/ReelItOceanFishing_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/reelitoceanfishing/nswitch_reelitoceanfishing/ReelItOceanFishing_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/reelitoceanfishing/nswitch_reelitoceanfishing/ReelItOceanFishing_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/reelitoceanfishing/nswitch_reelitoceanfishing/ReelItOceanFishing_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100733/ebdf591eae111584c80d4e254cb57cdedb16bce8038d77292bc77707446b2805",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100733/bb0eb089ce8a282b99b638019245a42a7b86e5a798d90245017e541ac433d3be",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100733/4e0e8e604b185e7630d3f86337730f21ae59d079c30e7dd2e665c85647372a77",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100733/45c1ee3b233732e10799844bda54cb42cc1e566bc5b66e79efe5072ec2ca5392",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100733/5dbad525d2a9786ffc03d653ba1437c74d1671984053945b7b37ec96c1756762",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000100733/Video/e98eb2c45859b9e654650da71f04e5045b78d9c95ff88566af85ab103b609152.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000100733/Video/e98eb2c45859b9e654650da71f04e5045b78d9c95ff88566af85ab103b609152.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Reel-it-Ocean-Fishing-2898588.html",
+        "updatedAt": "2026-12-29T19:56:40.255Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/reel-it-ocean-fishing-switch/",
+        "updatedAt": "2026-12-29T19:56:40.255Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/reelitoceanfishing/1x1_ReelItOceanFishing_image500w.jpg"
+  }
+}

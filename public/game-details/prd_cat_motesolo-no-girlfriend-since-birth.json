@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_motesolo-no-girlfriend-since-birth",
+  "slug": "motesolo-no-girlfriend-since-birth",
+  "title": "Motesolo: No Girlfriend Since Birth",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:54:54.570Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "INDIECAVA INTERACTIVE",
+    "publisher": "CFK",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Strategy",
+      "Other"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 5.5,
+    "completionAll": 10.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/motesolo-no-girlfriend-since-birth-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-11-30",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "11.6 GB",
+    "downloadSizeGb": 11.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_MotesoloNoGirlfriendSinceBirth_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_motesolonogirlfriendsincebirth/NSwitchDS_MotesoloNoGirlfriendSinceBirth_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_motesolonogirlfriendsincebirth/NSwitchDS_MotesoloNoGirlfriendSinceBirth_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_motesolonogirlfriendsincebirth/NSwitchDS_MotesoloNoGirlfriendSinceBirth_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_motesolonogirlfriendsincebirth/NSwitchDS_MotesoloNoGirlfriendSinceBirth_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_motesolonogirlfriendsincebirth/NSwitchDS_MotesoloNoGirlfriendSinceBirth_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_motesolonogirlfriendsincebirth/NSwitchDS_MotesoloNoGirlfriendSinceBirth_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068069/14af9000ef6a969ff03044434546110fdf724a13b6639595f0b321111768b76f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068069/d9bf6b554538077f4c8e113edbcf4fa4f2f6952088e966cc4ace31d9d3dc410f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068069/Video/d0a94db7062d2e2400a0055ae9c8d58f7b93e94d246b5c76dea38eb0f528020b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068069/Video/d0a94db7062d2e2400a0055ae9c8d58f7b93e94d246b5c76dea38eb0f528020b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Motesolo-No-Girlfriend-Since-Birth-2485264.html",
+        "updatedAt": "2026-12-29T19:45:04.424Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/motesolo-no-girlfriend-since-birth-switch/",
+        "updatedAt": "2026-12-29T19:45:04.424Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/motesolo-no-girlfriend-since-birth",
+        "updatedAt": "2026-12-29T19:45:04.424Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_MotesoloNoGirlfriendSinceBirth_image500w.jpg"
+  }
+}

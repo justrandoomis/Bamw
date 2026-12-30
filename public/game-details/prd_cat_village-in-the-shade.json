@@ -1,0 +1,90 @@
+{
+  "id": "prd_cat_village-in-the-shade",
+  "slug": "village-in-the-shade",
+  "title": "Village in the Shade",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:54:27.442Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "NIS America",
+    "releaseDate": "2026-10-27",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "5.45 GB",
+    "downloadSizeGb": 5.4453125,
+    "product_code": "BEEPAA5VB",
+    "nintendoGameCode": "BEEPAA5VB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/village-in-the-shade-switch-2/",
+    "genres": [
+      "Action",
+      "Simulation"
+    ],
+    "supportedLanguages": "French, Spanish, American English",
+    "languages": "French, Spanish, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123452/bb2209ec474b9bbd59ff67775c7dfc936db2cd725773909e0d5d6f93b9226463",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123452/0fe035fb8ad2e2518b7f2fbf91df1295506f36713b40d446f8fc24bd299c438d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123452/dfbd50059e4615b7dd179b0e3737b77afd850c5f81aefebedf57e5bb4f561dc2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123452/ec953e2f2744cee21f1804309f8233146fa149285e4a0aab00fb48dd8f46cca5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123452/51ba02900438787245429423c03b6cae45762a39405986b3c756710eb6effaae",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123452/cbd70e7c792204cca059b20d6f659c2298ba49f3cde8fc85de96fcc6690edd26",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123452/09717d436e6c69fc9e7866981fc97ddf31750d70d74dea2331ce8d04e75e1494",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/village-in-the-shade-switch-2/",
+        "updatedAt": "2026-12-29T18:37:11.173Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Village in the Shade - Art Book & Soundtrack"
+      }
+    ]
+  }
+}

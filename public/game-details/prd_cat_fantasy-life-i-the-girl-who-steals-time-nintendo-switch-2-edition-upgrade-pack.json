@@ -1,0 +1,65 @@
+{
+  "id": "prd_cat_fantasy-life-i-the-girl-who-steals-time-nintendo-switch-2-edition-upgrade-pack",
+  "slug": "fantasy-life-i-the-girl-who-steals-time-nintendo-switch-2-edition-upgrade-pack",
+  "title": "FANTASY LIFE i: The Girl Who Steals Time - Nintendo Switch 2 Edition Upgrade Pack",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:18:04.025Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "LEVEL5",
+    "releaseDate": "2025-06-05",
+    "ageRating": "ESRB Everyone 10+",
+    "size": "3.0 MB",
+    "downloadSizeGb": 0.0029296875,
+    "product_code": "HACMA8C8A",
+    "nintendoGameCode": "HACMA8C8A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fantasy-life-i-the-girl-who-steals-time-nintendo-switch-2-edition-upgrade-pack-switch-2/",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70050000057695/dbdc19088761d0461d53fc1435c68e6671dac5267a525853cc0f9eb1b3eca42f",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70050000057695/b2df5a59d1de22a517594d08e4ffb6d5bb91ec3fecde65b494a283130b371d66",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70050000057695/c86004c6e8f1a17452e9cdac6da2a10bd302b26881a15382bdf5e9ffa80e363d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70050000057695/b36f967121008e47f0941a5f33417916265f0748506cd9831a4e7683299af3ea",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70050000057695/05207b9f8555dad60d21ad28dffaf8a31d9bfec278bfe01afc88af8340a8af5d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70050000057695/3116e87451d6da24f3dcc5c77120f1131708c554c0e959528ec7a8ab25fd4328",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70050000057695/d1764d55b09c9cb55a114a57513b6bdb6dd3a51202d7e1d4935b2915797a5c43",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fantasy-life-i-the-girl-who-steals-time-nintendo-switch-2-edition-upgrade-pack-switch-2/",
+        "updatedAt": "2026-12-29T21:47:27.438Z"
+      }
+    ]
+  }
+}

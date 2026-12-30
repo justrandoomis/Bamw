@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_cozy-grove-camp-spirit",
+  "slug": "cozy-grove-camp-spirit",
+  "title": "Cozy Grove: Camp Spirit",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:50:05.004Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Spry Fox",
+    "publisher": "The Quantum Astrophysicists Guild",
+    "releaseDate": "2026-07-15",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Italian, Korean, Chinese (Traditional), Polish",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127284/a5ffc322308672d43321964e376cd3ab9ffcc6d100027d7aa2ec8e7709ff566a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127284/9bc21e91ce8af21957453e867c5302a82248333967628588bd6b24f9092efd40",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127284/416861546bd56b8dfda3fe86d7a016f3751fd978c280a2e731a3cff31afe4211",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127284/b9c1b4b8ccdd312843c8a36ecc03551c7b945f3130da366099c4091bd2ae7e1c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127284/e3a9bdb9564c92a1f9c741d2c2e5e96d74871969ca63cf238d4bad93286211ec",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127284/e446b74fa34f0b29618f8fd1217ed077243311b9787c8478be3d14eda66e8671",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cozy-grove-camp-spirit",
+        "updatedAt": "2026-12-29T19:36:08.290Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "prd_cat_star-wars-battlefront-classic-collection",
+  "slug": "star-wars-battlefront-classic-collection",
+  "title": "Star Wars: Battlefront Classic Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:52:40.878Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Aspyr",
+    "publisher": "Aspyr",
+    "genres": [
+      "Action",
+      "First-Person Shooter",
+      "Shooter"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/star-wars-battlefront-classic-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-03-14",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Russian, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "23.2 GB",
+    "downloadSizeGb": 23.2,
+    "numberOfPlayers": "Single System (1-2), Online (1-64)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_StarWarsBattlefrontClassicCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_starwarsbattlefrontclassiccollection/NSwitchDS_StarWarsBattlefrontClassicCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_starwarsbattlefrontclassiccollection/NSwitchDS_StarWarsBattlefrontClassicCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_starwarsbattlefrontclassiccollection/NSwitchDS_StarWarsBattlefrontClassicCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_starwarsbattlefrontclassiccollection/NSwitchDS_StarWarsBattlefrontClassicCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_starwarsbattlefrontclassiccollection/NSwitchDS_StarWarsBattlefrontClassicCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_starwarsbattlefrontclassiccollection/NSwitchDS_StarWarsBattlefrontClassicCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067943/d23dfc40f4c292aed29e7333abab4ec8b3434a41526ffdfd2e6b468d9c5f3455",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067943/0936716c81e7a500a62f6c4d62fbef75232867f1d5b6b738e13d461a786f2dc5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067943/72166b1d7078723932f59bff2894a684194b415b7a3997cd8e942f6e326bc01b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067943/f65febd702291f9a0a64ec6de5fbbed415edba34c88152c0dd05ac07abac0444",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067943/6dcdc47ba75264b83a6e031c5c22a277aafeef1d0c8794b05252d18cfb15835a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tu757gbumkdnkmhjulfc.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067943/Video/cb11ee3b28fea224b483704cb47f78a5ee409883c2188ab91d675ab4114f868d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067943/Video/cb11ee3b28fea224b483704cb47f78a5ee409883c2188ab91d675ab4114f868d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/STAR-WARS-Battlefront-Classic-Collection-2524540.html",
+        "updatedAt": "2026-12-29T19:41:26.931Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/star-wars-battlefront-classic-collection-switch/",
+        "updatedAt": "2026-12-29T19:41:26.931Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/star-wars-battlefront-classic-collection",
+        "updatedAt": "2026-12-29T19:41:26.931Z"
+      }
+    ]
+  }
+}

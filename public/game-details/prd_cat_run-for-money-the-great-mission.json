@@ -1,0 +1,19 @@
+{
+  "id": "prd_cat_run-for-money-the-great-mission",
+  "slug": "run-for-money-the-great-mission",
+  "title": "Run for Money: The Great Mission",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:07:34.026Z",
+  "origin": "matched",
+  "patch": {
+    "releaseDate": "2024-07-04",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/run-for-money-the-great-mission",
+        "updatedAt": "2026-12-30T00:07:34.130Z"
+      }
+    ]
+  }
+}

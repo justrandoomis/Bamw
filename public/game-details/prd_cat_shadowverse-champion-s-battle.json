@@ -1,0 +1,219 @@
+{
+  "id": "prd_cat_shadowverse-champion-s-battle",
+  "slug": "shadowverse-champion-s-battle",
+  "title": "Shadowverse: Champion's Battle",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:37.279Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Cygames",
+    "publisher": "Marvelous Europe",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 28.5,
+    "completionExtras": 74.5,
+    "completionAll": 183,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/shadowverse-champions-battle-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-08-13",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "7.4 GB",
+    "downloadSizeGb": 7.4,
+    "numberOfPlayers": "Single System (1), Local Wireless (2), Online (2-10)",
+    "mpLocalPlayers": "2-2",
+    "mpOnlinePlayers": "2-10",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Leader Skin: \"Hiro: Awoken Flame\""
+      },
+      {
+        "name": "Leader Skin: \"Mimori: Sublime Melody\""
+      },
+      {
+        "name": "Leader Skin: \"Mysterious Girl\""
+      },
+      {
+        "name": "Leader Skin: \"Mai\""
+      },
+      {
+        "name": "Leader Skin: \"Seiya Kibakura\""
+      },
+      {
+        "name": "Leader Skin: \"Takuma Kibakura\""
+      },
+      {
+        "name": "Leader Skin: \"Vivian Joubert\""
+      },
+      {
+        "name": "Leader Skin: \"Vanessa Joubert\""
+      },
+      {
+        "name": "Leader Skin: \"Kazuki: Pursuing Victory\""
+      },
+      {
+        "name": "Leader Skin: \"Kai: Soul Baron\""
+      },
+      {
+        "name": "Leader Skin: \"Masked Maestro\""
+      },
+      {
+        "name": "Leader Skin: \"Ai\""
+      },
+      {
+        "name": "Leader Skin: \"Marcel Tabeoka\""
+      },
+      {
+        "name": "Leader Skin \"Miyabi Zaizenji\""
+      },
+      {
+        "name": "Leader Skin: \"Ko Hebigami\""
+      },
+      {
+        "name": "Leader Skin: \"Zuo Onizuka\""
+      },
+      {
+        "name": "Leader Skin: \"Kagura: Heavenly Envoy\""
+      },
+      {
+        "name": "Leader Skin: \"Luca: Dark Emperor\""
+      },
+      {
+        "name": "Leader Skin: \"Shadow Knight: Ein\""
+      },
+      {
+        "name": "Leader Skin: \"Kobayashi\""
+      },
+      {
+        "name": "Leader Skin: \"Leon Aurenche\""
+      },
+      {
+        "name": "Leader Skin: \"Rei Saotome\""
+      },
+      {
+        "name": "Leader Skin: \"King of Shadowverse: Rei\""
+      },
+      {
+        "name": "Leader Skin: \"Alice: Underworld Sovereign\""
+      },
+      {
+        "name": "Leader Skin: \"Makise\""
+      },
+      {
+        "name": "Leader Skin: \"Shiro Kiriyama\""
+      },
+      {
+        "name": "Leader Skin: \"Shadow Knight: Zechts\""
+      },
+      {
+        "name": "Leader Skin: \"Marguerite Valois\""
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_ShadowverseChampionsBattle_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowversechampionsbattle/NSwitch_ShadowverseChampionsBattle_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowversechampionsbattle/NSwitch_ShadowverseChampionsBattle_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowversechampionsbattle/NSwitch_ShadowverseChampionsBattle_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowversechampionsbattle/NSwitch_ShadowverseChampionsBattle_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowversechampionsbattle/NSwitch_ShadowverseChampionsBattle_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowversechampionsbattle/NSwitch_ShadowverseChampionsBattle_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035302/ad83d4b95f17cab2d287fa9763e2b7373fed13edce42b7d442af9bd2b28f6d29",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/hpspp66dujuwmvhlpcqk.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Shadowverse-Champion-s-Battle-2000169.html",
+        "updatedAt": "2026-12-29T22:33:03.132Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/shadowverse-champions-battle-switch/",
+        "updatedAt": "2026-12-29T22:33:03.132Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/shadowverse-champions-battle",
+        "updatedAt": "2026-12-29T22:33:03.132Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ARJ2C.jpg",
+        "updatedAt": "2026-12-30T13:24:37.279Z"
+      }
+    ],
+    "nintendoGameCode": "HACPARJ2D",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_ShadowverseChampionsBattle_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_ShadowverseChampionsBattle_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ARJ2C-US-86273d88adf3.jpg"
+  }
+}

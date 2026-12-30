@@ -1,0 +1,125 @@
+{
+  "id": "prd_6e23a34819ac4bc6",
+  "slug": "pragmata",
+  "title": "PRAGMATA",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:13:24.827Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM CO., LTD.",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Shooting"
+    ],
+    "completionMain": 12,
+    "completionExtras": 16.5,
+    "completionAll": 25.5,
+    "releaseDate": "2026-04-17",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "13.26 GB",
+    "downloadSizeGb": 13.2587890625,
+    "product_code": "BEEPAA5PA",
+    "nintendoGameCode": "BEEPAA5PA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pragmata-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English, Polish",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000101665/3a8331b2f7b73d1fdb9b92dd9afdb2aff9602f1d89a9cfa171bf2561e480076e",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000101665/ebd537fe4a923118cd8d9ee4e57a8d6faede280e6adfbe42bcb8fe78470de3df",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000101665/0e08bade3593b5f6c3b9c27d1d1cbf6ec562e5ea6cfe57c2bd513e902e335e39",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000101665/2dd53cb4fc41d8af857e45411330f474b2c4098c522bd7d74e93cc2c14abe704",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000101665/1e32d9b30cac869787e727b6c7c0efcc247a104cb3a1d308e128b4e779fdbd32",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000101665/713758eb53d92e5210c5c4e872ddd38b58df386992c4c51a0cc93f94184a9234",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000101665/74592dbacb3dcb745d805e653d0c1987246f08329610954872b68b4497ce96aa",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000101665/3413bea7ce918a79a1bb63e36a6eb6e4ceea8e6cd151f6706b616b891879557a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000101665/Video/db654dd74445c3e3a49a0a2523203d6779306ce95b987d49cf1ba9f26d0515ef.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000101665/Video/db654dd74445c3e3a49a0a2523203d6779306ce95b987d49cf1ba9f26d0515ef.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pragmata-switch-2/",
+        "updatedAt": "2026-12-29T18:54:31.592Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pragmata",
+        "updatedAt": "2026-12-29T18:54:31.592Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "PRAGMATA: Shelter Variety Pack"
+      },
+      {
+        "name": "PRAGMATA: Mega Man Pack"
+      },
+      {
+        "name": "PRAGMATA: CUPNOODLES PACK"
+      }
+    ]
+  }
+}

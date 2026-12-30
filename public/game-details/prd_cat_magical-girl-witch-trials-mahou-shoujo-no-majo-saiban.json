@@ -1,0 +1,60 @@
+{
+  "id": "prd_cat_magical-girl-witch-trials-mahou-shoujo-no-majo-saiban",
+  "slug": "magical-girl-witch-trials-mahou-shoujo-no-majo-saiban",
+  "title": "Magical Girl Witch Trials (Mahou Shoujo no Majo Saiban)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:04.790Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwec897dc4/products/D70010000116758/heroBanner/54c1cd23a6b7c58d83fbd390fef6e47d269c5d7559e748cdfaac5e8a66afe741.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa7819bbd/products/D70010000116758/squareHeroBanner/aa4283632b6fa8c8a32fa1c1a4e8db98d3dafeec48dfd2d9e53666027428d3d9.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0f6b14f5/products/D70010000116758/screenShot/c560308c5ff921dfe08a164df54b61ae83288f8c2ff5512d4224c3595694268a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfc081fca/products/D70010000116758/screenShot/6b86bda5c952ecad9bd7a5e5239cad6923614076b25ff85187ed09764431b369.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw09937b29/products/D70010000116758/screenShot/e33450ebca7793a05b7ce26b9af3c9ceb7c42b4da719db963445cb6ee21a8197.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwdd3b82cc/products/D70010000116758/screenShot/320097c269e22ebc05281eaa7e0efeae8c3adabce740461e8b3d25e5db3c66d4.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwcda0d22d/products/D70010000116758/screenShot/774097a2bd5fb5ea1b6954b5a7afc7e7d9d23548cf8cc1a9546263ddb00ac438.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000116758",
+        "updatedAt": "2026-12-29T22:23:27.104Z"
+      }
+    ]
+  }
+}

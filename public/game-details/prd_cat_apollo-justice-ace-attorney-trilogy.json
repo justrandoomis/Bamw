@@ -1,0 +1,151 @@
+{
+  "id": "prd_cat_apollo-justice-ace-attorney-trilogy",
+  "slug": "apollo-justice-ace-attorney-trilogy",
+  "title": "Apollo Justice: Ace Attorney Trilogy",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:26:08.260Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 91.5,
+    "completionExtras": 96.5,
+    "completionAll": 108,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/apollo-justice-ace-attorney-trilogy-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-01-25",
+    "supportedLanguages": "Japanese, English, French, German, Korean, Chinese",
+    "languages": "Japanese, English, French, German, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "13.0 GB",
+    "downloadSizeGb": 13,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_ApolloJusticeAceAttorneyTrilogy_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apollojusticeaceattorneytrilogy/NSwitchDS_ApolloJusticeAceAttorneyTrilogy_EN_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apollojusticeaceattorneytrilogy/NSwitchDS_ApolloJusticeAceAttorneyTrilogy_EN_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apollojusticeaceattorneytrilogy/NSwitchDS_ApolloJusticeAceAttorneyTrilogy_EN_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apollojusticeaceattorneytrilogy/NSwitchDS_ApolloJusticeAceAttorneyTrilogy_EN_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apollojusticeaceattorneytrilogy/NSwitchDS_ApolloJusticeAceAttorneyTrilogy_EN_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_apollojusticeaceattorneytrilogy/NSwitchDS_ApolloJusticeAceAttorneyTrilogy_EN_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067777/29185248b98aebe05889b07dd82a9b05142498e03ffad63e6a105f8402577249",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067777/3e10f7d8c4584a4af64f5d9e64580db7ca9030278397fb28f19aa2671c47a9b8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067777/aabc2d87a20adb82166f4ddde69f75853fb9d7af9978da6f351ceae2891f1584",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067777/e52d695e7fa9c4147a0484a17dec79450f1d6163072296df331a7dc9e469d3d3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067777/43c7379209d2a0fcab5d3756f845214d52bbc6fb35a9ce70f63a84c908575f3c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tvopw6dvylnasm7qpo8n.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067777/Video/547a25c3793acc748892f861123198c15428d29bc61cc97251a1350379096804.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067777/Video/547a25c3793acc748892f861123198c15428d29bc61cc97251a1350379096804.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Apollo-Justice-Ace-Attorney-Trilogy-2489387.html",
+        "updatedAt": "2026-12-29T19:06:00.068Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/apollo-justice-ace-attorney-trilogy-switch/",
+        "updatedAt": "2026-12-29T19:06:00.068Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/apollo-justice-ace-attorney-trilogy",
+        "updatedAt": "2026-12-29T19:06:00.068Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BC9UA.jpg",
+        "updatedAt": "2026-12-29T23:26:08.260Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_ApolloJusticeAceAttorneyTrilogy_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BC9UA-US-a45be794b9be.jpg"
+  }
+}

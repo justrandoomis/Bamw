@@ -1,0 +1,189 @@
+{
+  "id": "prd_cat_cassette-beasts",
+  "slug": "cassette-beasts",
+  "title": "Cassette Beasts",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:06:35.459Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bytten Studio Ltd.",
+    "publisher": "Raw Fury",
+    "genres": [
+      "Adventure",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 20,
+    "completionExtras": 27.5,
+    "completionAll": 54,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cassette-beasts-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-05-25",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "983.0 MB",
+    "downloadSizeGb": 0.9599609375,
+    "numberOfPlayers": "Single System (1-2), Online (1-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-8",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_CassetteBeasts_new_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cassettebeasts/NSwitchDS_CassetteBeasts_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cassettebeasts/NSwitchDS_CassetteBeasts_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cassettebeasts/NSwitchDS_CassetteBeasts_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cassettebeasts/NSwitchDS_CassetteBeasts_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cassettebeasts/NSwitchDS_CassetteBeasts_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_cassettebeasts/NSwitchDS_CassetteBeasts_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061441/335ddda8c21a69a4d3baaa97bece8cbbdeffffdce97715b208c18ab3053b530d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061441/318b9185571453e85d4e163c113010ebb306be29987b5b19b11869df7feab6fe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061441/3047a3edc311dbf3d48c3b1910a4b85921cf37e4e5be351f700e9c503687c732",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061441/c8f981f1d155619e4bc629c5ad5d71517f1e18f5ec0044042c6ccf2cd7044658",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061441/8550b3cbd0dc79963f8e6b1fd54af40d9a6a85ccf0183218e532413c99888135",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000061441/92466ea54e78f34bc6cf48b3495915419ba4ba79eb9083ff4b636b0a7605ed0d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/oejs34pnxd09brjksqqo.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061441/Video/7ca87c640d9fdf46a63f7eb72cfa81ab8ffa1ef6e3d811b71518524207e4c0ee.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000061441/Video/7ca87c640d9fdf46a63f7eb72cfa81ab8ffa1ef6e3d811b71518524207e4c0ee.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cassette-Beasts-2383755.html",
+        "updatedAt": "2026-12-29T20:06:56.079Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cassette-beasts-switch/",
+        "updatedAt": "2026-12-29T20:06:56.079Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cassette-beasts",
+        "updatedAt": "2026-12-29T20:06:56.079Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Cassette Beasts: Cosplay Pack"
+      },
+      {
+        "name": "Cassette Beasts: Pier of the Unknown"
+      },
+      {
+        "name": "Cassette Beasts: Fashion Pack"
+      },
+      {
+        "name": "Cassette Beasts: Wings Pack"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_CassetteBeasts_image500w.jpg"
+  }
+}

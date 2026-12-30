@@ -1,0 +1,222 @@
+{
+  "id": "prd_cat_rhythm-paradise-groove",
+  "slug": "rhythm-paradise-groove",
+  "title": "Rhythm Paradise Groove",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:10.862Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Music"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-07-02",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/16x9_NSwitch_RythmParadiseGroove_PDPGamepage_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_CanDo1_Screenshot_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_FruitFlex1_Screenshot_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_GermAerobics1_Screenshot_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_HoopTrundling_Screenshot_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_HopStopNRoll1_Screenshot_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_SliceNDiceKitchen1_Screenshot_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_SodaHop2_Screenshot_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_SynchroWings1_Screenshot_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/RPG_WebsiteScreenshots_TennisQuest03_UK.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RPG_WebsiteScreenshots_BeatSpell04_UK.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RPG_WebsiteScreenshots_DrumLesson03_UK.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/RPG_WebsiteScreenshots_WhosGotRhythm01_UK.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_rhythmparadisegroove_pagecontent/NSwitch_RhythmParadiseGroove_Onion_image500w.png",
+        "category": "art",
+        "width": 500,
+        "height": 699
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_rhythmparadisegroove_pagecontent/NSwitch_RhythmParadiseGroove_BackupDancers_CMM_big.png",
+        "category": "art",
+        "width": 265,
+        "height": 207
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_CanDo1_Screenshot_EN_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_FruitFlex1_Screenshot_EN_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_GermAerobics1_Screenshot_EN_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_HoopTrundling_Screenshot_EN_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_HopStopNRoll1_Screenshot_EN_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_SliceNDiceKitchen1_Screenshot_EN_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_SodaHop2_Screenshot_EN_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RhythmParadise_SynchroWings1_Screenshot_EN_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_rhythmparadisegroove_pagecontent/NSwitch_RhythmParadiseGroove_Birds_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 358
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/RPG_WebsiteScreenshots_TennisQuest03_UK_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_rhythmparadisegroove_pagecontent/NSwitch_RhythmParadiseGroove_Wrestlers.png",
+        "category": "art",
+        "width": 920,
+        "height": 388
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RPG_WebsiteScreenshots_BeatSpell04_UK_image600w.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RPG_WebsiteScreenshots_DrumLesson03_UK_image600w.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_4/en_4/RPG_WebsiteScreenshots_Accessibility01_UK_image600w.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/nswitchds_rhythmparadisegroove_pagecontent/NSwitch_RhythmParadiseGroove_LilMissReeds3_image600w.png",
+        "category": "art",
+        "width": 600,
+        "height": 1113
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=x13I4TGDYCU",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/16x9_NSwitch_RythmParadiseGroove_PDPGamepage_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=dIqElv-ewbg",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/dIqElv-ewbg/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Rhythm-Paradise-Groove-2786371.html",
+        "updatedAt": "2026-12-29T22:31:42.514Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rhythmparadisegroove/1x1_NSwitch_RythmParadiseGroove_image500w.jpg"
+  }
+}

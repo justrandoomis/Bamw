@@ -1,0 +1,467 @@
+{
+  "id": "prd_cat_aeruta",
+  "slug": "aeruta",
+  "title": "Aeruta",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T18:13:13.298Z",
+  "patch": {
+    "developer": "FromDawn Games Ltd.",
+    "publisher": "GRAVITY GAME ARISE",
+    "releaseDate": "2026-12-09",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 14.5,
+    "completionExtras": 21.5,
+    "completionAll": 28,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Korean, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "ageRating": "PEGI 3",
+    "size": "659.0 MB",
+    "downloadSizeGb": 0.6435546875,
+    "product_code": "HACPBH7HA",
+    "nintendoGameCode": "HACPBH7HA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/aeruta-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "languages": "Japanese, English, Korean, Simplified Chinese, Traditional Chinese",
+    "arabicSupport": false,
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "description": "تخرج تشايا من بلدة بيكرسفيلد بحثًا عن مكوّنات نادرة، وتعود لتخبزها وتبيعها مع إيفي. في الخارج تقفز بين المنصات وتقاتل الوحوش، وفي المخبز ترتّب الأرغفة على الرفوف وتلبّي طلبات الزبائن قبل أن يفقدوا صبرهم.\n\nتختار أين تنفق أرباح اليوم. تطوير سلاح يفتح لك مهارات جديدة في الرحلة المقبلة، فيما يتيح لك تحسين الوصفات وتجديد المباني جذب زبائن وسكّان جدد.",
+    "descriptionEn": "Chaya ventures out from Bakersfield to hunt for ingredients, then joins Effie behind the bakery counter. Platforming and combat give way to arranging loaves, keeping shelves stocked and serving impatient customers.\n\nDecide where to spend each day’s earnings. Upgrade a weapon to unlock skills for the next expedition, research new recipes or restore buildings to bring people back to town.",
+    "tagline": "اجمع المكوّنات في المغامرات، ثم حوّلها إلى خبز يعيد الحياة إلى البلدة.",
+    "taglineEn": "Hunt for ingredients and bake a quiet town back to life.",
+    "worldSummary": "تحلم الثعلبة تشايا بأن تصبح بطلة، لكن حادثًا يتلف فرن مخبز إيفي. لتغطية نفقات الإصلاح، تبدأ العمل في بلدة يكاد أهلها ينسون طعم الخبز. وأثناء تنفيذ المهمات، تعثر على شظية من بلّورة «أيروتا» تأخذ قصتها في اتجاه جديد.",
+    "worldSummaryEn": "Chaya, a fox with heroic ambitions, damages Effie’s oven by accident. She works off the repair bill in a town that has almost forgotten bread. A fragment of the Aeruta Crystal soon gives her another mystery to pursue.",
+    "gameplayPillars": [
+      {
+        "title": "قتال بأسلحة مختلفة",
+        "titleEn": "Combat",
+        "description": "لكل سلاح شجرة مهارات. جرّب الضربات أثناء القفز وبدّل أسلوبك بحسب العدو.",
+        "descriptionEn": "Each weapon has its own skills. Try aerial attacks and adapt to the enemies in each area."
+      },
+      {
+        "title": "استكشاف وجمع المكوّنات",
+        "titleEn": "Exploration",
+        "description": "اختر منطقة على الخريطة وتخطَّ المنصات والزعماء لتعود بمواد لوصفات جديدة.",
+        "descriptionEn": "Pick a destination, cross platforms and face bosses to gather supplies for new recipes."
+      },
+      {
+        "title": "إدارة المخبز",
+        "titleEn": "Bakery management",
+        "description": "وزّع الخبز على الرفوف وأعد تعبئتها ونظّف الأرضية بين طلبات الزبائن.",
+        "descriptionEn": "Arrange the stock, refill empty shelves and keep the floor clean between orders."
+      },
+      {
+        "title": "تطوير البلدة",
+        "titleEn": "Town progression",
+        "description": "استثمر عائد المبيعات في ورشة الخَبز ومباني البلدة لاستقبال سكّان جدد.",
+        "descriptionEn": "Reinvest sales in the shop and surrounding buildings to welcome new residents."
+      }
+    ],
+    "features": [
+      {
+        "value": "رسوم بكسل ثنائية الأبعاد",
+        "valueEn": "2D pixel art"
+      },
+      {
+        "value": "صعوبة قابلة للاختيار",
+        "valueEn": "Selectable difficulty"
+      },
+      {
+        "value": "مراحل متغيّرة",
+        "valueEn": "Randomized stages"
+      },
+      {
+        "value": "تطوير المهارات",
+        "valueEn": "Skill upgrades"
+      }
+    ],
+    "fitFor": [
+      {
+        "value": "تفضّل التناوب بين قتال المنصات وإدارة متجر",
+        "valueEn": "You enjoy alternating platform combat with shop management"
+      },
+      {
+        "value": "تستمتع بتجربة وصفات وترقيات مختلفة",
+        "valueEn": "You like experimenting with recipes and upgrades"
+      }
+    ],
+    "notFitFor": [
+      {
+        "value": "تبحث عن مخبز تديره مع صديق في طور تعاوني",
+        "valueEn": "You want to run a bakery in co-op"
+      }
+    ],
+    "gameIsOffline": true,
+    "mpOnlinePlayers": false,
+    "mpLocalPlayers": false,
+    "mpCoop": false,
+    "mpCompetitive": false,
+    "nintendoNotes": "تدرج نينتندو نسخة Switch ضمن الألعاب المتوافقة مع Switch 2 بنفس سلوك اللعب.",
+    "nintendoNotesEn": "Nintendo reports consistent game behavior on Switch 2.",
+    "faq": [
+      {
+        "q": "هل يمكن اللعب مع صديق؟",
+        "qEn": "Can I play with a friend?",
+        "a": "نسخة Switch مخصّصة للاعب واحد. تدير المخبز وتخوض المغامرات بالشخصية نفسها.",
+        "aEn": "Switch supports one player. You control Chaya both in the bakery and on expeditions."
+      },
+      {
+        "q": "هل تتوفر اللغة العربية؟",
+        "qEn": "Is Arabic available?",
+        "a": "العربية غير مدرجة لنسخة Switch. اللغات المعلنة هي اليابانية والإنجليزية والكورية والصينية المبسّطة والتقليدية.",
+        "aEn": "Nintendo lists Japanese, English, Korean and both Chinese scripts. Arabic is not listed."
+      },
+      {
+        "q": "هل أحتاج إلى اشتراك لحفظ تقدّمي على السحابة؟",
+        "qEn": "Does cloud backup require a subscription?",
+        "a": "نعم، تدعم اللعبة نسخ ملف الحفظ احتياطيًا عبر خدمة Nintendo Switch Online للمشتركين.",
+        "aEn": "Yes. Save Data Cloud backup is available with a Nintendo Switch Online membership."
+      },
+      {
+        "q": "هل تتضمّن النسخة الرقمية محتويات صندوق المقتنيات؟",
+        "qEn": "Does the download include the collector’s items?",
+        "a": "الكتاب الفني والقرص الموسيقي والمجسّم الأكريلي هدايا مادية مرتبطة بصندوق المقتنيات الياباني.",
+        "aEn": "The art book, CD and acrylic display are physical extras packaged with the Japanese collector’s box."
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2026-08-27",
+        "kind": "announcement",
+        "title": "الكشف عن نسخة أجهزة الألعاب",
+        "titleEn": "Console version announced",
+        "sourceUrl": "https://gravityga.jp/wp-content/uploads/2026/08/20260827_pressrelease_aeruta.pdf"
+      },
+      {
+        "date": "2026-12-09",
+        "kind": "release",
+        "title": "صدور النسخة الرقمية على Switch في بريطانيا وأمريكا",
+        "titleEn": "Switch eShop release in the UK and US",
+        "sourceUrl": "https://www.nintendo.com/us/store/products/aeruta-switch/"
+      },
+      {
+        "date": "2026-12-24",
+        "kind": "release",
+        "title": "صدور العلبة العادية وصندوق المقتنيات في اليابان",
+        "titleEn": "Physical and collector’s editions released in Japan",
+        "sourceUrl": "https://aeruta.startgravity.jp/651/"
+      }
+    ],
+    "patchNotes": [
+      {
+        "date": "2026-12-24",
+        "version": "1.3.0 F1",
+        "kind": "fix",
+        "body": "إصلاح مشكلة في كاميرا الحوارات على Switch.\nإصلاح اختفاء رمز باتي أحيانًا في المزرعة على Switch.\nإصلاح عدم ظهور صندوق الزينة بعد فتح متجر باتي.",
+        "bodyEn": "Fixed the dialogue camera on Switch.\nFixed Patty’s icon occasionally disappearing at her farm on Switch.\nRestored the decoration box after unlocking Patty’s shop.",
+        "url": "https://aeruta.startgravity.jp/663/"
+      }
+    ],
+    "soundtrackComposer": "Red Eyes Studios",
+    "soundtrackTrackCount": 28,
+    "soundtrack": [
+      {
+        "title": "ألبوم اللعبة الأصلي على Steam",
+        "titleEn": "Original soundtrack on Steam",
+        "url": "https://store.steampowered.com/app/4110300/Aeruta_%E3%82%A2%E3%83%AB%E3%82%BF_Soundtrack/"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Aeruta-3182760.html",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/aeruta-switch/",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/aeruta",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "قصة اللعبة والشخصيات",
+        "nameEn": "Story and characters",
+        "url": "https://aeruta.startgravity.jp/en/story/",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "شرح آلية اللعب من الناشر",
+        "nameEn": "Publisher’s gameplay guide",
+        "url": "https://aeruta.startgravity.jp/en/system/",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "معرض الناشر الياباني",
+        "nameEn": "Japanese publisher gallery",
+        "url": "https://aeruta.startgravity.jp/gallery/",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "معرض الناشر الإنجليزي",
+        "nameEn": "English publisher gallery",
+        "url": "https://aeruta.startgravity.jp/en/gallery/",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "إعلان النسخ المنزلية",
+        "nameEn": "Console announcement",
+        "url": "https://gravityga.jp/wp-content/uploads/2026/08/20260827_pressrelease_aeruta.pdf",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "الناشر والإصدارات المتاحة",
+        "nameEn": "Publisher and editions",
+        "url": "https://aeruta.startgravity.jp/",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "الإصدار المادي الياباني",
+        "nameEn": "Japanese physical release",
+        "url": "https://aeruta.startgravity.jp/651/",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "تفاصيل تحديث 1.3.0 F1",
+        "nameEn": "Patch 1.3.0 F1",
+        "url": "https://aeruta.startgravity.jp/663/",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "مؤلف الموسيقى وقائمة المقطوعات",
+        "nameEn": "Soundtrack credits and tracks",
+        "url": "https://store.steampowered.com/app/4110300/Aeruta_%E3%82%A2%E3%83%AB%E3%82%BF_Soundtrack/",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      },
+      {
+        "name": "متجر نينتندو الياباني · لقطات الواجهة",
+        "nameEn": "Nintendo Japan · interface screenshots",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000080762",
+        "updatedAt": "2026-12-29T18:13:13.298Z"
+      }
+    ],
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000080760/a542c3a387e1b10c3beac22f32ba90d5ada6951cf7d8d874dca5b5487dcb2996",
+        "category": "gameplay",
+        "alt": "افتتاح المخبز · Switch",
+        "altEn": "Opening the bakery · Switch",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000080760/41ecacdf1c53f7690ec811a8c06c7fdf856f223678c21d78c8ffff1bbb253afa",
+        "category": "combat",
+        "alt": "معركة فوق منصات الغابة · Switch",
+        "altEn": "Forest platform combat · Switch",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000080760/dbf884ab1882ef0d3ea574c8d7594d492557e82285f735f031ca080c6ea75806",
+        "category": "world",
+        "alt": "غرفة البلورات · Switch",
+        "altEn": "Crystal chamber · Switch",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000080760/bb3a4914f215edf1147f28d3b70e43b76b2f5a76fb30612aa370516810049948",
+        "category": "ui",
+        "alt": "دفتر المهمات · Switch",
+        "altEn": "Quest journal · Switch",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000080760/58c5aeae7923a8284835784d208dcc8470ff4bf3f12505c552b4f30152cba022",
+        "category": "ui",
+        "alt": "قائمة مهارات تشايا · Switch",
+        "altEn": "Chaya’s skill menu · Switch",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://aeruta.startgravity.jp/wp-content/uploads/2024/07/ss_06.jpg",
+        "category": "gameplay",
+        "alt": "خدمة الزبائن · نسخة قيد التطوير",
+        "altEn": "Serving customers · Development build",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://aeruta.startgravity.jp/wp-content/uploads/2024/07/Research-Bread.png",
+        "category": "ui",
+        "alt": "تجارب وصفات الخبز · نسخة قيد التطوير",
+        "altEn": "Bread recipe research · Development build",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://aeruta.startgravity.jp/wp-content/uploads/2024/07/ss_03.jpg",
+        "category": "combat",
+        "alt": "ضربة جوية · نسخة قيد التطوير",
+        "altEn": "An aerial attack · Development build",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://aeruta.startgravity.jp/wp-content/uploads/2024/07/Boss-Fight-21.png",
+        "category": "combat",
+        "alt": "مواجهة زعيمين · نسخة قيد التطوير",
+        "altEn": "A pair of bosses · Development build",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://aeruta.startgravity.jp/wp-content/uploads/2024/07/Boss-Fight-3.png",
+        "category": "combat",
+        "alt": "مواجهة عند جدار البلورات · نسخة قيد التطوير",
+        "altEn": "Battle at the crystal wall · Development build",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://aeruta.startgravity.jp/wp-content/uploads/2024/07/Level-Selection.png",
+        "category": "world",
+        "alt": "خريطة المناطق · نسخة قيد التطوير",
+        "altEn": "Area map · Development build",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://aeruta.startgravity.jp/wp-content/uploads/2024/07/Bakery-Running-Upgraded-2.png",
+        "category": "gameplay",
+        "alt": "رصّ الخبز في المخبز المطوّر · نسخة قيد التطوير",
+        "altEn": "Stocking the upgraded bakery · Development build",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://aeruta.startgravity.jp/wp-content/uploads/2024/07/Combat-4.png",
+        "category": "world",
+        "alt": "عبور وادي الغابة · نسخة قيد التطوير",
+        "altEn": "Crossing the forest valley · Development build",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://aeruta.startgravity.jp/wp-content/uploads/2024/07/Bakery-Running-Upgraded-3.png",
+        "category": "gameplay",
+        "alt": "قاعة المخبز وقت العمل · نسخة قيد التطوير",
+        "altEn": "Bakery in full service · Development build",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://aeruta.startgravity.jp/wp-content/uploads/2026/08/KeyVisual_JP-scaled.jpg",
+        "category": "art",
+        "alt": "الرسم الرئيسي الياباني",
+        "altEn": "Japanese key art",
+        "width": 2560,
+        "height": 1441
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw358fc783/products/D70010000080762/heroBanner/c2636cdc2a9604073dd5be73f21c66f85f7ba6ce75cb8e9f90e6b9d51474d76d.jpg",
+        "category": "art",
+        "alt": "غلاف المتجر الياباني",
+        "altEn": "Japan eShop artwork",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2bb710d0/products/D70010000080762/screenShot/452e0255e1f088a6924a7a7c7f12ab1e93ea505f542f7065388a85daac17af4c.jpg",
+        "category": "gameplay",
+        "alt": "المخبز باليابانية",
+        "altEn": "Bakery in Japanese",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb90e7bc6/products/D70010000080762/screenShot/5b742a737a17a2d70efcbe277aeaa0c0384b0b5bcc2ee14dfecd5570b8c2a437.jpg",
+        "category": "ui",
+        "alt": "دفتر المهمات باليابانية",
+        "altEn": "Quest log in Japanese",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd44971ab/products/D70010000080762/screenShot/5d8aad1fc682364aac788817bbe04bbd84c4a0eb719d3fc3a61b9d6ba1e7c915.jpg",
+        "category": "ui",
+        "alt": "قائمة المهارات باليابانية",
+        "altEn": "Skills menu in Japanese",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=xTzuPzunTTU",
+        "thumbnailUrl": "https://i.ytimg.com/vi/xTzuPzunTTU/hqdefault.jpg",
+        "kind": "trailer",
+        "title": "إصدار أجهزة الألعاب باليابانية",
+        "titleEn": "Japanese console release",
+        "channel": "GRAVITY GAME ARISE"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=duZuV1Min4k",
+        "thumbnailUrl": "https://i.ytimg.com/vi/duZuV1Min4k/hqdefault.jpg",
+        "kind": "announcement",
+        "title": "الإعلان الأول لنسخة Switch باليابانية",
+        "titleEn": "Original Switch announcement in Japanese",
+        "channel": "GRAVITY GAME ARISE"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=nEq7vO7x0Po",
+        "thumbnailUrl": "https://i.ytimg.com/vi/nEq7vO7x0Po/hqdefault.jpg",
+        "kind": "gameplay",
+        "title": "المغامرة وإدارة المخبز بالإنجليزية",
+        "titleEn": "Adventure and bakery management in English",
+        "channel": "GRAVITY GAME ARISE"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=nVNBtbIzVHk",
+        "thumbnailUrl": "https://i.ytimg.com/vi/nVNBtbIzVHk/hqdefault.jpg",
+        "kind": "trailer",
+        "title": "عرض الوصول المبكر باليابانية",
+        "titleEn": "Early access trailer in Japanese",
+        "channel": "GRAVITY GAME ARISE"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=hopNT3yDJ8Y",
+        "thumbnailUrl": "https://i.ytimg.com/vi/hopNT3yDJ8Y/hqdefault.jpg",
+        "kind": "gameplay",
+        "title": "من أرشيف تطوير اللعبة",
+        "titleEn": "From the development archive",
+        "channel": "GRAVITY GAME ARISE"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/rbd2kr0szuyskv0rncty",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000080760/e08f8b538d9d724e54e585006c00dc721cbc6f4d9cc3a090ecb66e70e64f8291",
+    "guides": [
+      {
+        "title": "من جمع المكوّنات إلى إدارة المخبز",
+        "titleEn": "From gathering ingredients to managing the bakery",
+        "summary": "دليل الناشر المصوّر بالإنجليزية يشرح عائد الاستكشاف وأين تستثمر أرباح المخبز.",
+        "summaryEn": "The publisher’s illustrated introduction to gathering ingredients and reinvesting bakery profits.",
+        "url": "https://aeruta.startgravity.jp/en/system/"
+      }
+    ]
+  },
+  "origin": "editorial"
+}

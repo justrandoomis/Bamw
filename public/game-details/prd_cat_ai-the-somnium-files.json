@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_ai-the-somnium-files",
+  "slug": "ai-the-somnium-files",
+  "title": "AI: The Somnium Files",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:52:44.659Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Spike Chunsoft, Co. Ltd.",
+    "publisher": "Spike Chunsoft US",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 23,
+    "completionExtras": 27,
+    "completionAll": 30,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ai-the-somnium-files-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2019-09-20",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "10.3 GB",
+    "downloadSizeGb": 10.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_AiTheSomniumFiles_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_aithesomniumfiles/NSwitch_AiTheSomniumFiles_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_aithesomniumfiles/NSwitch_AiTheSomniumFiles_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_aithesomniumfiles/NSwitch_AiTheSomniumFiles_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_aithesomniumfiles/NSwitch_AiTheSomniumFiles_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_aithesomniumfiles/NSwitch_AiTheSomniumFiles_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016212/cb341a231ebb1c5fde27a2f59b532ca886c37e40c9d927151dbb205740d66ddb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000016212/cb4ec8b488b8607f46126dc80e1a32e9d06a51614e860392a7209b13e51e0030",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000016212/Video/f87721547b8053d9b20acc90db0aa7dfc8cb50dabfa8c335a918c48d9c454c1f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000016212/Video/f87721547b8053d9b20acc90db0aa7dfc8cb50dabfa8c335a918c48d9c454c1f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/AI-THE-SOMNIUM-FILES-1631321.html",
+        "updatedAt": "2026-12-29T19:41:36.648Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ai-the-somnium-files-switch/",
+        "updatedAt": "2026-12-29T19:41:36.648Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ai-the-somnium-files",
+        "updatedAt": "2026-12-29T19:41:36.648Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ASRPB.jpg",
+        "updatedAt": "2026-12-29T23:52:44.659Z"
+      }
+    ],
+    "nintendoGameCode": "HACPASRPB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_AiTheSomniumFiles_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ASRPB-US-1d229871871a.jpg"
+  }
+}

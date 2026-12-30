@@ -1,0 +1,130 @@
+{
+  "id": "prd_cat_the-walking-dead-streets-of-survival",
+  "slug": "the-walking-dead-streets-of-survival",
+  "title": "The Walking Dead: Streets of Survival",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:26:23.284Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Odaclick Game Studio",
+    "publisher": "Trailmark Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Arcade"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-walking-dead-streets-of-survival-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-09-18",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.4 GB",
+    "downloadSizeGb": 2.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "dlc": [
+      {
+        "name": "The Walking Dead: Streets of Survival - Arcade Apocalypse Pack"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/jslfiz2zpvhskvhmw8g3",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000130034/ed4e4393cf0bffbde4387799004bf52b5e92a6f9c5ac8acae4fd0fbacb4e9417",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ccpgqnyrskr5t3ufss3l",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/lek6d8m5olws4ys8ufu9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fnzru57g2ejcgznzbqfh",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fwaxpvidcdjzan7lzsil",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/l2ukryrdg31ncjxzfrga",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/aq83e1m5m3olv5hu6dss",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000130034/Video/70f7da5bc4013fadd69b6942bd65762c4b47b9489f797149d6a20b8e0bd38744.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000130034/Video/70f7da5bc4013fadd69b6942bd65762c4b47b9489f797149d6a20b8e0bd38744.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Walking-Dead-Streets-of-Survival-3155152.html",
+        "updatedAt": "2026-12-29T22:38:10.596Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-walking-dead-streets-of-survival-switch/",
+        "updatedAt": "2026-12-29T22:38:10.596Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-walking-dead-streets-of-survival",
+        "updatedAt": "2026-12-29T22:38:10.596Z"
+      }
+    ]
+  }
+}

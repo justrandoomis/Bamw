@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_monument-valley-3",
+  "slug": "monument-valley-3",
+  "title": "Monument Valley 3",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:52:17.124Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "ustwo games",
+    "developer": "ustwo games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/monument-valley-3-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Strategy",
+      "Other"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-07-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "695.0 MB",
+    "downloadSizeGb": 0.6787109375,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalley3/2x1_MonumentValley3_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalley3/nswitchds_monumentvalley3/MonumentValley3_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalley3/nswitchds_monumentvalley3/MonumentValley3_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalley3/nswitchds_monumentvalley3/MonumentValley3_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalley3/nswitchds_monumentvalley3/MonumentValley3_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalley3/nswitchds_monumentvalley3/MonumentValley3_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalley3/nswitchds_monumentvalley3/MonumentValley3_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000094780/03e4686303e7decafd910bc52fbd0610faf632c4c1e248d2005d78a2a0dab288",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/hmnqlhpnwwvujtucxs2x.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000094780/Video/866f4ea465e1680bd9ac054313b5565e25f89b0681020fe2acf071fe0aac15c9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000094780/Video/866f4ea465e1680bd9ac054313b5565e25f89b0681020fe2acf071fe0aac15c9.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Monument-Valley-3-2857653.html",
+        "updatedAt": "2026-12-29T19:40:31.355Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/monument-valley-3-switch/",
+        "updatedAt": "2026-12-29T19:40:31.355Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/monumentvalley3/1x1_MonumentValley3_image500w.jpg"
+  }
+}

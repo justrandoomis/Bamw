@@ -1,0 +1,153 @@
+{
+  "id": "prd_cat_broforce",
+  "slug": "broforce",
+  "title": "Broforce",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:07:07.128Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Free Lives",
+    "publisher": "Devolver Digital",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 10,
+    "completionAll": 17.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/broforce-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2018-09-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "903.0 MB",
+    "downloadSizeGb": 0.8818359375,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": "1-4",
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Broforce_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_broforce/NSwitchDS_Broforce_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_broforce/NSwitchDS_Broforce_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000011556/18f6b80ce66c93261b2970437c3eb769635a95c0d082b3ca9b9c225634edf9c2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000011556/da7d13b84b3c1aa955d9efe582fd07c58f764d61805d46dd8a8922f18becd5bc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000011556/bbfb748e9e0948c766799c650c87f270975f2dba1da5150ca70d72892d41e2d9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000011556/26f720bf0b4f2785434fd47ada0fcab0891ce574360d41cc6dcbb7a5942ef96f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000011556/96f16434609ad64bcb419d595ef02a9abf18124e4c483081ad6926d934f75ea2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000011556/ae70b4b237337d8b4d7e19273c006f9430161c002e8ed7b5fe44527d2f035167",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000011556/Video/96cc0fff5e1b3b7aa35333593562d354a4d3ddb9d2cec30d419e817af6a409ad.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000011556/Video/96cc0fff5e1b3b7aa35333593562d354a4d3ddb9d2cec30d419e817af6a409ad.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000011556/Video/839ab578a1c730c50395c51cbcabe1ae1b15e8c425a3cc1d7255eb32a28971a3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000011556/Video/839ab578a1c730c50395c51cbcabe1ae1b15e8c425a3cc1d7255eb32a28971a3.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Broforce-1433995.html",
+        "updatedAt": "2026-12-29T20:07:48.823Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/broforce-switch/",
+        "updatedAt": "2026-12-29T20:07:48.823Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/broforce",
+        "updatedAt": "2026-12-29T20:07:48.823Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AQNCA.jpg",
+        "updatedAt": "2026-12-30T00:07:07.128Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAQNCA",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Broforce_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AQNCA-US-10d8152d4da6.jpg"
+  }
+}

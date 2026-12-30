@@ -1,0 +1,118 @@
+{
+  "id": "prd_cat_frostpunk",
+  "slug": "frostpunk",
+  "title": "Frostpunk",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:19:19.303Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "11 bit studios",
+    "developer": "11 bit studios",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/frostpunk-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Strategy",
+      "Other"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-10-19",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.6 GB",
+    "downloadSizeGb": 3.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Frostpunk: All Expansions Pack"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/gm74w8niooo7rixtpd0k",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000102446/4c899853f645ad83ebc7d14498b02dcf94d3befd5bc77401ca41b0a095f9897f",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/oug8czsyjs8x9ihqcmcf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/tavlxlya3kqwalqbnsp0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/rctlvmweiqw94ok9ebfl",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/pblzqwfhqlal4ivt7uc5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fgm3mevtnhnemwgufnig",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/vueezmxvvzzqd0ucohpr",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ftm1xplpvqpunr3geyvo.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000102446/Video/56bd459b849618819bd082250837aaad54b98fe85b1edf9b3c690703501dd47b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000102446/Video/56bd459b849618819bd082250837aaad54b98fe85b1edf9b3c690703501dd47b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000102446/Video/d9e2141b6d848b839be6f1b52c70f30d453f481309f799d710bbe446a0bf1298.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000102446/Video/d9e2141b6d848b839be6f1b52c70f30d453f481309f799d710bbe446a0bf1298.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Frostpunk-3215042.html",
+        "updatedAt": "2026-12-29T21:58:46.963Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/frostpunk-switch/",
+        "updatedAt": "2026-12-29T21:58:46.963Z"
+      }
+    ]
+  }
+}

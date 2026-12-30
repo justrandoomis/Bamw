@@ -1,0 +1,113 @@
+{
+  "id": "prd_cat_love-is-all-around",
+  "slug": "love-is-all-around",
+  "title": "Love Is All Around",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:51:07.550Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "intiny",
+    "publisher": "NiuGamer",
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "completionMain": 5.5,
+    "completionExtras": 6.5,
+    "completionAll": 14.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/love-is-all-around-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-08-08",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.7 GB",
+    "downloadSizeGb": 6.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_LoveIsAllAround_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_loveisallaround/NSwitchDS_LoveIsAllAround_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_loveisallaround/NSwitchDS_LoveIsAllAround_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_loveisallaround/NSwitchDS_LoveIsAllAround_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_loveisallaround/NSwitchDS_LoveIsAllAround_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_loveisallaround/NSwitchDS_LoveIsAllAround_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_loveisallaround/NSwitchDS_LoveIsAllAround_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083427/034e8ab9f112f569e9da71a601d505dcdf1a86d55bfb8f0e8f1070cc4a0a948f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083427/746a227cb63f0e24e548e59a1e442ffa5bfedf68d1fb1613c3f727c392c9dd93",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Love-is-all-around-2624961.html",
+        "updatedAt": "2026-12-29T18:30:54.610Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/love-is-all-around-switch/",
+        "updatedAt": "2026-12-29T18:30:54.610Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/love-is-all-around",
+        "updatedAt": "2026-12-29T18:30:54.610Z"
+      }
+    ]
+  }
+}

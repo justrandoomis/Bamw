@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_felix-the-cat",
+  "slug": "felix-the-cat",
+  "title": "Felix the Cat",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:00:57.621Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KONAMI",
+    "developer": "Limited Run Games, Inc.",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/felix-the-cat-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Platformer",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-03-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "149.0 MB",
+    "downloadSizeGb": 0.1455078125,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_FelixTheCat_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073274/09277d9bcc1663f8140d207da609739626616f73da65723e0c620e3b6f14cac8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073274/0e8a32f856b1cfc6a9620168bc7c8606fba74f06f772db1cbf1d0bd4f4e957bd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073274/e8862a7063713cc615d2d4db405c8d93befc26a4f9f599817d463c03c26ade77",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073274/f11ed14c752b65f0c5b1790dbf604c8a9952cc9ea8237fe2218c76aac00bc551",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073274/55989786cd6eb5d2cce08ffb5cd4dced7278135d978c2022f212f6c08d3097be",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000073274/Video/1eee30c897397c8588f17f6b04ef9e127a600553fe5bc85cf44db0e22b2fabdb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000073274/Video/1eee30c897397c8588f17f6b04ef9e127a600553fe5bc85cf44db0e22b2fabdb.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Felix-the-Cat-2540587.html",
+        "updatedAt": "2026-12-29T19:56:20.856Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/felix-the-cat-switch/",
+        "updatedAt": "2026-12-29T19:56:20.856Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BFESA.jpg",
+        "updatedAt": "2026-12-30T00:00:57.621Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_FelixTheCat_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BFESA-US-0eb0c161ffbe.jpg"
+  }
+}

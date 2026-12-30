@@ -1,0 +1,137 @@
+{
+  "id": "prd_cat_collector-s-cove",
+  "slug": "collector-s-cove",
+  "title": "Collector's Cove",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:28:56.322Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "VoodooDuck",
+    "publisher": "VoodooDuck",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "completionAll": 32.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/collectors-cove-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-03-12",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Collector's Cove Supporter Pack"
+      },
+      {
+        "name": "Collector's Cove Summer Pack"
+      },
+      {
+        "name": "Collector's Cove Halloween Pack"
+      },
+      {
+        "name": "Collector's Cove Christmas Pack"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/collectorscove/16x9_CollectorsCove_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/collectorscove/nswitch_collectorscove/CollectorsCove_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/collectorscove/nswitch_collectorscove/CollectorsCove_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/collectorscove/nswitch_collectorscove/CollectorsCove_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/collectorscove/nswitch_collectorscove/CollectorsCove_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/collectorscove/nswitch_collectorscove/CollectorsCove_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/collectorscove/nswitch_collectorscove/CollectorsCove_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/e2xnlvwd4tlqnilk5q5q.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081851/Video/816fd78d4c88bf0434d235d49455b27e1dc686fc18d3a299fce360bdd63c8e6b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081851/Video/816fd78d4c88bf0434d235d49455b27e1dc686fc18d3a299fce360bdd63c8e6b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Collector-s-Cove-3033186.html",
+        "updatedAt": "2026-12-29T22:44:10.916Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/collectors-cove-switch/",
+        "updatedAt": "2026-12-29T22:44:10.916Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/collectors-cove",
+        "updatedAt": "2026-12-29T22:44:10.916Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/collectorscove/1x1_CollectorsCove_image500w.jpg"
+  }
+}

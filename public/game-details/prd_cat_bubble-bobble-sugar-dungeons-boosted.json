@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_bubble-bobble-sugar-dungeons-boosted",
+  "slug": "bubble-bobble-sugar-dungeons-boosted",
+  "title": "BUBBLE BOBBLE Sugar Dungeons Boosted",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:13:48.335Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "ARC SYSTEM WORKS",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bubble-bobble-sugar-dungeons-boosted-switch/",
+    "genres": [
+      "Action",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-11-27",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "description": "تخوض تحديات القفز بين المنصات على خرائط ومراحل عشوائية.",
+    "descriptionEn": "Jump between platforms across randomized maps and stages.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bubblebobblesugardungeons/16x9_BubbleBobbleSugarDungeonsBoosted_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bubblebobblesugardungeons/nswitch_bubblebobblesugardungeons/BubbleBobbleSugarDungeons_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bubblebobblesugardungeons/nswitch_bubblebobblesugardungeons/BubbleBobbleSugarDungeons_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bubblebobblesugardungeons/nswitch_bubblebobblesugardungeons/BubbleBobbleSugarDungeons_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bubblebobblesugardungeons/nswitch_bubblebobblesugardungeons/BubbleBobbleSugarDungeons_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bubblebobblesugardungeons/nswitch_bubblebobblesugardungeons/BubbleBobbleSugarDungeons_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bubblebobblesugardungeons/nswitch_bubblebobblesugardungeons/BubbleBobbleSugarDungeons_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000031505/51e56ca7c8c7a39c14a11abef3bafb19b54a1516acf2245a72473269c16a9b26",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000031505/771ef922133f7251012d559d477487ff37de6de774443fefe5d9f9a8e01a3228",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000031505/01cf0f6cffc968a1f30e90f3118a10ecf23514d9074935777a486ca6d8de0893",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/BUBBLE-BOBBLE-Sugar-Dungeons-Boosted-2950370.html",
+        "updatedAt": "2026-12-29T21:12:41.626Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bubble-bobble-sugar-dungeons-boosted-switch/",
+        "updatedAt": "2026-12-29T21:12:41.626Z"
+      }
+    ],
+    "nintendoGameCode": "HACYBSYHA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bubblebobblesugardungeons/1x1_BubbleBobbleSugarDungeonsBoosted_image500w.jpg"
+  }
+}

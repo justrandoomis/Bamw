@@ -1,0 +1,102 @@
+{
+  "id": "prd_cat_picross-s-climax-switch-2",
+  "slug": "picross-s-climax-switch-2",
+  "title": "PICROSS S CLIMAX",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:23.610Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "株式会社ジュピター",
+    "publisher": "JUPITER",
+    "genres": [
+      "Puzzle",
+      "Multiplayer",
+      "Education",
+      "Strategy"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/picross-s-climax-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-12-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "640.0 MB",
+    "downloadSizeGb": 0.625,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/gnoewkliddf3hbgqddch",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/omg3jrl6w5vxahyyxjew",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dject7vpji2nqwnrl4ql",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/vmuds3nbdwckj76b4r5t",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ghsyufe6fszovn3sqrqn",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/y8sxazmnausbr4xhpju7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/kjkny8uxjlq6oikgnoc0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000132363/Video/f089ff5ff3ff8ed71d092580bfd2bb06cfd7acef8c6876b182f54ceb93095d4f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000132363/Video/f089ff5ff3ff8ed71d092580bfd2bb06cfd7acef8c6876b182f54ceb93095d4f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/PICROSS-S-CLIMAX-3253836.html",
+        "updatedAt": "2026-12-29T18:20:14.249Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/picross-s-climax-switch-2/",
+        "updatedAt": "2026-12-29T18:20:14.249Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/picross-s-climax",
+        "updatedAt": "2026-12-29T18:20:14.249Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/pcs91f08ryhx3mbmtbsl"
+  }
+}

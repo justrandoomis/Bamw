@@ -1,0 +1,85 @@
+{
+  "id": "prd_3c341c814d254f05",
+  "slug": "hades-ii-nintendo-switch-2-edition",
+  "title": "Hades II – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:13:15.720Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Supergiant Games",
+    "developer": "Supergiant Games",
+    "releaseDate": "2025-09-25",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "13.14 GB",
+    "downloadSizeGb": 13.1416015625,
+    "product_code": "HACPBA3FA",
+    "nintendoGameCode": "HACPBA3FA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hades-ii-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Action"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105526/4ea19bfcd0c389ee5d02bb0c9bbb562802c40b73eba39e1582ac057ea7f73ad4",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105526/32608044933fa2a4bf912586ef78aced58ccf2c02c754a209394d6fb659a5ac7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105526/566a78ffa9706838e77a75698ad480f811c1d2bfba31b999e8dc9834ee693fd0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105526/f920391bdff344bdc9e63d06858704a054d11103c8f8b9e244bf9f6795b2c133",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105526/e2058a5516c9016f9c09b312b65a1d14962c2861a27068a75cca3dfad9fe3680",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105526/97ca83e1cd65da9fe9a5f849081523c61cc764e090246e12b274a39ad197b77d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105526/50ecd22aee5319d239edbcce4681483c9d300981137a6754bb4857372edc1f58",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hades-ii-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:54:05.640Z"
+      }
+    ]
+  }
+}

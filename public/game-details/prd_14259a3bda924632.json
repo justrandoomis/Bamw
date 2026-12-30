@@ -1,0 +1,130 @@
+{
+  "id": "prd_14259a3bda924632",
+  "slug": "hyrule-warriors-age-of-imprisonment",
+  "title": "Hyrule Warriors: Age of Imprisonment",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:13:15.275Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 21.5,
+    "completionExtras": 30,
+    "completionAll": 53.5,
+    "releaseDate": "2025-11-06",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "size": "43.53 GB",
+    "downloadSizeGb": 43.525390625,
+    "product_code": "BEEPAAGAB",
+    "nintendoGameCode": "BEEPAAGAB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hyrule-warriors-age-of-imprisonment-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Dutch, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode, 3002, 3003",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103459/463c88b9defa517be9227d851857d27926c9e2ffe18337790d47a948a3af1ef5",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103459/5c64f5f77b2337252b379076edc705712a5beeaff08a104269a2ccf8fc9445c9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103459/6c233749c2311251c1df347f5e46016b95c293d1568e1196b44d6712dcfae308",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103459/d436e6809b6e3cb0ae48d70d27fe405c39045a4248098439f9ac431f8f2e167c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103459/fbe77762b0ba94c9f42514a67214b710e7f43dc659fceab58c29d780e9a89aa9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103459/8d0350383a2af078565350a1a11450738bace496269690a8d07e1faf7bc346e5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103459/688342401661bbc6d50eb97b4e6f706184e58341e6e3e5f59775bddfc0e7638d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103459/098d46c06e02364741a89c96bd91a194e817905c7f45b5f08ea76346d328742c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103459/Video/fab9fbea7ce4a12405b6bb5cb1a861afd44de17c9e8ca2b94cd95639728985b6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103459/Video/fab9fbea7ce4a12405b6bb5cb1a861afd44de17c9e8ca2b94cd95639728985b6.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103459/Video/6b8d2fe46eccbc6faae36b7880fb3af4dc86c841e041f54e1a02607ce2a81009.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103459/Video/6b8d2fe46eccbc6faae36b7880fb3af4dc86c841e041f54e1a02607ce2a81009.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103459/Video/d0197b8f0ecc8d47c7e7dd8061806d1f5b030e40b4828394cb8f781582b08b42.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103459/Video/d0197b8f0ecc8d47c7e7dd8061806d1f5b030e40b4828394cb8f781582b08b42.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103459/Video/56b5b848ab941f7657f266e2d8fec310ae6dd3ad8a5ba808e7169c6bd2caf5ee.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103459/Video/56b5b848ab941f7657f266e2d8fec310ae6dd3ad8a5ba808e7169c6bd2caf5ee.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103459/Video/00380d30f86910f713353a140989760c0f996abb19c1fc7d1d7eebea5c12ce0b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103459/Video/00380d30f86910f713353a140989760c0f996abb19c1fc7d1d7eebea5c12ce0b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hyrule-warriors-age-of-imprisonment-switch-2/",
+        "updatedAt": "2026-12-29T18:54:00.763Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hyrule-warriors-age-of-imprisonment",
+        "updatedAt": "2026-12-29T18:54:00.763Z"
+      }
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 import { useSearchOffer } from "@/components/product-details/searchOfferContext";
 import { tr, trOptionName } from "@/i18n";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
-import { Heart, ShoppingBag } from "lucide-react";
+import { Heart, List, ShoppingBag } from "lucide-react";
 import { isAwaitingRelease } from "@/lib/release";
 import { useHub } from "./hubContext";
 import { useActiveSection } from "@/hub/hooks/useActiveSection";
@@ -15,71 +15,106 @@ import { playSound } from "@/hub/utils/audio";
 export interface NavItem {
   id: string;
   label: string;
+  group: string;
 }
 
-/**
- * Section rail.
- *
- * Sticks under the app header and tracks the section in view. On narrow
- * screens it scrolls horizontally and auto-scrolls the active chip into view,
- * which is what makes a thirty-section page navigable on a phone.
- */
+/** The desktop list scrolls independently. A native grouped picker on mobile
+ * keeps every section one tap away without a long horizontal strip. */
 export function HubNav({ items }: { items: NavItem[] }) {
-  const { game } = useHub();
-  const active = useActiveSection(items.map((item) => item.id));
+  const { t } = useI18n();
+  const ids = useMemo(() => items.map((item) => item.id), [items]);
+  const active = useActiveSection(ids);
   const railRef = useRef<HTMLDivElement | null>(null);
+  const groups = [...new Set(items.map((item) => item.group))];
 
-  // Keep the active chip visible in the horizontal rail without yanking the page vertically.
   useEffect(() => {
-    if (!active || !railRef.current) return;
     const rail = railRef.current;
-    const chip = rail.querySelector<HTMLElement>(`[data-nav-id="${active}"]`);
-    if (!chip) return;
-
-    const targetLeft = chip.offsetLeft - rail.clientWidth / 2 + chip.clientWidth / 2;
-    rail.scrollTo({
-      left: targetLeft,
-      behavior: "smooth",
-    });
+    const link = rail?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!rail || !link || rail.clientHeight === 0) return;
+    const item = link.getBoundingClientRect();
+    const frame = rail.getBoundingClientRect();
+    if (item.top < frame.top + 12 || item.bottom > frame.bottom - 12) {
+      rail.scrollTop += item.top - frame.top - frame.height / 2;
+    }
   }, [active]);
 
-  /*
-    A rail of clay that follows the page: the sections as a pressed track with
-    the one in view raised out of it — the same control as the shop's other
-    segmented choices. Share moved up into the hero, next to back.
-  */
   return (
-    <div className="sticky top-0 z-30 px-3 pb-1 pt-[max(env(safe-area-inset-top),0.5rem)] sm:px-4">
-      <div className="mx-auto max-w-6xl">
+    <nav aria-label={t("nav.contents")} className="sticky top-0 z-30 py-2 lg:top-3 lg:pt-4">
+      <label className="flex min-h-12 items-center gap-3 rounded-2xl border border-[var(--clay-rim)] bg-card/95 px-4 shadow-md backdrop-blur-lg lg:hidden">
+        <List aria-hidden className="size-5 shrink-0 text-primary" />
+        <span className="shrink-0 text-xs font-bold text-muted-foreground">
+          {t("nav.contents")}
+        </span>
+        <select
+          className="min-w-0 flex-1 cursor-pointer truncate bg-transparent py-3 text-end text-sm font-extrabold"
+          value={active ?? ids[0]}
+          onChange={(event) => {
+            const target = document.getElementById(event.currentTarget.value);
+            if (!target) return;
+            playSound("select");
+            target.scrollIntoView({ block: "start" });
+            target.focus({ preventScroll: true });
+          }}
+        >
+          {groups.map((group) => (
+            <optgroup key={group} label={group} className="bg-card text-foreground">
+              {items
+                .filter((item) => item.group === group)
+                .map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                  </option>
+                ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+
+      <div className="hidden rounded-3xl border border-[var(--clay-rim)] bg-card shadow-sm lg:block">
+        <div className="flex items-center gap-2 border-b border-border/60 px-5 py-4 text-sm font-extrabold">
+          <List aria-hidden className="size-5 text-primary" />
+          {t("nav.contents")}
+        </div>
         <div
           ref={railRef}
-          className="no-scrollbar flex gap-0.5 overflow-x-auto rounded-full border border-[var(--clay-rim)] bg-[var(--page)]/85 p-1 shadow-md backdrop-blur-xl"
-          role="navigation"
-          aria-label={game.title}
+          className="max-h-[calc(100dvh-9rem)] overflow-y-auto p-2 [scrollbar-width:thin]"
         >
-          {items.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              data-nav-id={item.id}
-              aria-current={active === item.id ? "location" : undefined}
-              onClick={() => playSound("select")}
-              className={cn(
-                "flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-bold transition-colors duration-200",
-                active === item.id
-                  ? "bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {item.label}
-            </a>
+          {groups.map((group) => (
+            <div key={group} className="mb-2 last:mb-0">
+              <p className="px-3 pb-1 pt-2 text-xs font-bold text-muted-foreground">{group}</p>
+              {items
+                .filter((item) => item.group === group)
+                .map((item) => (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    data-nav-id={item.id}
+                    aria-current={active === item.id ? "location" : undefined}
+                    onClick={() => playSound("select")}
+                    className={cn(
+                      "flex min-h-10 items-center gap-2.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition-colors",
+                      active === item.id
+                        ? "bg-primary/10 text-foreground"
+                        : "text-foreground/80 hover:bg-muted",
+                    )}
+                  >
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "size-1.5 shrink-0 rounded-full",
+                        active === item.id ? "bg-primary" : "bg-foreground/20",
+                      )}
+                    />
+                    {item.label}
+                  </a>
+                ))}
+            </div>
           ))}
         </div>
       </div>
-    </div>
+    </nav>
   );
 }
-
 /* -------------------------------------------------------------------------- */
 /* Sticky buy bar                                                             */
 /* -------------------------------------------------------------------------- */
@@ -107,7 +142,9 @@ export function StickyBuyBar() {
         pastHero = heroBuyButton.getBoundingClientRect().bottom < 0;
       }
       const nearBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 160;
-      setVisible(pastHero && !nearBottom);
+      const finalOffer = document.querySelector("[data-final-offer]");
+      const atOffer = finalOffer && finalOffer.getBoundingClientRect().top <= window.innerHeight;
+      setVisible(pastHero && !nearBottom && !atOffer);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -133,10 +170,16 @@ export function StickyBuyBar() {
         >
           <div className="flex items-center gap-2.5">
             <div className="min-w-0 flex-1 ps-1.5">
-              <p className="text-[11px] font-bold text-muted-foreground">{searchOffer ? trOptionName(searchOffer.label) || tr("العرض المطابق") : t("cta.bestPriceNow")}</p>
+              <p className="text-[11px] font-bold text-muted-foreground">
+                {searchOffer
+                  ? trOptionName(searchOffer.label) || tr("العرض المطابق")
+                  : t("cta.bestPriceNow")}
+              </p>
               <p className="flex items-baseline gap-2">
                 <span className="num text-[18px] font-black text-foreground">
-                  {searchOffer ? formatConverted({amount:searchOffer.price,currency:"IQD"}) : bestOffer && formatConverted(bestOffer.offer.price)}
+                  {searchOffer
+                    ? formatConverted({ amount: searchOffer.price, currency: "IQD" })
+                    : bestOffer && formatConverted(bestOffer.offer.price)}
                 </span>
                 {!searchOffer && bestOffer?.offer.discountPercent != null && (
                   <span className="num text-[11px] font-extrabold text-good">

@@ -1,0 +1,173 @@
+{
+  "id": "prd_cat_blazing-beaks",
+  "slug": "blazing-beaks",
+  "title": "Blazing Beaks",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:13:29.879Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Applava",
+    "publisher": "Untold Tales",
+    "genres": [
+      "Party",
+      "RPG",
+      "Shooter"
+    ],
+    "completionMain": 15.5,
+    "completionExtras": 19,
+    "completionAll": 49,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/blazing-beaks-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2019-05-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "508.0 MB",
+    "downloadSizeGb": 0.49609375,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_BlazingBeaks_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blazingbeaks/NSwitchDS_BlazingBeaks_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blazingbeaks/NSwitchDS_BlazingBeaks_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blazingbeaks/NSwitchDS_BlazingBeaks_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blazingbeaks/NSwitchDS_BlazingBeaks_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blazingbeaks/NSwitchDS_BlazingBeaks_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_blazingbeaks/NSwitchDS_BlazingBeaks_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019204/19f86268d13d27fe46ee952e1170d2f2be067eda6f540a842fc48c271cad95e7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019204/1b119a0cbf2515b624560e420d8d3cf195d828f0ec6f785805eac6aac6f14041",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019204/93cee1e870eece77b7ef663c09d39a2fbb61de95d44c9b016b1a88550566b514",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019204/b457a2de2aa1f3d38fca63db7ede0417be35df0b2db7ac3213cacf23a0a8ea02",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019204/2a5d3b710cff548e16fdd9ef3f953610ac9e9866415597074dab47498171e0b2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000019204/2c1fe6745bc72dde8e9d438af03ebcfa529bbd8b1981a0ec263c77b0685d47a2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/cjbjwlvczrcv3ligz0wg.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019204/Video/d9940d4a3a34a05fdbcd8f688dc162b378e4b6711246cb10310747b326c87161.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019204/Video/d9940d4a3a34a05fdbcd8f688dc162b378e4b6711246cb10310747b326c87161.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019204/Video/50de73e4ef17af07e9a6bc55bcdfd949bae9203dc963a2379049aae741da3298.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000019204/Video/50de73e4ef17af07e9a6bc55bcdfd949bae9203dc963a2379049aae741da3298.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Blazing-Beaks-1549773.html",
+        "updatedAt": "2026-12-29T21:12:12.864Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/blazing-beaks-switch/",
+        "updatedAt": "2026-12-29T21:12:12.864Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/blazing-beaks",
+        "updatedAt": "2026-12-29T21:12:12.864Z"
+      }
+    ],
+    "nintendoGameCode": "HACPATXQA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_BlazingBeaks_image500w.jpg"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "prd_cat_graveyard-keeper-2-switch-2",
+  "slug": "graveyard-keeper-2-switch-2",
+  "title": "Graveyard Keeper 2 [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:02.133Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Lazy Bear Games",
+    "publisher": "tinyBuild Games",
+    "genres": [
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 41.5,
+    "completionExtras": 52,
+    "completionAll": 65.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/graveyard-keeper-2-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-09-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Graveyard Keeper 2 - Pre-Order Bonus"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/pn5y1ulmn8p8u8qcmkdo",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/mvjjaxyd35biqqv30jyf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/xwcphszb546g6zd9mozz",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/vinwwl0q4mvefua1gtrz",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/flcenmzkjuuvixeeypej",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/hzxvoxvoen9ygvg3euex",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/jrzyzk0ovtmwq7l5xtdc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000121716/fbc916b74422cdc56254f1b7583230f4a42b836a880973889412e84c834bf225",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000121716/827f45740729a5014b35184fced695414039ab8a82537ccafec986c41c5a864f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000121716/5197cadd1398d994f026717250b6f8d970a7021de338eb9888515b6b9f29c7cd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000121716/34fa9884975f50a1ebaf9b9cd2d11fd45ccd4abb22e9a319c27b2743be7216e9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000121716/878fd0dbb17888c1adf19312a615bec11ea3d2f9eabbeb905a039fa0477ee5a4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000121716/fb63f653fe55b51e3eeaf98b682fd500aeab85a916bd03a3788fc80e0303fb2f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/pungmkrinbo3fixmmrh2.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000124103/Video/418e2af0a69a7d761070bf38f76e5731c544e0e9ffef90c7787ef9ea0bbba178.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000124103/Video/418e2af0a69a7d761070bf38f76e5731c544e0e9ffef90c7787ef9ea0bbba178.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Graveyard-Keeper-2-3182150.html",
+        "updatedAt": "2026-12-29T22:42:22.517Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/graveyard-keeper-2-switch-2/",
+        "updatedAt": "2026-12-29T22:42:22.517Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/graveyard-keeper-2",
+        "updatedAt": "2026-12-29T22:42:22.517Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/auqbqpm35yjzsfnfcnrz"
+  }
+}

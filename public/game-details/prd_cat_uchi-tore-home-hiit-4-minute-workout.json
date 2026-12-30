@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_uchi-tore-home-hiit-4-minute-workout",
+  "slug": "uchi-tore-home-hiit-4-minute-workout",
+  "title": "Uchi Tore (home HIIT, 4-minute workout)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:26:44.965Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Training"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4904eaa6/products/D70010000048054/heroBanner/157e62a98bfa329f3d011f6858d50528c14e699714c0684f8175fad7120b1209.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwbf81e2f7/products/D70010000048054/squareHeroBanner/1fd5f3035a765bfb40ed04bcf9857cc19cc443a741ca0f1cc57b06f0d9548564.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5d9324e9/products/D70010000048054/screenShot/dbe6354e84c12fd947a3d9bfd16e257cccc83f6afc787b001b0de1bc4e2e2d5a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4c0ebf76/products/D70010000048054/screenShot/de79003b4e142ee635af8e5abe3328f73be96df6baaa9453fc27046b66d1ca62.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf2c8aa27/products/D70010000048054/screenShot/69135119cb720ac21d7868c15e238010d99e6d2ccf8b5a81e03864a8571c2dec.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1faa2869/products/D70010000048054/screenShot/edc60cabc98a4a26eb4cf7b9e0558bd2c590b6e0562c39d20eec4d827cf99c56.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf671626b/products/D70010000048054/screenShot/5f7061dfda0a9084dd3e41e4c543f257e31508f1edb597e6bf06d1d768684486.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwaabbb910/products/D70010000048054/screenShot/a96a637e24fc40b1c70b02ca8f05cc59bcfc91db528e3a716644f1494e162b24.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000048054",
+        "updatedAt": "2026-12-29T22:39:15.259Z"
+      }
+    ]
+  }
+}

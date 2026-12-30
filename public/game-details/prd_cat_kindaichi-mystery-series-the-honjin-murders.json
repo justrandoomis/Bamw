@@ -1,0 +1,101 @@
+{
+  "id": "prd_cat_kindaichi-mystery-series-the-honjin-murders",
+  "slug": "kindaichi-mystery-series-the-honjin-murders",
+  "title": "Kindaichi Mystery Series: The Honjin Murders",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:14:47.012Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "coly Inc.",
+    "publisher": "coly",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionExtras": 5,
+    "completionAll": 8,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kindaichi-mystery-series-the-honjin-murders-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-04-24",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "932.0 MB",
+    "downloadSizeGb": 0.91015625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kindaichimysteryseriesthehonjinmurders/2x1_KindaichiMysterySeriesTheHonjinMurders_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kindaichimysteryseriesthehonjinmurders/nswitch_kindaichimysteryseriesthehonjinmurders/KindaichiMysterySeriesTheHonjinMurders_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kindaichimysteryseriesthehonjinmurders/nswitch_kindaichimysteryseriesthehonjinmurders/KindaichiMysterySeriesTheHonjinMurders_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kindaichimysteryseriesthehonjinmurders/nswitch_kindaichimysteryseriesthehonjinmurders/KindaichiMysterySeriesTheHonjinMurders_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kindaichimysteryseriesthehonjinmurders/nswitch_kindaichimysteryseriesthehonjinmurders/KindaichiMysterySeriesTheHonjinMurders_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kindaichimysteryseriesthehonjinmurders/nswitch_kindaichimysteryseriesthehonjinmurders/KindaichiMysterySeriesTheHonjinMurders_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092350/ef6cb239757093563e9307836d33744c174f34d8f0b16926a477c4e77e800c22",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Kindaichi-Mystery-Series-The-Honjin-Murders-2810285.html",
+        "updatedAt": "2026-12-29T20:59:58.070Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kindaichi-mystery-series-the-honjin-murders-switch/",
+        "updatedAt": "2026-12-29T20:59:58.070Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kindaichi-mystery-series-the-honjin-murders",
+        "updatedAt": "2026-12-29T20:59:58.070Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kindaichimysteryseriesthehonjinmurders/1x1_KindaichiMysterySeriesTheHonjinMurders_image500w.jpg"
+  }
+}

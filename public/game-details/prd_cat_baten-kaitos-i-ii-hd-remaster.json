@@ -1,0 +1,132 @@
+{
+  "id": "prd_cat_baten-kaitos-i-ii-hd-remaster",
+  "slug": "baten-kaitos-i-ii-hd-remaster",
+  "title": "Baten Kaitos I & II HD Remaster",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:05:00.325Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "logicalbeat",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/baten-kaitos-i-and-ii-hd-remaster-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-09-15",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoCloudSaves": true,
+    "size": "7.8 GB",
+    "downloadSizeGb": 7.8,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_BatenKaitosIAndIIHDRemaster_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_batenkaitosiandiihdremaster/NSwitch_BatenKaitosIAndIIHDRemaster_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_batenkaitosiandiihdremaster/NSwitch_BatenKaitosIAndIIHDRemaster_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_batenkaitosiandiihdremaster/NSwitch_BatenKaitosIAndIIHDRemaster_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_batenkaitosiandiihdremaster/NSwitch_BatenKaitosIAndIIHDRemaster_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_batenkaitosiandiihdremaster/NSwitch_BatenKaitosIAndIIHDRemaster_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_batenkaitosiandiihdremaster/NSwitch_BatenKaitosIAndIIHDRemaster_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000055734/6c32df7f3ad8f28a73f86ee3e4ff9d71f2d206d88c39391cc05e8488b67a8807",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000055734/a30cf1c5418441ff2135b5d3a3bc28157777ce805ef757d796d35814cfe2b6b2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055734/Video/e1b2c3fc039207832c1cc0a5b26f506e9094c32852ae8af9dd1e44f9ed457d67.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055734/Video/e1b2c3fc039207832c1cc0a5b26f506e9094c32852ae8af9dd1e44f9ed457d67.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055734/Video/ff8d76b860a32200d2faff4c0ccc4509605205cd40c55e2096d32e97b2c3da8f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055734/Video/ff8d76b860a32200d2faff4c0ccc4509605205cd40c55e2096d32e97b2c3da8f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Baten-Kaitos-I-II-HD-Remaster-2337916.html",
+        "updatedAt": "2026-12-30T00:05:00.431Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/baten-kaitos-i-and-ii-hd-remaster-switch/",
+        "updatedAt": "2026-12-30T00:05:00.431Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/baten-kaitos-i-and-ii-hd-remaster",
+        "updatedAt": "2026-12-30T00:05:00.431Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_BatenKaitosIAndIIHDRemaster_image500w.jpg"
+  }
+}

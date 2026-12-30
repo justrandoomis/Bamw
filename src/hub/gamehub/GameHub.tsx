@@ -3,7 +3,7 @@ import type { Game } from "@/hub/types";
 import { HubShell } from "./HubShell";
 import { Hero } from "./Hero";
 import { HubNav, StickyBuyBar, type NavItem } from "./Chrome";
-import { hasOverviewFacts, GlanceSection, FitSection } from "./Overview";
+import { GlanceSection, FitSection } from "./Overview";
 import { PricesSection } from "./Prices";
 import {
   LanguagesSection,
@@ -14,6 +14,12 @@ import {
   Switch2Section,
   SourcesSection,
 } from "./Nintendo";
+import {
+  hasNintendoDetails,
+  hasStorageDetails,
+  hasSwitch2Details,
+  hasMultiplayerDetails,
+} from "./nintendoVisibility";
 import { EditionsSection } from "./Editions";
 import { FeaturesSection, GameplaySection, StorySection } from "./Narrative";
 import { GallerySection, VideosSection } from "./Media";
@@ -21,7 +27,7 @@ import { CompletionSection, DlcSection, GuidesSection } from "./Extras";
 import { CommunitySection, ReviewsSection, VerdictSection } from "./Social";
 import { SeriesSection, SetupSection, SimilarGamesSection, StudioSection } from "./Discovery";
 import { PatchNotesSection, SoundtrackSection, TimelineSection } from "./History";
-import { DataSourcesNote, FaqSection, FinalCta, PurchaseSection } from "./Closing";
+import { FaqSection, FinalCta, PurchaseSection } from "./Closing";
 import { useI18n } from "@/hub/i18n";
 import {
   applySeo,
@@ -85,81 +91,48 @@ export function GameHub({
   }, [game, t, ogLocale]);
 
   return (
-    <HubShell game={game} onNavigateGuide={onNavigateGuide}>
+    <HubShell key={game.id} game={game} onNavigateGuide={onNavigateGuide}>
       <article>
         <Hero />
-        <HubNav items={navItems} />
+        <div className="mx-auto max-w-6xl px-4 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-6">
+          {navItems.length > 0 && <HubNav items={navItems} />}
+          <div className="min-w-0 lg:col-start-2">
+            <GlanceSection />
+            <VideosSection />
+            <GallerySection />
+            <GameplaySection />
+            <StorySection />
+            <FeaturesSection />
+            <FitSection />
 
-        {/*
-          The sections come in groups. They are NOT deferred with
-          `content-visibility: auto`: tried on 2026-12-05 (4290149), it moved
-          the phone score by about a point, and Lighthouse's colour-contrast
-          check cannot read the colours of a group it has not laid out, so
-          Accessibility fell from 100 to 97 on every product page.
-        */}
-        <div className={DEFERRED_GROUP}>
-          {/* 1 — What the game is: about, pictures, how it plays. */}
-          <GlanceSection />
-          <VideosSection />
-          <GallerySection />
-          <GameplaySection />
-          <StorySection />
-          <FeaturesSection />
-        </div>
+            <NintendoSection />
+            <Switch2Section />
+            <PerformanceSection />
+            <StorageSection />
+            <LanguagesSection />
+            <MultiplayerSection />
 
-        <div className={DEFERRED_GROUP}>
-          {/* 2 — On your Switch: compatibility, performance and the facts. */}
-          <NintendoSection />
-          <Switch2Section />
-          <PerformanceSection />
-          <StorageSection />
-          <LanguagesSection />
-          <MultiplayerSection />
-        </div>
+            <EditionsSection />
+            <DlcSection />
+            <GuidesSection />
+            <CompletionSection />
+            <VerdictSection />
+            <ReviewsSection />
+            <CommunitySection />
+            {hasPriceIntelligence(game) && <PricesSection />}
+            <FaqSection />
+            <PurchaseSection />
 
-        <div className={DEFERRED_GROUP}>
-          {/* 3 — Editions, add-ons and help. */}
-          <EditionsSection />
-          <DlcSection />
-          <GuidesSection />
-          <CompletionSection />
-        </div>
-
-        <div className={DEFERRED_GROUP}>
-          {/* 4 — What we and the players think. */}
-          <VerdictSection />
-          <ReviewsSection />
-          <CommunitySection />
-        </div>
-
-        <div className={DEFERRED_GROUP}>
-          {/*
-            5 — Before you buy. The shop's own ways to buy are in the hero
-            now; the comparison table only earns a place when there is a price
-            history or another store to compare against.
-          */}
-          {hasPriceIntelligence(game) ? <PricesSection /> : null}
-          <FaqSection />
-          <PurchaseSection />
-        </div>
-
-        <div className={DEFERRED_GROUP}>
-          {/* 6 — After launch. */}
-          <TimelineSection />
-          <PatchNotesSection />
-          <SoundtrackSection />
-        </div>
-
-        <div className={DEFERRED_GROUP}>
-          {/* 7 — What to play next. */}
-          <FitSection />
-          <SimilarGamesSection />
-          <SeriesSection />
-          <StudioSection />
-          <SetupSection />
-
-          <FinalCta />
-          <SourcesSection />
+            <TimelineSection />
+            <PatchNotesSection />
+            <SoundtrackSection />
+            <StudioSection />
+            <SeriesSection />
+            <SimilarGamesSection />
+            <SetupSection />
+            <FinalCta />
+            <SourcesSection />
+          </div>
         </div>
 
         <StickyBuyBar />
@@ -168,47 +141,87 @@ export function GameHub({
   );
 }
 
-/** A group of sections (see the page above). */
-const DEFERRED_GROUP = "mx-auto max-w-6xl px-4 lg:px-6";
-
-/**
- * Nav entries for sections that will actually render.
- *
- * Each entry names its own condition, so a section hidden for lack of data
- * never leaves behind a link that scrolls nowhere.
- */
 function buildNavItems(game: Game, t: ReturnType<typeof useI18n>["t"]): NavItem[] {
-  const candidates: Array<[boolean, NavItem]> = [
-    /*
-      `hasOverviewFacts`, not `true`: the section drops itself when the game has
-      no facts to show, and a chip that scrolls to a section that is not there
-      is the exact failure this list promises cannot happen.
-    */
-    [hasOverviewFacts(game), { id: "overview", label: t("nav.overview") }],
-    [(game.videos?.length ?? 0) > 0, { id: "videos", label: t("media.title") }],
-    [(game.gameplayPillars?.length ?? 0) > 0, { id: "gameplay", label: t("nav.gameplay") }],
-    [(game.story?.length ?? 0) > 0, { id: "story", label: t("nav.story") }],
-    [Boolean(game.nintendo), { id: "nintendo", label: t("nav.nintendo") }],
-    [Boolean(game.nintendo?.switch2Enhanced?.available), { id: "switch2", label: "2 Switch" }],
-    [(game.performance?.length ?? 0) > 0, { id: "performance", label: t("performance.title") }],
-    [(game.editions?.length ?? 0) > 0, { id: "editions", label: t("nav.editions") }],
-    [(game.dlc?.length ?? 0) > 0, { id: "dlc", label: t("nav.dlc") }],
-    [(game.guides?.length ?? 0) > 0, { id: "guides", label: t("nav.guides") }],
-    [Boolean(game.verdict), { id: "verdict", label: t("verdict.title") }],
-    [
-      Boolean(game.reviewSummary) || (game.reviews?.length ?? 0) > 0,
-      { id: "reviews", label: t("nav.reviews") },
-    ],
-    [(game.community?.length ?? 0) > 0, { id: "community", label: t("nav.community") }],
-    [hasPriceIntelligence(game), { id: "prices", label: t("nav.prices") }],
-    [(game.faq?.length ?? 0) > 0, { id: "faq", label: t("faq.title") }],
-    [(game.timeline?.length ?? 0) > 0, { id: "timeline", label: t("timeline.title") }],
-    [(game.similar?.length ?? 0) > 0, { id: "similar", label: t("similar.title") }],
-    [Boolean(game.series), { id: "series", label: t("series.title") }],
-    [(game.dataSources?.length ?? 0) > 0, { id: "sources", label: t("sources.title") }],
-  ];
+  const items: NavItem[] = [];
+  const c = game.completion;
+  const p = game.purchase;
+  const ost = game.soundtrack;
+  const explore = t("nav.explore");
+  if (game.description?.trim())
+    items.push({ id: "overview", label: t("nav.overview"), group: explore });
+  if (game.videos?.length) items.push({ id: "videos", label: t("media.title"), group: explore });
+  if (game.images?.length) items.push({ id: "gallery", label: t("media.gallery"), group: explore });
+  if (game.gameplayPillars?.length)
+    items.push({ id: "gameplay", label: t("gameplay.title"), group: explore });
+  if (game.story?.length) items.push({ id: "story", label: t("story.title"), group: explore });
+  if (game.features?.length)
+    items.push({ id: "features", label: t("gameplay.features"), group: explore });
+  if (game.audienceTags?.length || game.similar?.some((s) => s.reasons.length))
+    items.push({ id: "fit", label: t("fit.title"), group: explore });
 
-  return candidates.filter(([include]) => include).map(([, item]) => item);
+  const device = t("nav.device");
+  if (hasNintendoDetails(game))
+    items.push({ id: "nintendo", label: t("nav.nintendo"), group: device });
+  if (hasSwitch2Details(game))
+    items.push({ id: "switch2", label: t("nintendo.switch2Enhanced"), group: device });
+  if (game.performance?.length)
+    items.push({ id: "performance", label: t("performance.title"), group: device });
+  if (hasStorageDetails(game))
+    items.push({ id: "storage", label: t("storage.title"), group: device });
+  if (game.languages?.length)
+    items.push({ id: "languages", label: t("languages.title"), group: device });
+  if (hasMultiplayerDetails(game))
+    items.push({ id: "multiplayer", label: t("multiplayer.title"), group: device });
+
+  const more = t("nav.more");
+  if (game.editions?.length) items.push({ id: "editions", label: t("nav.editions"), group: more });
+  if (game.dlc?.length) items.push({ id: "dlc", label: t("nav.dlc"), group: more });
+  if (game.guides?.length) items.push({ id: "guides", label: t("nav.guides"), group: more });
+  if (
+    c?.mainStoryHours ||
+    c?.mainPlusExtrasHours ||
+    c?.hundredPercentHours ||
+    c?.collectibles?.length ||
+    c?.challenges?.length ||
+    c?.inGameAchievements?.supported
+  )
+    items.push({ id: "completion", label: t("completion.title"), group: more });
+  if (game.verdict) items.push({ id: "verdict", label: t("verdict.title"), group: more });
+  if (game.reviewSummary || game.reviews?.length)
+    items.push({ id: "reviews", label: t("nav.reviews"), group: more });
+  if (game.community?.length)
+    items.push({ id: "community", label: t("nav.community"), group: more });
+  if (hasPriceIntelligence(game)) items.push({ id: "prices", label: t("nav.prices"), group: more });
+  if (game.faq?.some((f) => f.question.trim() && f.answer.trim()))
+    items.push({ id: "faq", label: t("faq.title"), group: more });
+  if (
+    p?.steps?.length ||
+    p?.supportedRegions?.length ||
+    p?.deliveryTime ||
+    p?.accountRegionRequirement ||
+    p?.warnings?.length ||
+    p?.notes?.length
+  )
+    items.push({ id: "purchase", label: t("purchase.title"), group: more });
+
+  const reference = t("nav.reference");
+  if (game.timeline?.length)
+    items.push({ id: "timeline", label: t("timeline.title"), group: reference });
+  if (game.patchNotes?.length)
+    items.push({ id: "patches", label: t("patches.title"), group: reference });
+  if (ost?.composer || ost?.mainTheme || ost?.links?.length)
+    items.push({ id: "soundtrack", label: t("soundtrack.title"), group: reference });
+  if (game.developer || game.publisher)
+    items.push({ id: "studio", label: t("nav.studio"), group: reference });
+  if ((game.series?.entries.length ?? 0) >= 2)
+    items.push({ id: "series", label: t("series.title"), group: reference });
+  if (game.similar?.length)
+    items.push({ id: "similar", label: t("similar.title"), group: reference });
+  if (game.accessories?.length)
+    items.push({ id: "setup", label: t("setup.title"), group: reference });
+  if (game.dataSources?.length)
+    items.push({ id: "sources", label: t("sources.title"), group: reference });
+  return items;
 }
 
 /**

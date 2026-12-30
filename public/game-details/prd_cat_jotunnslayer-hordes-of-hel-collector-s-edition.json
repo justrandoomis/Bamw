@@ -1,0 +1,27 @@
+{
+  "id": "prd_cat_jotunnslayer-hordes-of-hel-collector-s-edition",
+  "slug": "jotunnslayer-hordes-of-hel-collector-s-edition",
+  "title": "Jotunnslayer: Hordes of Hel – Collector's Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T18:29:48.927Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Games Farm , ARTillery",
+    "publisher": "Grindstone",
+    "releaseDate": "2026-07-30",
+    "genres": [
+      "Role-Playing",
+      "Action"
+    ],
+    "numberOfPlayers": "1 - 2",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/jotunnslayer-hordes-of-hel-collectors-edition",
+        "updatedAt": "2026-12-29T18:29:48.927Z"
+      }
+    ]
+  }
+}

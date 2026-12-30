@@ -3,7 +3,7 @@ import SafeBoundary from "@/components/SafeBoundary";
 import { cn } from "@/hub/utils/cn";
 import { cdnImage } from "@/lib/img";
 import { lazyWithRetry } from "@/lib/lazyRetry";
-import { readPrefs } from "@/lib/prefs";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { GameCase3DProps } from "./GameCase3D";
 
 /**
@@ -40,9 +40,9 @@ function hasWebGL(): boolean {
   if (typeof window === "undefined") return false;
   try {
     const canvas = document.createElement("canvas");
-    return Boolean(
-      window.WebGLRenderingContext && (canvas.getContext("webgl2") || canvas.getContext("webgl")),
-    );
+    const gl = window.WebGL2RenderingContext && canvas.getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return Boolean(gl);
   } catch {
     return false;
   }
@@ -88,21 +88,26 @@ export function CaseStage({ className, ...rest }: GameCase3DProps & { className?
   const [webglReady, setWebglReady] = useState(false);
   const [hasError, setHasError] = useState(false);
 
+  const isReduced = useReducedMotion();
+  const [coverFailed, setCoverFailed] = useState(false);
+  const [panelFailed, setPanelFailed] = useState(false);
+
   useEffect(() => {
-    if (hasWebGL()) setWebglReady(true);
-  }, []);
+    if (wrapUrl && !isReduced) setWebglReady(hasWebGL());
+  }, [wrapUrl, isReduced]);
 
   // Reset when the product changes, so a new game never inherits the previous
   // one's "already textured" state.
   useEffect(() => {
     setTextured(false);
     setHasError(false);
-  }, [wrapUrl]);
+    setPanelFailed(false);
+    setCoverFailed(false);
+  }, [wrapUrl, caseProps.coverUrl]);
 
   const handleTextured = useCallback(() => setTextured(true), []);
 
-  const { motion } = readPrefs();
-  const isReduced = motion === "lite";
+  const handleFailed = useCallback(() => setHasError(true), []);
 
   /**
    * The static stand-in: the Front Box Cover, shown at its natural aspect.
@@ -120,9 +125,29 @@ export function CaseStage({ className, ...rest }: GameCase3DProps & { className?
    */
   const StaticCover = () => {
     const source = isUsableUrl(caseProps.coverUrl) ? caseProps.coverUrl : undefined;
-    if (!source) {
+    if (!source || coverFailed) {
+      // A verified printed insert has a 588 × 951 front at its right edge.
+      // CSS displays that panel without loading a canvas or a second file.
+      if (wrapUrl?.startsWith("/game-details/sleeves/") && !panelFailed) {
+        return (
+          <div
+            className="relative h-[80%] max-w-[92%] overflow-hidden rounded-md drop-shadow-2xl"
+            style={{ aspectRatio: "588 / 951" }}
+          >
+            <img
+              src={cdnImage(wrapUrl, { width: 1236, quality: 90 })}
+              width={1236}
+              height={951}
+              alt={caseProps.title || "Game Cover"}
+              onError={() => setPanelFailed(true)}
+              className="absolute inset-y-0 right-0 h-full max-w-none"
+              style={{ width: (1236 / 588) * 100 + "%" }}
+            />
+          </div>
+        );
+      }
       return (
-        <div className="flex h-[320px] w-[240px] max-w-full flex-col items-center justify-center rounded-xl border border-white/10 bg-ink-900/80 p-4 text-center shadow-xl">
+        <div className="flex aspect-[5/8] h-[72%] max-w-full flex-col items-center justify-center rounded-xl border border-white/10 bg-black/70 p-4 text-center shadow-xl">
           <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-nin/20 text-sm font-black text-nin">
             {caseProps.isSwitch2 ? "NS2" : "NS"}
           </div>
@@ -138,7 +163,8 @@ export function CaseStage({ className, ...rest }: GameCase3DProps & { className?
         decoding="async"
         width={480}
         height={768}
-        className="h-auto max-h-[440px] w-auto max-w-full object-contain drop-shadow-2xl"
+        onError={() => setCoverFailed(true)}
+        className="h-[80%] w-auto max-w-[92%] object-contain drop-shadow-2xl"
       />
     );
   };
@@ -147,39 +173,23 @@ export function CaseStage({ className, ...rest }: GameCase3DProps & { className?
   // photograph is the whole answer. Nothing 3D is downloaded in this branch.
   const show3D = Boolean(wrapUrl) && webglReady && !hasError && !isReduced;
 
+  const stageClass = cn("relative flex size-full items-center justify-center", className);
   if (!show3D) {
     return (
-      <div
-        className={cn(
-          "relative flex min-h-[360px] w-full max-w-full items-center justify-center sm:min-h-[440px]",
-          className,
-        )}
-      >
+      <div className={stageClass}>
         <StaticCover />
       </div>
     );
   }
 
   return (
-    <div
-      className={cn(
-        "relative z-10",
-        className,
-        "flex min-h-[360px] w-full max-w-full items-center justify-center overflow-hidden sm:min-h-[440px] sm:overflow-visible",
-      )}
-    >
-      {/* Holds the slot until the model is genuinely wearing its artwork. */}
+    <div className={stageClass}>
+      {/* Keep the cover in place until a textured frame can replace it. */}
+      {!textured && <StaticCover />}
       <div
+        inert={!textured}
         className={cn(
-          "flex w-full items-center justify-center transition-opacity duration-700",
-          textured ? "pointer-events-none absolute inset-0 opacity-0" : "relative opacity-100",
-        )}
-      >
-        <StaticCover />
-      </div>
-      <div
-        className={cn(
-          "absolute inset-0 touch-none transition-opacity duration-700",
+          "absolute inset-0 transition-opacity duration-300",
           textured ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       >
@@ -194,7 +204,7 @@ export function CaseStage({ className, ...rest }: GameCase3DProps & { className?
               {...caseProps}
               wrapUrl={wrapUrl as string}
               onTextured={handleTextured}
-              onFailed={() => setHasError(true)}
+              onFailed={handleFailed}
             />
           </Suspense>
         </SafeBoundary>

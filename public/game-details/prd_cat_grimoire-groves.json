@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_grimoire-groves",
+  "slug": "grimoire-groves",
+  "title": "Grimoire Groves",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:58:50.110Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Stardust LLC",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/grimoire-groves-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-03-26",
+    "supportedLanguages": "English, Spanish, French, German, Portuguese, Chinese",
+    "languages": "English, Spanish, French, German, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "641.0 MB",
+    "downloadSizeGb": 0.6259765625,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/grimoiregroves/16x9_GrimoireGroves_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/grimoiregroves/nswitch_grimoiregroves/GrimoireGroves_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/grimoiregroves/nswitch_grimoiregroves/GrimoireGroves_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/grimoiregroves/nswitch_grimoiregroves/GrimoireGroves_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/grimoiregroves/nswitch_grimoiregroves/GrimoireGroves_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/grimoiregroves/nswitch_grimoiregroves/GrimoireGroves_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/grimoiregroves/nswitch_grimoiregroves/GrimoireGroves_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000097679/60566cb05843bdf397a4cc770e9dd58ef7995339be312e65de8a3e300d3ba3e0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000097679/28f08b5fe772dc8dfaf65986a56ee54d64cc54ae076bff7b0b66d3f9c47619bd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Grimoire-Groves-3043026.html",
+        "updatedAt": "2026-12-29T19:52:18.042Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/grimoire-groves-switch/",
+        "updatedAt": "2026-12-29T19:52:18.042Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/grimoiregroves/1x1_GrimoireGroves_image500w.jpg"
+  }
+}

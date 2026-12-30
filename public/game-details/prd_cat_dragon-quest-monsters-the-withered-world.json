@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_dragon-quest-monsters-the-withered-world",
+  "slug": "dragon-quest-monsters-the-withered-world",
+  "title": "DRAGON QUEST MONSTERS: The Withered World",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:16:39.205Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Square Enix , TOSE",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "Role playing"
+    ],
+    "completionMain": 20,
+    "completionExtras": 31.5,
+    "completionAll": 47,
+    "releaseDate": "2026-12-03",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": true,
+    "size": "5.49 GB",
+    "downloadSizeGb": 5.4921875,
+    "product_code": "HACPBNDYA",
+    "nintendoGameCode": "HACPBNDYA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dragon-quest-monsters-the-withered-world-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "The Mega Mole Hole"
+      },
+      {
+        "name": "Monster Marathons"
+      },
+      {
+        "name": "Metallic Ring"
+      },
+      {
+        "name": "Scout Run VIP Card"
+      },
+      {
+        "name": "Way of the Wrangler"
+      },
+      {
+        "name": "DLC 4-ITEM SET"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092408/e43f94d70499abe451f3bc452e47d3ca85c4ba7d0d55f89a976135620c2c3e90",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000092408/438aec37db2246282f2bf803ea833ceca9cfd73ffa56cf0c2ce599ab8a1d7cbe",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092408/f6e32eda5704cffd30391f4ac50aa3475ddb7945ea7283da0a398ab2890869ac",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092408/57d3141a34a61c1bee4c6c3759467cf9240c4c8fab8e1d79fab7a7ecd461cc5b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092408/9765f53e31323584743a2a42d3e39337ff9a3395fe442aa73713f65b63368ff0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092408/3c911c715811d94542d031615164120e8e0a86a0b139809a0184e7cb272ac6d5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092408/c0b8b201505b35e61ade7c5ff1b256362a7d02ee3707319e52314d3d5e47b3b7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092408/590ace51c761407cc516486203b5d0dcedb4e89d576b235b1ac89c86ff0fdc7e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000092408/Video/d39b493a64d96f481aa15fada14912caa4dde9f8feae1227df7ebce2e495dd1b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000092408/Video/d39b493a64d96f481aa15fada14912caa4dde9f8feae1227df7ebce2e495dd1b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000092408/Video/b8724c511cd3a336e73b1d3fceb7a0d2be2fc2e2bce4e787f6971ebc7cba2b3e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000092408/Video/b8724c511cd3a336e73b1d3fceb7a0d2be2fc2e2bce4e787f6971ebc7cba2b3e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000092408/Video/98b20e2b6189e619ed576fd6ac4a8bc37f2d73d4e8ae7f9f9c60fbeb265e46c9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000092408/Video/98b20e2b6189e619ed576fd6ac4a8bc37f2d73d4e8ae7f9f9c60fbeb265e46c9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000092408/Video/0f607792e86356e5fe17d40099ce7011f6aa3efd5f8d07ec1abbb254074845ae.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000092408/Video/0f607792e86356e5fe17d40099ce7011f6aa3efd5f8d07ec1abbb254074845ae.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dragon-quest-monsters-the-withered-world-switch/",
+        "updatedAt": "2026-12-29T21:31:38.390Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dragon-quest-monsters-the-withered-world",
+        "updatedAt": "2026-12-29T21:31:38.390Z"
+      }
+    ]
+  }
+}

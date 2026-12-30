@@ -1,0 +1,109 @@
+{
+  "id": "prd_cat_sorry-we-re-closed",
+  "slug": "sorry-we-re-closed",
+  "title": "Sorry We're Closed",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:09:17.267Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "à la mode games",
+    "publisher": "Akupara Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG",
+      "Shooter"
+    ],
+    "completionMain": 7,
+    "completionExtras": 8.5,
+    "completionAll": 18,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sorry-were-closed-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-03-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, Chinese",
+    "languages": "Japanese, English, Spanish, French, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sorrywereclosed/2x1_SorryWereClosed_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sorrywereclosed/nswitchds_sorrywereclosed/SorryWereClosed_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sorrywereclosed/nswitchds_sorrywereclosed/SorryWereClosed_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sorrywereclosed/nswitchds_sorrywereclosed/SorryWereClosed_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075992/dac107d83419714ab8ed5b800f059f574779031b255f2587bad07a42198fe36c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075992/00f05d2c946c8ac88950176dbe1e977949006ac376362bb6a51b5d526fcb1934",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075992/0f3d769d055f9ba8c5e4c724a5d871170078aa35d78f28b5cb7a24f4aa5ebcdb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Sorry-We-re-Closed-2753362.html",
+        "updatedAt": "2026-12-29T21:07:59.956Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sorry-were-closed-switch/",
+        "updatedAt": "2026-12-29T21:07:59.956Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sorry-were-closed",
+        "updatedAt": "2026-12-29T21:07:59.956Z"
+      }
+    ]
+  }
+}

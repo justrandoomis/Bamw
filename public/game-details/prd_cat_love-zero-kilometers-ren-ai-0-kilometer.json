@@ -1,0 +1,65 @@
+{
+  "id": "prd_cat_love-zero-kilometers-ren-ai-0-kilometer",
+  "slug": "love-zero-kilometers-ren-ai-0-kilometer",
+  "title": "Love, Zero Kilometers (Ren'ai 0 Kilometer)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:53.749Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese, English, Simplified Chinese, Traditional Chinese",
+    "languages": "Japanese, English, Simplified Chinese, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwea2dc4ed/products/D70010000100520/heroBanner/a763f0cd4328cc5beb47943c53e5e48f85a419e4c41c76625efac7122553c5cc.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd3f208c4/products/D70010000100520/squareHeroBanner/2db8223404fe818b1e29afa6fed38faf934ab902271a9e986e4218a08f09feb1.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw016e5152/products/D70010000100520/screenShot/feb997eca58789ab0026e5043d7773377a726ee5690d640e9932d2232daedf77.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw51dfbed3/products/D70010000100520/screenShot/fc83378227318c9f4b7fc0cccc3f2df7e99253326b531a73d353f80361d03a22.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfe664646/products/D70010000100520/screenShot/609e5b0b608f9127b5e502999e43ea6e26ce981387dbf443d71a66f5d3b98784.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd5111397/products/D70010000100520/screenShot/5f46ee9b3110f8b5c6bf5b4079e8ffba43b96c8b5b08b38bc96d9726a935e073.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd30af550/products/D70010000100520/screenShot/e45abb4938e7abe184e52d8e0a0533c0a714a808697e905edfc7ce887da7d8f8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwaf4f3b7f/products/D70010000100520/screenShot/912f1fe9ba6f48845aec435db8106499e52e14d985d6a954fdcaaced658ce52c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000100520",
+        "updatedAt": "2026-12-29T22:23:05.447Z"
+      }
+    ]
+  }
+}

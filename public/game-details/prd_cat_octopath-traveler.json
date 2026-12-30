@@ -1,0 +1,248 @@
+{
+  "id": "prd_cat_octopath-traveler",
+  "slug": "octopath-traveler",
+  "title": "OCTOPATH TRAVELER",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:23:13.026Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Square Enix",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 60.5,
+    "completionExtras": 80.5,
+    "completionAll": 104,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/octopath-traveler-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2018-07-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_OctopathTraveler_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_05.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_06.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_07.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_08.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_09.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_10.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_11.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_12.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_13.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_14.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_15.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_16.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_octopathtraveler/NSwitch_OctopathTraveler_17.jpg",
+        "width": 1280,
+        "height": 708,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001618/8c2a313e7897beb61c599d3fc46350c0e5a7b46b9e7749865b1d2859f30e8e56",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001618/1c8c1754494af189d561664ca958dca84482a180b233fea7e06293ce8d95a04d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001618/a676b80ea51a92ff54ff91bcbe537498db976244141938b914a6458e2216e834",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001618/1eada27a7ac6cad80711ec402bc65a69e63e9c0d6a77e513917be6f3da3d8765",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001618/7f5ea7a30c8b53aa97da9b7a333454956a0d4f26785b5b6d02be0bca7982186b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_octopathtraveler/CI_NSwitch_OctopathTraveler_Overview_Adventure_fhd_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 836
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_octopathtraveler/CI_NSwitch_OctopathTraveler_Overview_Traveler_Traits_01_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_octopathtraveler/CI_NSwitch_OctopathTraveler_Overview_Traveler_Traits_02_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_octopathtraveler/CI_NSwitch_OctopathTraveler_Overview_Battle_01_image600w.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=fAn_bHmOnMA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/fAn_bHmOnMA/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/OCTOPATH-TRAVELER-1275922.html",
+        "updatedAt": "2026-12-29T22:28:08.321Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/octopath-traveler-switch/",
+        "updatedAt": "2026-12-29T22:28:08.321Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/octopath-traveler",
+        "updatedAt": "2026-12-29T22:28:08.321Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AGY7B.jpg",
+        "updatedAt": "2026-12-30T13:23:13.026Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAGY7B",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_OctopathTraveler_PEGI12_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_OctopathTraveler_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AGY7B-EN-e4bde3415aaa.jpg"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "prd_cat_wrc-10",
+  "slug": "wrc-10",
+  "title": "WRC 10",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:42:33.993Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nacon",
+    "genres": [
+      "Simulation",
+      "Sports",
+      "Racing"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2022-03-17",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "14.1 GB",
+    "downloadSizeGb": 14.1,
+    "numberOfPlayers": "Single System (1), Online (1-8)",
+    "mpOnlinePlayers": "1-8",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_Wrc10FiaWorldRallyChampionship_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wrc10fiaworldrallychampionship/NSwitch_Wrc10FiaWorldRallyChampionship_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wrc10fiaworldrallychampionship/NSwitch_Wrc10FiaWorldRallyChampionship_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wrc10fiaworldrallychampionship/NSwitch_Wrc10FiaWorldRallyChampionship_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wrc10fiaworldrallychampionship/NSwitch_Wrc10FiaWorldRallyChampionship_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_wrc10fiaworldrallychampionship/NSwitch_Wrc10FiaWorldRallyChampionship_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/qzwhqgs1putbqqi9123d.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/WRC-10-FIA-World-Rally-Championship-2180125.html",
+        "updatedAt": "2026-12-30T13:42:34.294Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_Wrc10FiaWorldRallyChampionship_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_Wrc10FiaWorldRallyChampionship_image500w.jpg"
+  }
+}

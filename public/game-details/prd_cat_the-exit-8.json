@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_the-exit-8",
+  "slug": "the-exit-8",
+  "title": "The Exit 8",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:53:42.747Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOTAKE CREATE",
+    "publisher": "PLAYISM",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 0.5,
+    "completionExtras": 1,
+    "completionAll": 1,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104372/393a080f2ac9fd6fcc32cde7b4620969f811243ea871b5f1b19e57218e254d88",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104372/35d426ef44e7e9573622aad5a29c76eaccc0faa256d2497ff1584f66ed4a33da",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104372/b35270edfb9b1ad44b639d8af0dd81a50f0609e2c3cfea90f5b27ac7e00ce967",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104372/272710cc5589f974d64c2319d94cd09a27f681eaaaecb3fe72a4e2c61e8f4691",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104372/f48420e79c905ac8f3fa052667b57e2a98cf49fe0060026e6149b517b7cbf519",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000104372/d07bdc913b491d75500101c64fd2def10e0e747cc66b1cd9cad6b0551695f021",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-exit-8",
+        "updatedAt": "2026-12-29T18:36:19.476Z"
+      }
+    ]
+  }
+}

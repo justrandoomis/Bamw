@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_wand-of-fortune-r2-fd-kimi-ni-sasageru-epilogue-for-nintendo-switch",
+  "slug": "wand-of-fortune-r2-fd-kimi-ni-sasageru-epilogue-for-nintendo-switch",
+  "title": "Wand of Fortune R2 FD ~Kimi ni Sasageru Epilogue~ for Nintendo Switch",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:27:23.338Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1f56c12b/products/D70010000063409/heroBanner/ae302b4270a88970c69c65a01dbed90cc53869c9e77096c78b8836c7bfb1dd07.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfc771749/products/D70010000063409/squareHeroBanner/a3d4a77f906d6ed29ff9056989e4ffc715487e6816a0575075c4afb080524381.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf37a050f/products/D70010000063409/screenShot/079468208249eb1e1327b1a1b0a15cc18aec726e0529673418ac7f63cf287021.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4682245c/products/D70010000063409/screenShot/d12146a720dad560c6bfea78b318ee8ffc36b45da2b4997d8a5d020f30bd5e87.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw92b00d7c/products/D70010000063409/screenShot/77d12bb1bf289e412fcedffce01b1260f951e2f75d9ee8863dff413b83e7a044.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw29a6b834/products/D70010000063409/screenShot/52ef98f2b7606dc5d968c9b89102e98560d80e1e5fe0b02537e9b5c5d5c53004.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd28f9f35/products/D70010000063409/screenShot/a4c943adca15f882a943758823aa7101254c22571baa82d3a2229b4476567023.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1cb456f9/products/D70010000063409/screenShot/c2461df64a23c68e5fbad810e77d6ef3a162aaa115fd95e69eba1b5294e029bb.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000063409",
+        "updatedAt": "2026-12-29T22:40:31.352Z"
+      }
+    ]
+  }
+}

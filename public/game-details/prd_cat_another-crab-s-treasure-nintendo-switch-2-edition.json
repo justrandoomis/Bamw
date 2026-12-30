@@ -1,0 +1,98 @@
+{
+  "id": "prd_cat_another-crab-s-treasure-nintendo-switch-2-edition",
+  "slug": "another-crab-s-treasure-nintendo-switch-2-edition",
+  "title": "Another Crab's Treasure – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:11:10.570Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Aggro Crab Games",
+    "developer": "Aggro Crab",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/another-crabs-treasure-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-08-20",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.4 GB",
+    "downloadSizeGb": 5.4,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/yuacwxesrrukzzyxl4nr",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132303/82ae31897d0ad63414e0ebe139271058a7ff405a640128b8898ecdc630483c23",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/l6rvlijehtmgncqc6b7w",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/qeh0a66uqllixqnhtrme",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/f7aykkbjsxeauf6tywxd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fg8egdsbu27i47qbgbim",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/qrgy5cdolslixsh0cvfx",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/mt6yqp2f1khbi3djipyq.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000132303/Video/ae544ec7e11b46bc8ce1509a662c8a9053823f77e46b5a06544b1e2b17957e5a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000132303/Video/ae544ec7e11b46bc8ce1509a662c8a9053823f77e46b5a06544b1e2b17957e5a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Another-Crab-s-Treasure-Nintendo-Switch-2-Edition-3188653.html",
+        "updatedAt": "2026-12-29T21:10:10.041Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/another-crabs-treasure-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T21:10:10.041Z"
+      }
+    ]
+  }
+}

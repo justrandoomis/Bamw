@@ -1,0 +1,152 @@
+{
+  "id": "prd_cat_shadow-of-the-ninja-reborn",
+  "slug": "shadow-of-the-ninja-reborn",
+  "title": "Shadow of the Ninja Reborn",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:33.553Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Tengo Project",
+    "publisher": "ININ Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 10,
+    "completionAll": 12,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/shadow-of-the-ninja-reborn-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-08-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_ShadowOfTheNinjaReborn_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowoftheninjareborn/NSwitch_ShadowOfTheNinjaReborn_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowoftheninjareborn/NSwitch_ShadowOfTheNinjaReborn_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowoftheninjareborn/NSwitch_ShadowOfTheNinjaReborn_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowoftheninjareborn/NSwitch_ShadowOfTheNinjaReborn_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowoftheninjareborn/NSwitch_ShadowOfTheNinjaReborn_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_shadowoftheninjareborn/NSwitch_ShadowOfTheNinjaReborn_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075695/0e891d781de86fa769c79c4a10e82a1320cefcbe533b6172b0935072c6466428",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075695/86f4352ab2b7ace5705bf14190718ffaa54e050f7ceab66ab363257a4b5caeba",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075695/a9c7d575133e781b6fa0361ed4a783465a3d689024d85200435154a979395d41",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/kxaczwwrskqpkqa0nhhd.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075695/Video/2bdfc043dc562db33dbd2a554fdf654d75b2bc79f0eba725c70bbcaff51178c5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075695/Video/2bdfc043dc562db33dbd2a554fdf654d75b2bc79f0eba725c70bbcaff51178c5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Shadow-of-the-Ninja-Reborn-2601171.html",
+        "updatedAt": "2026-12-29T22:32:51.675Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/shadow-of-the-ninja-reborn-switch/",
+        "updatedAt": "2026-12-29T22:32:51.675Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/shadow-of-the-ninja-reborn",
+        "updatedAt": "2026-12-29T22:32:51.675Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BGAAB.jpg",
+        "updatedAt": "2026-12-30T13:24:33.553Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BGAAB-US-629d32f5c523.jpg"
+  }
+}

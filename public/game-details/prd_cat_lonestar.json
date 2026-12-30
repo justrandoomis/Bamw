@@ -1,0 +1,116 @@
+{
+  "id": "prd_cat_lonestar",
+  "slug": "lonestar",
+  "title": "Lonestar",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:08:42.024Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Math Tide",
+    "publisher": "Thermite Games",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Simulation",
+      "Strategy"
+    ],
+    "completionMain": 2.5,
+    "completionAll": 69,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/lonestar-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-04-03",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "907.0 MB",
+    "downloadSizeGb": 0.8857421875,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lonestar/2x1_Lonestar_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lonestar/nswitch_lonestar/Lonestar_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lonestar/nswitch_lonestar/Lonestar_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lonestar/nswitch_lonestar/Lonestar_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lonestar/nswitch_lonestar/Lonestar_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lonestar/nswitch_lonestar/Lonestar_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000086723/72625df8494fcaaea7f8fa88f5b88dff952a844a7e151a319ebf39a8a361a4ea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/q0mntggbo2fkjg72dfvs.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086723/Video/fe9fb15ae0ac9099942e0e8bce581f22f1c3e9b916e8eae60baf8e85a578fa0b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000086723/Video/fe9fb15ae0ac9099942e0e8bce581f22f1c3e9b916e8eae60baf8e85a578fa0b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/LONESTAR-2771293.html",
+        "updatedAt": "2026-12-29T21:07:31.850Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/lonestar-switch/",
+        "updatedAt": "2026-12-29T21:07:31.850Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lonestar",
+        "updatedAt": "2026-12-29T21:07:31.850Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lonestar/1x1_Lonestar_image500w.jpg"
+  }
+}

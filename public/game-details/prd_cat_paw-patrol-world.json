@@ -1,0 +1,176 @@
+{
+  "id": "prd_cat_paw-patrol-world",
+  "slug": "paw-patrol-world",
+  "title": "PAW Patrol World",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:52:20.907Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "3DClouds",
+    "publisher": "Outright Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 5.5,
+    "completionAll": 8,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/paw-patrol-world-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-09-27",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.0 GB",
+    "downloadSizeGb": 3,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_PawPatrolWorld_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolworld/NSwitch_PawPatrolWorld_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolworld/NSwitch_PawPatrolWorld_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolworld/NSwitch_PawPatrolWorld_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolworld/NSwitch_PawPatrolWorld_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolworld/NSwitch_PawPatrolWorld_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolworld/NSwitch_PawPatrolWorld_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000055976/cc4d9c42397b702a24e42b565c48fc58f3ebdef89a4819355f0ba0ad032833bf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000055976/191591227856a604a3d8f2d8f564b9540372cb62918a28cedd312ad735276528",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000055976/88d2a417258f11add8e25fe84cc81ee52747337fb951fac4b1d8f362682337f6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000055976/b0a099fa9a5f7313223552b6ccd16027dd47c38df5479a01f7da5d222ed8107a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000055976/a40dac7ba8a1e73c3af4bd30c8a95b69086dc9f8823721859b512771b7764f41",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000055976/8163f5b1621e365104a5f34273641550fd8625179f938b69104844734e09eb95",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tcarloksnjruimyyaeue.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055976/Video/ff96612949a4188e5ec62b7a8d9ed961a1484ecd9aa5f88afb3d67a346d754e3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055976/Video/ff96612949a4188e5ec62b7a8d9ed961a1484ecd9aa5f88afb3d67a346d754e3.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055976/Video/a2b1eea39925b6d5aaafae3db83c5a7e09397118e55cf70a8e9c65e0ba291a21.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000055976/Video/a2b1eea39925b6d5aaafae3db83c5a7e09397118e55cf70a8e9c65e0ba291a21.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/PAW-Patrol-World-2425271.html",
+        "updatedAt": "2026-12-29T18:33:09.091Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/paw-patrol-world-switch/",
+        "updatedAt": "2026-12-29T18:33:09.091Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/paw-patrol-world",
+        "updatedAt": "2026-12-29T18:33:09.091Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "PAW Patrol World - Aqua Pups - Costume Pack"
+      },
+      {
+        "name": "PAW Patrol World - Halloween - Costume Pack"
+      },
+      {
+        "name": "PAW Patrol World - The Mighty Movie - Costume Pack"
+      },
+      {
+        "name": "PAW Patrol World - Rescue Knights - Costume Pack"
+      },
+      {
+        "name": "PAW Patrol World - Ultimate Rescue - Costume Pack"
+      }
+    ],
+    "nintendoGameCode": "HACPA9LPA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PawPatrolWorld_enGB_image500w.jpg"
+  }
+}

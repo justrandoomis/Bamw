@@ -1,0 +1,71 @@
+{
+  "id": "prd_c4c08e2c87db4f69",
+  "slug": "mario-sonic-at-the-olympic-games-tokyo-2020-switch",
+  "title": "Mario & Sonic at the Olympic Games Tokyo 2020",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:05:30.035Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SEGA",
+    "publisher": "SEGA",
+    "releaseDate": "2019-11-05",
+    "genres": [
+      "Adventure",
+      "Party",
+      "Sports"
+    ],
+    "ageRating": "ESRB Everyone 10+",
+    "completionMain": 6,
+    "completionExtras": 9,
+    "completionAll": 17,
+    "numberOfPlayers": "Offline (1 - 4), Online (2 - 8)",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Russian",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019616/56af2256a5a590c5407036d134e37e97ae73796221f580d514534a2d87ba93f7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019616/c35ea4bb151e0cd781a9e2c06337f7753446a2d978e9db12aa8e5de4416f7996",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019616/92a47f03322031a231ec9b7e5b5eaefc2f108352d4dd56e073442ee0d674a402",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019616/98e569611d4424e7c209f7be9dc6c677b5382c87bd60e07223e8e8bcd144b4b8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019616/57155cb2a7b551569a26036dcda9e7470cf59f8b35379e4cb7a6e0621d0d67c3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000019616/30f11731f14a5ad3f4e201407e2bfaabf29018985732190297e7cd0b5d813612",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mario-and-sonic-at-the-olympic-games-tokyo-2020",
+        "updatedAt": "2026-12-29T18:51:28.623Z"
+      }
+    ]
+  }
+}

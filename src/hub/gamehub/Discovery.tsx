@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Building2, Code2, ExternalLink, Sparkles } from "lucide-react";
+import { Building2, Code2, ExternalLink, Sparkles } from "lucide-react";
 import { useHub } from "./hubContext";
 import { Section } from "@/hub/ui/Section";
 import { Panel } from "@/hub/ui/Panel";
@@ -258,28 +258,14 @@ export function StudioSection() {
   const samePublisher = game.developer?.id === game.publisher?.id;
 
   return (
-    <Section id="studio" title={t("hero.developer")} weight="support">
+    <Section id="studio" title={t("nav.studio")} weight="support">
       <Reveal>
         <div className="grid gap-3 sm:grid-cols-2">
           {game.developer && (
-            <StudioCard
-              icon={Code2}
-              role={t("hero.developer")}
-              name={game.developer.name}
-              slug={game.developer.slug}
-              linkLabel={t("studio.moreFromDeveloper", { name: game.developer.name })}
-              kind="developer"
-            />
+            <StudioCard icon={Code2} role={t("hero.developer")} name={game.developer.name} />
           )}
           {game.publisher && !samePublisher && (
-            <StudioCard
-              icon={Building2}
-              role={t("hero.publisher")}
-              name={game.publisher.name}
-              slug={game.publisher.slug}
-              linkLabel={t("studio.moreFromPublisher", { name: game.publisher.name })}
-              kind="publisher"
-            />
+            <StudioCard icon={Building2} role={t("hero.publisher")} name={game.publisher.name} />
           )}
         </div>
       </Reveal>
@@ -291,16 +277,10 @@ function StudioCard({
   icon: Icon,
   role,
   name,
-  slug,
-  linkLabel,
-  kind,
 }: {
   icon: typeof Code2;
   role: string;
   name: string;
-  slug?: string | undefined;
-  linkLabel: string;
-  kind: "developer" | "publisher";
 }) {
   const body = (
     <>
@@ -309,16 +289,11 @@ function StudioCard({
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[10px] font-bold uppercase tracking-wider muted">{role}</span>
-        <span className="block truncate text-sm font-extrabold">{name}</span>
-        <span className="mt-0.5 block truncate text-[11px] muted">{linkLabel}</span>
+        <bdi className="block text-sm font-extrabold [overflow-wrap:anywhere]">{name}</bdi>
       </span>
-      <ArrowUpRight className="h-4 w-4 shrink-0 muted" />
     </>
   );
 
-  // There is no studio page in this storefront, so the card stays a card —
-  // better than a link that scrolls nowhere.
-  void slug;
   return <Panel className="flex items-center gap-3 p-4">{body}</Panel>;
 }
 

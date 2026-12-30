@@ -1,0 +1,143 @@
+{
+  "id": "prd_cat_professor-layton-and-the-new-world-of-steam-switch-2",
+  "slug": "professor-layton-and-the-new-world-of-steam-switch-2",
+  "title": "Professor Layton and the New World of Steam",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:28.338Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Level-5",
+    "publisher": "LEVEL5",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 18.5,
+    "completionAll": 24.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/professor-layton-and-the-new-world-of-steam-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-12-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "12.6 GB",
+    "downloadSizeGb": 12.6,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/professorlaytonandthenewworldofsteam_ns2/16x9_ProfessorLaytonAndTheNewWorldOfSteam_NS2_EN_New_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000136813/b749fdd5b56b3359d49c2d3ba113f192151bcc11a7fad1598113786abdea6645",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2_en/ProfessorLaytonAndTheNewWorldOfSteam_NS2_GBen_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2_en/ProfessorLaytonAndTheNewWorldOfSteam_NS2_GBen_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2_en/ProfessorLaytonAndTheNewWorldOfSteam_NS2_GBen_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2_en/ProfessorLaytonAndTheNewWorldOfSteam_NS2_GBen_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2_en/ProfessorLaytonAndTheNewWorldOfSteam_NS2_GBen_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2/nswitch2_professorlaytonandthenewworldofsteam_ns2_en/ProfessorLaytonAndTheNewWorldOfSteam_NS2_GBen_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000136813/4c3a970359daaebb19324070ad3e4852acda99c6128524110bcd4d702574767b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000136813/0763486497d8235893f05eba8da3418a9eb3fe866406e1890d310e539c6e763b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000136813/2add53c8d0ce85b29843a9f20ac2112a88cd4f79cc6c0d0863229e73e1cde1d6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000136808/28d2becee3c0616bc9d3478f6d4b1957b492f80f767a01a79e6839ce5572b328",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000136808/c393f25f1a10a08a5b0a0c0392bd92fa45cb82a60128ef2e30811fb00646e1e7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000136808/9e08fe9806e0fa65afeb398b1855aa01f5b0013b18308c7fee9e8558db0de97d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000136808/3a1dad5293a520dc97d310042bab73f205adcfd5d810ffe7ec73b3327f25e857",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jnoeitobyitf1rwyascd.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000136813/Video/e2fcd17d0d7352efc6c1df0ddf4581a2b93e2232160e126eb7be4f721f576cf8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000136813/Video/e2fcd17d0d7352efc6c1df0ddf4581a2b93e2232160e126eb7be4f721f576cf8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Professor-Layton-and-the-New-World-of-Steam-3246037.html",
+        "updatedAt": "2026-12-29T18:20:23.144Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/professor-layton-and-the-new-world-of-steam-switch-2/",
+        "updatedAt": "2026-12-29T18:20:23.144Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/professor-layton-and-the-new-world-of-steam",
+        "updatedAt": "2026-12-29T18:20:23.144Z"
+      }
+    ]
+  }
+}

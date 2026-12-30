@@ -1,0 +1,132 @@
+{
+  "id": "prd_cat_time-treker",
+  "slug": "time-treker",
+  "title": "Time Treker",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:10:31.970Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "2P Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/time-treker-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Arcade",
+      "Shooter"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-10-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "148.0 MB",
+    "downloadSizeGb": 0.14453125,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "gameplayPillars": [
+      {
+        "title": "الأسلحة",
+        "titleEn": "Weapons",
+        "description": "تضم اللعبة 17 سلاحًا على الأقل.",
+        "descriptionEn": "The game includes at least 17 weapons."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/timetreker/16x9_TimeTreker_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/timetreker/nswitch_timetreker/TimeTreker_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/timetreker/nswitch_timetreker/TimeTreker_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/timetreker/nswitch_timetreker/TimeTreker_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/timetreker/nswitch_timetreker/TimeTreker_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/timetreker/nswitch_timetreker/TimeTreker_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/timetreker/nswitch_timetreker/TimeTreker_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000096740/a0d91024ab75e346a545f808e312352d818d75ce9fc8540b1543e5ec831061f6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000096740/60ee814fa81ce1b5147adbb05d80820ca9d8fad7bf97cd1bce55f3213a16fc7a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096740/Video/bf2eed7d20459f6a47cffd0184c2cf6423e4d558a3ba5ccf88e22a046b4e25ba.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096740/Video/bf2eed7d20459f6a47cffd0184c2cf6423e4d558a3ba5ccf88e22a046b4e25ba.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Time-Treker-2912354.html",
+        "updatedAt": "2026-12-29T20:15:39.526Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/time-treker-switch/",
+        "updatedAt": "2026-12-29T20:15:39.526Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/timetreker/1x1_TimeTreker_image500w.jpg"
+  }
+}

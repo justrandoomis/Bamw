@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_diablo-ii-resurrected",
+  "slug": "diablo-ii-resurrected",
+  "title": "Diablo II: Resurrected",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:26:47.396Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Blizzard Entertainment",
+    "publisher": "Blizzard Entertainment",
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "completionMain": 22,
+    "completionExtras": 41.5,
+    "completionAll": 114.5,
+    "releaseDate": "2021-09-23",
+    "ageRating": "ESRB Mature",
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": true,
+    "size": "8.45 GB",
+    "downloadSizeGb": 8.4521484375,
+    "product_code": "HACPA3JBA",
+    "nintendoGameCode": "HACPA3JBA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/diablo-ii-resurrected-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038819/353b407a48c000cc6fce107d5e0295917a97adc1c79f16dbb58a1740f2648a01",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038819/5e5c9a0080d93f532d2c07df863ca91e5b9b07542c0aa98752ab65fc840df24d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038819/8a480cfd32241fe5df12f37d93cd87aee2d5f4eb2c7b2f3444e8009c003cbdb5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038819/d62be42a553adefd689cd65b3d0621b9a828f5b89fb34a235d19ce6458ecbd5b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038819/cb8a56178b1e7cd98f7a3b0ca112800a61d0ac987dfb6e9ec38f6e37fe2c0cb8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038819/40248ce927d6b67fc705d07bbb39470978a7841ea17aea333bc5fd1b5c3ed270",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038819/f65920b9cd380d05866f2319ae482586b6d8f1e577c7154a5ac3e84d24382580",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038819/Video/b0ded2c687ba9c2d2907a9e66d7b9a4076777289b9dfccfe83720fb5b79933af.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038819/Video/b0ded2c687ba9c2d2907a9e66d7b9a4076777289b9dfccfe83720fb5b79933af.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/diablo-ii-resurrected-switch/",
+        "updatedAt": "2026-12-29T19:06:23.524Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/diablo-ii-resurrected",
+        "updatedAt": "2026-12-29T19:06:23.524Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Diablo II: Resurrected – Reign of the Warlock"
+      }
+    ]
+  }
+}

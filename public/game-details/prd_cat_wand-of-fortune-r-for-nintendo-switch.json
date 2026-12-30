@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_wand-of-fortune-r-for-nintendo-switch",
+  "slug": "wand-of-fortune-r-for-nintendo-switch",
+  "title": "Wand of Fortune R for Nintendo Switch",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:27:22.640Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw01bb102e/products/D70010000060702/heroBanner/e9d68796b23f951f790b9f2e9409cc7a706e775724341e5b0917afe92d0ddd64.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw57328750/products/D70010000060702/squareHeroBanner/726171e7f47a5bc02a2da467c1023d3b11fff0de23042715f46892ab6ac3a2fd.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1a043794/products/D70010000060702/screenShot/19cb56f4b344238c0f2732b506409aed27e68cd9e496cc20196daba0b13b7832.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw9066c2da/products/D70010000060702/screenShot/57f6620063e943c45be25ba08a1473912e64ae901ff10b82ba2d372e5f1c236a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwff708f27/products/D70010000060702/screenShot/dd530a437368b4fb6f6a1a216f5fb9098cec09ff46616a2c2d3183007b3e46ff.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwcb716347/products/D70010000060702/screenShot/1c7a223449f953bd83354cb1ef286fea1faf28a375bf73a6a6246da3a2cf3c18.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0cea694f/products/D70010000060702/screenShot/9ff921d73aceac299ae1e0581c9c0cb3aed7cd668e2851320618e62e936f37b2.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6da31acb/products/D70010000060702/screenShot/c4bb168b07f8c6fd236fc8f8ead2eab7fd2a7100a345fb0197df22ee39cf9893.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000060702",
+        "updatedAt": "2026-12-29T22:40:14.274Z"
+      }
+    ]
+  }
+}

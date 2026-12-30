@@ -1,0 +1,121 @@
+{
+  "id": "prd_cat_silver-pines-switch-2",
+  "slug": "silver-pines-switch-2",
+  "title": "Silver Pines [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:38.380Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Wych Elm",
+    "publisher": "Team17",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 15,
+    "completionAll": 17.5,
+    "releaseDate": "2026-10-08",
+    "ageRating": "ESRB Mature",
+    "numberOfPlayers": "1",
+    "size": "5.55 GB",
+    "downloadSizeGb": 5.5478515625,
+    "product_code": "BEEPACPYA",
+    "nintendoGameCode": "BEEPACPYA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/silver-pines-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Spanish, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Spanish, Russian, Simplified Chinese, Latin American Spanish, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000131016/84fd3cf7b74aad7b3d806477a05d7325629cc152777264882840c9996af1488a",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000131016/c11abad9fb487e67f9844ef7387359e3824e4844bc11184967c3c651c7f4b276",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000131016/e0086afe0192d0afe371210af01214d3eabede61f5096a328da6d0bb3b4c58f7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000131016/f1c95f87f1c8386b4461c6b19ace3b57b6b0c13f68fa900e63c5bc0d6556a0b5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000131016/a34192c1ff7b57da39421b214c7b821052c4778acbc277fe0606d27c51489aef",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000131016/649837e72f2954a2c9aaee1df2dcfa9f0227776e096e4229c22fb4f41280b789",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000131016/38c7966d19bab4123f22316eace6eeb23a2de0f08c0d6f9962e90a9bb82939ac",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000130803/70c5c97bc1a9ffe455ad7c59db08cf606f32e2e2f84b849ac3a1b529c110fea3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000130803/37a130a8a55b1089d55bff36d3eb29269dff92cd34ca41791b227bfe32a015b7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000130803/cc8989c2f9ccc92fc08f4986be5c408f604d7d1829d6a5f91677dda35f66c619",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000130803/957cffe5d3d6bd818e7a291f9fd3b960b5325822da53c4a03dd6c75ab0d20039",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000130803/968035a07bb783e78b7d537861a99e82aec84d9434d8554b90173652e42e302d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/silver-pines-switch-2/",
+        "updatedAt": "2026-12-29T22:43:18.445Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/silver-pines",
+        "updatedAt": "2026-12-29T22:43:18.445Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_world-conqueror-x",
+  "slug": "world-conqueror-x",
+  "title": "World Conqueror X",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:53:12.555Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "CIRCLE Ent.",
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "completionMain": 11.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/world-conqueror-x-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2018-03-08",
+    "supportedLanguages": "English, Chinese",
+    "languages": "English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "284.0 MB",
+    "downloadSizeGb": 0.27734375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_WorldConquerorX_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_worldconquerorx/NSwitchDS_WorldConquerorX_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_worldconquerorx/NSwitchDS_WorldConquerorX_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_worldconquerorx/NSwitchDS_WorldConquerorX_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_worldconquerorx/NSwitchDS_WorldConquerorX_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_worldconquerorx/NSwitchDS_WorldConquerorX_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_worldconquerorx/NSwitchDS_WorldConquerorX_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000007924/05f6404f69a3a713ee9ebfde29546f8b000236cf2321df3285f9cca52c9792e3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/World-Conqueror-X-1344929.html",
+        "updatedAt": "2026-12-29T19:42:23.535Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/world-conqueror-x-switch/",
+        "updatedAt": "2026-12-29T19:42:23.535Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/world-conqueror-x",
+        "updatedAt": "2026-12-29T19:42:23.535Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAN3LA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_WorldConquerorX_image500w.jpg"
+  }
+}

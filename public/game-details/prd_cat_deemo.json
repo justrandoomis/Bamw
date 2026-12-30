@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_deemo",
+  "slug": "deemo",
+  "title": "DEEMO",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:08:12.413Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Rayark",
+    "publisher": "Flyhigh Works",
+    "genres": [
+      "Music"
+    ],
+    "completionMain": 8,
+    "completionExtras": 12.5,
+    "completionAll": 19.5,
+    "releaseDate": "2017-09-28",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1",
+    "size": "3.69 GB",
+    "downloadSizeGb": 3.6865234375,
+    "product_code": "HACPAGUWA",
+    "nintendoGameCode": "HACPAGUWA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/deemo-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Spanish, Korean, Portuguese, Russian, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Spanish, Korean, Portuguese, Russian, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001568/508473cd58bd0515a819169a54c8e425e4b7129b36772b1da2dc3d94336e9eee",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001568/bb510a87b8946354713d4d12f5bacd7156b20048aa9fd61cb9f68f2975871fb8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001568/5a617c5bd367aa1b20e11778d66071932af291ce1cba2764880b0cfe6928ae6f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001568/82735d76fec2cd69cfc53e723ef9b578782c32596338a567cfb9d34a3c2086f3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001568/eb441c90de57ec53bd2e194bca94e293f3aad99218a210570aa0a0efb0c49362",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001568/90e171bcad5ca20daeab043a1ebba973522fbd1ebcb21482aded058307457d51",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000001568/b197acea6f7cf0be047fae8ad98a25f2c8994485142491892c2d602617ea0164",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/deemo-switch/",
+        "updatedAt": "2026-12-29T20:10:48.347Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/deemo",
+        "updatedAt": "2026-12-29T20:10:48.347Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/DEEMO-1283195.html",
+        "updatedAt": "2026-12-30T00:08:12.413Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "DEEMO x DJMAX collaboration pack"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_Deemo_image500w.jpg"
+  }
+}

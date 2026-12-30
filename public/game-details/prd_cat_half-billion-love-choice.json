@@ -1,0 +1,101 @@
+{
+  "id": "prd_cat_half-billion-love-choice",
+  "slug": "half-billion-love-choice",
+  "title": "Half Billion: Love Choice",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:20:34.697Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "东阳开局互动影视有限公司 , 上海哈昔互联网科技有限公司",
+    "publisher": "Kunyu Studio",
+    "genres": [
+      "Simulation",
+      "Strategy",
+      "Other",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/half-billion-love-choice-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-09-24",
+    "supportedLanguages": "Japanese, English, Korean, Chinese, Thai",
+    "languages": "Japanese, English, Korean, Chinese, Thai",
+    "nintendoCloudSaves": true,
+    "size": "7.4 GB",
+    "downloadSizeGb": 7.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/iva5fsgdnbrm4p1fz9pc",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/skki1uvilznhtb3wklcq",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/x3i07cnksdd8p0asncf5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/yagxt8ijfait9qiwclh1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/udet9o8qkwjjfdjnl5hf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/l1lq62nqulsvhhlh0tff",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/cmsooysopcuxnwr4nmh1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Half-Billion-Love-Choice-3195103.html",
+        "updatedAt": "2026-12-29T22:18:51.180Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/half-billion-love-choice-switch/",
+        "updatedAt": "2026-12-29T22:18:51.180Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/half-billion-love-choice",
+        "updatedAt": "2026-12-29T22:18:51.180Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/rzf7fya2quvssmnzz4le"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "prd_cat_model-debut-nicola",
+  "slug": "model-debut-nicola",
+  "title": "Model Debut: nicola",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:50:09.308Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "フリュー",
+    "releaseDate": "2019-11-01",
+    "numberOfPlayers": "1",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/model-debut-nicola",
+        "updatedAt": "2026-12-29T23:50:09.415Z"
+      }
+    ]
+  }
+}

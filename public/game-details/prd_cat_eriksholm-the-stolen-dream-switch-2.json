@@ -1,0 +1,108 @@
+{
+  "id": "prd_cat_eriksholm-the-stolen-dream-switch-2",
+  "slug": "eriksholm-the-stolen-dream-switch-2",
+  "title": "Eriksholm: The Stolen Dream",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:17.738Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "River End Games",
+    "publisher": "Nordcurrent",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Strategy"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 10.5,
+    "completionAll": 10.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/eriksholm-the-stolen-dream-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-12-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "11.7 GB",
+    "downloadSizeGb": 11.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fgozuvew6duuzd44fvlr",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138505/c4319c7f1864eacde357b3b47b545a52598b19a7c2b2944b6d669f286169b9a6",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000138505/56d5f291c5db786e7c5fd30aa73330fc39c75f5f44f3bc2e43f3dad6bd86c798",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000138505/e264bc12de009e06069b63536d690eb7bd772c51aa5b512be0c46f25b1cb3d48",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000138505/9841e8feec82f3a3dc8c91b9e69261c3d725cbf8a2a29bf85da8f3c4d67d8ce9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000138505/733647839450ad3a7655cc0987b1bf2a403426ac7dd84c89b246d5a6bddc99b2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000138505/0d8330765269d8249e0398388ebe4cd5197d49157382058b7e47ed91ab3d8bb7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000138505/6bc50ebfa2ae613c6a0cff350bb867bed821fb6385f48e1736255c4cc8fca26a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ncqlkjcjth6pwryo0lep.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000138505/Video/900a5ed35cf6bfaa5244d8c74d8081223970636eb9117e5bdf2fb6f8a9b2bd4d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000138505/Video/900a5ed35cf6bfaa5244d8c74d8081223970636eb9117e5bdf2fb6f8a9b2bd4d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Eriksholm-The-Stolen-Dream-3248173.html",
+        "updatedAt": "2026-12-29T18:19:45.156Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/eriksholm-the-stolen-dream-switch-2/",
+        "updatedAt": "2026-12-29T18:19:45.156Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/eriksholm-the-stolen-dream",
+        "updatedAt": "2026-12-29T18:19:45.156Z"
+      }
+    ]
+  }
+}

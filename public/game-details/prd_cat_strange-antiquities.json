@@ -1,0 +1,103 @@
+{
+  "id": "prd_cat_strange-antiquities",
+  "slug": "strange-antiquities",
+  "title": "Strange Antiquities",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:13:09.827Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Iceberg Interactive",
+    "developer": "Bad Viking",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/strange-antiquities-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-09-17",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/strangeantiquities/16x9_StrangeAntiquities_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/strangeantiquities/nswitch_strangeantiquities/StrangeAntiquities_EN_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/strangeantiquities/nswitch_strangeantiquities/StrangeAntiquities_EN_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/strangeantiquities/nswitch_strangeantiquities/StrangeAntiquities_EN_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/strangeantiquities/nswitch_strangeantiquities/StrangeAntiquities_EN_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/strangeantiquities/nswitch_strangeantiquities/StrangeAntiquities_EN_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/strangeantiquities/nswitch_strangeantiquities/StrangeAntiquities_EN_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096148/Video/c3f601a0a58f975f689e6e2466778e4f1770ca54e38b9fc8c4284724a5950cf1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096148/Video/c3f601a0a58f975f689e6e2466778e4f1770ca54e38b9fc8c4284724a5950cf1.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Strange-Antiquities-2888529.html",
+        "updatedAt": "2026-12-29T20:21:21.030Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/strange-antiquities-switch/",
+        "updatedAt": "2026-12-29T20:21:21.030Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/strangeantiquities/1x1_StrangeAntiquities_image500w.jpg"
+  }
+}

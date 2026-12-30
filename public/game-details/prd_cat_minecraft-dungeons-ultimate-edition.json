@@ -1,0 +1,64 @@
+{
+  "id": "prd_cat_minecraft-dungeons-ultimate-edition",
+  "slug": "minecraft-dungeons-ultimate-edition",
+  "title": "Minecraft Dungeons: Ultimate Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:51:21.809Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Mojang Studios , ‪Double Eleven",
+    "publisher": "Mojang",
+    "releaseDate": "2021-07-28",
+    "genres": [
+      "Adventure"
+    ],
+    "numberOfPlayers": "Offline (1 - 4), Online (1 - 4)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000012480/312010b5c6921f15dbc651a928262c4b2afef7620fe0f39614b944e8aebf4854",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000012480/41e051c355863583c81b3126c9d266aee18cc46bfc340473826c6de6706c8c37",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000012480/4937c4e5f49798ccbc5dbddf1d067b7cb98a5fcc4757793bfe02d4b0026a1985",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000012480/5f1908289ac4ed638b65d3288fb00407d60e6b0c337bc1bfa6b204e0a8cb13ec",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000012480/b9c54a92ae69ad4c07970a372a783f804c5d23ab3608ec33b6bd534503264983",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000012480/3cc7158d634daabe94810afaca5ecbf541dc3b479b1d5e6bd8bfd588ee9877c6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/minecraft-dungeons-ultimate-edition",
+        "updatedAt": "2026-12-29T22:51:21.911Z"
+      }
+    ]
+  }
+}

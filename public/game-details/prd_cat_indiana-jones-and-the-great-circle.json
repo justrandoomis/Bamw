@@ -1,0 +1,132 @@
+{
+  "id": "prd_cat_indiana-jones-and-the-great-circle",
+  "slug": "indiana-jones-and-the-great-circle",
+  "title": "Indiana Jones and the Great Circle",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:50:19.518Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MachineGames",
+    "publisher": "Bethesda",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 16,
+    "completionExtras": 26,
+    "completionAll": 39.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/indiana-jones-and-the-great-circle-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-05-12",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "57.3 GB",
+    "downloadSizeGb": 57.3,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/indianajonesandthegreatcircle/16x9_IndianaJonesAndTheGreatCircle_GBen_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/indianajonesandthegreatcircle/nswitch2_indianajonesandthegreatcircle/IndianaJonesAndTheGreatCircle_EN_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/indianajonesandthegreatcircle/nswitch2_indianajonesandthegreatcircle/IndianaJonesAndTheGreatCircle_EN_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/indianajonesandthegreatcircle/nswitch2_indianajonesandthegreatcircle/IndianaJonesAndTheGreatCircle_EN_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/indianajonesandthegreatcircle/nswitch2_indianajonesandthegreatcircle/IndianaJonesAndTheGreatCircle_EN_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/indianajonesandthegreatcircle/nswitch2_indianajonesandthegreatcircle/IndianaJonesAndTheGreatCircle_EN_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/indianajonesandthegreatcircle/nswitch2_indianajonesandthegreatcircle/IndianaJonesAndTheGreatCircle_EN_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/unyohasq6r5kshmhfro3.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098812/Video/cdde72d00b81ace0760a059b5d8d65f4c55c3a2e61d4d95b6672ef6d17d37222.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098812/Video/cdde72d00b81ace0760a059b5d8d65f4c55c3a2e61d4d95b6672ef6d17d37222.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098812/Video/62681aba9afe52841d221403080266cd429085600d40aa1151c914bd587be770.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098812/Video/62681aba9afe52841d221403080266cd429085600d40aa1151c914bd587be770.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098812/Video/fc8a6d11ff7a2b4bb5cb69cc91834a7533854edeb95dc2825b90fbf450af57b7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098812/Video/fc8a6d11ff7a2b4bb5cb69cc91834a7533854edeb95dc2825b90fbf450af57b7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Indiana-Jones-and-the-Great-Circle--3016547.html",
+        "updatedAt": "2026-12-29T18:29:41.729Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/indiana-jones-and-the-great-circle-switch-2/",
+        "updatedAt": "2026-12-29T18:29:41.729Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/indiana-jones-and-the-great-circle",
+        "updatedAt": "2026-12-29T18:29:41.729Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Indiana Jones and the Great Circle™: The Order of Giants"
+      },
+      {
+        "name": "Indiana Jones and the Great Circle™: The Last Crusade™ Pack - Traveling Suit Outfit"
+      },
+      {
+        "name": "Indiana Jones and the Great Circle™: The Last Crusade™ Pack - Lion Tamer Whip"
+      }
+    ]
+  }
+}

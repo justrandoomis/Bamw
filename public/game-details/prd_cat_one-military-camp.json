@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_one-military-camp",
+  "slug": "one-military-camp",
+  "title": "ONE MILITARY CAMP",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:50:41.395Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Abylight Barcelona",
+    "publisher": "Abylight",
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "completionMain": 26,
+    "completionExtras": 35,
+    "completionAll": 58,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/one-military-camp-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-05-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Russian, Chinese, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Russian, Chinese, Thai",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.7 GB",
+    "downloadSizeGb": 2.7,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onemilitarycamp/16x9_OneMilitaryCamp_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onemilitarycamp/nswitch2_onemilitarycamp/OneMilitaryCamp_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onemilitarycamp/nswitch2_onemilitarycamp/OneMilitaryCamp_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onemilitarycamp/nswitch2_onemilitarycamp/OneMilitaryCamp_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onemilitarycamp/nswitch2_onemilitarycamp/OneMilitaryCamp_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onemilitarycamp/nswitch2_onemilitarycamp/OneMilitaryCamp_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onemilitarycamp/nswitch2_onemilitarycamp/OneMilitaryCamp_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123299/db5aaf006c9a7088cdba1f95440e6f4305e8147240200e72354254ceab5cc54b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123299/841a50ba1108f9a606f42758a3bd73fbe7a4f55b654237056eec640a90b0fd7e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123299/c08d203a16fec9e46144058e6c56274807bbf4c70379a71f24982ec6dfcd617e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123299/ab3572adf0316edad3b5abf399c5dae790ecc012c3a4ef614dc1b3a649034afe",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000123299/eda03fa843775e13faf0c93c2345a6ececa2532c146526cbcf68de174f759f2c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/lcf2pnzvhqcfsdb2t8co.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/One-Military-Camp-3100825.html",
+        "updatedAt": "2026-12-29T19:37:32.370Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/one-military-camp-switch-2/",
+        "updatedAt": "2026-12-29T19:37:32.370Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/one-military-camp",
+        "updatedAt": "2026-12-29T19:37:32.370Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/onemilitarycamp/1x1_OneMilitaryCamp_image500w.jpg"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "prd_cat_dragon-quest-x-offline",
+  "slug": "dragon-quest-x-offline",
+  "title": "DRAGON QUEST X Offline",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:10:58.890Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Square Enix , B.B.STUDIO",
+    "publisher": "SQUARE ENIX",
+    "releaseDate": "2022-09-14",
+    "genres": [
+      "Role-Playing"
+    ],
+    "numberOfPlayers": "1",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dragon-quest-x-offline",
+        "updatedAt": "2026-12-30T00:10:58.996Z"
+      }
+    ]
+  }
+}

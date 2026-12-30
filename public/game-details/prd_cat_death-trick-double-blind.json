@@ -1,0 +1,129 @@
+{
+  "id": "prd_cat_death-trick-double-blind",
+  "slug": "death-trick-double-blind",
+  "title": "Death Trick: Double Blind",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:52:54.227Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Misty Mountain Studio, Neon Doctrine",
+    "publisher": "Neon Doctrine",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Strategy",
+      "Other"
+    ],
+    "completionMain": 8.5,
+    "completionExtras": 9,
+    "completionAll": 11.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/death-trick-double-blind-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-03-14",
+    "supportedLanguages": "English, Chinese",
+    "languages": "English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_DeathTrickDoubleBlind_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_deathtrickdoubleblind/NSwitch_DeathTrickDoubleBlind_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_deathtrickdoubleblind/NSwitch_DeathTrickDoubleBlind_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_deathtrickdoubleblind/NSwitch_DeathTrickDoubleBlind_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_deathtrickdoubleblind/NSwitch_DeathTrickDoubleBlind_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_deathtrickdoubleblind/NSwitch_DeathTrickDoubleBlind_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_deathtrickdoubleblind/NSwitch_DeathTrickDoubleBlind_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068561/83a2bdb385a66ce45998ed45d2ddebba13b5a3bd52fb29d68536573b20bc2b15",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068561/3f27f6455b74cc9c25569176c3814cffa513182c95c0af7227b40fbab7e2683b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000068561/1143652a786dff80c763f8504ba2a4dc9650f304d88345ad5a3ff562bb3afab5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068561/Video/625582fcdc95a520b9daca831c4c11460bc617af4f1ed0f61567f10b7bf4c754.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000068561/Video/625582fcdc95a520b9daca831c4c11460bc617af4f1ed0f61567f10b7bf4c754.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Death-Trick-Double-Blind-2480866.html",
+        "updatedAt": "2026-12-29T19:41:55.644Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/death-trick-double-blind-switch/",
+        "updatedAt": "2026-12-29T19:41:55.644Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/death-trick-double-blind",
+        "updatedAt": "2026-12-29T19:41:55.644Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_DeathTrickDoubleBlind_image500w.jpg"
+  }
+}

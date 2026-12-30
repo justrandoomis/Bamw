@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_shantae-half-genie-hero",
+  "slug": "shantae-half-genie-hero",
+  "title": "Shantae: Half-Genie Hero",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:59:44.206Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "WayForward",
+    "developer": "WayForward",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/shantae-half-genie-hero-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2017-06-08",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/wiiu_download_software_5/H2x1_WiiUDS_ShantaeHalfGenieHero_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shantaehalfgeniehero/NSwitchDS_ShantaeHalfGenieHero_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shantaehalfgeniehero/NSwitchDS_ShantaeHalfGenieHero_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shantaehalfgeniehero/NSwitchDS_ShantaeHalfGenieHero_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shantaehalfgeniehero/NSwitchDS_ShantaeHalfGenieHero_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shantaehalfgeniehero/NSwitchDS_ShantaeHalfGenieHero_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_shantaehalfgeniehero/NSwitchDS_ShantaeHalfGenieHero_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000723/ca6bd2f3e5314296b676165029a6601334b231c899dde97104e8cc9b1ae264b4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000723/7cb8959efc81eef4c2eb3a70d18d64d9a38b7cc5766bc2e8822a90d47595d2a2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Shantae-Half-Genie-Hero-1229065.html",
+        "updatedAt": "2026-12-29T19:54:32.059Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/shantae-half-genie-hero-switch/",
+        "updatedAt": "2026-12-29T19:54:32.059Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Shantae: Friends to the End"
+      },
+      {
+        "name": "Shantae: Pirate Queen's Quest"
+      },
+      {
+        "name": "Shantae: Costume Pack"
+      }
+    ]
+  }
+}

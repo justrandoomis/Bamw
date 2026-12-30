@@ -1,0 +1,118 @@
+{
+  "id": "prd_cat_king-s-bounty-ii",
+  "slug": "king-s-bounty-ii",
+  "title": "King's Bounty II",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:01:47.064Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "1C Entertainment S.A.",
+    "publisher": "PLAION",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 25.5,
+    "completionExtras": 38,
+    "completionAll": 57,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kings-bounty-ii-70010000036845-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2021-08-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "10.3 GB",
+    "downloadSizeGb": 10.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "dlc": [
+      {
+        "name": "King's Bounty II - Day One Edition Pack"
+      },
+      {
+        "name": "King's Bounty II - Lord's Edition Upgrade"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_KingsBountyII_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kingsbountyii_1/NSwitch_KingsBountyII_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kingsbountyii_1/NSwitch_KingsBountyII_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kingsbountyii_1/NSwitch_KingsBountyII_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kingsbountyii_1/NSwitch_KingsBountyII_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_kingsbountyii_1/NSwitch_KingsBountyII_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/knfrzro4n8iiwargzfsr.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/King-s-Bounty-II-1747972.html",
+        "updatedAt": "2026-12-30T00:01:47.170Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kings-bounty-ii-70010000036845-switch/",
+        "updatedAt": "2026-12-30T00:01:47.170Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kings-bounty-ii",
+        "updatedAt": "2026-12-30T00:01:47.170Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A2TKA.jpg",
+        "updatedAt": "2026-12-30T00:01:47.064Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA2TKA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_KingsBountyII_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A2TKA-US-a8b69b08a3f1.jpg"
+  }
+}

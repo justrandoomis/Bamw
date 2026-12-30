@@ -1,0 +1,153 @@
+{
+  "id": "prd_96ddda9955af40e8",
+  "slug": "persona-5-strikers",
+  "title": "Persona 5 Strikers",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:04:56.688Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "P-Studio",
+    "publisher": "SEGA",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 35,
+    "completionExtras": 46,
+    "completionAll": 70.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/persona-5-strikers-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2021-02-23",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "12.0 GB",
+    "downloadSizeGb": 12,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_Persona5Strikers_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_persona5strikers/NSwitch_Persona5Strikers_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_persona5strikers/NSwitch_Persona5Strikers_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_persona5strikers/NSwitch_Persona5Strikers_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_persona5strikers/NSwitch_Persona5Strikers_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_persona5strikers/NSwitch_Persona5Strikers_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_persona5strikers/NSwitch_Persona5Strikers_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000030163/4133bc9ea18947ebe12b187e0f9386537fb4800e661a8a541d28259bf6c8957c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000030163/f3a9c7d300071e32d1f6eff38cad691956fa8b630d3c1f5ea81f7782a3e8ae5c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000030163/dbac56cef1feeeef1b15e04f0fe3650b2be2c11229ad1ab4f2a332b9e53a46a9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000030163/Video/2a96526a5af528cd02d333ff50a7f976bee668599c9d6ea28bcf45239803b062.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000030163/Video/2a96526a5af528cd02d333ff50a7f976bee668599c9d6ea28bcf45239803b062.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Persona-5-Strikers-1892623.html",
+        "updatedAt": "2026-12-29T18:50:34.599Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/persona-5-strikers-switch/",
+        "updatedAt": "2026-12-29T18:50:34.599Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/persona-5-strikers",
+        "updatedAt": "2026-12-29T18:50:34.599Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AVLHD.jpg",
+        "updatedAt": "2026-12-29T23:04:56.688Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Persona®5 Strikers Persona Legacy BGM"
+      },
+      {
+        "name": "Persona®5 Strikers All-Out Attack Pack"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AVLHD-US-c91b2b591cf1.jpg"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_juuki-no-kizuna-for-nintendo-switch",
+  "slug": "juuki-no-kizuna-for-nintendo-switch",
+  "title": "Juuki no Kizuna for Nintendo Switch",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:21.515Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwc0bb1361/products/D70010000087698/heroBanner/263e920d695cf75b8d834914048f0d4b5028113085028db805dfd1ff40174699.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwfc1b608a/products/D70010000087698/squareHeroBanner/c58c64c163a998b9cc21ae9ae7a2181217b518f0dc6ecdbb0e57d3016f52927c.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw81ba6a22/products/D70010000087698/screenShot/cf331a12f54e56234001fe5293ad872c16c17b2b6932ed520a8a9d23a0eb3699.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwa1ffe63b/products/D70010000087698/screenShot/0faf43bb195251be7c8494b44d638b050e3d3decf516b04bffdae3dba5a3e9a8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw7ee6097f/products/D70010000087698/screenShot/94ffdaa5e7e80953c37c5e8d3487b1399432c280dac8886895ff60b6ec557356.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwd9936c44/products/D70010000087698/screenShot/27df8e0fcf81b95ea2464078371cdd2d157935979ae321321e99e0dfff8ca606.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw644a4435/products/D70010000087698/screenShot/077c405ad6715f5b24bb4ebd7f013d0c5e0e8535e3e7c95e034ea54edcf53ecc.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw7f93d969/products/D70010000087698/screenShot/dbf0a9bdb7435b7e7be774540178615ed3c8531dd61ce972de19e8917dcbdb2f.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000087698",
+        "updatedAt": "2026-12-29T22:20:57.983Z"
+      }
+    ]
+  }
+}

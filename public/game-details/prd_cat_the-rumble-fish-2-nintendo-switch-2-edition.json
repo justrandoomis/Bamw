@@ -1,0 +1,95 @@
+{
+  "id": "prd_cat_the-rumble-fish-2-nintendo-switch-2-edition",
+  "slug": "the-rumble-fish-2-nintendo-switch-2-edition",
+  "title": "The Rumble Fish 2 - Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:26:07.651Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "3goo",
+    "developer": "3goo K.K.",
+    "releaseDate": "2026-01-21",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "Single System (1-2), Online (2-3)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "size": "810.0 MB",
+    "downloadSizeGb": 0.791015625,
+    "product_code": "HACPA828A",
+    "nintendoGameCode": "HACPA828A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-rumble-fish-2-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Fighting"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Portuguese, Simplified Chinese, Latin American Spanish, Canadian French, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Portuguese, Simplified Chinese, Latin American Spanish, Canadian French, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105103/c14dfbc80ad73ab695c7053baac49126caf6a8387b1a4022d1d6e2fd868d0880",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105103/4f7a954c06d96e36623f9a3d06a85d6dec9af036189c9e72927ef6bfac2bbbf4",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105103/4976254e2ccc5b43d2436f2e036498fbafc040c2f14b06bd9e4d6a5ee2fa0bc8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105103/657727cdb54afee539e08d264b218feef31591a63d1b67a83bb1ae3ae3cf1b55",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105103/b7ee5b14cff3935182802c503848153f4682bc42203e5331f4df5dc861e3d4bb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105103/346b5c80c35fe3442e0c829557969a1cc0af057366878f63b560ed7c9e744802",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105103/13d89b0c076526ebddb670aa9b950993c04c9c9a40ca4d3fac627fd81831f12b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105103/Video/9a8a20a7f46704d9ebcda49a92953baa55ef738a9852e902ca3d931808e7009d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105103/Video/9a8a20a7f46704d9ebcda49a92953baa55ef738a9852e902ca3d931808e7009d.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105103/Video/a453915ef2b085cc9d134bf4c455697111f2387ce14718ac3613ca153676f1ed.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105103/Video/a453915ef2b085cc9d134bf4c455697111f2387ce14718ac3613ca153676f1ed.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-rumble-fish-2-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:37:46.345Z"
+      }
+    ]
+  }
+}

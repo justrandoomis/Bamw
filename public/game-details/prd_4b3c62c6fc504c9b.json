@@ -1,0 +1,552 @@
+{
+  "id": "prd_4b3c62c6fc504c9b",
+  "slug": "super-mario-3d-world-plus-bowsers-fury-switch",
+  "title": "Super Mario 3D World + Bowser's Fury",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:03:18.868Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Platformer"
+    ],
+    "completionMain": 10,
+    "completionExtras": 16.5,
+    "completionAll": 28,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/super-mario-3d-world-plus-bowsers-fury-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2021-02-12",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.0 GB",
+    "downloadSizeGb": 3,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_SuperMario3DWorldAndBowsersFury_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_17.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_19.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_20.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_25.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_26.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_27.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_28.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_29.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_30.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_31.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_32.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_33.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_34.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_35.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_36.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_37.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_38.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_39.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_40.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_41.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_42.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_43.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_44.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_45.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_46.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_47.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_48.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_50.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_51.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_52.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_53.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_54.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_55.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_56.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_57.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_58.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_59.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_60.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_61.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermario3dworldandbowsersfury/NSwitch_SuperMario3DWorldAndBowsersFury_62.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000034439/45536e58ea924fcaabc2316aa67afc2bab8ede26379b9f071ceb3435cb05d8ba",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_Overview_intro_chars.png",
+        "category": "characters",
+        "width": 601,
+        "height": 432
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_Overview_meowvlous_carousel_img_01.jpg",
+        "category": "art",
+        "width": 767,
+        "height": 426
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_Overview_meowvlous_carousel_img_02.jpg",
+        "category": "art",
+        "width": 767,
+        "height": 426
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_Overview_meowvlous_carousel_img_03.jpg",
+        "category": "art",
+        "width": 767,
+        "height": 426
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_Overview_meowvlous_carousel_img_04.jpg",
+        "category": "art",
+        "width": 767,
+        "height": 426
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_Overview_rising_scr_01.jpg",
+        "category": "screenshot",
+        "width": 736,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_Overview_rising_scr_02.jpg",
+        "category": "screenshot",
+        "width": 736,
+        "height": 496
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/H2x1_NSwitch_SuperMario3DWorldAndBowsersFury_amiibo.png",
+        "category": "art",
+        "width": 681,
+        "height": 428
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_Overview_amiibo_sideimg_koopa.png",
+        "category": "art",
+        "width": 329,
+        "height": 244
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_SuperMario3DWorld_Allstar_carousel_bullets.png",
+        "category": "art",
+        "width": 455,
+        "height": 182
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_SuperMario3DWorld_PowerUp_sideimg_left.png",
+        "category": "art",
+        "width": 431,
+        "height": 356
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_SuperMario3DWorld_Powerup_carousel_bullets.png",
+        "category": "art",
+        "width": 546,
+        "height": 182
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_SuperMario3DWorld_PowerUp_sideimg_right.png",
+        "category": "art",
+        "width": 285,
+        "height": 342
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_BowsersFury_titans_gigabell.png",
+        "category": "art",
+        "width": 803,
+        "height": 389
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermario3dlandandbowsersfury/SuperMario3DWorld_BowersFury_BowsersFury_aproval_right.png",
+        "category": "art",
+        "width": 444,
+        "height": 333
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=ADIdtE70OYw",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_SuperMario3DWorldAndBowsersFury_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000034439/Video/0c41a7bdbdd2fae3998274697bcb3524d4590c7937c13879dca387d7b45d5031.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000034439/Video/0c41a7bdbdd2fae3998274697bcb3524d4590c7937c13879dca387d7b45d5031.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Super-Mario-3D-World-Bowser-s-Fury-1832228.html",
+        "updatedAt": "2026-12-29T23:03:19.021Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/super-mario-3d-world-plus-bowsers-fury-switch/",
+        "updatedAt": "2026-12-29T23:03:19.021Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-mario-3d-world-plus-bowsers-fury",
+        "updatedAt": "2026-12-29T23:03:19.021Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AUZPA.jpg",
+        "updatedAt": "2026-12-29T23:03:18.868Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AUZPA-EN-b9f778ba7712.jpg"
+  }
+}

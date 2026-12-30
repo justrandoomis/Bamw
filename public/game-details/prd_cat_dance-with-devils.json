@@ -1,0 +1,20 @@
+{
+  "id": "prd_cat_dance-with-devils",
+  "slug": "dance-with-devils",
+  "title": "Dance with Devils",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T20:13:41.807Z",
+  "origin": "matched",
+  "patch": {
+    "releaseDate": "2022-04-28",
+    "completionAll": 33.5,
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dance-with-devils",
+        "updatedAt": "2026-12-29T20:13:41.807Z"
+      }
+    ]
+  }
+}

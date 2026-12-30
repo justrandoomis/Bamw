@@ -1,0 +1,114 @@
+{
+  "id": "prd_cat_menace-from-the-deep-complete-edition",
+  "slug": "menace-from-the-deep-complete-edition",
+  "title": "Menace from the Deep: Complete Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:52:32.195Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Feardemic",
+    "developer": "Flat Lab",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/menace-from-the-deep-complete-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Board Game",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-05-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "793.0 MB",
+    "downloadSizeGb": 0.7744140625,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/menacefromthedeepcompleteedition/16x9_MenaceFromTheDeepCompleteEdition_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000110247/7c30cc755a50fbd90d3d8b05521f7de3bdc307bd91c8adbd7f1630fe089126f9",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/menacefromthedeepcompleteedition/nswitch_menacefromthedeepcompleteedition/MenaceFromTheDeepCompleteEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/menacefromthedeepcompleteedition/nswitch_menacefromthedeepcompleteedition/MenaceFromTheDeepCompleteEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/menacefromthedeepcompleteedition/nswitch_menacefromthedeepcompleteedition/MenaceFromTheDeepCompleteEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/menacefromthedeepcompleteedition/nswitch_menacefromthedeepcompleteedition/MenaceFromTheDeepCompleteEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/menacefromthedeepcompleteedition/nswitch_menacefromthedeepcompleteedition/MenaceFromTheDeepCompleteEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/menacefromthedeepcompleteedition/nswitch_menacefromthedeepcompleteedition/MenaceFromTheDeepCompleteEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ds2a9s2zatjlo7ljt4zx.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000110247/Video/7c08f0894f7b999fc23c6e9b54bf2d91920373c39555abd87231fadbd62c0fe5.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000110247/Video/7c08f0894f7b999fc23c6e9b54bf2d91920373c39555abd87231fadbd62c0fe5.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Menace-from-the-Deep-Complete-Edition-3095565.html",
+        "updatedAt": "2026-12-29T19:40:59.251Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/menace-from-the-deep-complete-edition-switch/",
+        "updatedAt": "2026-12-29T19:40:59.251Z"
+      }
+    ]
+  }
+}

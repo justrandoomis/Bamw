@@ -1,0 +1,852 @@
+{
+  "id": "prd_5e7f25795b9c47eb",
+  "slug": "mario-kart-8-deluxe-switch",
+  "title": "Mario Kart 8 Deluxe",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:03:46.689Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Party",
+      "Racing"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 22.5,
+    "completionAll": 53.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mario-kart-8-deluxe-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2017-04-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "nintendoCloudSaves": true,
+    "size": "11.3 GB",
+    "downloadSizeGb": 11.3,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-8), Online (1-12)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_MarioKart8Deluxe_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_07.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_08.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_09.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_10.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_11.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_12.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_13.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_14.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_15.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_16.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_17.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_18.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_19.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_20.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_21.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mariokart8deluxe/NSwitch_MarioKart8Deluxe_22.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000000153/f20149c14137e26b3622c42421230bc980a0cdf7e793dce9d1baaf3a74ff64d6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_scene_girl.png",
+        "category": "art",
+        "width": 764,
+        "height": 640
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_scene_mario.png",
+        "category": "art",
+        "width": 759,
+        "height": 564
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_scene_link.png",
+        "category": "art",
+        "width": 1149,
+        "height": 696
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_scene_shizue.png",
+        "category": "art",
+        "width": 650,
+        "height": 583
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_scene_baby_rosetta.png",
+        "category": "art",
+        "width": 527,
+        "height": 494
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_scene_baby_luigi.png",
+        "category": "art",
+        "width": 434,
+        "height": 432
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_scene_baby_mario.png",
+        "category": "art",
+        "width": 473,
+        "height": 444
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/overview_amiibo.jpg",
+        "category": "art",
+        "width": 1350,
+        "height": 511
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character01.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character02.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character03.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character04.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character05.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character06.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character07.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character08.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character09.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character10.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character11.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character12.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character13.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character14.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character15.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character16.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character17.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character18.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character19.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character20.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character21.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character22.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character23.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character24.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character25.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character26.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character27.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character28.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character29.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character30.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character31.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character32.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character33.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character34.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character35.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character36.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character37.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character38.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character39.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character40.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character41.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_character42.jpg",
+        "category": "screenshot",
+        "width": 860,
+        "height": 484
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item01.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item02.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item03.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item04.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item05.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item06.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item07.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item08.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item09.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item10.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item11.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item12.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item13.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item14.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item15.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item16.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item17.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item18.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item19.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item20.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item21.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item22.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_item23.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track1_1.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track1_2.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track1_3.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track1_4.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track2_1.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track2_2.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track2_3.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track2_4.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track3_1.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track3_2.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track3_3.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track3_4.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track4_1.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track4_2.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track4_3.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track4_4.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track5_1.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track5_2.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track5_3.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/scr_kart_track5_4.jpg",
+        "category": "screenshot",
+        "width": 657,
+        "height": 370
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/chara_sprite.png",
+        "category": "art",
+        "width": 600,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_scene_link_cup.png",
+        "category": "art",
+        "width": 462,
+        "height": 462
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_scene_shizue_cup.png",
+        "category": "art",
+        "width": 462,
+        "height": 462
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_scene_baby_rosetta_cup.png",
+        "category": "art",
+        "width": 460,
+        "height": 460
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/img_scene_baby_mario_cup.png",
+        "category": "art",
+        "width": 460,
+        "height": 460
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/mario_kart2d.png",
+        "category": "art",
+        "width": 317,
+        "height": 258
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_mariokart8deluxe/tile_diagonal_checker.jpg",
+        "category": "art",
+        "width": 480,
+        "height": 420
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=jsTRUxzEl9U",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/jsTRUxzEl9U/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Mario-Kart-8-Deluxe-1173281.html",
+        "updatedAt": "2026-12-29T18:49:23.412Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mario-kart-8-deluxe-switch/",
+        "updatedAt": "2026-12-29T18:49:23.412Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mario-kart-8-deluxe",
+        "updatedAt": "2026-12-29T18:49:23.412Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AABPA.jpg",
+        "updatedAt": "2026-12-29T23:03:46.689Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Wave 1"
+      },
+      {
+        "name": "Wave 2"
+      },
+      {
+        "name": "Wave 3"
+      },
+      {
+        "name": "Wave 4"
+      },
+      {
+        "name": "Wave 5"
+      },
+      {
+        "name": "Wave 6"
+      },
+      {
+        "name": "Mario Kart™ 8 Deluxe – Booster Course Pass"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AABPA-EN-34251de18442.jpg"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "id": "prd_cat_bubsy-4d",
+  "slug": "bubsy-4d",
+  "title": "Bubsy 4D",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:51:01.004Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Fabraz",
+    "publisher": "Atari",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 5,
+    "completionAll": 8,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bubsy-4d-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-05-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.8 GB",
+    "downloadSizeGb": 2.8,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bubsy4d_1/16x9_Bubsy4D_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105506/61fef799b5ae7ed0ba64a062f467bbe6b677740110ea2873e0a72984d5d41902",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bubsy4d_1/nswitch2_bubsy4d/Bubsy4D_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bubsy4d_1/nswitch2_bubsy4d/Bubsy4D_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bubsy4d_1/nswitch2_bubsy4d/Bubsy4D_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bubsy4d_1/nswitch2_bubsy4d/Bubsy4D_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bubsy4d_1/nswitch2_bubsy4d/Bubsy4D_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bubsy4d_1/nswitch2_bubsy4d/Bubsy4D_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105506/cab7855e1ab533073713ce2e01b85254d194aed737c1c13f1ed660186d8ea9c9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105506/9ddafa99d030a72f5315bad68eb2599e82999012afd7e4c5a9f813d25bd4403e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105506/7bdc8c5253cee72c9b2503059f963d35279e5fecb78a6feacf79e0c3614ae5b5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105506/3032a9d833b90f8bb46ead740afdcd322d77360812c767345f6c35f4889feccd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105506/384d051e7e1ac67a0dd63389f321de14578a6312404762595fec96b704821dff",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105506/ae3635b8b047ce856508d7e586e8284c2c1f13c3d7e43e1a47e64eb13c5c66f0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000105501/e3b97fe250c61756e7f2ce626b8dc8e6167ef82eccb316141559e9c696325225",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000105501/9bb1af18c9de1b7fcff627eaa9bd776d73520a7abeecca2bac3ca4fdc5a09b2a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000105501/7de8665082119f9c00aa39b878ccf7e8361d41d22ca83e7074c9732447a5e19b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000105501/3ac9d880fcb1c929a8b9cbd3d34e85c25772ce67643b410453e1516588281e60",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000105501/4d589735ba84cc34892317921edd91eec21223aa960a3a61f0aec6ffb2ea4c8f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000105501/2e8768ed8a77210f01b5fda2d35682c925667d43e5bbeaa1eb9646da95a4f3c7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/dbqyvtrdla16jo1zjaon.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105506/Video/2255a2c048171aecf0b7952bb30d2c053aceb050669f21e2ec2115a2a69b25c1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105506/Video/2255a2c048171aecf0b7952bb30d2c053aceb050669f21e2ec2115a2a69b25c1.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105506/Video/2d7cb3f4afc5f1ac9929eb7e1f21646cc14ebd9c56a250db824ce46b38a54677.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105506/Video/2d7cb3f4afc5f1ac9929eb7e1f21646cc14ebd9c56a250db824ce46b38a54677.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105506/Video/89bbb67ca1616a46d34993cba2f0dfb5d7f21200d0b27c2d6040932c1bae92fc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105506/Video/89bbb67ca1616a46d34993cba2f0dfb5d7f21200d0b27c2d6040932c1bae92fc.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Bubsy-4D-3064405.html",
+        "updatedAt": "2026-12-29T19:38:15.643Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bubsy-4d-switch-2/",
+        "updatedAt": "2026-12-29T19:38:15.643Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/bubsy-4d",
+        "updatedAt": "2026-12-29T19:38:15.643Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode"
+  }
+}

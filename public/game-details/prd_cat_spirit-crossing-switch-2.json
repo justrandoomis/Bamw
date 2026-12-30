@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_spirit-crossing-switch-2",
+  "slug": "spirit-crossing-switch-2",
+  "title": "Spirit Crossing [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:38.892Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Spry Fox",
+    "publisher": "Spry Fox",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/spirit-crossing-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-11-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "Single System (1), Online (1-100)",
+    "mpOnlinePlayers": "1-100",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spiritcrossing_1/16x9_SpiritCrossing_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000129965/7b863ba10659b47cc2bb8b44b6fe47113bab47e0d118ff3635a81bbc901699ca",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spiritcrossing_1/nswitch2_spiritcrossing/SpiritCrossing_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spiritcrossing_1/nswitch2_spiritcrossing/SpiritCrossing_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spiritcrossing_1/nswitch2_spiritcrossing/SpiritCrossing_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spiritcrossing_1/nswitch2_spiritcrossing/SpiritCrossing_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spiritcrossing_1/nswitch2_spiritcrossing/SpiritCrossing_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/spiritcrossing_1/nswitch2_spiritcrossing/SpiritCrossing_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000134323/6daa624ce4fbe1bd7e7bc287b9392003d977a8f7f92eef026c61b809275232bd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Spirit-Crossing-3226349.html",
+        "updatedAt": "2026-12-29T22:43:23.528Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/spirit-crossing-switch-2/",
+        "updatedAt": "2026-12-29T22:43:23.528Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/spirit-crossing",
+        "updatedAt": "2026-12-29T22:43:23.528Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "faq": [
+      {
+        "q": "هل يتطلّب اللعب اتصالًا بالإنترنت؟",
+        "qEn": "Do I need an internet connection?",
+        "a": "تدرج نينتندو الاتصال بالإنترنت ضمن متطلبات هذا الإصدار.",
+        "aEn": "Nintendo lists an internet connection as a requirement for this release."
+      }
+    ],
+    "nintendoOnlineRequired": true
+  }
+}

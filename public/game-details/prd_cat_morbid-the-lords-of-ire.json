@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_morbid-the-lords-of-ire",
+  "slug": "morbid-the-lords-of-ire",
+  "title": "Morbid: The Lords of Ire",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:01:14.883Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Still Running",
+    "publisher": "Max Ent Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 8.5,
+    "completionExtras": 12,
+    "completionAll": 13,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/morbid-the-lords-of-ire-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-05-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_MorbidTheLordsofIre_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_morbidthelordsofire/NSwitchDS_MorbidTheLordsofIre_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_morbidthelordsofire/NSwitchDS_MorbidTheLordsofIre_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_morbidthelordsofire/NSwitchDS_MorbidTheLordsofIre_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_morbidthelordsofire/NSwitchDS_MorbidTheLordsofIre_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_morbidthelordsofire/NSwitchDS_MorbidTheLordsofIre_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000051379/cf9ccf8707be3e3d57cf19e73a5ae2a9568adf9ebf7a0d0eb135ab40b1cb6581",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Morbid-The-Lords-of-Ire-2547933.html",
+        "updatedAt": "2026-12-29T19:57:04.979Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/morbid-the-lords-of-ire-switch/",
+        "updatedAt": "2026-12-29T19:57:04.979Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/morbid-the-lords-of-ire",
+        "updatedAt": "2026-12-29T19:57:04.979Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A76HA.jpg",
+        "updatedAt": "2026-12-30T00:01:14.883Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA76HA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_MorbidTheLordsofIre_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A76HA-US-8cd706daa1fb.jpg"
+  }
+}

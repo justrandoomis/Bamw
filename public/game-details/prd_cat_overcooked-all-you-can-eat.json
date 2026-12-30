@@ -1,0 +1,144 @@
+{
+  "id": "prd_cat_overcooked-all-you-can-eat",
+  "slug": "overcooked-all-you-can-eat",
+  "title": "Overcooked! All You Can Eat",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:47:04.999Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ghost Town Games and Team17",
+    "publisher": "Team17",
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/overcooked-all-you-can-eat-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-03-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "15.5 GB",
+    "downloadSizeGb": 15.5,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_OvercookedAllYouCanEat_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_overcookedallyoucaneat/NSwitchDS_OvercookedAllYouCanEat_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_overcookedallyoucaneat/NSwitchDS_OvercookedAllYouCanEat_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_overcookedallyoucaneat/NSwitchDS_OvercookedAllYouCanEat_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_overcookedallyoucaneat/NSwitchDS_OvercookedAllYouCanEat_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_overcookedallyoucaneat/NSwitchDS_OvercookedAllYouCanEat_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_overcookedallyoucaneat/NSwitchDS_OvercookedAllYouCanEat_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029237/4346ed8a3fbdd57dd5843d2e84342fba6bda883f1f584d2ba1344de6630476d0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029237/615728cff524b8b5a29852af7e58054eb4ad8e74bf1ffe7436d92bc8c90a327d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/bd6vfplhxnunnl3swzvq.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/bt16v4l8ctspbixk1gcw.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029237/Video/0fea48168bcad9e333a96342a1f422acad18e993f7068062bc00458ec08f8a49.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029237/Video/0fea48168bcad9e333a96342a1f422acad18e993f7068062bc00458ec08f8a49.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029237/Video/a04d21741658c31739755d0243e17bee9dbe6297bc2f87681c7d25db29e9b712.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000029237/Video/a04d21741658c31739755d0243e17bee9dbe6297bc2f87681c7d25db29e9b712.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Overcooked-All-You-Can-Eat-1933818.html",
+        "updatedAt": "2026-12-29T19:29:33.888Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/overcooked-all-you-can-eat-switch/",
+        "updatedAt": "2026-12-29T19:29:33.888Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/overcooked-all-you-can-eat",
+        "updatedAt": "2026-12-29T19:29:33.888Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AXU5A.jpg",
+        "updatedAt": "2026-12-29T23:47:04.999Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AXU5A-US-ecfea2cf05cf.jpg"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "prd_cat_fitness-boxing-feat-hatsune-miku",
+  "slug": "fitness-boxing-feat-hatsune-miku",
+  "title": "Fitness Boxing feat. HATSUNE MIKU",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:49:39.168Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Imagineer",
+    "publisher": "Aksys Games",
+    "genres": [
+      "Training",
+      "Sports"
+    ],
+    "completionMain": 11.5,
+    "completionExtras": 38.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fitness-boxing-feat-hatsune-miku-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-09-05",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.5 GB",
+    "downloadSizeGb": 2.5,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_FitnessBoxingFeatHatsuneMiku_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnessboxingfeathatsunemiku/NSwitch_FitnessBoxingFeatHatsuneMiku_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnessboxingfeathatsunemiku/NSwitch_FitnessBoxingFeatHatsuneMiku_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnessboxingfeathatsunemiku/NSwitch_FitnessBoxingFeatHatsuneMiku_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnessboxingfeathatsunemiku/NSwitch_FitnessBoxingFeatHatsuneMiku_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnessboxingfeathatsunemiku/NSwitch_FitnessBoxingFeatHatsuneMiku_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_fitnessboxingfeathatsunemiku/NSwitch_FitnessBoxingFeatHatsuneMiku_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000083903/ab7bf7bdd07600ddbf4d8d19ed6b021f3176ca8327239048f630aab1e39729c3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/b4bbqp1y12wzk3ssigbx.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083903/Video/9ec3f0f323f5bc9f873ec6bf321fdef9e7de9cfbbebf371f14f1592cd56f8bc8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000083903/Video/9ec3f0f323f5bc9f873ec6bf321fdef9e7de9cfbbebf371f14f1592cd56f8bc8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Fitness-Boxing-feat-HATSUNE-MIKU-2618708.html",
+        "updatedAt": "2026-12-29T18:28:55.572Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fitness-boxing-feat-hatsune-miku-switch/",
+        "updatedAt": "2026-12-29T18:28:55.572Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fitness-boxing-feat-hatsune-miku",
+        "updatedAt": "2026-12-29T18:28:55.572Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BCKJE.jpg",
+        "updatedAt": "2026-12-29T22:49:39.168Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Miku Exercise Editor"
+      },
+      {
+        "name": "Exercise BGM Pack Vol.1"
+      },
+      {
+        "name": "Exercise BGM Pack Vol.2"
+      },
+      {
+        "name": "Additional Costume Sakura Miku"
+      },
+      {
+        "name": "Exercise BGM Pack Vol.3"
+      },
+      {
+        "name": "Exercise BGM Pack Vol.4"
+      },
+      {
+        "name": "Additional Costume Tracksuit Miku"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_FitnessBoxingFeatHatsuneMiku_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BCKJE-US-5bc9730f3b5d.jpg"
+  }
+}

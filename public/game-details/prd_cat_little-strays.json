@@ -1,0 +1,134 @@
+{
+  "id": "prd_cat_little-strays",
+  "slug": "little-strays",
+  "title": "Little Strays",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:38:34.498Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "COMMANDO PANDA",
+    "publisher": "COMMANDO PANDA",
+    "genres": [
+      "Action",
+      "Party",
+      "Adventure",
+      "Simulation"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/little-strays-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-11-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlestrays/2x1_LittleStrays_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlestrays/nswitchds_littlestrays/LittleStrays_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlestrays/nswitchds_littlestrays/LittleStrays_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlestrays/nswitchds_littlestrays/LittleStrays_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlestrays/nswitchds_littlestrays/LittleStrays_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlestrays/nswitchds_littlestrays/LittleStrays_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlestrays/nswitchds_littlestrays/LittleStrays_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000089047/d86dae425ad2d753cf6780ba034c893e78d7f94ad70336740e9bfd9787a42ddf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000089047/9ca05d79d857259d2577ed652b1ba0c90f2ef7a7e502a706047aa02a7650cda0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Little-Strays-2699759.html",
+        "updatedAt": "2026-12-29T19:16:18.839Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/little-strays-switch/",
+        "updatedAt": "2026-12-29T19:16:18.839Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/little-strays",
+        "updatedAt": "2026-12-29T19:16:18.839Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "New Feline Friends"
+      },
+      {
+        "name": "New hideouts"
+      },
+      {
+        "name": "New soundtrack"
+      },
+      {
+        "name": "Havana City"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/littlestrays/1x1_LittleStrays_image500w.jpg"
+  }
+}

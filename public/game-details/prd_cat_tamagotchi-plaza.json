@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_tamagotchi-plaza",
+  "slug": "tamagotchi-plaza",
+  "title": "Tamagotchi Plaza",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:23:58.561Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Bandai Namco Entertainment",
+    "releaseDate": "2025-06-27",
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "ESRB Everyone 10+",
+    "completionMain": 19,
+    "completionExtras": 22,
+    "completionAll": 24.5,
+    "numberOfPlayers": "1 - 2",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097142/e5f84b1a25a63286258b96e6ff9497b9ecee398685c7a8902203cce515987e15",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097142/e4f7018e3d7d45620d7b8daabcf88f395fc9210562bea83b3fce988c4e7c6e18",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097142/52f4ac9826942c44675e23615df4fd6754adef452c6575a3cc55788e13d0ef27",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097142/398682a53b98cecbd4dcd34e0f93bc0c3f278f212c0f424e5342f53137368833",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097142/bd177272c55703f640726676c4a872aa4a18f7570ae2a33609ef9d520496c7c6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000097142/d01ee75f55d1e97ac57428984c3146cb561021afcf1fd937983ee0e9e1101758",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tamagotchi-plaza",
+        "updatedAt": "2026-12-29T19:03:42.695Z"
+      }
+    ]
+  }
+}

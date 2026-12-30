@@ -1,0 +1,263 @@
+{
+  "id": "prd_cat_potion-permit",
+  "slug": "potion-permit",
+  "title": "Potion Permit",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:01:57.463Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MassHive Media",
+    "publisher": "PQube",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 21.5,
+    "completionExtras": 27,
+    "completionAll": 35.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/potion-permit-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-09-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_PotionPermit_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_potionpermit/NSwitch_PotionPermit_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_potionpermit/NSwitch_PotionPermit_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_potionpermit/NSwitch_PotionPermit_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_potionpermit/NSwitch_PotionPermit_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_potionpermit/NSwitch_PotionPermit_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_potionpermit/NSwitch_PotionPermit_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035808/8d65d6771542140746228a7b09cf8f18cbee701ea473621457a387c91dcd7648",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035808/3f3879da03fa2b8d9a6f8939358991be2a63ad274da7362d35e1032a13038710",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000035808/Video/9ec19c8305cdbe4384e66e29d8ccb2b1f0a53983b4228f2f268d77eb5eeb7e8d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000035808/Video/9ec19c8305cdbe4384e66e29d8ccb2b1f0a53983b4228f2f268d77eb5eeb7e8d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Potion-Permit-2253810.html",
+        "updatedAt": "2026-12-29T19:58:19.343Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/potion-permit-switch/",
+        "updatedAt": "2026-12-29T19:58:19.343Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/potion-permit",
+        "updatedAt": "2026-12-29T19:58:19.343Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A2HEA.jpg",
+        "updatedAt": "2026-12-30T00:01:57.463Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Potion Permit - Capital Chemist Equipment"
+      },
+      {
+        "name": "Potion Permit - Capital Antique Clock"
+      },
+      {
+        "name": "Potion Permit - Decorative Cat"
+      },
+      {
+        "name": "Potion Permit - Aquarium"
+      },
+      {
+        "name": "Potion Permit - Miniature Blimp"
+      },
+      {
+        "name": "Potion Permit - Animal Plushies"
+      },
+      {
+        "name": "Potion Permit - Wooden Bear Statue"
+      },
+      {
+        "name": "Potion Permit - Vending Machine"
+      },
+      {
+        "name": "Potion Permit - Excalibur"
+      },
+      {
+        "name": "Potion Permit - Pirate Ship Model"
+      },
+      {
+        "name": "Potion Permit - Small Fairy Spring"
+      },
+      {
+        "name": "Potion Permit - Potion Permit Poster (M)"
+      },
+      {
+        "name": "Potion Permit - Potion Permit Poster (F)"
+      },
+      {
+        "name": "Potion Permit - Seashell Lighting - Wall"
+      },
+      {
+        "name": "Potion Permit - Seashell Lighting - Stand"
+      },
+      {
+        "name": "Potion Permit - Seashell Lighting - Desk Lamp"
+      },
+      {
+        "name": "Potion Permit - Giant Noxe Plush Doll"
+      },
+      {
+        "name": "Potion Permit - Surfboard"
+      },
+      {
+        "name": "Potion Permit - Lunar New Year Lantern"
+      },
+      {
+        "name": "Potion Permit - Lunar New Year Lanterns"
+      },
+      {
+        "name": "Potion Permit - Red Flower Arrangement"
+      },
+      {
+        "name": "Potion Permit - Oriental Folding Wall"
+      },
+      {
+        "name": "Potion Permit - Lucky Cat Statue"
+      },
+      {
+        "name": "Potion Permit - Halloween Skull"
+      },
+      {
+        "name": "Potion Permit - Jack O'Lantern Light"
+      },
+      {
+        "name": "Potion Permit - Witch's Broom"
+      },
+      {
+        "name": "Potion Permit - Spooky Ghost"
+      },
+      {
+        "name": "Potion Permit - Snowman Plush Toy"
+      },
+      {
+        "name": "Potion Permit - Santa Sled"
+      },
+      {
+        "name": "Potion Permit - Christmas Tree"
+      },
+      {
+        "name": "Potion Permit - Rudolph Plush"
+      },
+      {
+        "name": "Potion Permit - Summer Bundle"
+      },
+      {
+        "name": "Potion Permit - Lunar New Year Bundle"
+      },
+      {
+        "name": "Potion Permit - Halloween Bundle"
+      },
+      {
+        "name": "Potion Permit - Christmas Bundle"
+      },
+      {
+        "name": "Potion Permit - Adventurer Bundle"
+      },
+      {
+        "name": "Potion Permit - Pet Bundle"
+      },
+      {
+        "name": "Potion Permit - Steampunk Bundle"
+      },
+      {
+        "name": "Potion Permit - Plushie Bundle"
+      },
+      {
+        "name": "Potion Permit - Complete DLC Bundle"
+      }
+    ],
+    "nintendoGameCode": "HACPA2HEA",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_PotionPermit_PEGI_image500w.png",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PotionPermit_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A2HEA-US-ce06153fedc8.jpg"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "prd_cat_borderlands-3-ultimate-edition",
+  "slug": "borderlands-3-ultimate-edition",
+  "title": "Borderlands 3: Ultimate Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:47:16.776Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Gearbox Software",
+    "publisher": "2K",
+    "genres": [
+      "Action",
+      "RPG",
+      "Shooter"
+    ],
+    "completionMain": 33,
+    "completionExtras": 64,
+    "completionAll": 125.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/borderlands-3-ultimate-edition-switch/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2023-10-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "9.4 GB",
+    "downloadSizeGb": 9.4,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-2), Online (1-2)",
+    "mpLocalPlayers": "1-2",
+    "mpOnlinePlayers": "1-2",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "منظور الشخص الأول",
+        "valueEn": "First-person view"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_Borderlands3UltimateEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_borderlands3ultimateedition/NSwitch_Borderlands3UltimateEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_borderlands3ultimateedition/NSwitch_Borderlands3UltimateEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_borderlands3ultimateedition/NSwitch_Borderlands3UltimateEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000031761/99ec7a53a3c38e1c50915898c9fad9541620925340a924730245c5ff9912012c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000031761/4930eca29356e852c2a27c8ebc421c5a080be95de63b971b83793b857b980a66",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000031761/b61f36caa96b605b1eab6423bd0fbaf2a346f6bde6874777d05e2af19496d7f7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/m4e3gbkwmrqldlu6onns.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/m4e3gbkwmrqldlu6onns.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000031761/Video/a5d9f829c8613d80ed5445528bb4e28406fc73a79d58f553869623b305455b3f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000031761/Video/a5d9f829c8613d80ed5445528bb4e28406fc73a79d58f553869623b305455b3f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Borderlands-3-Ultimate-Edition-2445001.html",
+        "updatedAt": "2026-12-29T18:22:48.176Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/borderlands-3-ultimate-edition-switch/",
+        "updatedAt": "2026-12-29T18:22:48.176Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/borderlands-3-ultimate-edition",
+        "updatedAt": "2026-12-29T18:22:48.176Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AYKNA.jpg",
+        "updatedAt": "2026-12-29T22:47:16.776Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Borderlands 3: Moxxi's Heist of the Handsome Jackpot"
+      },
+      {
+        "name": "Borderlands 3: Guns, Love, and Tentacles"
+      },
+      {
+        "name": "Borderlands 3: Bounty of Blood"
+      },
+      {
+        "name": "Borderlands 3: Psycho Krieg and the Fantastic Fustercluck"
+      },
+      {
+        "name": "Borderlands 3: Designer's Cut"
+      },
+      {
+        "name": "Borderlands 3: Director's Cut"
+      },
+      {
+        "name": "Borderlands 3: Additional Voiceover Languages"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_Borderlands3UltimateEdition_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AYKNA-US-58dc96070be3.jpg"
+  }
+}

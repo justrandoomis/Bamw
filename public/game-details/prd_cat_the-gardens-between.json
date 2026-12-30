@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_the-gardens-between",
+  "slug": "the-gardens-between",
+  "title": "The Gardens Between",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:07:28.762Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "The Voxel Agents",
+    "publisher": "The Voxel Agents",
+    "genres": [
+      "Puzzle"
+    ],
+    "completionMain": 2.5,
+    "completionExtras": 2.5,
+    "completionAll": 2.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-gardens-between-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2018-09-20",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_TheGardensBetween_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegardensbetween/NSwitchDS_TheGardensBetween_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegardensbetween/NSwitchDS_TheGardensBetween_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegardensbetween/NSwitchDS_TheGardensBetween_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegardensbetween/NSwitchDS_TheGardensBetween_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegardensbetween/NSwitchDS_TheGardensBetween_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thegardensbetween/NSwitchDS_TheGardensBetween_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003142/afc1fd64969cbb7532d0d8ef540d6c31a45e4a4ddb3de135f6235c7e74643420",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003142/631e50e876032467461855a831acfd35dd221588809f0f4549a53ad43917df2f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003142/490e25fc3cb250ddc01086aa58fce74cded38380e57134893b39ab966fa9c8d6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003142/13f4fc4d1a3377deffd8b0d3732d70681bc5c9a427330abe46b92d330842274a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003142/8339cf9a5c8843ab08dee6b06994cf7b24680c94bcd72262d09abc23d0f624e1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003142/3df7d66097b75b8306ed0be1e3cbb8c4c25660a7800c46b92a96aa7a09e61d7d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000003142/Video/95f932fc0d0c98a0ddfb0c7d299771c402834a12a81bbd73d2b7e3d212af0cb1.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000003142/Video/95f932fc0d0c98a0ddfb0c7d299771c402834a12a81bbd73d2b7e3d212af0cb1.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000003142/Video/4af306fb0da1ff69515997c4c9ace3763cfe66c20b355a78cc2491bc65ea6f3a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000003142/Video/4af306fb0da1ff69515997c4c9ace3763cfe66c20b355a78cc2491bc65ea6f3a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Gardens-Between-1423649.html",
+        "updatedAt": "2026-12-29T20:08:58.906Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-gardens-between-switch/",
+        "updatedAt": "2026-12-29T20:08:58.906Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-gardens-between",
+        "updatedAt": "2026-12-29T20:08:58.906Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_denshattack-switch-2",
+  "slug": "denshattack-switch-2",
+  "title": "Denshattack!",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:15:17.956Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Undercoders",
+    "publisher": "Fireshine Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Sports",
+      "Racing"
+    ],
+    "completionMain": 9,
+    "completionExtras": 13,
+    "completionAll": 26.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/denshattack-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-07-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "size": "8.1 GB",
+    "downloadSizeGb": 8.1,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/denshattack/16x9_Denshattack_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/denshattack/nswitch2_denshattack/Denshattack_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/denshattack/nswitch2_denshattack/Denshattack_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/denshattack/nswitch2_denshattack/Denshattack_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/denshattack/nswitch2_denshattack/Denshattack_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/denshattack/nswitch2_denshattack/Denshattack_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103978/a55f246b83dfcee5e3dc04504e55d4fc3923c347f0287fdc870388e21ff16dc1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000103978/5bc53390db334e0a6ebcf4577e48f3e62edc7a18f8b9bc68dac09b3bc6084dbe",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jnu6uoypzlnt8jopyc7u.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103978/Video/86a24e1c8eb7b005e39eedde1f187a6c07d14963fb5d4fce797b124f412e2078.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000103978/Video/86a24e1c8eb7b005e39eedde1f187a6c07d14963fb5d4fce797b124f412e2078.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Denshattack--3037822.html",
+        "updatedAt": "2026-12-29T21:14:51.907Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/denshattack-switch-2/",
+        "updatedAt": "2026-12-29T21:14:51.907Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/denshattack",
+        "updatedAt": "2026-12-29T21:14:51.907Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Hanafuda Throwback"
+      },
+      {
+        "name": "Seasonal Skins Pack"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/denshattack/1x1_Denshattack_image500w.jpg"
+  }
+}

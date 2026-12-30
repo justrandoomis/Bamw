@@ -1,0 +1,125 @@
+{
+  "id": "prd_cat_aca-neogeo-metal-slug-4",
+  "slug": "aca-neogeo-metal-slug-4",
+  "title": "ACA NEOGEO METAL SLUG 4",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:10:07.487Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "HAMSTER",
+    "publisher": "HAMSTER",
+    "genres": [
+      "Action",
+      "Arcade",
+      "Shooter"
+    ],
+    "completionMain": 1,
+    "completionExtras": 2,
+    "completionAll": 3,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/aca-neogeo-metal-slug-4-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2018-08-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "150.0 MB",
+    "downloadSizeGb": 0.146484375,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_AcaNeogeoMetalSlug4_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_acaneogeometalslug4/NSwitchDS_AcaNeogeoMetalSlug4_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_acaneogeometalslug4/NSwitchDS_AcaNeogeoMetalSlug4_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_acaneogeometalslug4/NSwitchDS_AcaNeogeoMetalSlug4_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_acaneogeometalslug4/NSwitchDS_AcaNeogeoMetalSlug4_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_acaneogeometalslug4/NSwitchDS_AcaNeogeoMetalSlug4_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_acaneogeometalslug4/NSwitchDS_AcaNeogeoMetalSlug4_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000010373/990eb5382d396e8711b98ef1eae13e6182cbeb4785033968d86c7b094171873c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/ACA-NEOGEO-METAL-SLUG-4-1414291.html",
+        "updatedAt": "2026-12-29T21:09:03.148Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/aca-neogeo-metal-slug-4-switch/",
+        "updatedAt": "2026-12-29T21:09:03.148Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/aca-neogeo-metal-slug-4",
+        "updatedAt": "2026-12-29T21:09:03.148Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAP5WA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_AcaNeogeoMetalSlug4_image500w.jpg"
+  }
+}

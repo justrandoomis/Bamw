@@ -1,0 +1,70 @@
+{
+  "id": "prd_cat_inazuma-eleven-victory-road",
+  "slug": "inazuma-eleven-victory-road",
+  "title": "Inazuma Eleven: Victory Road",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:25:10.224Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Level-5",
+    "publisher": "Level-5",
+    "releaseDate": "2025-11-13",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Sports"
+    ],
+    "completionMain": 31,
+    "completionExtras": 47.5,
+    "completionAll": 205,
+    "numberOfPlayers": "Offline (1), Online (1 - 8)",
+    "supportedLanguages": "Japanese, English, Portuguese, Spanish, French, German, Italian, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000101259/1159d76f69d5d1387e19f62807f74f9ed01a9b50e5ce82878115808c68e2c4f7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000101259/23e039674ddd5e09809d3abf69591eacad214863957d57a92b26f1ad0a5348d1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000101259/1bd57deaef7f7d8cc37b64c6777bd32200946eaa168ab642d88cbb057110a76b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000101259/7181779a6306d55ac3afa33a8f2637e84f87e2bf1195fbaab87a774d301cc948",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000101259/a2dc84d17a564208545721f24b672df0a74009928fd06ec60915529189fe8963",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000101259/68d67c4e8aa600da373d1b8db4253c73136addc7843c165e286cfb9beaf5d8cd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/inazuma-eleven-victory-road",
+        "updatedAt": "2026-12-29T19:04:58.172Z"
+      }
+    ]
+  }
+}

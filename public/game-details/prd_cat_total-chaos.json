@@ -1,0 +1,103 @@
+{
+  "id": "prd_cat_total-chaos",
+  "slug": "total-chaos",
+  "title": "Total Chaos",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:21:03.860Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Trigger Happy Interactive",
+    "publisher": "Atari",
+    "genres": [
+      "Action",
+      "First-Person Shooter",
+      "Adventure"
+    ],
+    "completionMain": 11,
+    "completionExtras": 13.5,
+    "completionAll": 18,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/total-chaos-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-04-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "8.8 GB",
+    "downloadSizeGb": 8.8,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/totalchaos/16x9_TotalChaos_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000105511/c2de68856aaa346c87df78991aa405016eaf51282b4abde23b191da12d342289",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/totalchaos/nswitch2_totalchaos/TotalChaos_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/totalchaos/nswitch2_totalchaos/TotalChaos_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/totalchaos/nswitch2_totalchaos/TotalChaos_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/totalchaos/nswitch2_totalchaos/TotalChaos_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/totalchaos/nswitch2_totalchaos/TotalChaos_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/totalchaos/nswitch2_totalchaos/TotalChaos_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105511/Video/9603efbe9ca9f95e3f96e7b16ae13f1ed03042b789f94aa39f0f267ba5b6fa39.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105511/Video/9603efbe9ca9f95e3f96e7b16ae13f1ed03042b789f94aa39f0f267ba5b6fa39.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Total-Chaos-3077674.html",
+        "updatedAt": "2026-12-29T19:00:23.989Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/total-chaos-switch-2/",
+        "updatedAt": "2026-12-29T19:00:23.989Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/total-chaos",
+        "updatedAt": "2026-12-29T19:00:23.989Z"
+      }
+    ]
+  }
+}

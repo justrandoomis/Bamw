@@ -1,0 +1,24 @@
+{
+  "id": "prd_cat_phantom-brave-the-hermuda-triangle-remastered",
+  "slug": "phantom-brave-the-hermuda-triangle-remastered",
+  "title": "Phantom Brave: The Hermuda Triangle Remastered",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:16:29.710Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "NIS America",
+    "releaseDate": "2024-11-07",
+    "genres": [
+      "Role-Playing"
+    ],
+    "numberOfPlayers": "1",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/phantom-brave-the-hermuda-triangle-remastered",
+        "updatedAt": "2026-12-30T00:16:29.817Z"
+      }
+    ]
+  }
+}

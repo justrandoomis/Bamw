@@ -1,0 +1,119 @@
+{
+  "id": "prd_cat_wo-long-fallen-dynasty-complete-edition",
+  "slug": "wo-long-fallen-dynasty-complete-edition",
+  "title": "Wo Long: Fallen Dynasty – Complete Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:54:37.646Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO EUROPE",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/wo-long-fallen-dynasty-complete-edition-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-09-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "38.7 GB",
+    "downloadSizeGb": 38.7,
+    "numberOfPlayers": "Single System (1), Local Wireless (2-3), Online (1-5)",
+    "mpLocalPlayers": "2-3",
+    "mpOnlinePlayers": "1-5",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wolongfallendynastycompleteedition/16x9_WoLongFallenDynastyCompleteEdition_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000129263/8182590087c40d83901f528dd0b9c7f4e1a0889d8af50f1227704c5d952730fb",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wolongfallendynastycompleteedition/nswitch2_wolongfallendynastycompleteedition/WoLongFallenDynastyCompleteEdition_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wolongfallendynastycompleteedition/nswitch2_wolongfallendynastycompleteedition/WoLongFallenDynastyCompleteEdition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wolongfallendynastycompleteedition/nswitch2_wolongfallendynastycompleteedition/WoLongFallenDynastyCompleteEdition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wolongfallendynastycompleteedition/nswitch2_wolongfallendynastycompleteedition/WoLongFallenDynastyCompleteEdition_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/wolongfallendynastycompleteedition/nswitch2_wolongfallendynastycompleteedition/WoLongFallenDynastyCompleteEdition_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000129263/Video/6dd4f10c34528e6c5eb59125907d4273b632319dbb62a27236ecd2dedc3d3579.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000129263/Video/6dd4f10c34528e6c5eb59125907d4273b632319dbb62a27236ecd2dedc3d3579.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000129263/Video/506d9702af43557a8eccc087b124fc28f90e4ece0dc77dd27d0dcf9414e78f60.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000129263/Video/506d9702af43557a8eccc087b124fc28f90e4ece0dc77dd27d0dcf9414e78f60.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Wo-Long-Fallen-Dynasty-Complete-Edition-3144155.html",
+        "updatedAt": "2026-12-29T18:37:32.188Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/wo-long-fallen-dynasty-complete-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:37:32.188Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/wo-long-fallen-dynasty-complete-edition",
+        "updatedAt": "2026-12-29T18:37:32.188Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true
+  }
+}

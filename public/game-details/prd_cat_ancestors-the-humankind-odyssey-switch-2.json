@@ -1,0 +1,84 @@
+{
+  "id": "prd_cat_ancestors-the-humankind-odyssey-switch-2",
+  "slug": "ancestors-the-humankind-odyssey-switch-2",
+  "title": "Ancestors: The Humankind Odyssey",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:46:06.351Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Panache Digital Games",
+    "publisher": "Fictions",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 19,
+    "completionExtras": 38,
+    "completionAll": 51,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ancestors-the-humankind-odyssey-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-12-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.1 GB",
+    "downloadSizeGb": 6.1,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/qqkukzylmwlac0gtrgsy",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126735/7baa42080585d3434fcd64f53bce665c843f0cd509dee31740f0e46b258b6bc3",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/yszeyj5bpklqpukcm4fk",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/jhyqmndn65v1glscjbvo",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/qn6e564gp1wnih6xc3vb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/eukik4oifli3izvzxuey",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000126735/Video/c31d53ecca8d077dd368940f1576ff5223f9e1f99861b99fab326d1b09b55189.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000126735/Video/c31d53ecca8d077dd368940f1576ff5223f9e1f99861b99fab326d1b09b55189.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Ancestors-The-Humankind-Odyssey-3240187.html",
+        "updatedAt": "2026-12-29T18:19:04.242Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ancestors-the-humankind-odyssey-switch-2/",
+        "updatedAt": "2026-12-29T18:19:04.242Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ancestors-the-humankind-odyssey",
+        "updatedAt": "2026-12-29T18:19:04.242Z"
+      }
+    ]
+  }
+}

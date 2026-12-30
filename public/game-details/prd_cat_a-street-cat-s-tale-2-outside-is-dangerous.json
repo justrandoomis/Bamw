@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_a-street-cat-s-tale-2-outside-is-dangerous",
+  "slug": "a-street-cat-s-tale-2-outside-is-dangerous",
+  "title": "A Street Cat's Tale 2: Outside is Dangerous",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:09:54.028Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "PPIYO STUDIO",
+    "publisher": "CFK",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 5,
+    "completionAll": 10,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/a-street-cats-tale-2-outside-is-dangerous-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-06-27",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "775.0 MB",
+    "downloadSizeGb": 0.7568359375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_AStreetCatsTale2OutsideIsDangerous_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreetcatstale2outsideisdangerous/NSwitchDS_AStreetCatsTale2OutsideIsDangerous_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreetcatstale2outsideisdangerous/NSwitchDS_AStreetCatsTale2OutsideIsDangerous_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreetcatstale2outsideisdangerous/NSwitchDS_AStreetCatsTale2OutsideIsDangerous_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreetcatstale2outsideisdangerous/NSwitchDS_AStreetCatsTale2OutsideIsDangerous_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreetcatstale2outsideisdangerous/NSwitchDS_AStreetCatsTale2OutsideIsDangerous_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreetcatstale2outsideisdangerous/NSwitchDS_AStreetCatsTale2OutsideIsDangerous_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000076047/72261e05a8e3ec7e33a58bd305ccf9313ec8f376387f0a09076a8f9693818ea0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000076047/Video/3af85c182eb5eca687ed31b2c17c7d61e6bd7b750ba74bb5689791d88cdef8b0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000076047/Video/3af85c182eb5eca687ed31b2c17c7d61e6bd7b750ba74bb5689791d88cdef8b0.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/A-Street-Cat-s-Tale-2-Outside-is-Dangerous-2587743.html",
+        "updatedAt": "2026-12-29T21:08:44.775Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/a-street-cats-tale-2-outside-is-dangerous-switch/",
+        "updatedAt": "2026-12-29T21:08:44.775Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/a-street-cats-tale-2-outside-is-dangerous",
+        "updatedAt": "2026-12-29T21:08:44.775Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_AStreetCatsTale2OutsideIsDangerous_image500w.jpg"
+  }
+}

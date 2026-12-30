@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_blade-chimera",
+  "slug": "blade-chimera",
+  "title": "Blade Chimera",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:09:39.109Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Team Ladybug",
+    "publisher": "PLAYISM",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 7.5,
+    "completionExtras": 9,
+    "completionAll": 12.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bladechimera-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-01-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "470.0 MB",
+    "downloadSizeGb": 0.458984375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bladechimera/16x9_Bladechimera_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bladechimera/nswitchds_bladechimera_1/BladeChimera_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bladechimera/nswitchds_bladechimera_1/BladeChimera_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bladechimera/nswitchds_bladechimera_1/BladeChimera_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bladechimera/nswitchds_bladechimera_1/BladeChimera_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bladechimera/nswitchds_bladechimera_1/BladeChimera_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bladechimera/nswitchds_bladechimera_1/BladeChimera_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/lxj1dagzlgxup3ozkehu.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072396/Video/8edde0fa6f7bbe337d7eb36b66ae9ecf1e7694c316fa5115a1294838c3f28f8f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072396/Video/8edde0fa6f7bbe337d7eb36b66ae9ecf1e7694c316fa5115a1294838c3f28f8f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/BLADECHIMERA-2478720.html",
+        "updatedAt": "2026-12-29T20:13:59.527Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bladechimera-switch/",
+        "updatedAt": "2026-12-29T20:13:59.527Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/blade-chimera",
+        "updatedAt": "2026-12-29T20:13:59.527Z"
+      }
+    ]
+  }
+}

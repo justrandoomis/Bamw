@@ -1,0 +1,181 @@
+{
+  "id": "prd_cat_dungeon-drafters",
+  "slug": "dungeon-drafters",
+  "title": "Dungeon Drafters",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:17:01.212Z",
+  "origin": "editorial",
+  "patch": {
+    "developer": "Manalith Studios",
+    "publisher": "DANGEN Entertainment",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Board Game",
+      "Strategy"
+    ],
+    "completionMain": 48,
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-03-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "539.0 MB",
+    "downloadSizeGb": 0.5263671875,
+    "numberOfPlayers": "1",
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Dungeon-Drafters-2534296.html",
+        "updatedAt": "2026-12-29T21:39:48.603Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dungeon-drafters-switch/",
+        "updatedAt": "2026-12-30T13:17:01.353Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dungeon-drafters",
+        "updatedAt": "2026-12-29T21:39:48.603Z"
+      },
+      {
+        "name": "صفحة الناشر",
+        "nameEn": "DANGEN Entertainment",
+        "url": "https://dangenentertainment.com/games/dungeon-drafters/",
+        "updatedAt": "2026-12-30T13:17:01.353Z"
+      },
+      {
+        "name": "ألبوم الموسيقى",
+        "nameEn": "Soundtrack",
+        "url": "https://store.steampowered.com/app/2371360/",
+        "updatedAt": "2026-12-30T13:17:01.353Z"
+      }
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dungeon-drafters-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل يقيّدني اختيار الشخصية بنوع محدّد من البطاقات؟",
+        "qEn": "Does my character restrict my deck?",
+        "a": "تحدّد الشخصية البطاقات التي تبدأ بها، ويمكنك بعد ذلك بناء أي مجموعة تفضّلها.",
+        "aEn": "Your choice sets the starting cards. You can build any deck afterwards."
+      }
+    ],
+    "description": "تختار واحدًا من ستة مغامرين وتبدأ بمجموعته الخاصة من البطاقات. في كل غرفة تتحرك على مربعات وتختار تعويذة تناسب مواقع خصومك. تستطيع أن تشق الأرض بزلزال، أو تحاصر عدوًا بكرة نار، أو تستدعي حليفًا ليقاتل معك.\n\nكلما جمعت بطاقات أندر، صار قرار العودة أصعب. يمكنك التوغل بحثًا عن غنائم أفضل مع احتمال خسارة ما جمعته، أو الرجوع إلى البلدة لتأمينه وإعادة ترتيب مجموعتك قبل الرحلة التالية.",
+    "descriptionEn": "Pick one of six adventurers and take their starting deck into grid-based battles. Position each spell to hit its target, from earthquakes that split the ground to fireballs and summons.\n\nThe further you travel, the more you have to lose. Press on in search of rare cards or head back to town to secure your loot and prepare a new deck.",
+    "worldSummary": "في عالم تختزن فيه البطاقات قوى السحر، يبحث المغامرون بين الأطلال عن تعاويذ تكوّن مجموعة أسطورية قادرة على إنقاذ العالم.",
+    "worldSummaryEn": "Cards hold magic in this world. Adventurers search the ruins for spells that can form a legendary deck powerful enough to save it.",
+    "gameplayPillars": [
+      {
+        "title": "قتال بالأدوار",
+        "titleEn": "Turn-based battles",
+        "description": "تحرّك على شبكة المربعات واربط تأثيرات البطاقات لإصابة أعداء متعددين.",
+        "descriptionEn": "Move across the grid and combine card effects against enemies."
+      },
+      {
+        "title": "ستة سراديب",
+        "titleEn": "Six dungeons",
+        "description": "تختلف الوحوش بين المناطق، ويمكنك تبديل البطاقات لمواجهة أساليبها.",
+        "descriptionEn": "Adapt your deck to the monsters in each area."
+      },
+      {
+        "title": "العودة إلى البلدة",
+        "titleEn": "Back in town",
+        "description": "افتح حزم البطاقات، وتحدّث إلى السكان لتلقّي المهام أو خذ استراحة لصيد السمك.",
+        "descriptionEn": "Open card packs, talk to residents to find quests or take a fishing break."
+      }
+    ],
+    "soundtrack": [
+      {
+        "title": "موسيقى Dungeon Drafters على Steam",
+        "titleEn": "Dungeon Drafters Soundtrack on Steam",
+        "url": "https://store.steampowered.com/app/2371360/"
+      }
+    ],
+    "videos": [
+      {
+        "kind": "trailer",
+        "title": "عرض إطلاق نسخة الأجهزة المنزلية",
+        "titleEn": "Console launch trailer",
+        "url": "https://www.youtube.com/watch?v=WGS2kSNl-cc",
+        "thumbnailUrl": "https://i.ytimg.com/vi/WGS2kSNl-cc/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065742/Video/67fed654c23ec97b52de0fbb0d6e43ed8cfe9517611708ca0f73e1c804954189.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000065742/Video/67fed654c23ec97b52de0fbb0d6e43ed8cfe9517611708ca0f73e1c804954189.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "soundtrackTrackCount": 76,
+    "soundtrackComposer": "Leonardo Lima · Hiroki Kikuta (guest)",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_DungeonDrafters_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_dungeondrafters/NSwitchDS_DungeonDrafters_01.jpg",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_dungeondrafters/NSwitchDS_DungeonDrafters_02.jpg",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_dungeondrafters/NSwitchDS_DungeonDrafters_03.jpg",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_dungeondrafters/NSwitchDS_DungeonDrafters_04.jpg",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_dungeondrafters/NSwitchDS_DungeonDrafters_05.jpg",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_dungeondrafters/NSwitchDS_DungeonDrafters_06.jpg",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065742/2b62cb5aec4385dff580f31bf7ac6003873a341ba90ae4ae586c64c1bb18da21",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000065742/ea8e505b0bc2d44222955bea7c0a463dd9de9be36d5363ecf32510f974387166",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/dmvhwumqlqt1gtqxzs4a.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_DungeonDrafters_image500w.jpg"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "prd_cat_deep-rock-galactic-survivor",
+  "slug": "deep-rock-galactic-survivor",
+  "title": "Deep Rock Galactic: Survivor",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:15:14.070Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Funday Games",
+    "publisher": "Ghost Ship Publishing",
+    "genres": [
+      "Shooter"
+    ],
+    "completionMain": 23,
+    "completionExtras": 41.5,
+    "completionAll": 163.5,
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-10-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/tfie88nveymy6tnb4pul",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138853/f2ee082eb4033b81ad46d731ba7ac17c572ae0171dac6cc81e56fda91f6f2d7d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138853/4b6cac23051f8a696fb9e1c5331f3b458704a8d7e9344fde2d05bfd10a7a6de1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138853/e33a32810c4776326acc084f16986745dc9b8c847a7c85c7cc5f62c01e21c116",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138853/27a35a56dd669fdab64aba888724ba36aff32f9b6a73814988b0153af90b03fa",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138853/b2d4b4c149ef339af99b22f21a672d6a96dcca4dd0bbc8a58db91b3aac9e1e30",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138853/bf084168971668d93d84057422bd95dcbf17717c0027efb433e985e136a403d0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Deep-Rock-Galactic-Survivor-3216202.html",
+        "updatedAt": "2026-12-29T21:14:44.383Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/deep-rock-galactic-survivor",
+        "updatedAt": "2026-12-29T21:14:44.383Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto,w_500/yam51i62wgr4imx2qi4a"
+  }
+}

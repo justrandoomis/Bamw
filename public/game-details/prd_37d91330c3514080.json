@@ -1,0 +1,140 @@
+{
+  "id": "prd_37d91330c3514080",
+  "slug": "nintendo-switch-2-welcome-tour",
+  "title": "Nintendo Switch 2 Welcome Tour",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:02:48.581Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Education",
+      "Arcade"
+    ],
+    "completionMain": 5.5,
+    "completionExtras": 8,
+    "completionAll": 10.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/nintendo-switch-2-welcome-tour-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/welcometour/2x1_NSwitch2_NS2WelcomeTour_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/welcometour/nswitch2_nintendoswitch2welcometour/NintendoSwitch2WelcomeTour_GBen_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/welcometour/nswitch2_nintendoswitch2welcometour/NintendoSwitch2WelcomeTour_GBen_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/welcometour/nswitch2_nintendoswitch2welcometour/NintendoSwitch2WelcomeTour_GBen_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/welcometour/nswitch2_nintendoswitch2welcometour/NintendoSwitch2WelcomeTour_GBen_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/welcometour/nswitch2_nintendoswitch2welcometour/NintendoSwitch2WelcomeTour_GBen_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096813/a92ea2687f36beeb0b1fe8265e16041c63ed5d59abaa9690de6a1fa04aeaa1c3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096813/f5c3aa737c4eda836d7af26b06968af177c246000a52f787d18a5a9f52259a7c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096813/f1cfed90050a442c6a0025b9f19e64c279f8dba6d2f4a91530dc6097e8ce39b6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096813/9f6f8dfdc663b241013211ad7b6006ae5f6b64dfa0f89fb6772e6eaad3de9902",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096813/432803de6d8243c9ccaf2e067fbb93c3d6ac39e2b06bb8fa5d44c18fea23dcb9",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/welcometour/nswitch2_nintendoswitch2welcometour/NintendoSwitch2WelcomeTour_GBen_01_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/welcometour/nswitch2_nintendoswitch2welcometour/NintendoSwitch2WelcomeTour_GBen_04_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/welcometour/Characters_image950w.png",
+        "category": "characters",
+        "width": 950,
+        "height": 511
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=OFPTkJaDuZs",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/OFPTkJaDuZs/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000096813/Video/e3a2be58da47d0bdbdf021ceace719d36436b7cf4493c8d19f9b4ce2034239e6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000096813/Video/e3a2be58da47d0bdbdf021ceace719d36436b7cf4493c8d19f9b4ce2034239e6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Nintendo-Switch-2-Welcome-Tour-2789271.html",
+        "updatedAt": "2026-12-29T18:48:13.739Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/nintendo-switch-2-welcome-tour-switch-2/",
+        "updatedAt": "2026-12-29T18:48:13.739Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/nintendo-switch-2-welcome-tour",
+        "updatedAt": "2026-12-29T18:48:13.739Z"
+      }
+    ]
+  }
+}

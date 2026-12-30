@@ -1,0 +1,104 @@
+{
+  "id": "prd_cat_duskfade",
+  "slug": "duskfade",
+  "title": "Duskfade",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:26:58.238Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Weird Beluga",
+    "publisher": "Fireshine Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 15,
+    "completionAll": 22.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/duskfade-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-08-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "7.2 GB",
+    "downloadSizeGb": 7.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/duskfade/16x9_Duskfade_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000128350/136d3b304d5514b3ee8afb782702a011b9acbdc86c7fcc47c2a9f0a486433de0",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/duskfade/nswitch2_duskfade/Duskfade_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/duskfade/nswitch2_duskfade/Duskfade_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/duskfade/nswitch2_duskfade/Duskfade_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/duskfade/nswitch2_duskfade/Duskfade_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/duskfade/nswitch2_duskfade/Duskfade_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/duskfade/nswitch2_duskfade/Duskfade_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000128350/Video/f586570849941cba2747ad491c0e04ed016f0503ba189fab8a50d145e51a4893.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000128350/Video/f586570849941cba2747ad491c0e04ed016f0503ba189fab8a50d145e51a4893.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Duskfade-3127139.html",
+        "updatedAt": "2026-12-29T19:06:43.795Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/duskfade-switch-2/",
+        "updatedAt": "2026-12-29T19:06:43.795Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/duskfade",
+        "updatedAt": "2026-12-29T19:06:43.795Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "prd_cat_the-house-in-fata-morgana",
+  "slug": "the-house-in-fata-morgana",
+  "title": "The House in Fata Morgana",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:09:44.728Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Novectacle",
+    "publisher": "Limited Run Games",
+    "releaseDate": "2021-04-09",
+    "completionMain": 30,
+    "completionExtras": 33,
+    "completionAll": 35.5,
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/t/the-house-in-fata-morgana-switch/screenshot01?v=2021032608",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/t/the-house-in-fata-morgana-switch/screenshot02?v=2021032608",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/t/the-house-in-fata-morgana-switch/screenshot03?v=2021032608",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/t/the-house-in-fata-morgana-switch/screenshot04?v=2021032608",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/c_limit,f_auto,q_auto,w_1920/ncom/en_US/games/switch/t/the-house-in-fata-morgana-switch/screenshot05?v=2021032608",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-house-in-fata-morgana",
+        "updatedAt": "2026-12-30T00:09:44.835Z"
+      }
+    ]
+  }
+}

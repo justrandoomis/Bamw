@@ -1,0 +1,132 @@
+{
+  "id": "prd_cat_twilight-survivors",
+  "slug": "twilight-survivors",
+  "title": "Twilight Survivors",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:17:32.101Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "DORIDORI STUDIO",
+    "publisher": "DORIDORI STUDIO",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Arcade",
+      "RPG"
+    ],
+    "completionMain": 6,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/twilight-survivors-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-02-15",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_TwilightSurvivors_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_twilightsurvivors/NSwitchDS_TwilightSurvivors_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_twilightsurvivors/NSwitchDS_TwilightSurvivors_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_twilightsurvivors/NSwitchDS_TwilightSurvivors_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_twilightsurvivors/NSwitchDS_TwilightSurvivors_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_twilightsurvivors/NSwitchDS_TwilightSurvivors_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_twilightsurvivors/NSwitchDS_TwilightSurvivors_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075062/6fbd01d25cd90348efeb6a51b8c683270507eba6cd69328a42b498d904c8a168",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075062/cf5a889b2dce36d38957e4b7035bfcf914fa282a1bcfd6b23fa009b5097c334d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075062/5ce933405528e1818ae7deb6099de464583b7684fe475ff5839d0f5f4624d5d8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/bdhwovpnvei7p83fxx63.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Twilight-Survivors-2516545.html",
+        "updatedAt": "2026-12-29T21:04:59.133Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/twilight-survivors-switch/",
+        "updatedAt": "2026-12-29T21:04:59.133Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/twilight-survivors",
+        "updatedAt": "2026-12-29T21:04:59.133Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TwilightSurvivors_image500w.jpg"
+  }
+}

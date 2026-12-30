@@ -1,0 +1,112 @@
+{
+  "id": "prd_6bf0d5403c564fe4",
+  "slug": "shadow-tactics-blades-of-the-shogun",
+  "title": "Shadow Tactics: Blades of the Shogun",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:04:08.428Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Mimimi Games",
+    "publisher": "Daedalic Entertainment",
+    "genres": [
+      "Action",
+      "Strategy"
+    ],
+    "completionMain": 25,
+    "completionExtras": 30.5,
+    "completionAll": 56.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/shadow-tactics-blades-of-the-shogun-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-03-18",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "8.7 GB",
+    "downloadSizeGb": 8.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/shadowtacticsbladesoftheshogun/16x9_ShadowTacticsBladesOfTheShogun_revised_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000115483/4eec00472054a5444acc213730b4150beb73dd1b954b4a672742debdd6a0c361",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/shadowtacticsbladesoftheshogun/nswitch2_shadowtacticsbladesoftheshogun/ShadowTacticsBladesOfTheShogun_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/shadowtacticsbladesoftheshogun/nswitch2_shadowtacticsbladesoftheshogun/ShadowTacticsBladesOfTheShogun_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/shadowtacticsbladesoftheshogun/nswitch2_shadowtacticsbladesoftheshogun/ShadowTacticsBladesOfTheShogun_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/shadowtacticsbladesoftheshogun/nswitch2_shadowtacticsbladesoftheshogun/ShadowTacticsBladesOfTheShogun_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/shadowtacticsbladesoftheshogun/nswitch2_shadowtacticsbladesoftheshogun/ShadowTacticsBladesOfTheShogun_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000115483/73236e229c61665f1203c8e09e5f91620c59e51189660cc151d45ef2ba69d54a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000115483/f211ee99349e15238bec7d8bf2753c4cea53acff7e10ee302731c54739508932",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000115483/Video/2aa7b478d69b5942c818f9b402c48a81712321f86b7897a7aa7a80ee77a4bd93.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000115483/Video/2aa7b478d69b5942c818f9b402c48a81712321f86b7897a7aa7a80ee77a4bd93.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Shadow-Tactics-Blades-of-the-Shogun-3016795.html",
+        "updatedAt": "2026-12-29T18:49:43.219Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/shadow-tactics-blades-of-the-shogun-switch-2/",
+        "updatedAt": "2026-12-29T18:49:43.219Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/shadow-tactics-blades-of-the-shogun",
+        "updatedAt": "2026-12-29T18:49:43.219Z"
+      }
+    ]
+  }
+}

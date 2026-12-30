@@ -1,0 +1,137 @@
+{
+  "id": "prd_cat_unruly-heroes",
+  "slug": "unruly-heroes",
+  "title": "Unruly Heroes",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:32:54.208Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Magic Design Studios",
+    "publisher": "Magic Design Studios",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Platformer",
+      "Fighting"
+    ],
+    "completionMain": 9,
+    "completionExtras": 11.5,
+    "completionAll": 16,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/unruly-heroes-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2019-01-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.5 GB",
+    "downloadSizeGb": 4.5,
+    "numberOfPlayers": "Single System (1-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_UnrulyHeroes_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unrulyheroes/NSwitchDS_UnrulyHeores_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unrulyheroes/NSwitchDS_UnrulyHeores_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unrulyheroes/NSwitchDS_UnrulyHeores_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unrulyheroes/NSwitchDS_UnrulyHeores_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unrulyheroes/NSwitchDS_UnrulyHeores_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_unrulyheroes/NSwitchDS_UnrulyHeores_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000015622/b9ee32fcb221bbdc5b9664f3a163a12313d4e420ac188eb313a03db87e3b70fc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/moeztip0t1nc1lrpjqf2.jpg",
+        "category": "art",
+        "width": 3840,
+        "height": 2160
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000015622/Video/ecf3007beb36e5924a2f33e6bfebbcff65e941bae10ae7f1003d9a45d25a944d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000015622/Video/ecf3007beb36e5924a2f33e6bfebbcff65e941bae10ae7f1003d9a45d25a944d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Unruly-Heroes-1500347.html",
+        "updatedAt": "2026-12-29T19:10:49.018Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/unruly-heroes-switch/",
+        "updatedAt": "2026-12-29T19:10:49.018Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/unruly-heroes",
+        "updatedAt": "2026-12-29T19:10:49.018Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAMDDC",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_UnrulyHeroes_image500w.jpg"
+  }
+}

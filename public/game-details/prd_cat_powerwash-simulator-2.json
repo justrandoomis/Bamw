@@ -1,0 +1,114 @@
+{
+  "id": "prd_cat_powerwash-simulator-2",
+  "slug": "powerwash-simulator-2",
+  "title": "PowerWash Simulator 2",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:22:26.621Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "FuturLab",
+    "publisher": "FuturLab",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 35.5,
+    "completionExtras": 41,
+    "completionAll": 42,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/powerwash-simulator-2-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-10-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "13.2 GB",
+    "downloadSizeGb": 13.2,
+    "numberOfPlayers": "Single System (1-2), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-4",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/powerwashsimulator2/16x9_PowerWashSimulator2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/powerwashsimulator2/nswitch2_powerwashsimulator2/PowerWashSimulator2_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/powerwashsimulator2/nswitch2_powerwashsimulator2/PowerWashSimulator2_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/powerwashsimulator2/nswitch2_powerwashsimulator2/PowerWashSimulator2_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/powerwashsimulator2/nswitch2_powerwashsimulator2/PowerWashSimulator2_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ihcbmxtvlwzyvwxcywnn.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098324/Video/f0f755caff44462e298d82719b287f61f24a8659e53b59dc0bd29e19fb167b01.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098324/Video/f0f755caff44462e298d82719b287f61f24a8659e53b59dc0bd29e19fb167b01.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098324/Video/ad05d07b76535afcc8162d4370da37864ca06516681f4d3ca38623b04033a46d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098324/Video/ad05d07b76535afcc8162d4370da37864ca06516681f4d3ca38623b04033a46d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/PowerWash-Simulator-2-2937931.html",
+        "updatedAt": "2026-12-29T19:01:37.819Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/powerwash-simulator-2-switch-2/",
+        "updatedAt": "2026-12-29T19:01:37.819Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/powerwash-simulator-2",
+        "updatedAt": "2026-12-29T19:01:37.819Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "PowerWash Simulator 2 - Adventure Time Pack"
+      },
+      {
+        "name": "PowerWash Simulator 2 - STAR WARS Pack"
+      },
+      {
+        "name": "PowerWash Simulator 2 - Barbie™ Pack"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/powerwashsimulator2/1x1_PowerWashSimulator2_image500w.jpg"
+  }
+}

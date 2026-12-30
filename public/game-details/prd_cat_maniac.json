@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_maniac",
+  "slug": "maniac",
+  "title": "Maniac",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:43:05.539Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Transhuman Design",
+    "publisher": "Skystone Games",
+    "genres": [
+      "Action",
+      "Fighting",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 2,
+    "completionExtras": 8.5,
+    "completionAll": 37.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/maniac-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-05-22",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.0 GB",
+    "downloadSizeGb": 1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/maniac/2x1_NSwitch_Productname_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/maniac/nswitchds_maniac/Maniac_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/maniac/nswitchds_maniac/Maniac_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000090203/aa24cd04a1cafbe436cff58e28fd0c8710383f961c91dcf9f92d967bb4149544",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000090203/6f30533bd0bf8efbbd0aef986b23f8e3d61c23d47f4c74045ce80aac5bc2d827",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000090203/28b37e1bc817792dd4c578064a48cef488dc5fc071ee89ece8e60f56e3115c4d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000090203/e6fe79164ab889f246ff0dd852663f5874cd47d57c1cee83307cfdb5c11dfa84",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000090203/c64869bf44cafc2d6742e3b6effac5756c5f6634c9746f3f9970ffdc61a43e8c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000090203/06199a1c7bd563e21e32fff7b37c66aa0e3c3ac960e78e03fea603a0f97db674",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Maniac-2836197.html",
+        "updatedAt": "2026-12-29T19:22:56.787Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/maniac-switch/",
+        "updatedAt": "2026-12-29T19:22:56.787Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/maniac",
+        "updatedAt": "2026-12-29T19:22:56.787Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/maniac/1x1_NSwitch_Productname_image500w.jpg"
+  }
+}

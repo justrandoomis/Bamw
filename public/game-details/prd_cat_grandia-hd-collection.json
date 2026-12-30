@@ -1,0 +1,118 @@
+{
+  "id": "prd_cat_grandia-hd-collection",
+  "slug": "grandia-hd-collection",
+  "title": "Grandia HD Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:17:25.169Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Sickhead Games",
+    "publisher": "GungHo America",
+    "genres": [
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/grandia-hd-collection-switch/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2019-08-16",
+    "supportedLanguages": "Japanese, English, French, German",
+    "languages": "Japanese, English, French, German",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "8.6 GB",
+    "downloadSizeGb": 8.6,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_GrandiaHDCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_grandiahdcollection/NSwitchDS_GrandiaHdCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_grandiahdcollection/NSwitchDS_GrandiaHdCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_grandiahdcollection/NSwitchDS_GrandiaHdCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_grandiahdcollection/NSwitchDS_GrandiaHdCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_grandiahdcollection/NSwitchDS_GrandiaHdCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_grandiahdcollection/NSwitchDS_GrandiaHdCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000014790/afaa7ee690e02b837ad169ebb57c44eecdae7682ca8676f1a2a41269e33c23c5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/tlevgjjuhi9neicri25r.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000014790/Video/10baa0eefd9cf21846b1ab037548eb2592028d783057fd2ea8b21dec3945a90e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000014790/Video/10baa0eefd9cf21846b1ab037548eb2592028d783057fd2ea8b21dec3945a90e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/GRANDIA-HD-Collection-1622273.html",
+        "updatedAt": "2026-12-29T21:04:46.836Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/grandia-hd-collection-switch/",
+        "updatedAt": "2026-12-29T21:04:46.836Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/grandia-hd-collection",
+        "updatedAt": "2026-12-29T21:04:46.836Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AR5CA.jpg",
+        "updatedAt": "2026-12-30T00:17:25.169Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAR5CA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_GrandiaHDCollection_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AR5CA-US-a43cb6b9eb43.jpg"
+  }
+}

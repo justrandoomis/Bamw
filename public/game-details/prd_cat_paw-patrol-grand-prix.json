@@ -1,0 +1,153 @@
+{
+  "id": "prd_cat_paw-patrol-grand-prix",
+  "slug": "paw-patrol-grand-prix",
+  "title": "PAW Patrol: Grand Prix",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:18:47.543Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Outright Games",
+    "developer": "3DClouds",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/paw-patrol-grand-prix-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Sports",
+      "Racing"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2022-09-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_PawPatrolGrandPrix_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolgrandprix/NSwitch_PawPatrolGrandPrix_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolgrandprix/NSwitch_PawPatrolGrandPrix_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolgrandprix/NSwitch_PawPatrolGrandPrix_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolgrandprix/NSwitch_PawPatrolGrandPrix_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolgrandprix/NSwitch_PawPatrolGrandPrix_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pawpatrolgrandprix/NSwitch_PawPatrolGrandPrix_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046747/6529008ba3bd34decd8d5bce42db63ac1646f72c6dedc5786087d87b9c74af33",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046747/39a25c55e8bd7c4ae252f6c28d979d02e9bea6378625e482f1955938138987e8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046747/636819989d1c91e1eac25ee7c31f1447be01e024d6dfae3066b45f7cbff03c07",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wdtsfeaaunk7boa6alln.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/mvjmdlglwk4utzzrcwkg.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046747/Video/5df085d9da928f8db0f0f5f1cdf6bedcee16ece42be198928b5bb45598c99f79.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046747/Video/5df085d9da928f8db0f0f5f1cdf6bedcee16ece42be198928b5bb45598c99f79.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046747/Video/1cbd0956f3d421fa5afd4a344f115e3ef79590709e356f0146bd18c3ca88aa71.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046747/Video/1cbd0956f3d421fa5afd4a344f115e3ef79590709e356f0146bd18c3ca88aa71.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/PAW-Patrol-Grand-Prix-2259914.html",
+        "updatedAt": "2026-12-29T18:58:09.807Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/paw-patrol-grand-prix-switch/",
+        "updatedAt": "2026-12-29T18:58:09.807Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "PAW Patrol: Grand Prix - Race in Barkingburg"
+      },
+      {
+        "name": "PAW Patrol Grand Prix - Pup Treat Arena"
+      }
+    ],
+    "nintendoGameCode": "HACPA6NBA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_PawPatrolGrandPrix_enGB_image500w.jpg"
+  }
+}

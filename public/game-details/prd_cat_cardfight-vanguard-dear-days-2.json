@@ -1,0 +1,263 @@
+{
+  "id": "prd_cat_cardfight-vanguard-dear-days-2",
+  "slug": "cardfight-vanguard-dear-days-2",
+  "title": "Cardfight!! Vanguard Dear Days 2",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:13:55.061Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "FURYU , LANCARSE",
+    "publisher": "Bushiroad",
+    "genres": [
+      "Simulation",
+      "Board Game",
+      "RPG"
+    ],
+    "completionExtras": 147,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cardfight-vanguard-dear-days-2-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-01-30",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoCloudSaves": true,
+    "size": "21.1 GB",
+    "downloadSizeGb": 21.1,
+    "numberOfPlayers": "Single System (1), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": "2-2",
+    "mpOnlinePlayers": "2-2",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cardfightvanguarddeardays2/2x1_CardfightVanguardDearDays2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cardfightvanguarddeardays2/nswitchds_cardfightvanguarddeardays2/CardfightVanguardDearDays2_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cardfightvanguarddeardays2/nswitchds_cardfightvanguarddeardays2/CardfightVanguardDearDays2_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cardfightvanguarddeardays2/nswitchds_cardfightvanguarddeardays2/CardfightVanguardDearDays2_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cardfightvanguarddeardays2/nswitchds_cardfightvanguarddeardays2/CardfightVanguardDearDays2_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cardfightvanguarddeardays2/nswitchds_cardfightvanguarddeardays2/CardfightVanguardDearDays2_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075483/2f0f307a6122f6b27f4d381491903cce00582723e0193b2a8a18b7305fd2b35c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075483/c1d6e135d1a181a50adeba47a031fe65a6e664e6e07f467a1fb0d2a110e05e11",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075483/0f5061f3c7c452bb494374083debfc4108fe020838cd3540285d625fbfa2d79e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075483/12e743577a7c28c30c139d3af632d8aeaedceb7efa5dfd9353d058bf8425535d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075483/d9a5e4d615d3014e3c3f96cad6f20ada9743b7e8ecf0e128d00113c4a2650380",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cardfight-Vanguard-Dear-Days-2-2817978.html",
+        "updatedAt": "2026-12-29T21:13:02.411Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cardfight-vanguard-dear-days-2-switch/",
+        "updatedAt": "2026-12-29T21:13:02.411Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cardfight-vanguard-dear-days-2",
+        "updatedAt": "2026-12-29T21:13:02.411Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Cardfight!! Vanguard DD 2:Additional Card Unlock Pass 2"
+      },
+      {
+        "name": "Card Unlock Vol. 5【DZ-BT06】\"Generation Dragenesis\""
+      },
+      {
+        "name": "Complete Playset 14 \"DZ-BT06\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Additional Card Unlock Pass"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Card Unlock Vol.3 【DZ-SS02】 \"Stride Deckset Harri\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Card Unlock Vol.4 【DZ-SS03】 \"Stride Deckset Nightrose\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Vintage Card Unlock Vol.2"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Card Unlock Vol.2 【DZ-BT05】 \"Omniscient Awakening\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Card Unlock Vol.1 【DZ-BT04】 \"Destined Showdown\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Vintage Card Unlock Vol.1"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Set 07:Sybilt (Nao)"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Set 06:Hikari Myodo"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Set 03:Kyohma Kurosaki"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Set 05:Kuon Aikawa"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Set 04:Yuna Saionji"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Set 02:Senka Kanae"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Set 01:Jinki Mukae"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 13 \"Vintage Card Unlock Vol.2\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 12 \"Vintage Card Unlock Vol.1\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 11 \"DZ-BT05\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 10 \"DZ-BT04\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 01~08"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 08 \"VG-BT\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 07 \"DZ-BT②\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 06 \"DZ-BT①\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 05 \"D-BT⑤\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 04 \"D-BT④\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 03 \"D-BT③\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 02 \"D-BT②\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 01 \"D-BT①\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Sleeve Set 02"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Sleeve Set 01"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Card Unlock Vol. 6【DZ-BT07】\"Moon Fangs & Cerulean Blaze\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Card Unlock Vol. 7【DZ-BT08】\"Knights 0f Rebirth\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Card Unlock Vol. 8【DZ-SS11】\"Festival Booster 2025\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 15 \"DZ-BT07\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Set 08:Kagetsu Yakumo"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Set 09:Suzune Rokuoin"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 16 \"DZ-BT08\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Card Unlock Vol. 7.5【DZ-SS07＆08】\"Zero Tendo Start Deck\"＆\"Shiki Otei Start Deck\""
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Character Set 10:Shiki Otei"
+      },
+      {
+        "name": "Cardfight!! Vanguard DD 2:Complete Playset 17 \"DZ-SS11\""
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cardfightvanguarddeardays2/1x1_CardfightVanguardDearDays2_image500w.jpg"
+  }
+}

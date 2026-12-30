@@ -1,0 +1,84 @@
+{
+  "id": "prd_cat_chillin-by-the-fire",
+  "slug": "chillin-by-the-fire",
+  "title": "Chillin' by the Fire",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:08:47.615Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Oink Games",
+    "genres": [
+      "Communication",
+      "Simulation"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/chillin-by-the-fire-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-07-31",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "471.0 MB",
+    "downloadSizeGb": 0.4599609375,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/chillinbythefire/16x9_ChillinByTheFire_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/chillinbythefire/nswitch2_chillinbythefire/ChillinByTheFire_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/chillinbythefire/nswitch2_chillinbythefire/ChillinByTheFire_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/chillinbythefire/nswitch2_chillinbythefire/ChillinByTheFire_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/chillinbythefire/nswitch2_chillinbythefire/ChillinByTheFire_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/chillinbythefire/nswitch2_chillinbythefire/ChillinByTheFire_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095293/fc52d819ee73f0921b14526f59660f80382dfe6208763155ba933a349d4e772e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Chillin-by-the-Fire-2881358.html",
+        "updatedAt": "2026-12-29T20:11:48.987Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/chillin-by-the-fire-switch-2/",
+        "updatedAt": "2026-12-29T20:11:48.987Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/chillin-by-the-fire",
+        "updatedAt": "2026-12-29T20:11:48.987Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "id": "prd_cat_captain-toad-treasure-tracker",
+  "slug": "captain-toad-treasure-tracker",
+  "title": "Captain Toad: Treasure Tracker",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:47:23.776Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Puzzle",
+      "Platformer"
+    ],
+    "completionMain": 7,
+    "completionExtras": 11.5,
+    "completionAll": 19.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/captain-toad-treasure-tracker-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2018-07-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_CaptainToadTreasureTracker_image1280w.png",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_captaintoadtreasuretracker/NSwitch_CaptainToadTreasureTracker_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_captaintoadtreasuretracker/NSwitch_CaptainToadTreasureTracker_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_captaintoadtreasuretracker/NSwitch_CaptainToadTreasureTracker_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_captaintoadtreasuretracker/NSwitch_CaptainToadTreasureTracker_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_captaintoadtreasuretracker/NSwitch_CaptainToadTreasureTracker_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_captaintoadtreasuretracker/NSwitch_CaptainToadTreasureTracker_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002722/bc357ae2086f43bbcaf6cef34a8caad0ddfcd739d0ea25db236a0a4b71bc81a8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002722/72a7b70a3161a757d40571a9264444e307bdcd83a851978510ed8fa31e762a6d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002722/3b11c4d216a5c24007e1adee086f6ad32f9e7f70b2191b98c41a5f64f50682db",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002722/fc14648c12176ee5ebd6de7b099905356f07089e1250d00ded2b02233629b2df",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002722/e5c5842d404be9becd0b07658f9021326ea3af35227bdb481daff227e428039b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000002722/ba17251c33d0e8c1b48b17a16154b051b5bb38ca70e774820d30ca82d3ffb73e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Toad.png",
+        "category": "art",
+        "width": 441,
+        "height": 809
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Toadette.png",
+        "category": "art",
+        "width": 584,
+        "height": 759
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Story_Star.png",
+        "category": "art",
+        "width": 438,
+        "height": 415
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Story_Wingo.png",
+        "category": "art",
+        "width": 825,
+        "height": 718
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Story_Toad_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 1262
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Look_Toad_2.png",
+        "category": "art",
+        "width": 560,
+        "height": 765
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Player_Head_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 416
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Player_Switch.png",
+        "category": "art",
+        "width": 626,
+        "height": 388
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Player_01_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 242
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Player_02_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 286
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_SEP_Screenshot_02_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Special_Episode_Title_UK.png",
+        "category": "art",
+        "width": 520,
+        "height": 249
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_SEP_Screenshot_01_image950w.jpg",
+        "category": "screenshot",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_amiibo_Toad.png",
+        "category": "art",
+        "width": 331,
+        "height": 344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_amiibo_Mario_Wedding.png",
+        "category": "art",
+        "width": 331,
+        "height": 344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_amiibo_Peach_Wedding.png",
+        "category": "art",
+        "width": 331,
+        "height": 344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_amiibo_Bowser_Wedding.png",
+        "category": "art",
+        "width": 331,
+        "height": 344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_amiibo_Kirby.png",
+        "category": "art",
+        "width": 331,
+        "height": 344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_amiibo_Isabelle.png",
+        "category": "art",
+        "width": 331,
+        "height": 344
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Labo_Toad.png",
+        "category": "art",
+        "width": 387,
+        "height": 700
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Labo_Alt.png",
+        "category": "art",
+        "width": 600,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_captaintoadtreasuretracker/CI_NSwitch_CaptainToadTreasureTracker_Super_Mario_Odyssey_Thumbnail.png",
+        "category": "art",
+        "width": 480,
+        "height": 480
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=Kj4MMrhmNuI",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/Kj4MMrhmNuI/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=bfCTFvi4pi0",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/bfCTFvi4pi0/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=-Ax5J3nrwGI",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/-Ax5J3nrwGI/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=UwDVRtked0M",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/UwDVRtked0M/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002722/Video/3847d686840a97eb5b426d2c9cd004570c230ba2a6079be49a778bc06f210021.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000002722/Video/3847d686840a97eb5b426d2c9cd004570c230ba2a6079be49a778bc06f210021.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Captain-Toad-Treasure-Tracker-1348071.html",
+        "updatedAt": "2026-12-29T18:22:58.361Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/captain-toad-treasure-tracker-switch/",
+        "updatedAt": "2026-12-29T18:22:58.361Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/captain-toad-treasure-tracker",
+        "updatedAt": "2026-12-29T18:22:58.361Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AJH9A.jpg",
+        "updatedAt": "2026-12-29T22:47:23.776Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Captain Toad™: Treasure Tracker - Special Episode"
+      },
+      {
+        "name": "Captain Toad™: Treasure Tracker – Special Episode (Shifty Shrine)"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AJH9A-EN-df40542f2124.jpg"
+  }
+}

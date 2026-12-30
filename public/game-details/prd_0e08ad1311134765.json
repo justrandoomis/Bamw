@@ -1,0 +1,143 @@
+{
+  "id": "prd_0e08ad1311134765",
+  "slug": "deltarune",
+  "title": "DELTARUNE",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:02:09.643Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "8-4",
+    "publisher": "8-4",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 26,
+    "completionExtras": 35,
+    "completionAll": 46.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/deltarune-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "978.0 MB",
+    "downloadSizeGb": 0.955078125,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/deltarune/2x1_Deltarune_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/deltarune/nswitch_deltarune/Deltarune_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/deltarune/nswitch_deltarune/Deltarune_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/deltarune/nswitch_deltarune/Deltarune_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/deltarune/nswitch_deltarune/Deltarune_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/deltarune/nswitch_deltarune/Deltarune_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/deltarune/nswitch_deltarune/Deltarune_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096640/a36ee7a4e762afb488387a4bebeae94325d8e75be6df4ecccf159a24c75b4250",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096640/fe8a66149e019703ed6636d4347fdd27c7fab62e2c745791eebc37665ad98e9c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096640/bdd08f52f7f68d3c4d752a9fffc9b6b07d557ad02224c64059926e80acb0fe5b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000096640/f433f74e142846c67cfe429b9214e8d94d8a33605a7db8b996fa527565bc355c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000094450/84094bafd25c11dcd1027d098e7bae6c7e07ea1fc7a06b68dc5b0d45980f75c6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000094450/4b7e7f7a9d61a3d3316b2c7ea652f9557fe74392713f3332159e65e9be888b0a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000094450/45dbbc73dc357ee838b6037bf3ae7ad8c72c10e5d190fd2163a4e3d284456f73",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000096640/Video/5e44f173b3601493a77130a9d523c5ad1d98a4183ce1a3523828b769c1df298d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000096640/Video/5e44f173b3601493a77130a9d523c5ad1d98a4183ce1a3523828b769c1df298d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/DELTARUNE-2805493.html",
+        "updatedAt": "2026-12-29T18:47:26.188Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/deltarune-switch-2/",
+        "updatedAt": "2026-12-29T18:47:26.188Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/deltarune",
+        "updatedAt": "2026-12-29T18:47:26.188Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/deltarune/1x1_Deltarune_image500w.jpg"
+  }
+}

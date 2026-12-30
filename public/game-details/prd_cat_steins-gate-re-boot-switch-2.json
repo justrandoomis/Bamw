@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_steins-gate-re-boot-switch-2",
+  "slug": "steins-gate-re-boot-switch-2",
+  "title": "STEINS;GATE RE:BOOT [Switch 2]",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:28:40.459Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MAGES",
+    "publisher": "Spike Chunsoft US",
+    "genres": [
+      "Narrative adventure"
+    ],
+    "completionMain": 25,
+    "completionExtras": 30,
+    "completionAll": 36,
+    "releaseDate": "2026-10-29",
+    "ageRating": "ESRB Mature",
+    "numberOfPlayers": "1",
+    "size": "10.31 GB",
+    "downloadSizeGb": 10.314453125,
+    "product_code": "BEEPAB55B",
+    "nintendoGameCode": "BEEPAB55B",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/steins-gate-re-boot-switch-2/",
+    "supportedLanguages": "Japanese, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127298/d39de566d55a9b1757698e5a61d842ec8f81ff1151c750ef5145431deff00d07",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127298/a578d44c9283e68edc473452a3d63393add28f6a179050bba1c9c176171a643c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127298/de8b1cd4ce0da76860ea79d0de78bf5a1c5041479a032d49186f7385ce461530",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127298/c1ab46a85daebad46b627caf3a38689ac8fa7f7d07486f274f426eba27067ee8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127298/d2fe0558048daced5591b9da6daa8189a5fc27a2562ccce19feff20000d6950c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127298/2984ee954401ef7512bfe60760d3a0f1533af486c4a26aeafc8c773b12b249ff",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000127298/001a2b53718ff5c275e40ccb47f04aeab13e4a366eb07f0641b5e9d2d2c88ca1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000127298/Video/1080d265a5ff22a56c583d0e403fd1f5080bdcfd17fd04b4f986788213b2171c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000127298/Video/1080d265a5ff22a56c583d0e403fd1f5080bdcfd17fd04b4f986788213b2171c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000127298/Video/61ece5b495c4173ad99ac7a25eb0373f08e7661320ac264330172c48d822a928.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000127298/Video/61ece5b495c4173ad99ac7a25eb0373f08e7661320ac264330172c48d822a928.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000127298/Video/78ffc196421be4899d16c3fabee73b96b7df3018fdc7c28fa06dce89adb5d97e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000127298/Video/78ffc196421be4899d16c3fabee73b96b7df3018fdc7c28fa06dce89adb5d97e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000127298/Video/3de36f075aca15c9e0cb75694d2211eeeefe9f77451af32f88c56cc0b859a357.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000127298/Video/3de36f075aca15c9e0cb75694d2211eeeefe9f77451af32f88c56cc0b859a357.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/steins-gate-re-boot-switch-2/",
+        "updatedAt": "2026-12-29T22:43:28.609Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/steinsgate-reboot",
+        "updatedAt": "2026-12-29T22:43:28.609Z"
+      }
+    ]
+  }
+}

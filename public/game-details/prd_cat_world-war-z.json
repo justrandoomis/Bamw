@@ -1,0 +1,162 @@
+{
+  "id": "prd_cat_world-war-z",
+  "slug": "world-war-z",
+  "title": "World War Z",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:54:43.187Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Saber Interactive Incorporated",
+    "developer": "Saber Interactive Inc",
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/world-war-z-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Shooter"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2021-11-02",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "10.6 GB",
+    "downloadSizeGb": 10.6,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-4), Online (2-4)",
+    "mpLocalPlayers": "1-4",
+    "mpOnlinePlayers": "2-4",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_WorldWarZ_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_worldwarz/NSwitch_WorldWarZ_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_worldwarz/NSwitch_WorldWarZ_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_worldwarz/NSwitch_WorldWarZ_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_worldwarz/NSwitch_WorldWarZ_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_worldwarz/NSwitch_WorldWarZ_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000036016/3d424b1979abddb81846f72404c59a1afaf2d99be0bec9374f1bf9072b3ebf40",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000036016/Video/1e5d786e80e2018cee84afe821b8a75df456e457e5ec62139d16f2d4507b5c23.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000036016/Video/1e5d786e80e2018cee84afe821b8a75df456e457e5ec62139d16f2d4507b5c23.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/World-War-Z-2037593.html",
+        "updatedAt": "2026-12-29T18:37:40.942Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/world-war-z-switch/",
+        "updatedAt": "2026-12-29T18:37:40.942Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A2LWA.jpg",
+        "updatedAt": "2026-12-29T22:54:43.187Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "World War Z - Lobo Weapon Pack"
+      },
+      {
+        "name": "World War Z - Biohazard Weapon Pack"
+      },
+      {
+        "name": "World War Z - Special Operations Forces Pack"
+      },
+      {
+        "name": "World War Z - The Professionals Pack"
+      },
+      {
+        "name": "World War Z - War Heroes Pack"
+      },
+      {
+        "name": "World War Z - Last Aid Pack"
+      },
+      {
+        "name": "World War Z - Signature Weapons Pack"
+      },
+      {
+        "name": "World War Z - PvPvZ Update"
+      },
+      {
+        "name": "World War Z - Deluxe DLC Pack"
+      }
+    ],
+    "nintendoGameCode": "HACPA2LWA",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_WorldWarZ_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A2LWA-US-12fcc4cf38a7.jpg"
+  }
+}

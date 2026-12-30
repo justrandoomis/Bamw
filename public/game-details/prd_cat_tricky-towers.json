@@ -1,0 +1,150 @@
+{
+  "id": "prd_cat_tricky-towers",
+  "slug": "tricky-towers",
+  "title": "Tricky Towers",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:49:05.760Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "WeirdBeard",
+    "publisher": "WeirdBeard",
+    "genres": [
+      "Party",
+      "Puzzle"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 19.5,
+    "completionAll": 37,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/tricky-towers-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2018-10-11",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "191.0 MB",
+    "downloadSizeGb": 0.1865234375,
+    "numberOfPlayers": "Single System (1-4), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-4",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_TrickyTowers_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_trickytowers/NSwitchDS_TrickyTowers_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_trickytowers/NSwitchDS_TrickyTowers_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_trickytowers/NSwitchDS_TrickyTowers_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_trickytowers/NSwitchDS_TrickyTowers_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_trickytowers/NSwitchDS_TrickyTowers_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_trickytowers/NSwitchDS_TrickyTowers_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003656/a539a7bd7f9a5cabacfa7ab0db0bd728b1c0efdf17a65dd3c3914ac011dbbc89",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000003656/f6624841364d63e16c0390d82060a54f7651f09e179656fdbe26a1ee6a63425d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/hhdondiw0izxpi4dgfam.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000003656/Video/15063d87adccc39c4d3d6997b3daf95d53bf2df22046776164a41138022fd224.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000003656/Video/15063d87adccc39c4d3d6997b3daf95d53bf2df22046776164a41138022fd224.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Tricky-Towers-1441264.html",
+        "updatedAt": "2026-12-29T19:33:39.323Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/tricky-towers-switch/",
+        "updatedAt": "2026-12-29T19:33:39.323Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tricky-towers",
+        "updatedAt": "2026-12-29T19:33:39.323Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Gem Bricks"
+      },
+      {
+        "name": "Spirit Animal Pack"
+      },
+      {
+        "name": "Indie Friends"
+      },
+      {
+        "name": "Candy Bricks"
+      },
+      {
+        "name": "Holographic Bricks"
+      },
+      {
+        "name": "Galaxy Bricks"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_TrickyTowers_image500w.jpg"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_just-dance-2025-edition",
+  "slug": "just-dance-2025-edition",
+  "title": "Just Dance 2025 Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:39:06.040Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft",
+    "publisher": "Ubisoft",
+    "releaseDate": "2024-10-15",
+    "genres": [
+      "Music",
+      "Party"
+    ],
+    "numberOfPlayers": "Offline (1 - 6), Online (1 - 6)",
+    "supportedLanguages": "English, German, French, Spanish, Dutch, Italian, Portuguese, Russian, Japanese, Chinese (Traditional), Korean",
+    "nintendoPlayModes": "TV, Tabletop",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000020804/a51091991b985955c7acd17cc758ad84f91d6902b8b0e785e0307da7be6160cb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000020804/1e3a58d0b779e7b1f012df9200545f0e2293c0030dd198a8f2148ecaba012bf4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000020804/cfe94a768a0d89cbfe7a9ca945043e973f934b305e1c8ea3b0384d5a1eac707d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000020804/b32f5bdfd416223e7e94583f159f58f98afd02bfd6e51fb74667dff095e60a1e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000020804/e900167bb69987bfca2835678243c4fe1acb553fa15e074aa16af50f38836e78",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70070000020804/abd59831852aca89d52bf7f385fa1a0be2b65169863bc963f31e494ca56f38a6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/just-dance-2025-edition",
+        "updatedAt": "2026-12-29T19:17:16.237Z"
+      }
+    ]
+  }
+}

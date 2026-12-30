@@ -1,0 +1,127 @@
+{
+  "id": "prd_cat_slay-the-princess-the-pristine-cut",
+  "slug": "slay-the-princess-the-pristine-cut",
+  "title": "Slay the Princess: The Pristine Cut",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:59:04.339Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Black Tabby Games",
+    "publisher": "Serenity Forge",
+    "genres": [
+      "Adventure",
+      "Other"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 5.5,
+    "completionAll": 18.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/slay-the-princess-the-pristine-cut-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2024-10-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "5.4 GB",
+    "downloadSizeGb": 5.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slaytheprincessthepristinecut/2x1_SlayThePrincessThePristineCut_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slaytheprincessthepristinecut/nswitchds_slaytheprincessthepristinecut/SlayThePrincessThePristineCut_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slaytheprincessthepristinecut/nswitchds_slaytheprincessthepristinecut/SlayThePrincessThePristineCut_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slaytheprincessthepristinecut/nswitchds_slaytheprincessthepristinecut/SlayThePrincessThePristineCut_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slaytheprincessthepristinecut/nswitchds_slaytheprincessthepristinecut/SlayThePrincessThePristineCut_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slaytheprincessthepristinecut/nswitchds_slaytheprincessthepristinecut/SlayThePrincessThePristineCut_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000078781/9074b1d2cbb0bcbad1e35be846f138ee5953da434e34cf84eca93609c56675c4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000078781/3dad967d1241304ddbdb6eb3326f37e10d23c50d939a05674c7e1b53525942ae",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000078781/974002b316a2f2cb0604c95867b2d8b16545bed3dd49e6a03423900bfdff930a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/gb1rixshznqchmelcwaz.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000078781/Video/e259c589da5511d0b0b23d4d75688c74caf994eefcad3babda14bca4ce9fd460.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000078781/Video/e259c589da5511d0b0b23d4d75688c74caf994eefcad3babda14bca4ce9fd460.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Slay-the-Princess-The-Pristine-Cut-2671625.html",
+        "updatedAt": "2026-12-29T19:52:56.413Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/slay-the-princess-the-pristine-cut-switch/",
+        "updatedAt": "2026-12-29T19:52:56.413Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/slay-the-princess-the-pristine-cut",
+        "updatedAt": "2026-12-29T19:52:56.413Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/slaytheprincessthepristinecut/1x1_SlayThePrincessThePristineCut_image500w.jpg"
+  }
+}

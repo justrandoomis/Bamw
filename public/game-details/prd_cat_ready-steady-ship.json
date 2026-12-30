@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_ready-steady-ship",
+  "slug": "ready-steady-ship",
+  "title": "Ready, Steady, Ship!",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:57:43.833Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Martynas Cibulis",
+    "publisher": "Untold Tales",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation",
+      "Arcade"
+    ],
+    "completionMain": 9,
+    "completionExtras": 10,
+    "completionAll": 16,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ready-steady-ship-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-04-18",
+    "supportedLanguages": "English, Spanish, German, Portuguese",
+    "languages": "English, Spanish, German, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.9 GB",
+    "downloadSizeGb": 3.9,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_ReadySteadyShip_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_readysteadyship/NSwitchDS_ReadySteadyShip_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_readysteadyship/NSwitchDS_ReadySteadyShip_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_readysteadyship/NSwitchDS_ReadySteadyShip_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_readysteadyship/NSwitchDS_ReadySteadyShip_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_readysteadyship/NSwitchDS_ReadySteadyShip_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_readysteadyship/NSwitchDS_ReadySteadyShip_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000074775/c2812d5051f4af19d76e5ebc35ef3afe75d19ce20b8516bb2c3139fef4246076",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000074775/18abb52afa67b46a3eee61206df8aaf4938a8277aa8f3762ffdf28adae46407c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000074775/b6eafb71cd401119e3da034136cbceda72694126b73b30b4795dd5366665f9c7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000074775/186267780809ba88ee454c0b773c9659268e2cbb2984fa11f281adbdb254e5d7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000074775/08a9ff04f6f54f01a918c9ccb9a5ebd74312e4622a327a75b71980ff735bd5d7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/fkifgkdptdhb1n0xkwid.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000074775/Video/d3b21c8b7897361085c6dc8070b51e45b739c395541185cf1555533ce444d199.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000074775/Video/d3b21c8b7897361085c6dc8070b51e45b739c395541185cf1555533ce444d199.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ready-Steady-Ship--2535101.html",
+        "updatedAt": "2026-12-29T19:49:44.654Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ready-steady-ship-switch/",
+        "updatedAt": "2026-12-29T19:49:44.654Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ready-steady-ship",
+        "updatedAt": "2026-12-29T19:49:44.654Z"
+      }
+    ]
+  }
+}

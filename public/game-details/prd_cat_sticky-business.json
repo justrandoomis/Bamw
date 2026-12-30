@@ -1,0 +1,165 @@
+{
+  "id": "prd_cat_sticky-business",
+  "slug": "sticky-business",
+  "title": "Sticky Business",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:14:01.109Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Spellgarden Games",
+    "publisher": "Assemble Entertainment",
+    "genres": [
+      "Simulation",
+      "Lifestyle"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 10,
+    "completionAll": 14.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sticky-business-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-04-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "682.0 MB",
+    "downloadSizeGb": 0.666015625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_StickyBusiness_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stickybusiness/NSwitchDS_StickyBusiness_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stickybusiness/NSwitchDS_StickyBusiness_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stickybusiness/NSwitchDS_StickyBusiness_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stickybusiness/NSwitchDS_StickyBusiness_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stickybusiness/NSwitchDS_StickyBusiness_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_stickybusiness/NSwitchDS_StickyBusiness_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073482/e5ee30c90c1ebc0fe07718311cbfcb27571c542657d9fca3c620d8fc9ca36b5d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073482/3c58d218e23f23c6a0346e7b1e5bd37714eca5692bfe95e1a429a6c1c3e5f500",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073482/8c0f88b1606ced8d128645541fd340c1b41a17446df393e350eda671afbba396",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073482/870cc39497ff10c790fc0603f6a9249e43fa04f8e1a7fbc11d601d3ede493c66",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073482/7a263ded14809b438c74cfef46b94bbb95fbd1825263daa41a29d252b5e0a4e6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073482/4c82713b78632597ff81d8d2d9aa3684da80edfada2af074d1d63fe2a084795d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000073482/Video/1e86de52cf4aae6cd80fdbb9c78b44f522465882e7bfab7c6c398a0951907290.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000073482/Video/1e86de52cf4aae6cd80fdbb9c78b44f522465882e7bfab7c6c398a0951907290.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Sticky-Business-2556311.html",
+        "updatedAt": "2026-12-29T20:58:39.993Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sticky-business-switch/",
+        "updatedAt": "2026-12-29T20:58:39.993Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sticky-business",
+        "updatedAt": "2026-12-29T20:58:39.993Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Sticky Business: Plan With Me"
+      },
+      {
+        "name": "Sticky Business: Camp Zinnias"
+      },
+      {
+        "name": "Sticky Business: Book of Shadows"
+      },
+      {
+        "name": "Sticky Business: Seaside Tales"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_StickyBusiness_image500w.jpg"
+  }
+}

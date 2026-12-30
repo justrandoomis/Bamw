@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_supermarket-simulator-store",
+  "slug": "supermarket-simulator-store",
+  "title": "Supermarket Simulator Store",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:27.997Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "INVECTOR GAME STUDIO",
+    "publisher": "INVECTOR GAME STUDIO",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation",
+      "Strategy"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/supermarket-simulator-store-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-11-20",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "406.0 MB",
+    "downloadSizeGb": 0.396484375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermarketsimulatorstore/16x9_SupermarketSimulatorStore_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermarketsimulatorstore/nswitch_supermarketsimulatorstore/SupermarketSimulatorStore_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermarketsimulatorstore/nswitch_supermarketsimulatorstore/SupermarketSimulatorStore_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermarketsimulatorstore/nswitch_supermarketsimulatorstore/SupermarketSimulatorStore_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermarketsimulatorstore/nswitch_supermarketsimulatorstore/SupermarketSimulatorStore_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermarketsimulatorstore/nswitch_supermarketsimulatorstore/SupermarketSimulatorStore_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/supermarketsimulatorstore/nswitch_supermarketsimulatorstore/SupermarketSimulatorStore_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000102079/48012e3df4819b7a5fdb44304073cab84ee061017bdc5bfe5ab42770f89f1270",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000102079/70efed394489977d3ec0da2f51656cbf73062797d2d729288a3b2f650e98bf5d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Supermarket-Simulator-Store-2958740.html",
+        "updatedAt": "2026-12-29T22:35:47.099Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/supermarket-simulator-store-switch/",
+        "updatedAt": "2026-12-29T22:35:47.099Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/supermarket-simulator-store",
+        "updatedAt": "2026-12-29T22:35:47.099Z"
+      }
+    ]
+  }
+}

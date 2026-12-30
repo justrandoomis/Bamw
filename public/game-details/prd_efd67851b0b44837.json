@@ -1,0 +1,146 @@
+{
+  "id": "prd_efd67851b0b44837",
+  "slug": "persona-3-reload",
+  "title": "Persona 3 Reload",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:09:26.675Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ATLUS",
+    "publisher": "SEGA",
+    "genres": [
+      "Role playing"
+    ],
+    "completionMain": 65.5,
+    "completionExtras": 86,
+    "completionAll": 100.5,
+    "releaseDate": "2025-10-23",
+    "ageRating": "ESRB Mature",
+    "numberOfPlayers": "1",
+    "size": "21.72 GB",
+    "downloadSizeGb": 21.716796875,
+    "product_code": "BEEPAAUZA",
+    "nintendoGameCode": "BEEPAAUZA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/persona-3-reload-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100149/b755e5038e7fb59e09abe48fd4db575a346ceea53c4d146d7bb6e32b0fea3c0d",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100149/cde287a71e069a8c846c65bb7e9c303d1a12a756cf0ce9f1bad57cb287ab1717",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100149/63b59732e0c7d0a84c6de5a636c016069539eee881b9099cc9fa94471c6b0352",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100149/ce8eca51498ff3bbf8c5694ef742439ea89e00f7e042557884e2982d056e176c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100149/0b02202a6e95aed6ed1f5ef536e486f504e75ff573b21cfe1d9360b842513add",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100149/3595523141ddb5ca1cb8f712a615e2c12c57562ff77ed4bd92e6aadbc29ec734",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000100149/46c5c82af758e4737baf885e2f9ea9421cccfeacd840d4bc13c83c9bac0d2527",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/persona-3-reload-switch-2/",
+        "updatedAt": "2026-12-29T18:52:58.869Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/persona-3-reload",
+        "updatedAt": "2026-12-29T18:52:58.869Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Persona 3 Reload Episode Aigis -The Answer- Pack"
+      },
+      {
+        "name": "Persona 3 Reload - Premium DLC Pack"
+      },
+      {
+        "name": "Persona 3 Reload - DLC Pack"
+      },
+      {
+        "name": "Persona 3 Reload: Persona 5 Royal Phantom Thieves Costume Set"
+      },
+      {
+        "name": "Persona 3 Reload: Persona 5 Royal Shujin Academy Costume Set"
+      },
+      {
+        "name": "Persona 3 Reload: Persona 5 Royal Persona Set 1"
+      },
+      {
+        "name": "Persona 3 Reload: Persona 5 Royal Persona Set 2"
+      },
+      {
+        "name": "Persona 3 Reload: Persona 5 Royal BGM Set"
+      },
+      {
+        "name": "Persona 3 Reload: Persona 4 Golden Yasogami High Costume Set"
+      },
+      {
+        "name": "Persona 3 Reload: Persona 4 Golden Persona Set"
+      },
+      {
+        "name": "Persona 3 Reload: Episode Aigis -The Answer-"
+      },
+      {
+        "name": "Persona 3 Reload: Digital Artbook"
+      },
+      {
+        "name": "Persona 3 Reload: Digital Soundtrack"
+      },
+      {
+        "name": "Persona 3 Reload: Persona 5 Royal EX BGM Set"
+      },
+      {
+        "name": "Persona 3 Reload: Persona 4 Golden EX BGM Set"
+      },
+      {
+        "name": "Persona 3 Reload: Velvet Costume & BGM Set"
+      }
+    ]
+  }
+}

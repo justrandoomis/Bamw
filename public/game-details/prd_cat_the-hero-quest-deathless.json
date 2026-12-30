@@ -1,0 +1,104 @@
+{
+  "id": "prd_cat_the-hero-quest-deathless",
+  "slug": "the-hero-quest-deathless",
+  "title": "The Hero Quest: Deathless",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:48:30.310Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Fulqrum Publishing",
+    "developer": "Fulqrum Publishing",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/deathless-the-hero-quest-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-10-16",
+    "supportedLanguages": "English, Spanish, Russian, Chinese",
+    "languages": "English, Spanish, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.7 GB",
+    "downloadSizeGb": 2.7,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/deathlesstheheroquest/16x9_DeathlessTheHeroQuest_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/deathlesstheheroquest/nswitch_deathlesstheheroquest/DeathlessTheHeroQuest_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/deathlesstheheroquest/nswitch_deathlesstheheroquest/DeathlessTheHeroQuest_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/deathlesstheheroquest/nswitch_deathlesstheheroquest/DeathlessTheHeroQuest_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/deathlesstheheroquest/nswitch_deathlesstheheroquest/DeathlessTheHeroQuest_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100348/50cf22d7c318da4a4b1a292dd1d14983fb93f06c657a9ddaf7f8fca1ec8e3b39",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100348/394f4af13af341d2dedfc71514f5a556954ceac0892f53af0e00b529b874a645",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000100348/7b80730b490c30d21cb920b68ce9b4c1f9917670ebe51516477ef6a51b25db6c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Deathless-The-Hero-Quest-2930664.html",
+        "updatedAt": "2026-12-30T13:48:30.744Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/deathless-the-hero-quest-switch/",
+        "updatedAt": "2026-12-30T13:48:30.744Z"
+      }
+    ]
+  }
+}

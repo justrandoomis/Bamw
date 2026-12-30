@@ -1,0 +1,70 @@
+{
+  "id": "prd_cat_atelier-lydie-suelle-the-alchemists-and-the-mysterious-paintings",
+  "slug": "atelier-lydie-suelle-the-alchemists-and-the-mysterious-paintings",
+  "title": "Atelier Lydie & Suelle: The Alchemists and the Mysterious Paintings",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:11:51.431Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KOEI TECMO EUROPE",
+    "genres": [
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2018-03-30",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "10.8 GB",
+    "downloadSizeGb": 10.8,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_AtelierLydieSuelleTheAlchemistsAndTheMysteriousPaintings_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_atelierlydiesuellethealchemistsandthemysteriouspaintings/NSwitch_AtelierLydieSuelleTheAlchemistsAndTheMysteriousPaintings_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_atelierlydiesuellethealchemistsandthemysteriouspaintings/NSwitch_AtelierLydieSuelleTheAlchemistsAndTheMysteriousPaintings_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_atelierlydiesuellethealchemistsandthemysteriouspaintings/NSwitch_AtelierLydieSuelleTheAlchemistsAndTheMysteriousPaintings_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_atelierlydiesuellethealchemistsandthemysteriouspaintings/NSwitch_AtelierLydieSuelleTheAlchemistsAndTheMysteriousPaintings_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_atelierlydiesuellethealchemistsandthemysteriouspaintings/NSwitch_AtelierLydieSuelleTheAlchemistsAndTheMysteriousPaintings_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_atelierlydiesuellethealchemistsandthemysteriouspaintings/NSwitch_AtelierLydieSuelleTheAlchemistsAndTheMysteriousPaintings_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Atelier-Lydie-Suelle-The-Alchemists-and-the-Mysterious-Paintings--1358150.html",
+        "updatedAt": "2026-12-30T00:11:51.538Z"
+      }
+    ]
+  }
+}

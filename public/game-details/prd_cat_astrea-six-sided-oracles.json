@@ -1,0 +1,153 @@
+{
+  "id": "prd_cat_astrea-six-sided-oracles",
+  "slug": "astrea-six-sided-oracles",
+  "title": "Astrea: Six-Sided Oracles",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:05:27.011Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Little Leo",
+    "publisher": "Akupara Games",
+    "genres": [
+      "Strategy"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 22.5,
+    "completionAll": 52.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/astrea-six-sided-oracles-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-09-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "764.0 MB",
+    "downloadSizeGb": 0.74609375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_AstreaSixSidedOracles_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreasixsidedoracles/NSwitchDS_AstreaSixSidedOracles_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreasixsidedoracles/NSwitchDS_AstreaSixSidedOracles_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreasixsidedoracles/NSwitchDS_AstreaSixSidedOracles_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreasixsidedoracles/NSwitchDS_AstreaSixSidedOracles_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreasixsidedoracles/NSwitchDS_AstreaSixSidedOracles_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astreasixsidedoracles/NSwitchDS_AstreaSixSidedOracles_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062034/4b36d34bbca0155622b2ef4a7a4e714eb9777bb0eb16d3218922fd956671d22c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062034/42bac305f95aa516fccbf3bea08e8983439e1161bb3df06e2ab5240809011f79",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062034/a21fbd566ad5842b816a0393f90220066f9ba1ce0575541260ffcb5aafd45aeb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062034/ad6b9af902dafd8bb3c74389ce3cd3de0e61dbfe24e1b7df8b600d75a84aec87",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062034/1d5bf9224459e9f6d0b1a1e8a1a12aa4e51e983c84518bda3306fe890f2ed85a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062034/e73ee0014430cd795d1a9301de399ae89bd597245a2bcea58ef3697ee9728e04",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062034/Video/c92b9489377064fbf12598e6f8293c5ecf09f496ca143f8047ae3459f1ecb7d8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062034/Video/c92b9489377064fbf12598e6f8293c5ecf09f496ca143f8047ae3459f1ecb7d8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Astrea-Six-Sided-Oracles-2657037.html",
+        "updatedAt": "2026-12-29T20:04:57.200Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/astrea-six-sided-oracles-switch/",
+        "updatedAt": "2026-12-29T20:04:57.200Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/astrea-six-sided-oracles",
+        "updatedAt": "2026-12-29T20:04:57.200Z"
+      }
+    ]
+  }
+}

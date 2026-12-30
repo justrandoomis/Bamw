@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_yuppie-psycho-executive-edition",
+  "slug": "yuppie-psycho-executive-edition",
+  "title": "Yuppie Psycho: Executive Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:20:26.204Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Baroque Decay",
+    "publisher": "Neon Doctrine",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 8.5,
+    "completionExtras": 11.5,
+    "completionAll": 19,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/yuppie-psycho-executive-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2020-10-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.4 GB",
+    "downloadSizeGb": 1.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_YuppiePsychoExecutiveEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yuppiepsychoexecutiveedition/NSwitchDS_YuppiePsychoExecutiveEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yuppiepsychoexecutiveedition/NSwitchDS_YuppiePsychoExecutiveEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yuppiepsychoexecutiveedition/NSwitchDS_YuppiePsychoExecutiveEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_yuppiepsychoexecutiveedition/NSwitchDS_YuppiePsychoExecutiveEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000030175/97c486829145d2c5bac7ec2419c318faedd5c5ad24e8740779c80b96fd99d129",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000030175/6f5cb25fa544ad761db1aff5d9218260c441fa7dd2dedb0f69ec3f3aa25d0987",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000030175/903e41c4324c84bdbd7581996a974eea9d2c7bdccfcbe700ef34735ef61bbdc6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000030175/Video/da6e988af4eceda58785ddc2b61680cf4022085753a6b9c676b4d1db17bbecd8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000030175/Video/da6e988af4eceda58785ddc2b61680cf4022085753a6b9c676b4d1db17bbecd8.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000030175/Video/70b60ec696ca54e29f9c00ede58a92cd6b0b08a2aa6d37affefe632a967bd53d.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000030175/Video/70b60ec696ca54e29f9c00ede58a92cd6b0b08a2aa6d37affefe632a967bd53d.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Yuppie-Psycho-Executive-Edition-1853832.html",
+        "updatedAt": "2026-12-29T18:59:34.686Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/yuppie-psycho-executive-edition-switch/",
+        "updatedAt": "2026-12-29T18:59:34.686Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/yuppie-psycho-executive-edition",
+        "updatedAt": "2026-12-29T18:59:34.686Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAX48A",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_YuppiePsychoExecutiveEdition_image500w.jpg"
+  }
+}

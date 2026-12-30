@@ -1,0 +1,134 @@
+{
+  "id": "prd_cat_formula-legends",
+  "slug": "formula-legends",
+  "title": "Formula Legends",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:26:49.543Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "3DClouds",
+    "developer": "3DClouds",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/formula-legends-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Sports",
+      "Racing",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-09-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.9 GB",
+    "downloadSizeGb": 5.9,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/formulalegends/16x9_FormulaLegends_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/formulalegends/nswitch_formulalegends/FormulaLegends_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/formulalegends/nswitch_formulalegends/FormulaLegends_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/formulalegends/nswitch_formulalegends/FormulaLegends_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/formulalegends/nswitch_formulalegends/FormulaLegends_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/formulalegends/nswitch_formulalegends/FormulaLegends_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/formulalegends/nswitch_formulalegends/FormulaLegends_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000088758/Video/dae73e84c3e353026eec0a901300aae25d10ed351693a6eb8c14cf73d790eb2f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000088758/Video/dae73e84c3e353026eec0a901300aae25d10ed351693a6eb8c14cf73d790eb2f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Formula-Legends-2897671.html",
+        "updatedAt": "2026-12-29T19:06:30.350Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/formula-legends-switch/",
+        "updatedAt": "2026-12-29T19:06:30.350Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Formula Legends : Raw Power Pack"
+      },
+      {
+        "name": "Formula Legends : Tech Power Pack"
+      },
+      {
+        "name": "Formula Legends : Pioneer Pack"
+      },
+      {
+        "name": "Formula Legends : Early 2010’s Season Pack"
+      },
+      {
+        "name": "Formula Legends : Turbo Power Pack"
+      },
+      {
+        "name": "Formula Legends: 2025 DLC Collection"
+      },
+      {
+        "name": "Formula Legends : Late 2020’s (2026)Season Pack"
+      },
+      {
+        "name": "Formula Legends : Iconic Tracks"
+      },
+      {
+        "name": "Formula Legends : Formula E - Electric Evolution"
+      },
+      {
+        "name": "Formula Legends : Historic Tracks Pack"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/formulalegends/1x1_FormulaLegends_image500w.jpg"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "prd_d530fb53867c4915",
+  "slug": "efootball-kick-off-switch-2",
+  "title": "eFootball Kick-Off!",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:00:13.485Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KONAMI",
+    "genres": [
+      "Sports"
+    ],
+    "completionMain": 7,
+    "completionExtras": 16,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/efootball-kick-off-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-06-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "27.2 GB",
+    "downloadSizeGb": 27.2,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/efootballkickoff/16x9_EfootballKickOff_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000113743/b889fcdaac5613a3ea21ac1f97edb138b370cdf689849ff483c49dd15c516fcf",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/efootballkickoff/nswitch2_efootballkickoff/EfootballKickOff_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/efootballkickoff/nswitch2_efootballkickoff/EfootballKickOff_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/efootballkickoff/nswitch2_efootballkickoff/EfootballKickOff_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/efootballkickoff/nswitch2_efootballkickoff/EfootballKickOff_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/efootballkickoff/nswitch2_efootballkickoff/EfootballKickOff_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/efootballkickoff/nswitch2_efootballkickoff/EfootballKickOff_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/zf8b5amqtm1b85s27vls.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113743/Video/1627a7100b7d9bd536c8910fc939f55c6c8873acccc158d38b35dbe83137d4cb.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000113743/Video/1627a7100b7d9bd536c8910fc939f55c6c8873acccc158d38b35dbe83137d4cb.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/eFootball-Kick-Off--3060035.html",
+        "updatedAt": "2026-12-29T18:45:36.461Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/efootball-kick-off-switch-2/",
+        "updatedAt": "2026-12-29T18:45:36.461Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/efootball-kick-off",
+        "updatedAt": "2026-12-29T18:45:36.461Z"
+      }
+    ]
+  }
+}

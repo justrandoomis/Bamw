@@ -1,0 +1,83 @@
+{
+  "id": "prd_cat_disney-pixar-toy-story-3-complete-edition",
+  "slug": "disney-pixar-toy-story-3-complete-edition",
+  "title": "Disney/Pixar Toy Story 3 Complete Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:15:58.235Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Digital Eclipse",
+    "publisher": "Atari",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 11,
+    "completionAll": 31,
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-10-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "7.6 GB",
+    "downloadSizeGb": 7.6,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/disneypixartoystory3completeedition/16x9_DisneyPixarToyStory3CompleteEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/disneypixartoystory3completeedition/nswitch_disneypixartoystory3completeedition/DisneyPixarToyStory3CompleteEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/disneypixartoystory3completeedition/nswitch_disneypixartoystory3completeedition/DisneyPixarToyStory3CompleteEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/disneypixartoystory3completeedition/nswitch_disneypixartoystory3completeedition/DisneyPixarToyStory3CompleteEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/disneypixartoystory3completeedition/nswitch_disneypixartoystory3completeedition/DisneyPixarToyStory3CompleteEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/disneypixartoystory3completeedition/nswitch_disneypixartoystory3completeedition/DisneyPixarToyStory3CompleteEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/disneypixartoystory3completeedition/nswitch_disneypixartoystory3completeedition/DisneyPixarToyStory3CompleteEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Disney-Pixar-Toy-Story-3-Complete-Edition-3156799.html",
+        "updatedAt": "2026-12-29T21:25:43.157Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/disney-pixar-toy-story-3-complete-edition",
+        "updatedAt": "2026-12-29T21:25:43.157Z"
+      }
+    ]
+  }
+}

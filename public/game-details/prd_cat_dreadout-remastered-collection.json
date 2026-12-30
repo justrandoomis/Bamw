@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_dreadout-remastered-collection",
+  "slug": "dreadout-remastered-collection",
+  "title": "DreadOut: Remastered Collection",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:47:06.356Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Digital Happiness",
+    "publisher": "SOFT SOURCE",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Other"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dreadout-remastered-collection-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-01-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.7 GB",
+    "downloadSizeGb": 5.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dreadoutremasteredcollection/2x1_DreadOutRemasteredCollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dreadoutremasteredcollection/nswitchds_dreadoutremasteredcollection/DreadOutRemasteredCollection_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dreadoutremasteredcollection/nswitchds_dreadoutremasteredcollection/DreadOutRemasteredCollection_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dreadoutremasteredcollection/nswitchds_dreadoutremasteredcollection/DreadOutRemasteredCollection_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dreadoutremasteredcollection/nswitchds_dreadoutremasteredcollection/DreadOutRemasteredCollection_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dreadoutremasteredcollection/nswitchds_dreadoutremasteredcollection/DreadOutRemasteredCollection_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dreadoutremasteredcollection/nswitchds_dreadoutremasteredcollection/DreadOutRemasteredCollection_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jtc210uu82gw4jfunzt4.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085606/Video/82cc0ab5fa4e201ad6fd0ba49fd479ba7e57ee79608d8fc976a28ce9f4cc0a2e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085606/Video/82cc0ab5fa4e201ad6fd0ba49fd479ba7e57ee79608d8fc976a28ce9f4cc0a2e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/DreadOut-Remastered-Collection-2729353.html",
+        "updatedAt": "2026-12-29T19:29:38.176Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dreadout-remastered-collection-switch/",
+        "updatedAt": "2026-12-29T19:29:38.176Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dreadout-remastered-collection",
+        "updatedAt": "2026-12-29T19:29:38.176Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (ZH)",
+        "nameEn": "GameTDB sleeve (ZH)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/ZH/BK37A.jpg",
+        "updatedAt": "2026-12-29T23:47:06.356Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dreadoutremasteredcollection/1x1_DreadOutRemasteredCollection_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BK37A-ZH-3f9a4074162b.jpg"
+  }
+}

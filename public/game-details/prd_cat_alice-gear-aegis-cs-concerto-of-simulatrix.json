@@ -1,0 +1,174 @@
+{
+  "id": "prd_cat_alice-gear-aegis-cs-concerto-of-simulatrix",
+  "slug": "alice-gear-aegis-cs-concerto-of-simulatrix",
+  "title": "Alice Gear Aegis CS: Concerto of Simulatrix",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:13:28.969Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Pyramid, Inc.",
+    "publisher": "PQube",
+    "genres": [
+      "Action",
+      "Fighting",
+      "Arcade"
+    ],
+    "completionMain": 1.5,
+    "completionExtras": 5.5,
+    "completionAll": 44,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/alice-gear-aegis-cs-concerto-of-simulatrix-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-03-16",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "numberOfPlayers": "Single System (1), Local Wireless (2-6), Online (2-6)",
+    "mpLocalPlayers": "2-6",
+    "mpOnlinePlayers": "2-6",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_AliceGearAegisCsConcertoOfSimulatrix_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_alicegearaegiscsconcertoofsimulatrix/NSwitch_AliceGearAegisCsConcertoOfSimulatrix_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_alicegearaegiscsconcertoofsimulatrix/NSwitch_AliceGearAegisCsConcertoOfSimulatrix_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_alicegearaegiscsconcertoofsimulatrix/NSwitch_AliceGearAegisCsConcertoOfSimulatrix_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_alicegearaegiscsconcertoofsimulatrix/NSwitch_AliceGearAegisCsConcertoOfSimulatrix_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_alicegearaegiscsconcertoofsimulatrix/NSwitch_AliceGearAegisCsConcertoOfSimulatrix_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_alicegearaegiscsconcertoofsimulatrix/NSwitch_AliceGearAegisCsConcertoOfSimulatrix_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053731/324ed1305ac6b57a2de3d1cc849f37c56378ec859af9ee52b3735f5ac0e29e40",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053731/01671c2e53e8bf533d57f38142c5cfa459adf0eebc89b2475023a3962c164ec7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053731/d3c391d7bf4f3458939f69f79d950cc59ad2746d833f4fd09a61235653ca2fea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053731/41117f78199cfffe1c13ba98ca00859327878dea7a47227321e79d5b6eeffc00",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053731/c9edae38aa38d56234ef28d32e93e67491a8107dde06622236d923bb1adcc32a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000053731/Video/570c33fb7e1ade7d13accf09e079468dbb2bd7f419a69f982dd7f219c5bedcc4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000053731/Video/570c33fb7e1ade7d13accf09e079468dbb2bd7f419a69f982dd7f219c5bedcc4.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000053731/Video/67a83ae5a02c0ebf14adacd674ec5e016f6dc5af2d8d28d9c03a33e2838a977e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000053731/Video/67a83ae5a02c0ebf14adacd674ec5e016f6dc5af2d8d28d9c03a33e2838a977e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Alice-Gear-Aegis-CS-Concerto-of-Simulatrix-2304055.html",
+        "updatedAt": "2026-12-29T20:58:04.750Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/alice-gear-aegis-cs-concerto-of-simulatrix-switch/",
+        "updatedAt": "2026-12-29T20:58:04.750Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/alice-gear-aegis-cs-concerto-of-simulatrix",
+        "updatedAt": "2026-12-29T20:58:04.750Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A5HQC.jpg",
+        "updatedAt": "2026-12-30T00:13:28.969Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Alice Gear Aegis CS Concerto of Simulatrix DLC Costumes"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_AliceGearAegisCsConcertoOfSimulatrix_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_AliceGearAegisCsConcertoOfSimulatrix_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A5HQC-US-d2564a3ad6e7.jpg"
+  }
+}

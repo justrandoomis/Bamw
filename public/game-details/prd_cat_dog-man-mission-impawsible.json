@@ -1,0 +1,149 @@
+{
+  "id": "prd_cat_dog-man-mission-impawsible",
+  "slug": "dog-man-mission-impawsible",
+  "title": "Dog Man: Mission Impawsible",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:38:39.136Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Floor 84 Studio",
+    "publisher": "Mindscape",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "Arcade"
+    ],
+    "completionExtras": 6.5,
+    "completionAll": 8.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dog-man-mission-impawsible-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-12-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Dutch, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Dutch, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.3 GB",
+    "downloadSizeGb": 1.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      },
+      {
+        "value": "معارك الزعماء",
+        "valueEn": "Boss battles"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dogmanmissionimpawsible/2x1_DogManMissionImpawsible_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dogmanmissionimpawsible/nswitch_dogmanmissionimpawsible/DogManMissionImpawsible_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dogmanmissionimpawsible/nswitch_dogmanmissionimpawsible/DogManMissionImpawsible_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dogmanmissionimpawsible/nswitch_dogmanmissionimpawsible/DogManMissionImpawsible_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dogmanmissionimpawsible/nswitch_dogmanmissionimpawsible/DogManMissionImpawsible_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dogmanmissionimpawsible/nswitch_dogmanmissionimpawsible/DogManMissionImpawsible_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dogmanmissionimpawsible/nswitch_dogmanmissionimpawsible/DogManMissionImpawsible_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000085738/c263574f3ef7673c879fe778f47fcf84bdba15e25e808c17a557d233af73345e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000085738/fe3f9277818b990fa8a31ded5777f01b3bad1428da48fa0592da97e5e3717e33",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/l0hkowqnysa0noqnnj1p.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/l0hkowqnysa0noqnnj1p.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085738/Video/b0ef1091ad3c0fee5e6b9f5b13f355cef1362382c2669c6074d1deaddd5dd630.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085738/Video/b0ef1091ad3c0fee5e6b9f5b13f355cef1362382c2669c6074d1deaddd5dd630.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085738/Video/9f99c810ffa87944c285995366b2e569a4c9b22e02e2f58b5dc2a2102eba0369.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085738/Video/9f99c810ffa87944c285995366b2e569a4c9b22e02e2f58b5dc2a2102eba0369.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Dog-Man-Mission-Impawsible-2665382.html",
+        "updatedAt": "2026-12-29T19:16:29.736Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dog-man-mission-impawsible-switch/",
+        "updatedAt": "2026-12-29T19:16:29.736Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dog-man-mission-impawsible",
+        "updatedAt": "2026-12-29T19:16:29.736Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/dogmanmissionimpawsible/1x1_DogManMissionImpawsible_image500w.jpg"
+  }
+}

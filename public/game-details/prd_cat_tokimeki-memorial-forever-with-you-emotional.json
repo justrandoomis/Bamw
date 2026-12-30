@@ -1,0 +1,19 @@
+{
+  "id": "prd_cat_tokimeki-memorial-forever-with-you-emotional",
+  "slug": "tokimeki-memorial-forever-with-you-emotional",
+  "title": "Tokimeki Memorial: forever with you – Emotional",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:31:53.545Z",
+  "origin": "matched",
+  "patch": {
+    "releaseDate": "2025-05-08",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/tokimeki-memorial-forever-with-you-emotional",
+        "updatedAt": "2026-12-29T19:31:53.545Z"
+      }
+    ]
+  }
+}

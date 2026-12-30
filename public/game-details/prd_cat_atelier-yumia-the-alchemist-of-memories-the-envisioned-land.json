@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_atelier-yumia-the-alchemist-of-memories-the-envisioned-land",
+  "slug": "atelier-yumia-the-alchemist-of-memories-the-envisioned-land",
+  "title": "Atelier Yumia: The Alchemist of Memories & the Envisioned Land",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:33:42.209Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO AMERICA",
+    "genres": [
+      "Action",
+      "Role-Playing"
+    ],
+    "completionMain": 31,
+    "completionExtras": 51,
+    "completionAll": 62,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Russian",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122665/f277d66e74cd9dd200c16cf1007ec214955120012b120680ad797033ab36c6e3",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122665/0421b0499189575a1cdd5b718219da60f2dda0e9c94ee3e80b6a290acc63021c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122665/b2929d1401222eb8f82be52b9521f6983b9e114b6d6c7d2e8ef6d11bef129a6a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122665/f4fff8a3a0839ffcd575bab05e79b6b38190574500e9ebf2d68b490d49fbc6b0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122665/9d9fe2e2b0a14c90fe4c802470c8007f01990a55e596100123c2bbf7e985fd7d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000122665/c83401d9a7af6d58247ac6aff78b92a72c9ec558c5dd0be640813c300558a407",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/atelier-yumia-the-alchemist-of-memories-and-the-envisioned-land",
+        "updatedAt": "2026-12-29T19:12:32.069Z"
+      }
+    ]
+  }
+}

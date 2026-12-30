@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_commandos-2-hd-remaster",
+  "slug": "commandos-2-hd-remaster",
+  "title": "Commandos 2: HD Remaster",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:56:57.418Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Yippee! Entertainment",
+    "publisher": "KalypsoMediaGroup",
+    "genres": [
+      "Strategy"
+    ],
+    "releaseDate": "2020-12-04",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "2.24 GB",
+    "downloadSizeGb": 2.2431640625,
+    "product_code": "HACPAXNYA",
+    "nintendoGameCode": "HACPAXNYA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/commandos-2-hd-remaster-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "British English, French, German, Italian, Spanish, Russian",
+    "languages": "British English, French, German, Italian, Spanish, Russian",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028697/c23decfea26c3113f914eb37c5fa641e5625acee715171a59e56640d8bde26a9",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028697/d94d7348266f690ebfbbbc3b9f1587ffb9b2a32a4b9887099cd109d537ba61df",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028697/4082b3fdd866c6032632f80b8a7610fd89b7199cf160453f9debd1ba09074643",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028697/5d1dcfa50072ded256c20345ac6494782ccfcdd12c0530392e847553f2a9a213",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028697/5d62955fa63ab84b5bb429d9b1aeaec354ac6f1e000daa2fa707220feb636510",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028697/80a3b09aadf1a4c876f0dcba2c76f5700958547d95592e7a1f6aad02ce4fde3f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000028697/f6f495a665084de971aaf3458398e98ca829af22ae7296935fd809fad8d60f91",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028697/Video/e95d9748ecd11cecb7ac425c294481aab987574c05bc7531d7b0cc32bd944837.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000028697/Video/e95d9748ecd11cecb7ac425c294481aab987574c05bc7531d7b0cc32bd944837.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/commandos-2-hd-remaster-switch/",
+        "updatedAt": "2026-12-29T19:48:25.874Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/commandos-2-hd-remaster",
+        "updatedAt": "2026-12-29T19:48:25.874Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Commandos-2-HD-Remaster-1871902.html",
+        "updatedAt": "2026-12-29T23:56:57.418Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AXNYA.jpg",
+        "updatedAt": "2026-12-29T23:56:57.418Z"
+      }
+    ],
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_Commandos2HDRemaster_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_Commandos2HDRemaster_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AXNYA-US-20c233522bac.jpg"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "prd_cat_astral-ascent",
+  "slug": "astral-ascent",
+  "title": "Astral Ascent",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:13:31.424Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Hibernian Workshop",
+    "publisher": "MP2 Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Other"
+    ],
+    "completionMain": 15.5,
+    "completionExtras": 23.5,
+    "completionAll": 50,
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-11-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.2 GB",
+    "downloadSizeGb": 2.2,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_AstralAscent_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138987/b9446c4c74b2c5d302d29e3f679ae0c7eb03209ea1632ac06720b59f6eaae548",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138987/30ff758d9e3d4d4c119e46de68a8609b574137c5d233f6e0763c95216a43440b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138987/d1c2ffcb78d58a413c99f141be6817cb486919354d89b9327719dcdf09ba2f8a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138987/c6f7c0bbb392f12018fbfe31ffaaa65c425f93447e7fc9c5159d39250f17baf2",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astralascent/NSwitchDS_AstralAscent_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_astralascent/NSwitchDS_AstralAscent_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138987/6bcc77eafe9a7df081868e300522babd3ac0d44289eeec76cd59b154997d6478",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000138987/2059886fc964f428abdb668bb1555f583cd930ff9e2bdb75c58fdb0c5a2c1339",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/bnc7qrqwir2ylqwmcidc.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Astral-Ascent-2468979.html",
+        "updatedAt": "2026-12-29T20:58:08.750Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/astral-ascent",
+        "updatedAt": "2026-12-29T20:58:08.750Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBDRUA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_AstralAscent_image500w.jpg"
+  }
+}

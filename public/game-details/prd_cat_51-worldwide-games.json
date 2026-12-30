@@ -1,0 +1,225 @@
+{
+  "id": "prd_cat_51-worldwide-games",
+  "slug": "51-worldwide-games",
+  "title": "51 Worldwide Games",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:09:45.116Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "developer": "Nintendo",
+    "genres": [
+      "Party",
+      "Board Game"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2020-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.5 GB",
+    "downloadSizeGb": 2.5,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (2-4)",
+    "mpLocalPlayers": "2-4",
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": "2-4",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_51WorldwideGames_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_51worldwidegames/NSwitch_51WorldwideGames_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/screenshots_8/NSwitch_51WorldwideGames_Screenshot_FourInARow.jpg",
+        "category": "screenshot",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/screenshots_8/NSwitch_51WorldwideGames_Screenshot_Mancala.jpg",
+        "category": "screenshot",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/screenshots_8/NSwitch_51WorldwideGames_Screenshot_YachtDice.jpg",
+        "category": "screenshot",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/screenshots_8/NSwitch_51WorldwideGames_Screenshot_MiniShogi.jpg",
+        "category": "screenshot",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/screenshots_8/NSwitch_51WorldwideGames_Screenshot_ToySoccer.jpg",
+        "category": "screenshot",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/icons_3/NSwitch_51WorldwideGames_Icons_OnlinePlay.png",
+        "category": "art",
+        "width": 241,
+        "height": 217
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/final/CI_NSwitch_51WorldwideGames_ChessView_01_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/final/CI_NSwitch_51WorldwideGames_ChessView_02_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/CI_NSwitch_51WorldwideGames_RiichiMahjong_FourConsoles.png",
+        "category": "art",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/final/CI_NSwitch_51WorldwideGames_OnlineMenus_02_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/icons_3/NSwitch_51WorldwideGames_Icons_TakeOneTheWorld.png",
+        "category": "art",
+        "width": 491,
+        "height": 346
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/icons_3/NSwitch_51WorldwideGames_Icons_FamilyPlay.png",
+        "category": "art",
+        "width": 346,
+        "height": 312
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/CI_NSwitch_51WorldwideGames_MosaicMode_Piano.png",
+        "category": "art",
+        "width": 491,
+        "height": 276
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/CI_NSwitch_51WorldwideGames_MosaicMode_Fishing.png",
+        "category": "art",
+        "width": 491,
+        "height": 276
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_51worldwidegames/CI_NSwitch_51WorldwideGames_MosaicMode_Slotcar.png",
+        "category": "art",
+        "width": 491,
+        "height": 276
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=U-WI50-Px_s",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_51WorldwideGames_image1280w.jpg",
+        "kind": "trailer"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/51-Worldwide-Games-1748086.html",
+        "updatedAt": "2026-12-29T21:08:34.262Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AS7TA.jpg",
+        "updatedAt": "2026-12-30T13:09:45.116Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAS7TA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_51WorldwideGames_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_51WorldwideGames_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AS7TA-US-61a383d08213.jpg"
+  }
+}

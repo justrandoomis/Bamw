@@ -1,0 +1,69 @@
+{
+  "id": "prd_cat_another-crab-s-treasure",
+  "slug": "another-crab-s-treasure",
+  "title": "Another Crab's Treasure",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:55:05.902Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Aggro Crab",
+    "publisher": "Aggro Crab Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Role-Playing"
+    ],
+    "completionMain": 14,
+    "completionExtras": 20,
+    "completionAll": 22.5,
+    "numberOfPlayers": "1",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132303/1c16a329192ebb69f479b0d12174d897d95fae53c7a7b8237a310137b230be1f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132303/96d387d75f0eb1fb9fb0aa3fff5d1ab70eda839e1df5fb96530e567277dc9e9e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132303/3ac257cfbed6bf0d1b5a6bb7097f80dd006e1ed7bf385146a2be1fee60edf2f1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132303/e3a63720baf655c5643e69f77e5a019fdfc56c24b507f8006e162cd22e9b38ec",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132303/f418c557c6280e1be288beb78bf3495574d0442e2ccfe3fe1853f1b98f3a1246",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000132303/578df281c17661b092abc9fdb6f241ad3a32b762b34213b3eb24dfb2573afe55",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/another-crabs-treasure",
+        "updatedAt": "2026-12-29T19:45:24.654Z"
+      }
+    ]
+  }
+}

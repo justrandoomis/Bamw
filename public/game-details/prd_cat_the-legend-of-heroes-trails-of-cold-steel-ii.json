@@ -1,0 +1,27 @@
+{
+  "id": "prd_cat_the-legend-of-heroes-trails-of-cold-steel-ii",
+  "slug": "the-legend-of-heroes-trails-of-cold-steel-ii",
+  "title": "The Legend of Heroes: Trails of Cold Steel II",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:50:09.954Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nihon Falcom",
+    "publisher": "Marvelous USA (XSEED)",
+    "genres": [
+      "Role-Playing"
+    ],
+    "completionMain": 46,
+    "completionExtras": 71,
+    "completionAll": 101.5,
+    "numberOfPlayers": "1",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-legend-of-heroes-trails-of-cold-steel-ii",
+        "updatedAt": "2026-12-29T23:50:10.060Z"
+      }
+    ]
+  }
+}

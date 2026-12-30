@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_survival-kids",
+  "slug": "survival-kids",
+  "title": "Survival Kids",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:22:20.888Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Unity",
+    "publisher": "Konami Digital Entertainment GmbH",
+    "genres": [
+      "Action",
+      "Puzzle"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/survival-kids-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.6 GB",
+    "downloadSizeGb": 2.6,
+    "numberOfPlayers": "Single System (1-2), Online (2-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-4",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/survivalkids/2x1_SurvivalKids_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/survivalkids/nswitch2_survivalkids/SurvivalKids_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/survivalkids/nswitch2_survivalkids/SurvivalKids_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/survivalkids/nswitch2_survivalkids/SurvivalKids_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/survivalkids/nswitch2_survivalkids/SurvivalKids_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/survivalkids/nswitch2_survivalkids/SurvivalKids_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/survivalkids/nswitch2_survivalkids/SurvivalKids_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ea5l3nsikvlsrhdpebcb.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095298/Video/d0993bf20116afafe2cf620aa45814acc1409c750a74ceb38989864b223d0a1b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095298/Video/d0993bf20116afafe2cf620aa45814acc1409c750a74ceb38989864b223d0a1b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Survival-Kids-2807680.html",
+        "updatedAt": "2026-12-29T19:01:20.823Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/survival-kids-switch-2/",
+        "updatedAt": "2026-12-29T19:01:20.823Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/survival-kids",
+        "updatedAt": "2026-12-29T19:01:20.823Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/survivalkids/1x1_SurvivalKids_image500w.jpg"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_against-the-storm",
+  "slug": "against-the-storm",
+  "title": "Against the Storm",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:59:21.162Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Hooded Horse",
+    "developer": "Eremite Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/against-the-storm-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-06-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/againstthestorm/2x1_AgainstTheStorm_New_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000081349/f31eb235d7bf3e3cd857930d7adda629271880ea9742ac7b5b2b9aa7af42f4ea",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/againstthestorm/nswitch_againstthestorm/AgainstTheStorm_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/againstthestorm/nswitch_againstthestorm/AgainstTheStorm_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/againstthestorm/nswitch_againstthestorm/AgainstTheStorm_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/againstthestorm/nswitch_againstthestorm/AgainstTheStorm_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/againstthestorm/nswitch_againstthestorm/AgainstTheStorm_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/againstthestorm/nswitch_againstthestorm/AgainstTheStorm_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/qdoaxd11slgnjfsfco65.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081349/Video/542125260855533ca0e30e8cfb7b77f5338d79013586e5c8976cb2ab0e073907.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081349/Video/542125260855533ca0e30e8cfb7b77f5338d79013586e5c8976cb2ab0e073907.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081349/Video/5370f10e741f053c81337c970a65dca769e350315453c7fa9a73826e3715febd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000081349/Video/5370f10e741f053c81337c970a65dca769e350315453c7fa9a73826e3715febd.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Against-the-Storm-2822877.html",
+        "updatedAt": "2026-12-29T19:53:42.152Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/against-the-storm-switch/",
+        "updatedAt": "2026-12-29T19:53:42.152Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Against the Storm - Nightwatchers"
+      },
+      {
+        "name": "Against the Storm - Keepers of the Stone"
+      }
+    ]
+  }
+}

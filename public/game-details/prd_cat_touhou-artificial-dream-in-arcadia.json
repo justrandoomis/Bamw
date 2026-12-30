@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_touhou-artificial-dream-in-arcadia",
+  "slug": "touhou-artificial-dream-in-arcadia",
+  "title": "Touhou: Artificial Dream in Arcadia",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:14:45.998Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "refint/games",
+    "developer": "Bar Holographic Otaku",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/touhou-artificial-dream-in-arcadia-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-07-03",
+    "supportedLanguages": "Japanese, English, Spanish, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "200.0 MB",
+    "downloadSizeGb": 0.1953125,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/touhouartificialdreaminarcadia/16x9_TouhouArtificialDreamInArcadia_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/touhouartificialdreaminarcadia/nswitchds_touhouartificialdreaminarcadia/TouhouArtificialDreamInArcadia_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/touhouartificialdreaminarcadia/nswitchds_touhouartificialdreaminarcadia/TouhouArtificialDreamInArcadia_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/touhouartificialdreaminarcadia/nswitchds_touhouartificialdreaminarcadia/TouhouArtificialDreamInArcadia_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/touhouartificialdreaminarcadia/nswitchds_touhouartificialdreaminarcadia/TouhouArtificialDreamInArcadia_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/touhouartificialdreaminarcadia/nswitchds_touhouartificialdreaminarcadia/TouhouArtificialDreamInArcadia_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/touhouartificialdreaminarcadia/nswitchds_touhouartificialdreaminarcadia/TouhouArtificialDreamInArcadia_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092538/606e34232c814dcb75458d03268cf4a5d491e6a6721d7990c697d85ad8b129fc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000092538/b27f364861c531785b0202d7110fbc05db44c6a9858450fe0e72ea922f09e130",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Touhou-Artificial-Dream-in-Arcadia-2867121.html",
+        "updatedAt": "2026-12-29T20:59:53.417Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/touhou-artificial-dream-in-arcadia-switch/",
+        "updatedAt": "2026-12-29T20:59:53.417Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/touhouartificialdreaminarcadia/1x1_TouhouArtificialDreamInArcadia_image500w.jpg"
+  }
+}

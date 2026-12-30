@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_the-legend-of-heroes-trails-of-cold-steel-i-kai-thors-military-academy-1204",
+  "slug": "the-legend-of-heroes-trails-of-cold-steel-i-kai-thors-military-academy-1204",
+  "title": "The Legend of Heroes: Trails of Cold Steel I Kai -Thors Military Academy 1204-",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:57.287Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Role playing"
+    ],
+    "supportedLanguages": "Japanese, Korean, Traditional Chinese",
+    "languages": "Japanese, Korean, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb97812df/products/D70010000040060/heroBanner/1166f77330e692531e82131b5f5b7054540e30187da51011662d4a17093da23d.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwaa0dbfe1/products/D70010000040060/squareHeroBanner/ac71bc9710d6f1802732e120e6f81df3b0fce92eaee051a9ffb347ce79cbbdc7.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5168ae96/products/D70010000040060/screenShot/f5c4bac98ec7cf4bef7ef877eee869c6b58fe7b6d910da501dff00f4a6271567.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwcea830c8/products/D70010000040060/screenShot/571c776514070c649d7041c0bfb4f33fef6f319c0ba52c2e8498dc51855fc343.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw6d268ef4/products/D70010000040060/screenShot/3969f898a73a229b4cd0beadc52935c956164f7e772dde45cca8e5f5158f0226.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4479aeca/products/D70010000040060/screenShot/40e3c0cbe32335c15b60c32e867b3b9ff6103e7e971be17688fc7f398cc44fde.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dweb3f5ab9/products/D70010000040060/screenShot/e0c2ac0c339bf3bdffd2c4a88e193268a2a164a2979b94cd21d63c389b80f88b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2e971eb2/products/D70010000040060/screenShot/bd69792e76e70c762f8914a8d98c3da73c7a0e750d203283cdc3fd0f20255f0a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000040060",
+        "updatedAt": "2026-12-29T22:37:08.611Z"
+      }
+    ]
+  }
+}

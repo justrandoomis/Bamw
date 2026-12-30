@@ -1,0 +1,611 @@
+{
+  "id": "prd_cat_pokemon-shining-pearl",
+  "slug": "pokemon-shining-pearl",
+  "title": "Pokémon Shining Pearl",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:23:46.884Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ILCA",
+    "publisher": "Nintendo",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pokemon-shining-pearl-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2021-11-19",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "size": "6.9 GB",
+    "downloadSizeGb": 6.9,
+    "numberOfPlayers": "Single System (1), Local Wireless (2-8), Online (1-16)",
+    "mpLocalPlayers": "2-8",
+    "mpOnlinePlayers": "1-16",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_PokemonShiningPearl_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_02.jpg",
+        "width": 1440,
+        "height": 810,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_03.jpg",
+        "width": 1440,
+        "height": 810,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_04.jpg",
+        "width": 1440,
+        "height": 810,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_05.jpg",
+        "width": 1440,
+        "height": 810,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_07.jpg",
+        "width": 1440,
+        "height": 810,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_08.jpg",
+        "width": 1440,
+        "height": 810,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_09.jpg",
+        "width": 1440,
+        "height": 810,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_grand_underground6.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_13_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_14_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_15_EN.jpg",
+        "width": 1440,
+        "height": 811,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_16_EN.jpg",
+        "width": 1440,
+        "height": 810,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_17_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemondiamondpearl/NSwitch_PokemonDiamondPearl_18_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039955/98f268a8e539178302827e8bd770a3d273d1dd18890f68f87f93589f8deb4be5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039955/62fc3af5a3307232017506346084734726ea69525df7033fff5de241e45ce0d6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000039955/78b175341f1bb0b931c39fe8641218b14cc4933070221b7f05d63e270d1602f9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pok_monswordshield/mainchar_female.png",
+        "category": "art",
+        "width": 580,
+        "height": 1023
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pok_monswordshield/mainchar_male.png",
+        "category": "art",
+        "width": 590,
+        "height": 1044
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Sinnoh_Map.jpg",
+        "category": "art",
+        "width": 1355,
+        "height": 958
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Professor.png",
+        "category": "art",
+        "width": 604,
+        "height": 1234
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_journey1_en.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_journey2.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_journey3.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_journey4.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_journey5.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_journey6.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Galactic_female.png",
+        "category": "art",
+        "width": 808,
+        "height": 1068
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Galactic_male.png",
+        "category": "art",
+        "width": 808,
+        "height": 1068
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Galactic_screenshot.jpg",
+        "category": "screenshot",
+        "width": 920,
+        "height": 517
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/bdsp_scenery.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 501
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/bdsp_cloud.png",
+        "category": "art",
+        "width": 939,
+        "height": 313
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/bdsp_turtwig_large.png",
+        "category": "art",
+        "width": 454,
+        "height": 490
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/bdsp_chimchar_large.png",
+        "category": "art",
+        "width": 454,
+        "height": 490
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/bdsp_pilup_large.png",
+        "category": "art",
+        "width": 454,
+        "height": 490
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_Shieldon.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_Glameow.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_Bidoof.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/ci_nswitch_pokemonbdsp_screenshot_hoothoot.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/ci_nswitch_pokemonbdsp_screenshot_combee.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/ci_nswitch_pokemonbdsp_screenshot_shellos.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_Magikarp.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/ci_nswitch_pokemonbdsp_screenshot_chatot.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_favourite2.jpg",
+        "category": "screenshot",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_favourite6.jpg",
+        "category": "screenshot",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/sp_palkia.png",
+        "category": "art",
+        "width": 819,
+        "height": 735
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/bdsp_underground_image.jpg",
+        "category": "art",
+        "width": 1500,
+        "height": 1061
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/bdsp_underground_explorerkit.jpg",
+        "category": "art",
+        "width": 920,
+        "height": 651
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_grand_underground1.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_grand_underground2.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_grand_underground3.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_grand_underground5.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Underground_char.png",
+        "category": "characters",
+        "width": 686,
+        "height": 1354
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Contest_PKMN1.png",
+        "category": "art",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Contest_PKMN2.png",
+        "category": "art",
+        "width": 442,
+        "height": 442
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Contest_image_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 626
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Contest_PKMN4.png",
+        "category": "art",
+        "width": 384,
+        "height": 400
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_contest_show01_en_image912w.jpg",
+        "category": "screenshot",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_contest_show02_en_image912w.jpg",
+        "category": "screenshot",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Contest_PKMN5.png",
+        "category": "art",
+        "width": 290,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Your_Style_en.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/ci_nswitch_pokemonbdsp_screenshot_outfit_boy.jpg",
+        "category": "screenshot",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/ci_nswitch_pokemonbdsp_screenshot_outfit_girl.jpg",
+        "category": "screenshot",
+        "width": 840,
+        "height": 473
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_stickers_en_image912w.jpg",
+        "category": "screenshot",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_effects1.jpg",
+        "category": "screenshot",
+        "width": 840,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_effects2.jpg",
+        "category": "screenshot",
+        "width": 840,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_effects3.jpg",
+        "category": "screenshot",
+        "width": 840,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_effects4.jpg",
+        "category": "screenshot",
+        "width": 840,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_effects5.jpg",
+        "category": "screenshot",
+        "width": 840,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_effects6.jpg",
+        "category": "screenshot",
+        "width": 840,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_effects7.jpg",
+        "category": "screenshot",
+        "width": 840,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Union_Room.jpg",
+        "category": "art",
+        "width": 820,
+        "height": 461
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Local_Room.jpg",
+        "category": "art",
+        "width": 820,
+        "height": 461
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_Screenshot_Global_Room_en_image912w.jpg",
+        "category": "screenshot",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/CI_NSwitch_PokemonBDSP_TrainersPokemon.png",
+        "category": "art",
+        "width": 1040,
+        "height": 1040
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/sp_land_of_myths_bottom.png",
+        "category": "art",
+        "width": 1404,
+        "height": 481
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/bdsp_pokemon_grassfield.jpg",
+        "category": "art",
+        "width": 1367,
+        "height": 416
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/bdsp_pokemon_grassfield_bottom.jpg",
+        "category": "art",
+        "width": 1380,
+        "height": 373
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/sp_legendary_top.jpg",
+        "category": "art",
+        "width": 1387,
+        "height": 421
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/bdsp_dark_tile.jpg",
+        "category": "art",
+        "width": 476,
+        "height": 477
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonbrilliantdiamondshiningpearl/bdsp_confetti.png",
+        "category": "art",
+        "width": 758,
+        "height": 371
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=dY8kRlA0GAE",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_PokemonShiningPearl_enGB_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039955/Video/a7e3d70fd4f98986ce8ce6f759f937450363bfb95e5d20329d33632b5df9ccef.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039955/Video/a7e3d70fd4f98986ce8ce6f759f937450363bfb95e5d20329d33632b5df9ccef.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039955/Video/d0a3ae8432cc287b1c9b456ab5b40816b5118317485479b6602a5e5206a77c2f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000039955/Video/d0a3ae8432cc287b1c9b456ab5b40816b5118317485479b6602a5e5206a77c2f.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Pokemon-Shining-Pearl-1930567.html",
+        "updatedAt": "2026-12-29T22:29:55.721Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pokemon-shining-pearl-switch/",
+        "updatedAt": "2026-12-29T22:29:55.721Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/pokemon-shining-pearl",
+        "updatedAt": "2026-12-29T22:29:55.721Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AX7RA.jpg",
+        "updatedAt": "2026-12-30T13:23:46.884Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAX7RA",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonShiningPearl_enGB_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AX7RA-US-d00f1b4bdd4b.jpg"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "prd_cat_harry-potter-quidditch-champions",
+  "slug": "harry-potter-quidditch-champions",
+  "title": "Harry Potter: Quidditch Champions",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:08:14.189Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Unbroken Studios",
+    "publisher": "WB Games",
+    "genres": [
+      "Action",
+      "Sports"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/harry-potter-quidditch-champions-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-11-08",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "size": "16.1 GB",
+    "downloadSizeGb": 16.1,
+    "numberOfPlayers": "Single System (1), Online (1-12)",
+    "mpOnlinePlayers": "1-12",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يتطلّب اللعب اتصالًا بالإنترنت؟",
+        "qEn": "Do I need an internet connection?",
+        "a": "تدرج نينتندو الاتصال بالإنترنت ضمن متطلبات هذا الإصدار.",
+        "aEn": "Nintendo lists an internet connection as a requirement for this release."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/harrypotterquidditchchampions_1/2x1_HarryPotterQuidditchChampions_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/harrypotterquidditchchampions_1/nswitch_harrypotterquidditchchampions/HarryPotterQuidditchChampions_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/harrypotterquidditchchampions_1/nswitch_harrypotterquidditchchampions/HarryPotterQuidditchChampions_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/harrypotterquidditchchampions_1/nswitch_harrypotterquidditchchampions/HarryPotterQuidditchChampions_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/harrypotterquidditchchampions_1/nswitch_harrypotterquidditchchampions/HarryPotterQuidditchChampions_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/harrypotterquidditchchampions_1/nswitch_harrypotterquidditchchampions/HarryPotterQuidditchChampions_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Harry-Potter-Quidditch-Champions-2691846.html",
+        "updatedAt": "2026-12-29T21:06:42.916Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/harry-potter-quidditch-champions-switch/",
+        "updatedAt": "2026-12-29T21:06:42.916Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/harry-potter-quidditch-champions",
+        "updatedAt": "2026-12-29T21:06:42.916Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Harry Potter: Quidditch Champions Deluxe Pack"
+      },
+      {
+        "name": "Harry Potter Quidditch Champions - Firebolt Supreme Broom Skin"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/harrypotterquidditchchampions_1/1x1_HarryPotterQuidditchChampions_image500w.jpg"
+  }
+}

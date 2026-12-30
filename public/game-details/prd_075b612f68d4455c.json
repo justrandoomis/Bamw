@@ -1,0 +1,127 @@
+{
+  "id": "prd_075b612f68d4455c",
+  "slug": "sonic-x-shadow-generations-switch1",
+  "title": "Sonic X Shadow Generations",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:54:49.495Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SONIC TEAM",
+    "publisher": "SEGA",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 6.5,
+    "completionExtras": 11.5,
+    "completionAll": 29,
+    "releaseDate": "2024-10-25",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1",
+    "size": "14.68 GB",
+    "downloadSizeGb": 14.68359375,
+    "product_code": "HACPBDZZA",
+    "nintendoGameCode": "HACPBDZZA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sonic-x-shadow-generations-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000069536/62d840ef779d25a962d0a7710a5b3e46e27df886bcfba7997ee65395da7efaac",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000069536/077ef07564abf3e771c7ed4338218fabdc99e3048f7a3304b33109870a6bb97b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000069536/b4800c5a6a5ddea4a92671ec64b19f105623320accda74f17857c35d133e39f9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000069536/eedf5a2f7aabf4b30256ed05930168b48c52645fb1b919dabc5bbd6b3a545dbf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000069536/2c96ea0ef8e676dfe4e68965a24d5a89837f0ee3f25093cf6adb6f37e3fe0ef4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000069536/49790de1ccce070ac2ea82ff8765e751d80e8df40d9b1dd3e291d16561d11cda",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000069536/bbb29b9fb263a9f5603f3c18617097b4a99a3c870aeed5b0b64d52c493eb9290",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sonic-x-shadow-generations-switch/",
+        "updatedAt": "2026-12-29T18:38:04.269Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sonic-x-shadow-generations",
+        "updatedAt": "2026-12-29T18:38:04.269Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BDZZA.jpg",
+        "updatedAt": "2026-12-29T22:54:49.495Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "SONIC X SHADOW GENERATIONS: Sonic the Hedgehog 3 Movie Pack"
+      },
+      {
+        "name": "SONIC X SHADOW GENERATIONS Digital Deluxe Edition Content Pack"
+      },
+      {
+        "name": "SONIC X SHADOW GENERATIONS Digital Deluxe Upgrade"
+      },
+      {
+        "name": "SONIC X SHADOW GENERATIONS Sonic Adventure Skin"
+      },
+      {
+        "name": "SONIC X SHADOW GENERATIONS Sonic Jam Skin"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BDZZA-US-d0f37f924d93.jpg"
+  }
+}

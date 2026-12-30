@@ -1,0 +1,141 @@
+{
+  "id": "prd_4f6d24813e3d48f6",
+  "slug": "luigis-mansion-2-hd",
+  "title": "Luigi's Mansion 2 HD",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:55:32.912Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 14,
+    "completionExtras": 17.5,
+    "completionAll": 28.5,
+    "releaseDate": "2024-06-27",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "Single System (1), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "3.00 GB",
+    "downloadSizeGb": 2.9970703125,
+    "product_code": "HACPBANRA",
+    "nintendoGameCode": "HACPBANRA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/luigis-mansion-2-hd-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Canadian French, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072954/00eac347ef3029bfe156b030be64c0274cd5dea1df4df57b12855c823ef7deb4",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072954/652f333aaab298f3de83048fcf791e9d131706567aecb671fa1929279917c07a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072954/8d8dba5d2121a9094f44a08edfdb9191c7e1a7f6149e6dc9dd605c81f3e45410",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072954/ab133185dbf82879f51ce779118baf6fab63367475d85d952e9b2276fe3045e3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072954/a6220defbe9e76bbf48ca7251f79c58848d857a42589c111669583cc097be25e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072954/badb27bc4023faa8e686bdd4c5152aedb57a262cd37a3aa4c61f2cb442ad1f72",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000072954/a88d2557b10e6c8d3b3132b6261c7679297114c0015ebae0f1da755108bc5a59",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072954/Video/8f22d2a81e94c70b39d694123f1a5b37a7cee2e2ff67569d352b87eee0fb9130.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072954/Video/8f22d2a81e94c70b39d694123f1a5b37a7cee2e2ff67569d352b87eee0fb9130.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072954/Video/cef0db8691f10073f20b548df24be4ca38f628560410c8f731f593bfcf2c3663.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072954/Video/cef0db8691f10073f20b548df24be4ca38f628560410c8f731f593bfcf2c3663.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072954/Video/f528c91948c98a2114539066b6ea8b366dff066cb00a27ea9a77378fd5ee4121.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072954/Video/f528c91948c98a2114539066b6ea8b366dff066cb00a27ea9a77378fd5ee4121.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072954/Video/db61441fc420d3ad364d19db584e3086148573f3e62aa769ff552e3e3dec5ab3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000072954/Video/db61441fc420d3ad364d19db584e3086148573f3e62aa769ff552e3e3dec5ab3.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/luigis-mansion-2-hd-switch/",
+        "updatedAt": "2026-12-29T18:38:41.937Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/luigis-mansion-2-hd",
+        "updatedAt": "2026-12-29T18:38:41.937Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BANRA.jpg",
+        "updatedAt": "2026-12-29T22:55:32.912Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BANRA-US-9cb791b824d7.jpg"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "prd_cat_trails-in-the-sky-1st-chapter-nintendo-switch-2-edition",
+  "slug": "trails-in-the-sky-1st-chapter-nintendo-switch-2-edition",
+  "title": "Trails in the Sky 1st Chapter: Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:26:35.419Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "GungHo America",
+    "developer": "Nihon Falcom",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/trails-in-the-sky-1st-chapter-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-09-19",
+    "supportedLanguages": "English, Spanish, French, German",
+    "languages": "English, Spanish, French, German",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "17.4 GB",
+    "downloadSizeGb": 17.4,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/trailsinthesky1stchapternintendoswitch2edition_1/16x9_TrailsInTheSky1stChapterNintendoSwitch2Edition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/trailsinthesky1stchapternintendoswitch2edition_1/nswitch2_trailsinthesky1stchapternintendoswitch2edition_1/TrailsInTheSky1stChapterNintendoSwitch2Edition_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/trailsinthesky1stchapternintendoswitch2edition_1/nswitch2_trailsinthesky1stchapternintendoswitch2edition_1/TrailsInTheSky1stChapterNintendoSwitch2Edition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/trailsinthesky1stchapternintendoswitch2edition_1/nswitch2_trailsinthesky1stchapternintendoswitch2edition_1/TrailsInTheSky1stChapterNintendoSwitch2Edition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/trailsinthesky1stchapternintendoswitch2edition_1/nswitch2_trailsinthesky1stchapternintendoswitch2edition_1/TrailsInTheSky1stChapterNintendoSwitch2Edition_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000106034/5abde926e2b70279171a5f8fa12df9713305873631f76258888f5c0299dbd32d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000106034/94eda61a8a7bc1fb9b1b55a687f32fb4d4c817724c821a00d6517bc699df5074",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000106034/5be01c1815c2f6ea3a8b9de22952619d58ac0937ccdfe73fc97bfa280ce58bac",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000106034/ca57994cf968a8fe2038dcea706d4e3df0cd2b3dc9b2aba6b98f2e6a29628266",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Trails-in-the-Sky-1st-Chapter-Nintendo-Switch-2-Edition-2921445.html",
+        "updatedAt": "2026-12-29T22:38:57.783Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/trails-in-the-sky-1st-chapter-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:38:57.783Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "prd_cat_kunitsu-gami-path-of-the-goddess",
+  "slug": "kunitsu-gami-path-of-the-goddess",
+  "title": "Kunitsu-Gami: Path of the Goddess",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:50:50.360Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM CO., LTD.",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Action",
+      "Strategy",
+      "Other"
+    ],
+    "completionMain": 16.5,
+    "completionExtras": 21.5,
+    "completionAll": 36,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/kunitsu-gami-path-of-the-goddess-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "10.2 GB",
+    "downloadSizeGb": 10.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kunitsugamipathofthegoddess/2x1_KunitsuGamiPathOfTheGoddess_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kunitsugamipathofthegoddess/nswitch2_kunitsugamipathofthegoddess/KunitsuGamiPathOfTheGoddess_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kunitsugamipathofthegoddess/nswitch2_kunitsugamipathofthegoddess/KunitsuGamiPathOfTheGoddess_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kunitsugamipathofthegoddess/nswitch2_kunitsugamipathofthegoddess/KunitsuGamiPathOfTheGoddess_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kunitsugamipathofthegoddess/nswitch2_kunitsugamipathofthegoddess/KunitsuGamiPathOfTheGoddess_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kunitsugamipathofthegoddess/nswitch2_kunitsugamipathofthegoddess/KunitsuGamiPathOfTheGoddess_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/kunitsugamipathofthegoddess/nswitch2_kunitsugamipathofthegoddess/KunitsuGamiPathOfTheGoddess_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095325/Video/f0ca740a25390565030f047f1be6c362d999ce8a7bc2937851f37a908ded974b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095325/Video/f0ca740a25390565030f047f1be6c362d999ce8a7bc2937851f37a908ded974b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Kunitsu-Gami-Path-of-the-Goddess-2807503.html",
+        "updatedAt": "2026-12-29T18:30:32.544Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/kunitsu-gami-path-of-the-goddess-switch-2/",
+        "updatedAt": "2026-12-29T18:30:32.544Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kunitsu-gami-path-of-the-goddess",
+        "updatedAt": "2026-12-29T18:30:32.544Z"
+      }
+    ]
+  }
+}

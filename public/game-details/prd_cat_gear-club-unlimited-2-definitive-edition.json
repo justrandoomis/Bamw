@@ -1,0 +1,69 @@
+{
+  "id": "prd_cat_gear-club-unlimited-2-definitive-edition",
+  "slug": "gear-club-unlimited-2-definitive-edition",
+  "title": "Gear.Club Unlimited 2 - Definitive Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:29:00.031Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Microids",
+    "genres": [
+      "Racing"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-12-02",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.8 GB",
+    "downloadSizeGb": 4.8,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-8), Online (2-8)",
+    "mpLocalPlayers": "2-8",
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": "2-8",
+    "features": [
+      {
+        "value": "طور المسيرة المهنية",
+        "valueEn": "Career mode"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_GearClubUnlimited2DefinitiveEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_gearclubunlimited2definitiveedition/NSwitch_GearClubUnlimited2DefinitiveEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_gearclubunlimited2definitiveedition/NSwitch_GearClubUnlimited2DefinitiveEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_gearclubunlimited2definitiveedition/NSwitch_GearClubUnlimited2DefinitiveEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Gear-Club-Unlimited-2-Definitive-Edition-2083692.html",
+        "updatedAt": "2026-12-29T22:44:25.180Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/gear-club-unlimited-2-definitive-edition",
+        "updatedAt": "2026-12-29T22:44:25.180Z"
+      }
+    ],
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_GearClubUnlimited2DefinitiveEdition_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_GearClubUnlimited2DefinitiveEdition_image500w.jpg"
+  }
+}

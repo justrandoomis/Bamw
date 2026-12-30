@@ -1,0 +1,94 @@
+{
+  "id": "prd_cat_the-elder-scrolls-v-skyrim-anniversary-edition",
+  "slug": "the-elder-scrolls-v-skyrim-anniversary-edition",
+  "title": "The Elder Scrolls V: Skyrim Anniversary Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:53:42.230Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Bethesda Game Studios",
+    "publisher": "Bethesda",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 37.5,
+    "completionExtras": 100.5,
+    "completionAll": 171.5,
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-12-09",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "53.2 GB",
+    "downloadSizeGb": 53.2,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theelderscrollsvskyrimanniversaryedition/16x9_TheElderScrollsVSkyrimAnniversaryEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theelderscrollsvskyrimanniversaryedition/nswitch2_theelderscrollsvskyrimanniversaryedition/TheElderScrollsVSkyrimAnniversaryEdition_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theelderscrollsvskyrimanniversaryedition/nswitch2_theelderscrollsvskyrimanniversaryedition/TheElderScrollsVSkyrimAnniversaryEdition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theelderscrollsvskyrimanniversaryedition/nswitch2_theelderscrollsvskyrimanniversaryedition/TheElderScrollsVSkyrimAnniversaryEdition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theelderscrollsvskyrimanniversaryedition/nswitch2_theelderscrollsvskyrimanniversaryedition/TheElderScrollsVSkyrimAnniversaryEdition_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theelderscrollsvskyrimanniversaryedition/nswitch2_theelderscrollsvskyrimanniversaryedition/TheElderScrollsVSkyrimAnniversaryEdition_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theelderscrollsvskyrimanniversaryedition/nswitch2_theelderscrollsvskyrimanniversaryedition/TheElderScrollsVSkyrimAnniversaryEdition_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000103193/877990dc623b7ea6eac65a01d1376895e4c2fb1a7b930efdce512616eff53dbb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/The-Elder-Scrolls-V-Skyrim-Anniversary-Edition-2983914.html",
+        "updatedAt": "2026-12-29T18:36:15.883Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-elder-scrolls-v-skyrim-anniversary-edition",
+        "updatedAt": "2026-12-29T18:36:15.883Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/theelderscrollsvskyrimanniversaryedition/1x1_TheElderScrollsVSkyrimAnniversaryEdition_image500w.jpg"
+  }
+}

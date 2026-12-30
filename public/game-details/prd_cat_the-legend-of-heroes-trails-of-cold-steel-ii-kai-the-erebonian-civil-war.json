@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_the-legend-of-heroes-trails-of-cold-steel-ii-kai-the-erebonian-civil-war",
+  "slug": "the-legend-of-heroes-trails-of-cold-steel-ii-kai-the-erebonian-civil-war",
+  "title": "The Legend of Heroes: Trails of Cold Steel II Kai -The Erebonian Civil War-",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:57.631Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Role playing"
+    ],
+    "supportedLanguages": "Japanese, Korean, Traditional Chinese",
+    "languages": "Japanese, Korean, Traditional Chinese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw435e66ee/products/D70010000040396/heroBanner/f9e20a1b513095d7196e0837712dbba27b23c2d8846d79345bfbfd249a6dc10f.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw0c334aab/products/D70010000040396/squareHeroBanner/bb8791a6f24cdb7ce9fb52f2ce5066648ecac1697b2582f5818ee4b23b2c5c36.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwff23e76f/products/D70010000040396/screenShot/1c5cf5b395150d026f8fb783e2794dfbdc0fee9feb96cd3a9c30e84d37e38ca2.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4ade3ebe/products/D70010000040396/screenShot/85c201b4a538ac9645307d592e5fe54f41c1149fb956a41b2af5d62e8a410640.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw89a531e0/products/D70010000040396/screenShot/6315fa9b9681bad58508dcb4067a13f140655c2f174e1563a2886f066b1983d3.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwf3c02726/products/D70010000040396/screenShot/d34fd89cf79548dbac12347864dfce435636f48bc98ab0f3f159beebf887dbf4.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwdbad53ac/products/D70010000040396/screenShot/caf1f64c4bc8bbb207f1653999a704766f6beb0712214811c01879f7305bf8ef.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw2cb059b5/products/D70010000040396/screenShot/2f3a47d91803a062e489d7e6516e6b766ed008ccce6a1706028215014ceb942b.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000040396",
+        "updatedAt": "2026-12-29T22:37:17.310Z"
+      }
+    ]
+  }
+}

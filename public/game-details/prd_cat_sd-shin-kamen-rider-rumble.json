@@ -1,0 +1,25 @@
+{
+  "id": "prd_cat_sd-shin-kamen-rider-rumble",
+  "slug": "sd-shin-kamen-rider-rumble",
+  "title": "SD Shin Kamen Rider: Rumble",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:18:17.189Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "NatsumeAtari",
+    "publisher": "Bandai Namco Entertainment",
+    "releaseDate": "2023-03-22",
+    "genres": [
+      "Action",
+      "Casual"
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sd-shin-kamen-rider-rumble",
+        "updatedAt": "2026-12-29T19:18:17.189Z"
+      }
+    ]
+  }
+}

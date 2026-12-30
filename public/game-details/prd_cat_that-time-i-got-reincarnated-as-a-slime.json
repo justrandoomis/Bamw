@@ -1,0 +1,181 @@
+{
+  "id": "prd_cat_that-time-i-got-reincarnated-as-a-slime",
+  "slug": "that-time-i-got-reincarnated-as-a-slime",
+  "title": "That Time I Got Reincarnated as a Slime",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:42:41.914Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ZOC",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 15,
+    "completionExtras": 20.5,
+    "completionAll": 22,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/that-time-i-got-reincarnated-as-a-slime-isekai-chronicles-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-08-07",
+    "supportedLanguages": "English, French, German",
+    "languages": "English, French, German",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "5.9 GB",
+    "downloadSizeGb": 5.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "dlc": [
+      {
+        "name": "That Time I Got Reincarnated as a Slime ISEKAI Chronicles - Bonus Side Quest Collection: Commemorative Statues"
+      },
+      {
+        "name": "That Time I Got Reincarnated as a Slime ISEKAI Chronicles - Bonus Side Quest Collection: Shopping"
+      },
+      {
+        "name": "That Time I Got Reincarnated as a Slime ISEKAI Chronicles - Bonus Side Quest Collection: Remembering Shizu"
+      },
+      {
+        "name": "That Time I Got Reincarnated as a Slime ISEKAI Chronicles - DLC 1: A Strange Fate"
+      },
+      {
+        "name": "That Time I Got Reincarnated as a Slime ISEKAI Chronicles - DLC 2: The Fairy Queen's Labyrinth"
+      },
+      {
+        "name": "That Time I Got Reincarnated as a Slime ISEKAI Chronicles - DLC 3: Martial Arts Tournament"
+      },
+      {
+        "name": "That Time I Got Reincarnated as a Slime ISEKAI Chronicles - Season Pass"
+      },
+      {
+        "name": "That Time I Got Reincarnated as a Slime ISEKAI Chronicles - New Adventurer's Starter Kit"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_ThatTimeIGotReincarnatedAsASlimeIsekaiChronicles_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thattimeigotreincarnatedasaslimeisekaichronicles/NSwitchDS_ThatTimeIGotReincarnatedAsASlimeIsekaiChronicles_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thattimeigotreincarnatedasaslimeisekaichronicles/NSwitchDS_ThatTimeIGotReincarnatedAsASlimeIsekaiChronicles_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thattimeigotreincarnatedasaslimeisekaichronicles/NSwitchDS_ThatTimeIGotReincarnatedAsASlimeIsekaiChronicles_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thattimeigotreincarnatedasaslimeisekaichronicles/NSwitchDS_ThatTimeIGotReincarnatedAsASlimeIsekaiChronicles_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thattimeigotreincarnatedasaslimeisekaichronicles/NSwitchDS_ThatTimeIGotReincarnatedAsASlimeIsekaiChronicles_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_thattimeigotreincarnatedasaslimeisekaichronicles/NSwitchDS_ThatTimeIGotReincarnatedAsASlimeIsekaiChronicles_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062352/8edce2ff9e5226ed7bbde4d1dc2b208d85cfe2df62c300b5112e2dcbab6a1385",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062352/892a3d52aee6016d12cac609df030d7c62dc5920cfae7549251e657950fbc6d6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062352/e8b7bca637451199a252dada5dabf55cc3b002723dcaeb6286856b350710d8c1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062352/1b7fe3152539414eaf39f1406d91946b47b15a92381d5929816bee80beb608f6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000062352/2c2750d38cdbdd0b1741e45603c0628425e2a1efb5e9f4f3e81ac578c76d4f85",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062352/Video/b38e0e9a8178265a473cbb71cfb255359c2980bd9d581ea588395d5096f209c0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062352/Video/b38e0e9a8178265a473cbb71cfb255359c2980bd9d581ea588395d5096f209c0.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062352/Video/f04df45c80f797d1b3c24ae477db66c4ba9c4ec889167c65ac980ce0b51ddee6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000062352/Video/f04df45c80f797d1b3c24ae477db66c4ba9c4ec889167c65ac980ce0b51ddee6.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/That-Time-I-Got-Reincarnated-as-a-Slime-ISEKAI-Chronicles-2601365.html",
+        "updatedAt": "2026-12-30T13:42:42.137Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/that-time-i-got-reincarnated-as-a-slime-isekai-chronicles-switch/",
+        "updatedAt": "2026-12-30T13:42:42.137Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/that-time-i-got-reincarnated-as-a-slime-isekai-chronicles",
+        "updatedAt": "2026-12-30T13:42:42.137Z"
+      }
+    ]
+  }
+}

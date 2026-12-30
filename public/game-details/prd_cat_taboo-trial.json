@@ -1,0 +1,164 @@
+{
+  "id": "prd_cat_taboo-trial",
+  "slug": "taboo-trial",
+  "title": "Taboo Trial",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:48:09.285Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Cat Shine",
+    "publisher": "Happy Player",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 1.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/taboo-trial-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-07-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "8.7 GB",
+    "downloadSizeGb": 8.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_TabooTrial_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tabootrial/NSwitchDS_TabooTrial_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tabootrial/NSwitchDS_TabooTrial_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tabootrial/NSwitchDS_TabooTrial_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tabootrial/NSwitchDS_TabooTrial_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tabootrial/NSwitchDS_TabooTrial_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_tabootrial/NSwitchDS_TabooTrial_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079603/2b7a3093da30823dfc54ffbd6e1793ff0c6d59363b5d86cce770e19a1cb13a29",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079603/933a0af2a72a793fea2cb8717dde8d661d871631354a2a8f837f9fab9bffc554",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000079603/8297315db0830bef22b160db0d269a63aadd0ff8889412561553c14ca78e6fed",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/zxmf2okmzwsxebhswifp.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/bbbzigkyc9b2lz34butj.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079603/Video/06ee99baa6f3d52636879363dacb1a56fc2cc4f5fad035f5f0034c9133a8064f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079603/Video/06ee99baa6f3d52636879363dacb1a56fc2cc4f5fad035f5f0034c9133a8064f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079603/Video/483b92a64918e01d1aadc59f70cb52bca74280894f14542b336250a8b19e2946.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000079603/Video/483b92a64918e01d1aadc59f70cb52bca74280894f14542b336250a8b19e2946.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Taboo-Trial-2581688.html",
+        "updatedAt": "2026-12-29T19:31:55.759Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/taboo-trial-switch/",
+        "updatedAt": "2026-12-29T19:31:55.759Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/taboo-trial",
+        "updatedAt": "2026-12-29T19:31:55.759Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "New Character: Rossweisse"
+      },
+      {
+        "name": "New Character: Hildr"
+      },
+      {
+        "name": "New Character:Skuld"
+      },
+      {
+        "name": "New Character: Skadi"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TabooTrial_image500w.jpg"
+  }
+}

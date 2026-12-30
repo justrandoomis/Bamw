@@ -1,0 +1,327 @@
+{
+  "id": "prd_704957ef027f4145",
+  "slug": "bayonetta-3",
+  "title": "Bayonetta 3",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:04:10.724Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "PlatinumGames",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 13,
+    "completionExtras": 18.5,
+    "completionAll": 47.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bayonetta-3-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2022-10-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "14.5 GB",
+    "downloadSizeGb": 14.5,
+    "numberOfPlayers": "Single System (1), Online (1)",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_Bayonetta3_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bayonetta3/NSwitch_Bayonetta3_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bayonetta3/NSwitch_Bayonetta3_08.jpg",
+        "width": 1600,
+        "height": 900,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bayonetta3/NSwitch_Bayonetta3_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bayonetta3/NSwitch_Bayonetta3_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bayonetta3/NSwitch_Bayonetta3_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bayonetta3/NSwitch_Bayonetta3_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_bayonetta3/NSwitch_Bayonetta3_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046400/342e440e7c9765e8460d9f42b916575878eded0686757fcfc4a9e375e05b8412",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046400/b072bf5fd245417c97fa46a1c11144fc86cd4ea7c16571b034186339a3447c9e",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046400/0b5be0258f97aba85b3b5744a6e1cf350fb3244857fdcea96900cc89c1a59f58",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046400/aab0e74aa45b329d0a3c11c341b70b7dc452355f326294c87373ecc40233468a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046400/ad1e2dabbca80f95bc43a845fb7bed9fd0c4518ba485b5e104c6a0b998918487",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000046400/f1e57b12b6a5c992ae1ea3f78bf90f17841a622983ff319211b9784b5c21b777",
+        "width": 1280,
+        "height": 720,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_WitchTime_Char.png",
+        "category": "characters",
+        "width": 815,
+        "height": 973
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Calamity_SideImg.png",
+        "category": "art",
+        "width": 538,
+        "height": 964
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Calamity_Carousel_Scr01.jpg",
+        "category": "screenshot",
+        "width": 1047,
+        "height": 589
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Calamity_Carousel_Scr02.jpg",
+        "category": "screenshot",
+        "width": 1047,
+        "height": 589
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Calamity_Carousel_Scr03.jpg",
+        "category": "screenshot",
+        "width": 1047,
+        "height": 589
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Allies_Carousel_Bayonetta.png",
+        "category": "art",
+        "width": 342,
+        "height": 662
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Allies_Carousel_Viola.png",
+        "category": "art",
+        "width": 342,
+        "height": 662
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Allies_Carousel_Jeanne.png",
+        "category": "art",
+        "width": 342,
+        "height": 662
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Allies_Carousel_Rodin.png",
+        "category": "art",
+        "width": 342,
+        "height": 662
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Allies_Carousel_Enzo.png",
+        "category": "art",
+        "width": 342,
+        "height": 662
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Allies_Carousel_Luka.png",
+        "category": "art",
+        "width": 342,
+        "height": 662
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Diabolic_Carousel_MadamaButterfly.png",
+        "category": "art",
+        "width": 774,
+        "height": 551
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Diabolic_Carousel_Gomorrah.png",
+        "category": "art",
+        "width": 774,
+        "height": 551
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Diabolic_Carousel_Phantasmaraneae.png",
+        "category": "art",
+        "width": 774,
+        "height": 551
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Diabolic_Scr02.jpg",
+        "category": "screenshot",
+        "width": 1024,
+        "height": 578
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Diabolic_Scr03.jpg",
+        "category": "screenshot",
+        "width": 1024,
+        "height": 578
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_NewWitch_SideImg.png",
+        "category": "art",
+        "width": 734,
+        "height": 749
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_NewWitch_ImgSlider01_Scr01.jpg",
+        "category": "screenshot",
+        "width": 1024,
+        "height": 578
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_NewWitch_ImgSlider02_Scr01.jpg",
+        "category": "screenshot",
+        "width": 1024,
+        "height": 578
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_NewWitch_ImgSlider02_Scr02.jpg",
+        "category": "screenshot",
+        "width": 1024,
+        "height": 578
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_NewWitch_Char.png",
+        "category": "characters",
+        "width": 666,
+        "height": 509
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_Hand_Scr01.jpg",
+        "category": "screenshot",
+        "width": 1047,
+        "height": 589
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_bayonetta3_1/Bayonetta3_World_Scr01.jpg",
+        "category": "screenshot",
+        "width": 1049,
+        "height": 525
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=EM1nSzTCgsQ",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_Bayonetta3_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=QqCzwycvR74",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/QqCzwycvR74/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046400/Video/bd51bac73a0c14066f9c0b13c5a9309e2ea74340cbdf3e1a6c111c3778725a94.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046400/Video/bd51bac73a0c14066f9c0b13c5a9309e2ea74340cbdf3e1a6c111c3778725a94.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046400/Video/366e01ac3f95db527d3357e50521c805f4393ce96b2bfaa6a4af792bba1952ca.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000046400/Video/366e01ac3f95db527d3357e50521c805f4393ce96b2bfaa6a4af792bba1952ca.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Bayonetta-3-2045649.html",
+        "updatedAt": "2026-12-29T18:49:56.893Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bayonetta-3-switch/",
+        "updatedAt": "2026-12-29T18:49:56.893Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/bayonetta-3",
+        "updatedAt": "2026-12-29T18:49:56.893Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AXB7A.jpg",
+        "updatedAt": "2026-12-29T23:04:10.724Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAXB7A",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_Bayonetta3_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AXB7A-EN-9ebe1d8f4b3c.jpg"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "prd_cat_xuan-yuan-sword-mists-beyond-the-mountains",
+  "slug": "xuan-yuan-sword-mists-beyond-the-mountains",
+  "title": "Xuan-Yuan Sword: Mists Beyond the Mountains",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:11:28.562Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Softstar Entertainment Inc.",
+    "publisher": "eastasiasoft",
+    "genres": [
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 24.5,
+    "completionExtras": 31.5,
+    "completionAll": 39.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/xuan-yuan-sword-mists-beyond-the-mountains-switch/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-12-08",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.2 GB",
+    "downloadSizeGb": 2.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "قتال بالأدوار",
+        "valueEn": "Turn-based combat"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_XuanYuanSwordMistsBeyondTheMountains_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_xuanyuanswordmistsbeyondthemountains/NSwitchDS_XuanYuanSwordMistsBeyondTheMountains_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_xuanyuanswordmistsbeyondthemountains/NSwitchDS_XuanYuanSwordMistsBeyondTheMountains_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_xuanyuanswordmistsbeyondthemountains/NSwitchDS_XuanYuanSwordMistsBeyondTheMountains_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_xuanyuanswordmistsbeyondthemountains/NSwitchDS_XuanYuanSwordMistsBeyondTheMountains_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_xuanyuanswordmistsbeyondthemountains/NSwitchDS_XuanYuanSwordMistsBeyondTheMountains_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_xuanyuanswordmistsbeyondthemountains/NSwitchDS_XuanYuanSwordMistsBeyondTheMountains_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067996/034fd04d536ae50c671dc599c528eb452552008b5401a7b7e3570e331db8fb74",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067996/62f08703a296c919e7225f4530670660644b69c48070614b800899309d882445",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067996/5e3b8e902f039bd62d05c89327033e046f80d4d9cabcc442ec0bb47106d2b055",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/obiuebd8vnhukgkozwai.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067996/Video/c94c4dd55a3aaffd1f32b20ec3743d1fee3f8cbb20c29d219b786c7666629561.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067996/Video/c94c4dd55a3aaffd1f32b20ec3743d1fee3f8cbb20c29d219b786c7666629561.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Xuan-Yuan-Sword-Mists-Beyond-the-Mountains-2475744.html",
+        "updatedAt": "2026-12-29T20:17:14.954Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/xuan-yuan-sword-mists-beyond-the-mountains-switch/",
+        "updatedAt": "2026-12-29T20:17:14.954Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/xuan-yuan-sword-mists-beyond-the-mountains",
+        "updatedAt": "2026-12-29T20:17:14.954Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BDCPA.jpg",
+        "updatedAt": "2026-12-30T00:11:28.562Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BDCPA-US-f17630c76856.jpg"
+  }
+}

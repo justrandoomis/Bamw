@@ -1,0 +1,520 @@
+{
+  "id": "prd_cat_new-pok-mon-snap",
+  "slug": "new-pok-mon-snap",
+  "title": "New Pokémon Snap",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:39:21.566Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "BANDAI NAMCO Studios",
+    "publisher": "Nintendo",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 19,
+    "completionAll": 66.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/new-pokemon-snap-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-04-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "6.9 GB",
+    "downloadSizeGb": 6.9,
+    "numberOfPlayers": "Single System (1), Online (1)",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_NewPokemonSnap_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_18.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_21.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_22.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_23.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_24.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_newpokemonsnap/NSwitch_NewPokemonSnap_25.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037989/ced662ab03109d109e21a9152fb220a62d8d32696a48a5ef89acb3a41f46cfcd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000037989/4d22eb84b6ce76c74e848281fbe1b4e1e582707084e6fd9cabc80fddd3b61e56",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/hero_scenery_Test.jpg",
+        "category": "characters",
+        "width": 2900,
+        "height": 800
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/hero_character.jpg",
+        "category": "characters",
+        "width": 880,
+        "height": 874
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/hero_asset_front.png",
+        "category": "art",
+        "width": 231,
+        "height": 231
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/hero_asset_side.png",
+        "category": "art",
+        "width": 232,
+        "height": 231
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_illu_top.png",
+        "category": "art",
+        "width": 747,
+        "height": 672
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_slider_01.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_slider_06.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_slider_08.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_slider_02.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_slider_03.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_slider_04.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_slider_05.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_slider_07.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_illu_bottom.png",
+        "category": "art",
+        "width": 750,
+        "height": 556
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_neo_one.png",
+        "category": "art",
+        "width": 890,
+        "height": 788
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_neoslider02.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_neoslider03.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/capture_neoslider04.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 338
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/Illumina_orb_blue.png",
+        "category": "art",
+        "width": 252,
+        "height": 240
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/illumina_photo.png",
+        "category": "art",
+        "width": 1190,
+        "height": 1312
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/illumina_crystalbloom.png",
+        "category": "art",
+        "width": 642,
+        "height": 638
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_illu.png",
+        "category": "art",
+        "width": 715,
+        "height": 715
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_apple.png",
+        "category": "art",
+        "width": 284,
+        "height": 298
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_slider_08.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_slider_01.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_slider_02.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_slider_03.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_slider_05.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_slider_06.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_slider_07.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_slider_04.jpg",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_professor.png",
+        "category": "art",
+        "width": 348,
+        "height": 980
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_evaluate_top_en_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/build_evaluate_bottom_en_image912w.jpg",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_photo1.jpg",
+        "category": "art",
+        "width": 700,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_photo2.jpg",
+        "category": "art",
+        "width": 700,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_photo1a.jpg",
+        "category": "art",
+        "width": 700,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_photo1b.jpg",
+        "category": "art",
+        "width": 700,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_photo2a.jpg",
+        "category": "art",
+        "width": 700,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_photo2b.jpg",
+        "category": "art",
+        "width": 700,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_photo3a.jpg",
+        "category": "art",
+        "width": 700,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_photo3b.jpg",
+        "category": "art",
+        "width": 700,
+        "height": 472
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_girl.png",
+        "category": "art",
+        "width": 334,
+        "height": 811
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_online_screen1.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_online_screen2.jpg",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/share_boy.png",
+        "category": "art",
+        "width": 333,
+        "height": 811
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/coins.png",
+        "category": "art",
+        "width": 405,
+        "height": 251
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_newpokemonsnap_1/texture.png",
+        "category": "art",
+        "width": 700,
+        "height": 467
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=fDb-FyzR-KI",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_NewPokemonSnap_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037989/Video/db651708233f41be644898c4405404f562c721452ea11d456ae8a49f6050cc24.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037989/Video/db651708233f41be644898c4405404f562c721452ea11d456ae8a49f6050cc24.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037989/Video/7f7625c5cc785ceb5c625206dcb122d6d22eb7944816d7601b31b431d3483bb9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037989/Video/7f7625c5cc785ceb5c625206dcb122d6d22eb7944816d7601b31b431d3483bb9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037989/Video/cd04b56327d84c100d51fefa25f35e9b50d6b0a5ea148c923a11888d5b102d95.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037989/Video/cd04b56327d84c100d51fefa25f35e9b50d6b0a5ea148c923a11888d5b102d95.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037989/Video/3e6e94d32a30c84d19ad6292e6dd5923f1ee286e47a44ee89d49b3d37d4fee04.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000037989/Video/3e6e94d32a30c84d19ad6292e6dd5923f1ee286e47a44ee89d49b3d37d4fee04.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/New-Pokemon-Snap-1799500.html",
+        "updatedAt": "2026-12-29T19:18:01.411Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/new-pokemon-snap-switch/",
+        "updatedAt": "2026-12-29T19:18:01.411Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/new-pokemon-snap",
+        "updatedAt": "2026-12-29T19:18:01.411Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/ARFTA.jpg",
+        "updatedAt": "2026-12-29T23:39:21.566Z"
+      }
+    ],
+    "nintendoGameCode": "HACPARFTA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_NewPokemonSnap_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/ARFTA-US-0ee4a83b5e0a.jpg"
+  }
+}

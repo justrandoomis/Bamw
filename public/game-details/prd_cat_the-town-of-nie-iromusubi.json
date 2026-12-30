@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_the-town-of-nie-iromusubi",
+  "slug": "the-town-of-nie-iromusubi",
+  "title": "The Town of Nie Iromusubi",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:26:18.630Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "dramatic create",
+    "publisher": "HuneX",
+    "genres": [
+      "Adventure"
+    ],
+    "completionAll": 16.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-town-of-nie-iromusubi-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-05-21",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.4 GB",
+    "downloadSizeGb": 1.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetownofnieiromusubi/2x1_TheTownOfNieIromusubi_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetownofnieiromusubi/nswitchds_thetownofnieiromusubi/TheTownOfNieIromusubi_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetownofnieiromusubi/nswitchds_thetownofnieiromusubi/TheTownOfNieIromusubi_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetownofnieiromusubi/nswitchds_thetownofnieiromusubi/TheTownOfNieIromusubi_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetownofnieiromusubi/nswitchds_thetownofnieiromusubi/TheTownOfNieIromusubi_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetownofnieiromusubi/nswitchds_thetownofnieiromusubi/TheTownOfNieIromusubi_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetownofnieiromusubi/nswitchds_thetownofnieiromusubi/TheTownOfNieIromusubi_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000089828/Video/f3aba7b59335e92ee33f408673d506e8182b033fbbda82e3835197571e20b11c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000089828/Video/f3aba7b59335e92ee33f408673d506e8182b033fbbda82e3835197571e20b11c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Town-of-Nie-Iromusubi-2784843.html",
+        "updatedAt": "2026-12-29T22:38:02.372Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-town-of-nie-iromusubi-switch/",
+        "updatedAt": "2026-12-29T22:38:02.372Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-town-of-nie-iromusubi",
+        "updatedAt": "2026-12-29T22:38:02.372Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thetownofnieiromusubi/1x1_TheTownOfNieIromusubi_image500w.jpg"
+  }
+}

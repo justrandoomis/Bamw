@@ -1,0 +1,99 @@
+{
+  "id": "prd_3f5f6e861ad942ea",
+  "slug": "xenoblade-chronicles-x-definitive-edition-switch-2-edition",
+  "title": "Xenoblade Chronicles X: Definitive Edition – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:02:57.939Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Role playing"
+    ],
+    "releaseDate": "2026-02-19",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "Single System (1), Online (1-32)",
+    "mpOnlinePlayers": true,
+    "size": "14.76 GB",
+    "downloadSizeGb": 14.7568359375,
+    "product_code": "HACPBAS6A",
+    "nintendoGameCode": "HACPBAS6A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/xenoblade-chronicles-x-definitive-edition-nintendo-switch-2-edition-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116669/e3a47e05c84440b18532c08e6348e355c675cf2b1f4a79c8a4f074d5736aa9f9",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116669/cf89a09a2e24b67b52886809a6f5e7c0759b4dcd9e5e2c20c2f1b5de30331fc5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116669/f63aaa972b5ddff163934ad47da5de534ad2076828c23ad6683ed8268d4b1ba2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116669/e2ec24af5431e0b05b5124a13d3bb96bf84cfbc1d1d30d866b579ddd45d9a558",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116669/935de7799fca6ca7078725c9c74919fe47c1bd0b846b7be7370f9ca9b0818552",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116669/9eacadda2bf5924c28f63c44ece599b2de093b5fe3b0a3fc7e11ed0312f4547c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000116669/671b340848d6424e9ae0554da1c3dfc4010afef93feacb7d5c4d93fa5513a0b6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116669/Video/27dd33b2cbb86d7355515c0f1491fb1b0731fcb7ef28208769516c938ab7b193.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116669/Video/27dd33b2cbb86d7355515c0f1491fb1b0731fcb7ef28208769516c938ab7b193.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/xenoblade-chronicles-x-definitive-edition-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:48:27.693Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/xenoblade-chronicles-x-definitive-edition-nintendo-switch-2-edition",
+        "updatedAt": "2026-12-29T18:48:27.693Z"
+      }
+    ]
+  }
+}

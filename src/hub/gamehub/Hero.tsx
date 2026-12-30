@@ -15,6 +15,7 @@ import {
   Heart,
   Languages,
   Play,
+  ExternalLink,
   Shapes,
   Share2,
   ShoppingBag,
@@ -29,7 +30,11 @@ import { useCurrency } from "@/hub/context/CurrencyContext";
 import { useNotifications } from "@/hub/context/NotificationContext";
 import { PLATFORM_META } from "@/hub/ui/Icons";
 import { SmartImage } from "@/hub/ui/Bits";
+import { CaseStage } from "./CaseStage";
+import { VideoPoster } from "./VideoPoster";
+import { videoSource } from "./videoSource";
 import { formatBytes, formatDate, formatRange } from "@/hub/utils/format";
+import { catalogueGenre, catalogueLanguage } from "@/hub/utils/catalogueLabels";
 import { cn } from "@/hub/utils/cn";
 import { ShareAndEarnButton } from "@/components/referral/ShareAndEarnButton";
 import NintendoCover from "@/components/NintendoCover";
@@ -40,24 +45,10 @@ import { hubOptionName } from "@/hub/optionNames";
 import { playSound } from "@/hub/utils/audio";
 import { cdnImage } from "@/lib/img";
 
-/**
- * The game page's first screen, made of the shop's own clay.
- *
- * It used to be a cinematic black stage built around a 3D case: a dark wash
- * that ignored the member's theme, the price seamed into the art, and the ways
- * to buy the game three screens further down under a region filter. Now the
- * page opens on the picture the member just tapped — the square card art, in a
- * frame of clay — with the game's own key art as a soft wash behind it that
- * fades into the page, in whichever theme they chose. Beside it: the name,
- * what it runs on, and a purchase card that lists every way to buy it with its
- * price before a single tap.
- *
- * The buy sheet stays the one place a purchase is configured; this card shows
- * the choices and opens it.
- */
+/** The case and media lead the page. The purchase sheet still owns configuration. */
 export function Hero() {
   const searchOffer = useSearchOffer();
-  const { t, locale } = useI18n();
+  const { t, locale, intlLocale } = useI18n();
   const { formatConverted } = useCurrency();
   const { addNotification } = useNotifications();
   const router = useRouter();
@@ -83,17 +74,11 @@ export function Hero() {
   // The wash drifts a little slower than the page; the art and the type do not.
   const washY = useTransform(scrollY, [0, 600], [0, 80]);
 
-  const legacyGallery = (game as any).gallery as string[] | undefined;
-  const images = useMemo(() => {
-    if (game.images?.length) return game.images;
-    return (legacyGallery || []).map((url: string, id: number) => ({
-      id: `gal-${id}`,
-      url,
-      thumbUrl: url,
-    }));
-  }, [game.images, legacyGallery]);
-
-  const bannerUrl = (game as any).banner;
+  const images = game.images ?? [];
+  const bannerUrl = typeof raw.banner === "string" ? raw.banner : undefined;
+  const hasCase = Boolean(game.coverUrl || game.coverTextureUrl || game.caseSleeve?.url);
+  const isSwitch2 =
+    game.nintendo?.switch2Only || game.platforms[0] === "switch2" || raw.platform === "switch2";
   const trailer = useMemo(
     () =>
       game.videos?.find((v) => v.kind === "trailer") ??
@@ -118,8 +103,7 @@ export function Hero() {
   const backdropUrl =
     (thumbIndex !== null ? images[thumbIndex]?.url : undefined) ??
     game.detailCoverUrl ??
-    bannerUrl ??
-    game.keyArtUrl;
+    (bannerUrl || game.keyArtUrl);
 
   /*
     The ways to buy this game, cheapest first, named the way the shop names
@@ -148,7 +132,9 @@ export function Hero() {
       });
   }, [raw, ranked, locale]);
 
-  const stats = buildQuickStats(game, t);
+  const stats = buildQuickStats(game, t, intlLocale);
+  const stills = images.slice(0, trailer ? 4 : 5);
+  const trailerLink = trailer && videoSource(trailer).type === "link";
   const platforms = game.platforms
     .filter((p) => PLATFORM_META[p])
     .sort((a, b) => nintendoRank(a) - nintendoRank(b));
@@ -248,96 +234,138 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-4 pt-4 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 lg:px-6 lg:pb-8 lg:pt-6">
-        {/* ================= The game ================= */}
-        <div className="min-w-0 lg:flex lg:items-start lg:gap-8">
-          <div className="mx-auto w-[min(66vw,272px)] shrink-0 lg:mx-0 lg:w-[296px]">
-            {/* The card art, in a frame of clay: the same picture the member tapped. */}
-            <button
-              type="button"
-              onClick={() => images[0] && openLightbox(images[0].id)}
-              aria-label={game.title}
-              className="block w-full rounded-[30px] border border-[var(--clay-rim)] bg-card p-1.5 shadow-xl"
-            >
-              <span className="relative block aspect-square w-full overflow-hidden rounded-[24px] bg-muted/40">
+      <div className="mx-auto grid max-w-6xl items-start gap-5 px-4 pb-5 pt-3 md:grid-cols-[minmax(0,1.35fr)_minmax(320px,1fr)] md:gap-6 lg:gap-10 lg:px-6 lg:pt-5">
+        <div className="min-w-0">
+          <div className="relative isolate flex h-[clamp(275px,82vw,390px)] items-center justify-center overflow-hidden rounded-3xl border border-[var(--clay-rim)] bg-card shadow-md md:h-[410px] lg:h-[455px]">
+            {backdropUrl && (
+              <img
+                src={cdnImage(backdropUrl, { width: 240 })}
+                alt=""
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10 size-full scale-110 object-cover opacity-75 blur-[9px]"
+              />
+            )}
+            <div
+              aria-hidden
+              className="absolute inset-0 -z-10 bg-linear-to-t from-black/45 via-black/10 to-black/15"
+            />
+            <div
+              aria-hidden
+              className="absolute bottom-[9%] -z-10 h-[4%] w-[42%] rounded-[50%] bg-black/45 blur-md"
+            />
+            {hasCase ? (
+              <CaseStage
+                key={[game.slug, game.coverTextureUrl, game.caseSleeve?.url, game.coverUrl].join(
+                  "|",
+                )}
+                coverUrl={game.coverUrl}
+                coverTextureUrl={game.coverTextureUrl}
+                sleeve={game.caseSleeve}
+                title={game.title}
+                isSwitch2={isSwitch2}
+                platform={isSwitch2 ? "ns2" : "ns"}
+              />
+            ) : (
+              <div className="aspect-square h-[76%] max-w-[85%] overflow-hidden rounded-2xl shadow-2xl">
                 <NintendoCover
                   product={raw}
                   usage="square-card"
                   ratio={null}
                   fit="cover"
                   squareFrame
-                  /*
-                    The frame's real width: `w-[min(66vw,272px)] lg:w-[296px]`
-                    above, less the 6 px padding and rim. The card default
-                    (180 px on a phone) would hand it the 240 px copy.
-                  */
-                  sizes="(min-width: 1024px) 282px, (min-width: 412px) 258px, calc(66vw - 14px)"
+                  sizes="(min-width: 768px) 346px, 65vw"
                   alt={game.title}
                   loading="eager"
-                  fetchPriority="high"
-                  className="h-full w-full"
+                  className="size-full"
                 />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)]"
-                />
-              </span>
-            </button>
+              </div>
+            )}
+          </div>
 
-            {/* Trailer and stills, secondary to the art. */}
-            {trailer || images.length > 0 ? (
-              <div className="mt-3 flex items-center justify-center gap-2 lg:justify-start">
-                {trailer ? (
+          {trailer || stills.length ? (
+            <div
+              className="mt-3 flex h-[clamp(44px,12vw,68px)] justify-center gap-1.5 sm:gap-2.5 md:h-14 lg:h-[68px]"
+              onMouseLeave={() => setThumbIndex(null)}
+              onBlur={() => setThumbIndex(null)}
+            >
+              {trailer && (
+                <button
+                  type="button"
+                  aria-label={
+                    trailerLink
+                      ? t("media.openLink")
+                      : trailer.kind === "trailer"
+                        ? t("hero.watchTrailer")
+                        : trailer.title
+                  }
+                  onClick={() => {
+                    playSound("confirm");
+                    openVideo(trailer);
+                  }}
+                  className="group relative flex h-full min-h-11 min-w-0 max-w-48 flex-[1.45] items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-black text-xs font-bold text-white shadow-sm"
+                >
+                  <VideoPoster key={trailer.id} video={trailer} compact />
+                  <span className="absolute inset-0 bg-black/45 transition-colors group-hover:bg-black/30" />
+                  <span className="relative grid size-8 place-items-center rounded-full bg-[var(--brand-red)]">
+                    {trailerLink ? (
+                      <ExternalLink className="size-4" />
+                    ) : (
+                      <Play className="ms-0.5 size-3.5 fill-current" />
+                    )}
+                  </span>
+                  {!trailerLink && trailer.kind === "trailer" && (
+                    <span className="relative hidden lg:block">{t("hero.watchTrailer")}</span>
+                  )}
+                </button>
+              )}
+              {stills.map((image, index) => {
+                const more = index === stills.length - 1 && images.length > stills.length;
+                return (
                   <button
                     type="button"
-                    onClick={() => {
-                      playSound("confirm");
-                      openVideo(trailer);
-                    }}
-                    className="flex h-10 shrink-0 items-center gap-2 rounded-full border border-[var(--clay-rim)] bg-card pe-3.5 ps-1.5 text-[12px] font-bold text-foreground shadow-sm"
-                  >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-nin text-primary-foreground">
-                      <Play className="ms-px h-3 w-3 fill-current" aria-hidden="true" />
-                    </span>
-                    {t("hero.watchTrailer")}
-                  </button>
-                ) : null}
-                {images.slice(0, trailer ? 3 : 4).map((image: any, index: number) => (
-                  <button
-                    type="button"
-                    key={`${image.id || image.url}-${index}`}
+                    key={image.id}
                     onMouseEnter={() => setThumbIndex(index)}
                     onFocus={() => setThumbIndex(index)}
                     onClick={() => openLightbox(image.id)}
-                    aria-label={image.alt || t("hero.gallery")}
+                    aria-label={
+                      more
+                        ? t("media.seeAll", { count: images.length })
+                        : `${t("media.gallery")} ${index + 1}`
+                    }
                     className={cn(
-                      "h-10 w-12 shrink-0 overflow-hidden rounded-[12px] border border-[var(--clay-rim)] shadow-sm transition-opacity duration-300",
-                      index === thumbIndex ? "opacity-100" : "opacity-75 hover:opacity-100",
+                      "relative h-full min-h-11 min-w-0 max-w-40 flex-1 overflow-hidden rounded-xl shadow-sm",
+                      index === thumbIndex &&
+                        "ring-2 ring-nin ring-offset-2 ring-offset-background",
                     )}
                   >
                     <SmartImage
-                      src={cdnImage(image.thumbUrl ?? image.url, { width: 160 })}
-                      sizes="48px"
-                      /*
-                        48 px stills beside the art: on the first screen, so
-                        the browser raised them to «high» next to the header
-                        wash, the page's largest paint.
-                      */
+                      src={image.thumbUrl ?? image.url}
+                      sizes="(min-width: 768px) 120px, 20vw"
                       fetchPriority="low"
                       alt=""
-                      wrapperClassName="h-full w-full"
-                      className="h-full w-full object-cover"
+                      wrapperClassName="size-full"
+                      className="size-full object-cover"
                     />
+                    {more && (
+                      <span
+                        dir="ltr"
+                        className="absolute inset-0 grid place-items-center bg-black/60 text-sm font-extrabold text-white"
+                      >
+                        +{images.length - stills.length + 1}
+                      </span>
+                    )}
                   </button>
-                ))}
-              </div>
-            ) : null}
-          </div>
+                );
+              })}
+            </div>
+          ) : null}
+        </div>
 
-          <div className="mt-5 min-w-0 text-center lg:mt-1 lg:text-start">
+        <div className="min-w-0">
+          <div className="mb-4 min-w-0 text-center md:text-start">
             <h1
               dir="auto"
-              className="text-[26px] font-black leading-[1.08] tracking-[-0.025em] text-balance text-foreground sm:text-[34px]"
+              className="text-balance text-[26px] font-black leading-tight tracking-[-0.025em] wrap-anywhere text-foreground sm:text-[32px] lg:text-[36px]"
             >
               {game.title}
             </h1>
@@ -346,7 +374,7 @@ export function Hero() {
             ) : null}
 
             {game.developer || game.publisher ? (
-              <p className="mt-2 text-[13px] text-muted-foreground">
+              <p className="mt-2 text-[13px] font-semibold text-foreground/75">
                 {[
                   game.developer?.name,
                   game.publisher && game.publisher.id !== game.developer?.id
@@ -359,7 +387,7 @@ export function Hero() {
             ) : null}
 
             {/* What it runs on, how it ships, and what it scored. */}
-            <div className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5 lg:justify-start">
+            <div className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5 md:justify-start">
               {platforms.map((platform, platIdx) => {
                 const meta = PLATFORM_META[platform];
                 const { Icon } = meta;
@@ -410,17 +438,13 @@ export function Hero() {
             {game.tagline ? (
               <p
                 dir="auto"
-                className="mx-auto mt-3.5 max-w-xl text-[14px] leading-relaxed text-muted-foreground lg:mx-0"
+                className="mx-auto mt-3.5 max-w-xl text-[14px] leading-relaxed text-foreground/85 md:mx-0"
               >
                 {game.tagline}
               </p>
             ) : null}
           </div>
-        </div>
-
-        {/* ================= The purchase card ================= */}
-        <aside className="min-w-0 lg:sticky lg:top-6 lg:self-start">
-          <div className="rounded-[28px] border border-[var(--clay-rim)] bg-card p-4 shadow-lg sm:p-5">
+          <aside className="min-w-0 rounded-[28px] border border-[var(--clay-rim)] bg-card p-4 shadow-lg sm:p-5">
             {/* The occasion this price belongs to — Black Friday, Eid, 11.11 … */}
             {!searchOffer && deal && bestOffer ? (
               <DealBanner
@@ -440,11 +464,15 @@ export function Hero() {
             ) : null}
             {searchOffer ? (
               <div data-search-offer="matched" className="space-y-1">
-                <p className="text-sm font-bold text-muted-foreground">
-                  {tr("العرض المطابق")}
+                <p className="text-sm font-bold text-muted-foreground">{tr("العرض المطابق")}</p>
+                {searchOffer.label && (
+                  <p dir="auto" className="font-bold">
+                    {trOptionName(searchOffer.label)}
+                  </p>
+                )}
+                <p className="num text-3xl font-black">
+                  {formatConverted({ amount: searchOffer.price, currency: "IQD" })}
                 </p>
-                {searchOffer.label && <p dir="auto" className="font-bold">{trOptionName(searchOffer.label)}</p>}
-                <p className="num text-3xl font-black">{formatConverted({amount:searchOffer.price,currency:"IQD"})}</p>
               </div>
             ) : bestOffer ? (
               <div>
@@ -503,7 +531,7 @@ export function Hero() {
                           </p>
                         ) : null}
                       </div>
-                      <div className="shrink-0 text-end">
+                      <div className="flex shrink-0 flex-col items-end text-end">
                         <p className="num text-[14px] font-black text-foreground">
                           {formatConverted(option.price)}
                         </p>
@@ -585,18 +613,18 @@ export function Hero() {
             <div className="mt-3 flex justify-center">
               <ShareAndEarnButton product={raw} />
             </div>
-          </div>
-        </aside>
+          </aside>
+        </div>
       </div>
 
       {/* ---- The facts, one glance: a strip of pressed tiles ---- */}
       {stats.length > 0 ? (
         <div className="mx-auto max-w-6xl px-4 pb-2 lg:px-6">
-          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex">
             {stats.map((stat, statIdx) => (
               <div
                 key={`${stat.label}-${statIdx}`}
-                className="flex min-w-[8.5rem] shrink-0 flex-col gap-1 rounded-[18px] bg-muted/50 px-3.5 py-3 lg:min-w-0"
+                className="flex min-w-0 flex-1 flex-col gap-1 rounded-[18px] bg-muted/60 px-3.5 py-2.5"
               >
                 <span className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground">
                   <stat.icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -605,7 +633,7 @@ export function Hero() {
                 <span
                   dir="auto"
                   title={stat.value}
-                  className="truncate text-[14px] font-black text-foreground"
+                  className="truncate text-[14px] font-black text-foreground rtl:text-right"
                 >
                   {stat.value}
                 </span>
@@ -621,7 +649,7 @@ export function Hero() {
 type Translate = ReturnType<typeof useI18n>["t"];
 
 /** Quick stats, built only from fields the record actually carries. */
-function buildQuickStats(game: Game, t: Translate) {
+function buildQuickStats(game: Game, t: Translate, locale: string) {
   const items: Array<{ icon: typeof Clock; label: string; value: string }> = [];
 
   const primary =
@@ -640,13 +668,13 @@ function buildQuickStats(game: Game, t: Translate) {
   const size = formatBytes(game.storage?.downloadSizeBytes?.value);
   if (size) items.push({ icon: HardDrive, label: t("glance.downloadSize"), value: size });
 
-  const released = formatDate(game.releaseDate);
+  const released = formatDate(game.releaseDate, locale);
   if (released) items.push({ icon: Calendar, label: t("glance.releaseDate"), value: released });
 
   if (game.languages?.length) {
     const names = game.languages
       .slice(0, 2)
-      .map((l) => l.name)
+      .map((l) => catalogueLanguage(l.name, locale))
       .join(" / ");
     items.push({
       icon: Languages,
@@ -657,7 +685,11 @@ function buildQuickStats(game: Game, t: Translate) {
 
   const primaryGenre = game.genres?.[0];
   if (primaryGenre) {
-    items.push({ icon: Shapes, label: t("glance.genre"), value: primaryGenre });
+    items.push({
+      icon: Shapes,
+      label: t("glance.genre"),
+      value: catalogueGenre(primaryGenre, locale),
+    });
   }
 
   const hours = formatRange(game.completion?.mainStoryHours, t("common.hours"));

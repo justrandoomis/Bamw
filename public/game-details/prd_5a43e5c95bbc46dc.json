@@ -1,0 +1,270 @@
+{
+  "id": "prd_5a43e5c95bbc46dc",
+  "slug": "bravely-default-flying-fairy-hd-remaster",
+  "title": "BRAVELY DEFAULT FLYING FAIRY HD Remaster",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:03:45.910Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Cattle Call Inc.",
+    "publisher": "SQUARE ENIX",
+    "genres": [
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bravely-default-flying-fairy-hd-remaster-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "9.3 GB",
+    "downloadSizeGb": 9.3,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/16x9_BravelyDefaultFlyingFairyHDRemaster_V2_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/nswitch2_bravelydefaultflyingfairyhdremaster_1/BravelyDefaultFlyingFairyHDRemaster_EN_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/nswitch2_bravelydefaultflyingfairyhdremaster_1/BravelyDefaultFlyingFairyHDRemaster_EN_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/nswitch2_bravelydefaultflyingfairyhdremaster_1/BravelyDefaultFlyingFairyHDRemaster_EN_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/nswitch2_bravelydefaultflyingfairyhdremaster_1/BravelyDefaultFlyingFairyHDRemaster_EN_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/nswitch2_bravelydefaultflyingfairyhdremaster_1/BravelyDefaultFlyingFairyHDRemaster_EN_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/nswitch2_bravelydefaultflyingfairyhdremaster_1/BravelyDefaultFlyingFairyHDRemaster_EN_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095321/644d2811e8abacc6c8c8c9334f12ccc4611d4133303056c3debaf57850202b88",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/1x1_BravelyDefaultFlyingFairyHDRemaster_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_World_01_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_World_02_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_World_03_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Character_01_TizA2_Cut.png",
+        "category": "characters",
+        "width": 823,
+        "height": 1261
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Character_01_TizB_image950w.jpg",
+        "category": "characters",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Character_01_AgnesA2_cut.png",
+        "category": "characters",
+        "width": 823,
+        "height": 1261
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Character_01_AgnesB_image950w.jpg",
+        "category": "characters",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Character_01_EdeaA2_cut.png",
+        "category": "characters",
+        "width": 823,
+        "height": 1261
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Character_01_EdeaB_image950w.jpg",
+        "category": "characters",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Character_01_RingebellA2_Cut.png",
+        "category": "characters",
+        "width": 823,
+        "height": 1261
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Character_01_RingebellB_image950w.jpg",
+        "category": "characters",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Battle_01_Brave_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Battle_02_Default_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Job_01_Freelancer_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Job_02_Monk_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Job_04_Blackmage_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Job_03_Whitemage_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_Job_05_Knight_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_NS2E_01_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_NS2E_07_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_NS2E_02_v2_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_NS2E_04_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/NSwitch2_BDFFHDR_NS2E_05_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/qvbdlpglpltrdq1p4gzn.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=HLM1750OAjc",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/HLM1750OAjc/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095321/Video/67940c1f47edbb92c071a67c5130b25ebd307e322f7cfa8ab4e17c0812afd88b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095321/Video/67940c1f47edbb92c071a67c5130b25ebd307e322f7cfa8ab4e17c0812afd88b.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095321/Video/f5fe06bff4ff146b18b869c4a2d1fcf63ba2583909b9d57686a030479cadf5a8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095321/Video/f5fe06bff4ff146b18b869c4a2d1fcf63ba2583909b9d57686a030479cadf5a8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/BRAVELY-DEFAULT-FLYING-FAIRY-HD-Remaster-2789461.html",
+        "updatedAt": "2026-12-29T18:49:09.858Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bravely-default-flying-fairy-hd-remaster-switch-2/",
+        "updatedAt": "2026-12-29T18:49:09.858Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/bravely-default-flying-fairy-hd-remaster",
+        "updatedAt": "2026-12-29T18:49:09.858Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bravelydefaultflyingfairyhdremaster/1x1_BravelyDefaultFlyingFairyHDRemaster_image500w.jpg"
+  }
+}

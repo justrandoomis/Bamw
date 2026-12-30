@@ -1,0 +1,147 @@
+{
+  "id": "prd_cat_sonic-wings-reunion",
+  "slug": "sonic-wings-reunion",
+  "title": "Sonic Wings Reunion",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:10:09.862Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SUCCESS",
+    "publisher": "RED ART GAMES",
+    "genres": [
+      "Action",
+      "Arcade",
+      "Shooter"
+    ],
+    "completionMain": 0.5,
+    "completionExtras": 2.5,
+    "completionAll": 6,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sonic-wings-reunion-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-10-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "660.0 MB",
+    "downloadSizeGb": 0.64453125,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sonicwingsreunion/16x9_SonicWingsReunion_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sonicwingsreunion/nswitch_sonicwingsreunion/SonicWingsReunion_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sonicwingsreunion/nswitch_sonicwingsreunion/SonicWingsReunion_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sonicwingsreunion/nswitch_sonicwingsreunion/SonicWingsReunion_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sonicwingsreunion/nswitch_sonicwingsreunion/SonicWingsReunion_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sonicwingsreunion/nswitch_sonicwingsreunion/SonicWingsReunion_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sonicwingsreunion/nswitch_sonicwingsreunion/SonicWingsReunion_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106843/112dba2e2a65797775284b89d569f1238e4dc939ecf73f5abc07eac3f85e2848",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106843/259658127a09bc70213911af0273c18fdba8c92213ae73b3dfd3ee5ede449a52",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106843/25ab978b1ff6b2c3105f8adc1996810cdc3c2e7e342c568d347b068bac9f98a4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106843/fded923cd644aa526295887b682944c7ca346b150483d8cfe2e57e206d5a92e4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/iyb6dvwnk3olp0tizoty.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000106843/Video/281a15132943f2502d4dac59c667ea3973111148c6ede00f7a53ad3010ea21e7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000106843/Video/281a15132943f2502d4dac59c667ea3973111148c6ede00f7a53ad3010ea21e7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Sonic-Wings-Reunion-2928993.html",
+        "updatedAt": "2026-12-29T20:14:56.904Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sonic-wings-reunion-switch/",
+        "updatedAt": "2026-12-29T20:14:56.904Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/sonic-wings-reunion",
+        "updatedAt": "2026-12-29T20:14:56.904Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/sonicwingsreunion/1x1_SonicWingsReunion_image500w.jpg"
+  }
+}

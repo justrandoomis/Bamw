@@ -1,0 +1,401 @@
+{
+  "id": "prd_cat_daemon-x-machina",
+  "slug": "daemon-x-machina",
+  "title": "DAEMON X MACHINA",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:32:20.798Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Marvelous",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Shooting"
+    ],
+    "completionMain": 15,
+    "completionExtras": 22.5,
+    "completionAll": 63,
+    "releaseDate": "2019-09-13",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "Single System (1), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "6.88 GB",
+    "downloadSizeGb": 6.8798828125,
+    "product_code": "HACPAF6GB",
+    "nintendoGameCode": "HACPAF6GB",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/daemon-x-machina-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "French, German, Italian, Spanish, Korean, American English",
+    "languages": "French, German, Italian, Spanish, Korean, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018502/48da490f3b8e359af997c2aae5c1f2e49b4be7bc4ccb617cbbda31582224c6af",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018502/062c03a4629cd72b2d4a97b3ecb993ffeb3fc7f0d20801d34ba54baa17a0e73c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018502/ab53f645338191bd3244cc74ec45e3e1791310add8237fa6d76ab07586343aaf",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018502/671df003b70f0a14592a934570fd73b1b876f25155f458f2cfa3b115f1afbb68",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018502/475fa9ef3641fbf0e32bd116b5aa390f9203e9ac156f703833e39258efd7247d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018502/1d0c89252b0411bae5b6e74b893e5edcf946c6326009dcc79a379d4c1c412c7a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000018502/b184156e7dc2c10fc7e859c8071a3947cdfe1f089d7c250871d9fa3dc48b415a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000018502/Video/16a3bf444a7aba712913b2faec5a9e483c7d76afdc58c8e2cd83067a5f6f7bc4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000018502/Video/16a3bf444a7aba712913b2faec5a9e483c7d76afdc58c8e2cd83067a5f6f7bc4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/daemon-x-machina-switch/",
+        "updatedAt": "2026-12-29T19:09:58.453Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/daemon-x-machina",
+        "updatedAt": "2026-12-29T19:09:58.453Z"
+      },
+      {
+        "name": "نينتندو أوروبا",
+        "nameEn": "Nintendo Europe",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/DAEMON-X-MACHINA-1388304.html",
+        "updatedAt": "2026-12-29T23:32:20.798Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AF6GB.jpg",
+        "updatedAt": "2026-12-29T23:32:20.798Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "DLC Bundle 1"
+      },
+      {
+        "name": "DLC Bundle 2"
+      },
+      {
+        "name": "Arsenal \"Prototype Arsenal\"\nSuit for Outer: \"Prototype Suit\" (Male & Female)"
+      },
+      {
+        "name": "Outer Edit parts Bundle \"Face\" Vol.1 (Unisex)"
+      },
+      {
+        "name": "Outer Edit Parts Bundle \"Hair\" Vol. 1 (Unisex)"
+      },
+      {
+        "name": "Arsenal Surface Bundle"
+      },
+      {
+        "name": "Arsenal Design Change \"Crusader\""
+      },
+      {
+        "name": "Edit part for Outer \"Cross Scar\" (Unisex)"
+      },
+      {
+        "name": "Edit part for Outer \"Suture\"(Unisex)"
+      },
+      {
+        "name": "Edit part for Outer  \"Devil Makeup\"(Unisex)"
+      },
+      {
+        "name": "Edit part for Outer  \"Robot Makeup\"(Unisex)"
+      },
+      {
+        "name": "Edit part for Outer  \"Animal Makeup\"(Unisex)"
+      },
+      {
+        "name": "Edit part for Outer  \"one eye closed\"(Unisex)"
+      },
+      {
+        "name": "Edit parts for Outer \"Punk\" (Unisex)"
+      },
+      {
+        "name": "Edit parts for Outer  \"Large Mohawk\"(Unisex)"
+      },
+      {
+        "name": "Edit parts for Outer  \"Long w/ Visor\"(Unisex)"
+      },
+      {
+        "name": "Edit parts for Outer  \"Wolf w/ goggles\"(Unisex)"
+      },
+      {
+        "name": "Edit parts for Outer  \"Ponytail w/ Headphones\"(Unisex)"
+      },
+      {
+        "name": "Edit parts for Outer  \"Mash\"(Unisex)"
+      },
+      {
+        "name": "Surface for Arsenal \"Pearl White\""
+      },
+      {
+        "name": "Surface for Arsenal \"Champagne Gold\""
+      },
+      {
+        "name": "Surface for Arsenal \"Waves\""
+      },
+      {
+        "name": "Surface for Arsenal \"Blossoms\""
+      },
+      {
+        "name": "Surface for Arsenal \"Wood Grain\""
+      },
+      {
+        "name": "Arsenal Decal \"Nose Art (Shark)\""
+      },
+      {
+        "name": "Arsenal Decal \"Nose Art (Bulldog)\""
+      },
+      {
+        "name": "Arsenal Decal \"Nose Art (Cobra)\""
+      },
+      {
+        "name": "Arsenal Decal \"Eagle\""
+      },
+      {
+        "name": "Arsenal Decal \"Elephant\""
+      },
+      {
+        "name": "Arsenal Decal \"Wolf\""
+      },
+      {
+        "name": "Arsenal Decal \"Gecko\""
+      },
+      {
+        "name": "Arsenal Decal \"Frog\""
+      },
+      {
+        "name": "Arsenal Decal \"Scorpion\""
+      },
+      {
+        "name": "Arsenal Decal \"Flames\""
+      },
+      {
+        "name": "Arsenal \"Muramasa\""
+      },
+      {
+        "name": "Arsenal \"Rabbit 11\""
+      },
+      {
+        "name": "Outer Suit \"Camouflage Plugsuit\""
+      },
+      {
+        "name": "Outer Suit \"Formal Attire\""
+      },
+      {
+        "name": "Outer Edit parts \"Topknot\""
+      },
+      {
+        "name": "Outer Edit parts \"Heaven Cut\""
+      },
+      {
+        "name": "Outer Edit parts \"Abyss Cut\""
+      },
+      {
+        "name": "Outer Edit parts \"Falcon Cut\""
+      },
+      {
+        "name": "Outer Edit parts \"Bishop Helmet\""
+      },
+      {
+        "name": "Outer Edit parts \"Empress Cut\""
+      },
+      {
+        "name": "Outer Edit parts \"Goggles A\""
+      },
+      {
+        "name": "Outer Edit parts \"Goggles B\""
+      },
+      {
+        "name": "Outer Edit parts \"Masked\""
+      },
+      {
+        "name": "Outer Edit parts \"Pointed Ears\""
+      },
+      {
+        "name": "Outer Emote \"Pump and Point\""
+      },
+      {
+        "name": "Outer Emote \"Roar\""
+      },
+      {
+        "name": "Outer Emote \"Fist to Fist\""
+      },
+      {
+        "name": "Outer Emote \"Seduce\""
+      },
+      {
+        "name": "Outer Emote \"Bravado\""
+      },
+      {
+        "name": "Outer Emote \"Sulk\""
+      },
+      {
+        "name": "Outer Emote \"Outstretched Arms\""
+      },
+      {
+        "name": "Outer Emote \"Slash\""
+      },
+      {
+        "name": "Outer Emote \"Breakdance\""
+      },
+      {
+        "name": "Outer Emote \"Relax\""
+      },
+      {
+        "name": "Outer Edit parts \"Man Bun\""
+      },
+      {
+        "name": "Outer Edit parts \"Glasses\""
+      },
+      {
+        "name": "Outer Edit parts \"Eyepatch\""
+      },
+      {
+        "name": "Arsenal Decal \"Military Man\""
+      },
+      {
+        "name": "Arsenal Decal \"Rule\""
+      },
+      {
+        "name": "Arsenal Decal \"Sin & Punishment\""
+      },
+      {
+        "name": "Arsenal Decal \"Witch\""
+      },
+      {
+        "name": "Arsenal Decal \"Lineage\""
+      },
+      {
+        "name": "Arsenal Decal \"Knight\""
+      },
+      {
+        "name": "Arsenal Decal \"Purity\""
+      },
+      {
+        "name": "Arsenal Decal \"Daemon X Machina\""
+      },
+      {
+        "name": "Arsenal Decals"
+      },
+      {
+        "name": "Outer Edit parts Set \"Hair\" vol.2"
+      },
+      {
+        "name": "Outer Edit parts Set \"Face\"vol.2"
+      },
+      {
+        "name": "Outer Emote Set"
+      },
+      {
+        "name": "Arsenal Decals \"Calligraphy of Souun Takeda\"\nBundle"
+      },
+      {
+        "name": "Edit part for Outer \"Geralt's Hairstyle\""
+      },
+      {
+        "name": "Outer Suit \"Geralt's Outfit\""
+      },
+      {
+        "name": "Edit part for Outer \"Ciri's Scar\""
+      },
+      {
+        "name": "Edit part for Outer \"Geralt's Eyes\""
+      },
+      {
+        "name": "Edit part for Outer \"Ciri's Skin\""
+      },
+      {
+        "name": "Edit part for Outer \"Geralt's Scar\""
+      },
+      {
+        "name": "Edit part for Outer \"Ciri's Shape\""
+      },
+      {
+        "name": "Edit part for Outer \"Ciri's Hairstyle\""
+      },
+      {
+        "name": "Edit part for Outer \"Geralt's Shape\""
+      },
+      {
+        "name": "Edit part for Outer \"Geralt's Skin\""
+      },
+      {
+        "name": "Outer Suit \"Ciri's Outfit\""
+      },
+      {
+        "name": "DAEMON X MACHINA™ Geralt and Ciri Outer Set"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DaemonXMachina_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AF6GB-US-fbd0cf89ece6.jpg"
+  }
+}

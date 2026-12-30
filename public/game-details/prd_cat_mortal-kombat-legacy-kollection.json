@@ -1,0 +1,131 @@
+{
+  "id": "prd_cat_mortal-kombat-legacy-kollection",
+  "slug": "mortal-kombat-legacy-kollection",
+  "title": "Mortal Kombat: Legacy Kollection",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:20:34.638Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Digital Eclipse",
+    "publisher": "Atari",
+    "genres": [
+      "Action",
+      "Fighting",
+      "Arcade"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mortal-kombat-legacy-kollection-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-10-30",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese",
+    "languages": "English, Spanish, French, German, Italian, Portuguese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "12.9 GB",
+    "downloadSizeGb": 12.9,
+    "numberOfPlayers": "Single System (1-2), Online (2)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "2-2",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mortalkombatlegacykollection/16x9_MortalKombatLegacyKollection_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mortalkombatlegacykollection/nswitch2_mortalkombatlegacykollection/MortalKombatLegacyKollection_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mortalkombatlegacykollection/nswitch2_mortalkombatlegacykollection/MortalKombatLegacyKollection_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mortalkombatlegacykollection/nswitch2_mortalkombatlegacykollection/MortalKombatLegacyKollection_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mortalkombatlegacykollection/nswitch2_mortalkombatlegacykollection/MortalKombatLegacyKollection_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098412/1632bdb86271974b338dbd201eeb7cef07b56ca7e401dd80101954941573efaf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098412/26e282a485a6a44596099a1ae80abc720ebfa4c7dce9374e7df16731dd3c0705",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098412/003e5113aa3816009e72294b1c3fa7746217f9b1f52f9d60297204dcd3a53490",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098412/5ced390895cee075ddb1ab648aee197db94def20c6b793ca4105a296f9489ff8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098412/fa6dfe902752129e4152b4aa1b8235b5d3118247a92b4c817a75cbea0b90780b",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000098412/c4f2bcde280154b971d9e504b77a7f3a4a4405479f0bff0beb50ebbb5dad57d0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098412/Video/179e1308e90831f15d14365505b8bdff3082caf69dd53263a89109c534cb9016.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098412/Video/179e1308e90831f15d14365505b8bdff3082caf69dd53263a89109c534cb9016.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Mortal-Kombat-Legacy-Kollection-2925743.html",
+        "updatedAt": "2026-12-29T18:59:48.210Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mortal-kombat-legacy-kollection-switch-2/",
+        "updatedAt": "2026-12-29T18:59:48.210Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mortal-kombat-legacy-kollection",
+        "updatedAt": "2026-12-29T18:59:48.210Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mortalkombatlegacykollection/1x1_MortalKombatLegacyKollection_image500w.jpg"
+  }
+}

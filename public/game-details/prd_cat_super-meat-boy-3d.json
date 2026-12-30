@@ -1,0 +1,103 @@
+{
+  "id": "prd_cat_super-meat-boy-3d",
+  "slug": "super-meat-boy-3d",
+  "title": "Super Meat Boy 3D",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:41:19.108Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Team Meat, Slugger Fly",
+    "publisher": "Headup Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Arcade"
+    ],
+    "completionMain": 5.5,
+    "completionExtras": 10.5,
+    "completionAll": 18.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/super-meat-boy-3d-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-03-31",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.6 GB",
+    "downloadSizeGb": 4.6,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/supermeatboy3d/16x9_SuperMeatBoy3D_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/supermeatboy3d/nswitch2_supermeatboy3d/SuperMeatBoy3D_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/supermeatboy3d/nswitch2_supermeatboy3d/SuperMeatBoy3D_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/supermeatboy3d/nswitch2_supermeatboy3d/SuperMeatBoy3D_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/supermeatboy3d/nswitch2_supermeatboy3d/SuperMeatBoy3D_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/supermeatboy3d/nswitch2_supermeatboy3d/SuperMeatBoy3D_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000118233/462e1bfdf39dd1c5f791e564dc89987c9bbe0cea06c1984440002ebed8a1a25c",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118233/Video/2db32542de52eccf995880bcc8e6a54c46b48b6cc898402cb708c9672463f27b.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000118233/Video/2db32542de52eccf995880bcc8e6a54c46b48b6cc898402cb708c9672463f27b.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Super-Meat-Boy-3D-3047923.html",
+        "updatedAt": "2026-12-29T19:21:35.578Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/super-meat-boy-3d-switch-2/",
+        "updatedAt": "2026-12-29T19:21:35.578Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-meat-boy-3d",
+        "updatedAt": "2026-12-29T19:21:35.578Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/supermeatboy3d/1x1_SuperMeatBoy3D_image500w.jpg"
+  }
+}

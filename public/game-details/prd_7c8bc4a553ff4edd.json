@@ -1,0 +1,167 @@
+{
+  "id": "prd_7c8bc4a553ff4edd",
+  "slug": "fitness-boxing-3-your-personal-trainer-nintendo-switch-2-edition-switch-2",
+  "title": "Fitness Boxing 3: Your Personal Trainer — Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:58:37.582Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fitness-boxing-3-your-personal-trainer-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Training",
+      "Music",
+      "Sports"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-07-16",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "10.0 GB",
+    "downloadSizeGb": 10,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Fitness Boxing 3: Encore Tunes EX"
+      },
+      {
+        "name": "Fitness Boxing 3: J-POP Pack Vol. 1"
+      },
+      {
+        "name": "Fitness Boxing 3: Anime Tune Pack Vol. 1"
+      },
+      {
+        "name": "Fitness Boxing 3: Purrfect Punch Pack"
+      },
+      {
+        "name": "Fitness Boxing 3: Phantom Thieves Pack"
+      },
+      {
+        "name": "Fitness Boxing 3: Anime Tune Pack Vol. 2"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fitnessboxing3yourpersonaltrainernintendoswitch2edition/16x9_NSwitch2_FitnessBoxing3NS2E_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120066/7d6e7c83146a7a07c7cda9f968c0719274e4f8f42a82fca55a6621fefa11498c",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fitnessboxing3yourpersonaltrainernintendoswitch2edition/nswitch2_fitnessboxing3ns2e/FitnessBoxing3NS2E_Advanced.png",
+        "width": 3840,
+        "height": 2160,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fitnessboxing3yourpersonaltrainernintendoswitch2edition/nswitch2_fitnessboxing3ns2e/FitnessBoxing3NS2E_CameraMode_01.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fitnessboxing3yourpersonaltrainernintendoswitch2edition/nswitch2_fitnessboxing3ns2e/FitnessBoxing3NS2E_CameraMode_02.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fitnessboxing3yourpersonaltrainernintendoswitch2edition/nswitch2_fitnessboxing3ns2e/FitnessBoxing3NS2E_GameShare_01.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fitnessboxing3yourpersonaltrainernintendoswitch2edition/nswitch2_fitnessboxing3ns2e/FitnessBoxing3NS2E_GameShare_02.png",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120066/e78baa00848a9c8c0a67d493ad416b21e5280c785578455edefdcb7a0a7102db",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120066/3f31c12f8fdc1988c9e6fff6993b7c4e61662aa39bc1b702947249b2edb1de32",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120066/484dbc1d6dc1a5dc39b1f814bcb5391d79fb39fc7f5660e272e4c309b17de83f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120066/f24f10aaab870df6ab31c8c576df29a022f411c95047920945edef011bbcfd1f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120066/0227b403402d0e94bb08b1c2db83dc61b0163e18053e022922b935dc78583634",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000120066/705e59b7c52cad88c0c37d75dd4ed83ef23a52c280d7c2bc7c3f4d5f5d3d59cc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/fitnessboxing3yourpersonaltrainer/fitnessboxing3yourpersonaltrainer_hp/1x1_NSwitch_FitnessBoxing3_BASE_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 950
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fitnessboxing3yourpersonaltrainernintendoswitch2edition/nswitch2_fitnessboxing3ns2e/FitnessBoxing3NS2E_BoostUp_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fitnessboxing3yourpersonaltrainernintendoswitch2edition/nswitch2_fitnessboxing3ns2e/FitnessBoxing3NS2E_CameraMode_01_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fitnessboxing3yourpersonaltrainernintendoswitch2edition/nswitch2_fitnessboxing3ns2e/FitnessBoxing3NS2E_GameShare_01_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/fitnessboxing3yourpersonaltrainernintendoswitch2edition/nswitch2_fitnessboxing3ns2e/FitnessBoxing3NS2E_GameShare_02_image912w.png",
+        "category": "art",
+        "width": 912,
+        "height": 513
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Fitness-Boxing-3-Your-Personal-Trainer-Nintendo-Switch-2-Edition-3106427.html",
+        "updatedAt": "2026-12-29T18:43:58.560Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fitness-boxing-3-your-personal-trainer-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:43:58.560Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "prd_cat_hiiro-no-kakera-tamayori-hime-kitan-omoiiro-no-kioku-for-nintendo-switch",
+  "slug": "hiiro-no-kakera-tamayori-hime-kitan-omoiiro-no-kioku-for-nintendo-switch",
+  "title": "Hiiro no Kakera: Tamayori-hime Kitan ~Omoiiro no Kioku~ for Nintendo Switch",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:21:05.199Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw4d8b89d1/products/D70010000076441/heroBanner/ba6e26d01b506e905f137befeef7f7f661be09bc34b6193bde074c7dc92e21c1.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw889eeb41/products/D70010000076441/squareHeroBanner/7f5d47a7ea4f885a45c90c061868f0bca1f31e4b3a50c50bfaa5e2e098483c24.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw640d57c2/products/D70010000076441/screenShot/de29bad4fd6a93507a78afa2d3dcd71b7314f5e669f238937a39b18c07be59ca.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw1221393b/products/D70010000076441/screenShot/a4815a1f9e4d9cb8da492f1c82bbd8f228e8c9c6f4ae04223c2972ed42ab96f5.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe9f66679/products/D70010000076441/screenShot/97ca0ef87d804c5344464c0b5a5a478fffb923cdfec79103b9535be5d4f911f9.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb3d78cca/products/D70010000076441/screenShot/103f487d028453cc7b76d42bc899e2229f0f48851d7271cd5aeff11cdaba03a8.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe7d69d6f/products/D70010000076441/screenShot/502d1d461392d484262699de609b49159b31483b015f827270251cca3079f085.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw8e76f993/products/D70010000076441/screenShot/e7efad4b22e6cc2b8f917b5585db0ac43bf1222ca336bf73e841e5eff23dcf35.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000076441",
+        "updatedAt": "2026-12-29T22:19:53.483Z"
+      }
+    ]
+  }
+}

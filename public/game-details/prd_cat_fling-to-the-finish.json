@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_fling-to-the-finish",
+  "slug": "fling-to-the-finish",
+  "title": "Fling to the Finish",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:44:26.244Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Daedalic Entertainment",
+    "developer": "SplitSide Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fling-to-the-finish-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Communication",
+      "Sports",
+      "Racing",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-09-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "numberOfPlayers": "Single System (1-8), Online (1-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/flingtothefinish/2x1_FlingToTheFinish_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/flingtothefinish/nswitch_flingtothefinish/FlingToTheFinish_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/flingtothefinish/nswitch_flingtothefinish/FlingToTheFinish_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/flingtothefinish/nswitch_flingtothefinish/FlingToTheFinish_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/flingtothefinish/nswitch_flingtothefinish/FlingToTheFinish_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/flingtothefinish/nswitch_flingtothefinish/FlingToTheFinish_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000067258/32fb22c4da6231b729e459a6384de8fb02c5e261084182b315a964d61531aef8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067258/Video/b0572e442887ce9f1d61f37d07110c689fe835349814d56a2fc85942c05fd5fe.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067258/Video/b0572e442887ce9f1d61f37d07110c689fe835349814d56a2fc85942c05fd5fe.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067258/Video/ec1e08d7af0bafba84a3f86205490af13a72eaacf9762e0b883bb5cd7722fbe0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000067258/Video/ec1e08d7af0bafba84a3f86205490af13a72eaacf9762e0b883bb5cd7722fbe0.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Fling-to-the-Finish-2875768.html",
+        "updatedAt": "2026-12-29T19:24:56.723Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fling-to-the-finish-switch/",
+        "updatedAt": "2026-12-29T19:24:56.723Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "prd_cat_banner-of-the-maid",
+  "slug": "banner-of-the-maid",
+  "title": "Banner of the Maid",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:12:27.640Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Azure Flame Studio",
+    "publisher": "2P Games",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 32,
+    "completionExtras": 44,
+    "completionAll": 54.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/banner-of-the-maid-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2020-08-12",
+    "supportedLanguages": "English, Chinese",
+    "languages": "English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_BannerOfTheMaid_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bannerofthemaid/NSwitchDS_BannerOfTheMaid_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bannerofthemaid/NSwitchDS_BannerOfTheMaid_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bannerofthemaid/NSwitchDS_BannerOfTheMaid_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bannerofthemaid/NSwitchDS_BannerOfTheMaid_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bannerofthemaid/NSwitchDS_BannerOfTheMaid_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bannerofthemaid/NSwitchDS_BannerOfTheMaid_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000027455/2f3c6efbedd5c0e04d1e0c7992e694551795a67b092209348b2737d669651907",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000027455/Video/cfd79149fcedba63c5aef202b8943b6bdb78dc194c5085e5dc06ec65d8056477.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000027455/Video/cfd79149fcedba63c5aef202b8943b6bdb78dc194c5085e5dc06ec65d8056477.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Banner-of-the-Maid-1811706.html",
+        "updatedAt": "2026-12-29T21:11:43.071Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/banner-of-the-maid-switch/",
+        "updatedAt": "2026-12-29T21:11:43.071Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/banner-of-the-maid",
+        "updatedAt": "2026-12-29T21:11:43.071Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Banner of the Maid - The Oriental Pirate"
+      },
+      {
+        "name": "Banner of the Maid - Miss Elisa's Journal"
+      }
+    ]
+  }
+}

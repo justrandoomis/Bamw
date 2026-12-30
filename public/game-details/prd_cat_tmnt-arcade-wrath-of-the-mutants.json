@@ -1,0 +1,128 @@
+{
+  "id": "prd_cat_tmnt-arcade-wrath-of-the-mutants",
+  "slug": "tmnt-arcade-wrath-of-the-mutants",
+  "title": "TMNT Arcade: Wrath of the Mutants",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:44:57.250Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Cradle Games",
+    "publisher": "Trailmark Games",
+    "genres": [
+      "Action",
+      "Fighting",
+      "Arcade"
+    ],
+    "completionMain": 1,
+    "completionExtras": 2.5,
+    "completionAll": 6,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/teenage-mutant-ninja-turtles-arcade-wrath-of-the-mutants-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-04-23",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch",
+    "languages": "English, Spanish, French, German, Italian, Dutch",
+    "nintendoCloudSaves": true,
+    "size": "3.1 GB",
+    "downloadSizeGb": 3.1,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_TeenageMutantNinjaTurtlesArcadeWrathOfTheMutants_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesarcadewrathofthemutants/NSwitch_TeenageMutantNinjaTurtlesArcadeWrathOfTheMutants_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesarcadewrathofthemutants/NSwitch_TeenageMutantNinjaTurtlesArcadeWrathOfTheMutants_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesarcadewrathofthemutants/NSwitch_TeenageMutantNinjaTurtlesArcadeWrathOfTheMutants_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesarcadewrathofthemutants/NSwitch_TeenageMutantNinjaTurtlesArcadeWrathOfTheMutants_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesarcadewrathofthemutants/NSwitch_TeenageMutantNinjaTurtlesArcadeWrathOfTheMutants_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_teenagemutantninjaturtlesarcadewrathofthemutants/NSwitch_TeenageMutantNinjaTurtlesArcadeWrathOfTheMutants_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/lghr4ycnjikfjlaxrvpf.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000071814/Video/37db923361aaeaab641f64f55450eb9026ed53175e13fcbd08c6188e87359700.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000071814/Video/37db923361aaeaab641f64f55450eb9026ed53175e13fcbd08c6188e87359700.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Teenage-Mutant-Ninja-Turtles-Arcade-Wrath-of-the-Mutants-2547596.html",
+        "updatedAt": "2026-12-30T13:45:07.120Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/teenage-mutant-ninja-turtles-arcade-wrath-of-the-mutants-switch/",
+        "updatedAt": "2026-12-30T13:45:07.120Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/teenage-mutant-ninja-turtles-arcade-wrath-of-the-mutants",
+        "updatedAt": "2026-12-30T13:45:07.120Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BEV4A.jpg",
+        "updatedAt": "2026-12-30T13:44:57.250Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BEV4A-US-440ebe8299f6.jpg"
+  }
+}

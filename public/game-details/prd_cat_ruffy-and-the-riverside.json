@@ -1,0 +1,128 @@
+{
+  "id": "prd_cat_ruffy-and-the-riverside",
+  "slug": "ruffy-and-the-riverside",
+  "title": "Ruffy and the Riverside",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:21.585Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Zockrates Laboratories",
+    "publisher": "Phiphen Games LLC",
+    "genres": [
+      "Action",
+      "Puzzle",
+      "Platformer",
+      "Adventure"
+    ],
+    "completionMain": 8,
+    "completionExtras": 10,
+    "completionAll": 12.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ruffy-and-the-riverside-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-06-26",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.3 GB",
+    "downloadSizeGb": 2.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ruffyandtheriverside/2x1_RuffyAndTheRiverside_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ruffyandtheriverside/nswitch_ruffyandtheriverside/RuffyAndTheRiverside_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ruffyandtheriverside/nswitch_ruffyandtheriverside/RuffyAndTheRiverside_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ruffyandtheriverside/nswitch_ruffyandtheriverside/RuffyAndTheRiverside_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ruffyandtheriverside/nswitch_ruffyandtheriverside/RuffyAndTheRiverside_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ruffyandtheriverside/nswitch_ruffyandtheriverside/RuffyAndTheRiverside_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ruffyandtheriverside/nswitch_ruffyandtheriverside/RuffyAndTheRiverside_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000091514/9e0e94af5fd0ce946a3e66d83bfb0d0c10b7ae262625ffdd4af9a37396147692",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/y2vbksgi3l1xznvuycxl.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091514/Video/73e1b34337e94e45ff2cda27ce3abc2cbc8a5590184fd03d9e4c969bff788189.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000091514/Video/73e1b34337e94e45ff2cda27ce3abc2cbc8a5590184fd03d9e4c969bff788189.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Ruffy-and-the-Riverside-2830893.html",
+        "updatedAt": "2026-12-29T22:32:09.149Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ruffy-and-the-riverside-switch/",
+        "updatedAt": "2026-12-29T22:32:09.149Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ruffy-and-the-riverside",
+        "updatedAt": "2026-12-29T22:32:09.149Z"
+      }
+    ]
+  }
+}

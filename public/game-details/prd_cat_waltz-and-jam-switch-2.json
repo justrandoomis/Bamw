@@ -1,0 +1,114 @@
+{
+  "id": "prd_cat_waltz-and-jam-switch-2",
+  "slug": "waltz-and-jam-switch-2",
+  "title": "Waltz and Jam",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:27:20.854Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Flyway Games",
+    "publisher": "Flyway Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure",
+      "Other"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 15.5,
+    "completionAll": 17,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/waltz-and-jam-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-12-03",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.2 GB",
+    "downloadSizeGb": 4.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/a81z3wldma6c7tfwgcgj",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000126596/2e687112a9a5fc9975025a0aae45dc9d079bf875bbd77b443329c40c6be80958",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/e7ikr3s4bdmgputwwqgk",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/seylg7kuppmzmzednjyk",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dxkv693mmitvp3y9jl4d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ukxrmv7zx8u0fex9up3w",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/mgbznrkqdbfsjdhzzc32",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/dqqomsebmguffkgxdbgm",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/nqes0a32w85fbagswavz.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000126596/Video/04cc3150313f22616fc5b68add1f381d51a44fe5538b7f1ba01616c04b24648a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000126596/Video/04cc3150313f22616fc5b68add1f381d51a44fe5538b7f1ba01616c04b24648a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Waltz-and-Jam-3217729.html",
+        "updatedAt": "2026-12-29T22:40:06.912Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/waltz-and-jam-switch-2/",
+        "updatedAt": "2026-12-29T22:40:06.912Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/waltz-and-jam",
+        "updatedAt": "2026-12-29T22:40:06.912Z"
+      }
+    ]
+  }
+}

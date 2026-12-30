@@ -1,0 +1,131 @@
+{
+  "id": "prd_cat_bo-path-of-the-teal-lotus",
+  "slug": "bo-path-of-the-teal-lotus",
+  "title": "Bō: Path of the Teal Lotus",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:13:40.324Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Squid Shock Studios",
+    "publisher": "Balor Games",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 10,
+    "completionExtras": 13.5,
+    "completionAll": 18,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bo-path-of-the-teal-lotus-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-07-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.0 GB",
+    "downloadSizeGb": 4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_BoPathOfTheTealLotus_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bopathoftheteallotus/NSwitchDS_BoPathOfTheTealLotus_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bopathoftheteallotus/NSwitchDS_BoPathOfTheTealLotus_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bopathoftheteallotus/NSwitchDS_BoPathOfTheTealLotus_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bopathoftheteallotus/NSwitchDS_BoPathOfTheTealLotus_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bopathoftheteallotus/NSwitchDS_BoPathOfTheTealLotus_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bopathoftheteallotus/NSwitchDS_BoPathOfTheTealLotus_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075911/7840d7310a1b9e861ebd41c3aadeb845a8da8bd102420bb1471134f3cc109982",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/jglerfgj4xi5qqvr2mky.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075911/Video/45eecbad98f9e836fcbc651de8d0e656011ea0f7ceed8b1ef517052f0652dcd6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075911/Video/45eecbad98f9e836fcbc651de8d0e656011ea0f7ceed8b1ef517052f0652dcd6.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075911/Video/36ab9c5dfc71dc3d8eca00d0e4bb5de4499d1f8f72dc22a5169525909f5cc8c0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075911/Video/36ab9c5dfc71dc3d8eca00d0e4bb5de4499d1f8f72dc22a5169525909f5cc8c0.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/B-Path-of-the-Teal-Lotus-2614661.html",
+        "updatedAt": "2026-12-30T13:13:40.402Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bo-path-of-the-teal-lotus-switch/",
+        "updatedAt": "2026-12-30T13:13:40.402Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/bo-path-of-the-teal-lotus",
+        "updatedAt": "2026-12-30T13:13:40.402Z"
+      }
+    ]
+  }
+}

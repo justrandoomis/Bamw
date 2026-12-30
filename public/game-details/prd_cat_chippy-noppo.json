@@ -1,0 +1,123 @@
+{
+  "id": "prd_cat_chippy-noppo",
+  "slug": "chippy-noppo",
+  "title": "Chippy&Noppo",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:14:14.934Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "O-TWO",
+    "publisher": "peakvox / O-TWO",
+    "genres": [
+      "Action",
+      "Puzzle"
+    ],
+    "completionExtras": 16.5,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-10-24",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/chippyandnoppo/2x1_ChippyAndNoppo_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/chippyandnoppo/nswitchds_chippyandnoppo/ChippyAndNoppo_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/chippyandnoppo/nswitchds_chippyandnoppo/ChippyAndNoppo_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/chippyandnoppo/nswitchds_chippyandnoppo/ChippyAndNoppo_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/chippyandnoppo/nswitchds_chippyandnoppo/ChippyAndNoppo_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/chippyandnoppo/nswitchds_chippyandnoppo/ChippyAndNoppo_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/chippyandnoppo/nswitchds_chippyandnoppo/ChippyAndNoppo_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120475/87de37f44672e233f86d54704623d212a987392de64fcd01529a2fde78f0c00a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120475/07c8e648a9b680c1316c1ed966e45a492f9e335f569cb16701607a311d45567a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120475/83fd693d8528986123330827b2d83eb66237567e4cd5a99949303e957173eab5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120475/44bfa656d1037c743da5a9de006b33038cd38f5de0d437867294b276009a4da6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120475/bbc10af97698078a6f658b4bccfd45ce7c4900235b87705f8a599760490fd341",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000120475/92c7f5379c35738e05600295331a1d0b37645fbd933c96ea1983214447d6400a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/qlkwtjpaq4nbbxvjmdn9.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Chippy-Noppo-2676956.html",
+        "updatedAt": "2026-12-30T13:14:15.078Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/chippy-and-noppo",
+        "updatedAt": "2026-12-30T13:14:15.078Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/chippyandnoppo/1x1_ChippyAndNoppo_image500w.jpg"
+  }
+}

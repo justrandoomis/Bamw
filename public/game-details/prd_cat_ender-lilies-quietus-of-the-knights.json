@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_ender-lilies-quietus-of-the-knights",
+  "slug": "ender-lilies-quietus-of-the-knights",
+  "title": "ENDER LILIES: Quietus of the Knights",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:43:21.411Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Live Wire,Adglobe",
+    "publisher": "Binary Haze Interactive",
+    "genres": [
+      "Action",
+      "Adventure",
+      "RPG"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 18.5,
+    "completionAll": 21,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ender-lilies-quietus-of-the-knights-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-06-21",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_EnderLiliesQuietusOfTheKnights_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_enderliliesquietusoftheknights/NSwitchDS_EnderLiliesQuietusOfTheKnights_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_enderliliesquietusoftheknights/NSwitchDS_EnderLiliesQuietusOfTheKnights_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_enderliliesquietusoftheknights/NSwitchDS_EnderLiliesQuietusOfTheKnights_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_enderliliesquietusoftheknights/NSwitchDS_EnderLiliesQuietusOfTheKnights_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_enderliliesquietusoftheknights/NSwitchDS_EnderLiliesQuietusOfTheKnights_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000035193/e647fe145f1162c8c8676a0ee2e542b4576ad20995e6f1e2f5640910a9cc441f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/ENDER-LILIES-Quietus-of-the-Knights-1951316.html",
+        "updatedAt": "2026-12-29T19:23:10.798Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ender-lilies-quietus-of-the-knights-switch/",
+        "updatedAt": "2026-12-29T19:23:10.798Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ender-lilies-quietus-of-the-knights",
+        "updatedAt": "2026-12-29T19:23:10.798Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AZQDA.jpg",
+        "updatedAt": "2026-12-29T23:43:21.411Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AZQDA-US-b2601a600353.jpg"
+  }
+}

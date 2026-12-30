@@ -1,0 +1,121 @@
+{
+  "id": "prd_cat_unicorn-overlord",
+  "slug": "unicorn-overlord",
+  "title": "Unicorn Overlord",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:54:25.347Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Vanillaware Ltd.",
+    "publisher": "SEGA",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "completionMain": 46.5,
+    "completionExtras": 63,
+    "completionAll": 74.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/unicorn-overlord-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-03-08",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.4 GB",
+    "downloadSizeGb": 3.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "description": "تختار مستوى الصعوبة، ويمكنك تحسين السمات مع التقدّم في اللعب.",
+    "descriptionEn": "Choose a difficulty setting and improve your stats as you play.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_UnicornOverlord_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_unicornoverlord/NSwitch_UnicornOverlord_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_unicornoverlord/NSwitch_UnicornOverlord_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_unicornoverlord/NSwitch_UnicornOverlord_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_unicornoverlord/NSwitch_UnicornOverlord_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=xBNBYmHKpdM",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/xBNBYmHKpdM/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Unicorn-Overlord-2440130.html",
+        "updatedAt": "2026-12-29T18:37:08.746Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/unicorn-overlord-switch/",
+        "updatedAt": "2026-12-29T18:37:08.746Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/unicorn-overlord",
+        "updatedAt": "2026-12-29T18:37:08.746Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BACCC.jpg",
+        "updatedAt": "2026-12-29T22:54:25.347Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Unicorn Overlord: 16-bit Arranged Music Album and Digital Artbook"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_UnicornOverlord_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/BACCC-US-a162c4bc44b3.jpg"
+  }
+}

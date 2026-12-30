@@ -1,0 +1,138 @@
+{
+  "id": "prd_cat_sonic-racing-crossworlds-nintendo-switch-2-edition",
+  "slug": "sonic-racing-crossworlds-nintendo-switch-2-edition",
+  "title": "Sonic Racing: CrossWorlds - Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:24:51.042Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SEGA",
+    "developer": "SONIC TEAM",
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/sonic-racing-crossworlds-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Party",
+      "Sports",
+      "Racing"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-12-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "30.5 GB",
+    "downloadSizeGb": 30.5,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-8), Online (1-12)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Sonic Racing: CrossWorlds Season Pass"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds Season Pass Two"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - Sonic Prime Character Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - Minecraft Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - SpongeBob SquarePants Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - PAC-MAN Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - Mega Man Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - Teenage Mutant Ninja Turtles Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - Avatar Legends Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - \"Blue Star\" Extreme Gear"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - SEGA Controllers Decals Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - SEGA Consoles Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - Godzilla Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - EVANGELION Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - Virtual Sanrio Puroland Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - SEGALAND Pack"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - Midgar Pack (Working Title)"
+      },
+      {
+        "name": "Sonic Racing: CrossWorlds - Reload Revival Royal Pack"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/sonicracingcrossworldsnintendoswitch2edition/16x9_SonicRacingCrossWorldsNintendoSwitch2Edition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/sonicracingcrossworldsnintendoswitch2edition/nswitch2_sonicracingcrossworldsnintendoswitch2edition/SonicRacingCrossWorldsNintendoSwitch2Edition_01.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/sonicracingcrossworldsnintendoswitch2edition/nswitch2_sonicracingcrossworldsnintendoswitch2edition/SonicRacingCrossWorldsNintendoSwitch2Edition_02.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/sonicracingcrossworldsnintendoswitch2edition/nswitch2_sonicracingcrossworldsnintendoswitch2edition/SonicRacingCrossWorldsNintendoSwitch2Edition_03.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/sonicracingcrossworldsnintendoswitch2edition/nswitch2_sonicracingcrossworldsnintendoswitch2edition/SonicRacingCrossWorldsNintendoSwitch2Edition_04.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/sonicracingcrossworldsnintendoswitch2edition/nswitch2_sonicracingcrossworldsnintendoswitch2edition/SonicRacingCrossWorldsNintendoSwitch2Edition_05.jpeg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Sonic-Racing-CrossWorlds-Nintendo-Switch-2-Edition-2979727.html",
+        "updatedAt": "2026-12-29T22:33:51.203Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/sonic-racing-crossworlds-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:33:51.203Z"
+      }
+    ]
+  }
+}

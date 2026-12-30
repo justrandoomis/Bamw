@@ -1,0 +1,571 @@
+{
+  "id": "prd_cat_pok-mon-mystery-dungeon-rescue-team-dx",
+  "slug": "pok-mon-mystery-dungeon-rescue-team-dx",
+  "title": "Pokémon Mystery Dungeon: Rescue Team DX",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:48:59.844Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/pokemon-mystery-dungeon-rescue-team-dx-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "RPG"
+    ],
+    "developer": "Spike Chunsoft Co., Ltd.",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2020-03-06",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.2 GB",
+    "downloadSizeGb": 2.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "خرائط ومراحل عشوائية",
+        "valueEn": "Randomized maps and levels"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_PokemonMysteryDungeonDX_EN_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_01_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_02_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_03_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_04_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_05_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_06_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_07_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_08_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_09_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_10_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_11_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_12_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_13_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_14_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_15_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_16_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_17_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_18_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_19_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_20_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_21_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_22_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_23_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_24_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_25_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_26_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "art"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_27_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_28_EN.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012523/c3d117ccf5c4096819c29083656390b229d5ea12ec8811a42e6398eb63b72069",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012523/da768598fb334d58681cbfba532cfd90cae908af0c39dc4b002db8b3c758e0bc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012523/de1b6b9cdbc429aefc3607bc9acbc3037bafd9eafd53462bef012df9409f5a97",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012523/cfa3188e39ab2b9485c70cd94a7af0bfd9694047d9d721fe553a51f5359e7116",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000012523/b034827d3001b72b7bc46b1511ae20471fadc8b0b2133c1a3caa5916dd85675e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/pikachu_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 790
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/illustration1.jpg",
+        "category": "art",
+        "width": 1040,
+        "height": 585
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/illustration2.jpg",
+        "category": "art",
+        "width": 1040,
+        "height": 585
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/illustration3.jpg",
+        "category": "art",
+        "width": 1040,
+        "height": 585
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/illustration4.jpg",
+        "category": "art",
+        "width": 1040,
+        "height": 585
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/illustration5.jpg",
+        "category": "art",
+        "width": 1040,
+        "height": 585
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/pikachu.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/eevee.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/meowth.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/psyduck_choose.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/machop.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/cubone.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/skitty.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/bulbasaur.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/charmander.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/squirtle.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/chikorita.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/cyndaquil.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/totodile.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/treecko.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/torchic.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/mudkip.png",
+        "category": "art",
+        "width": 1010,
+        "height": 840
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/eevee_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 790
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_02_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_03_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_05_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_08_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_10_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_11_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_12_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_13_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_14_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_17_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_18_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_19_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_20_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_21_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_22_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_pokemonmysterydungeondx_en/NSwitch_PokemonMysteryDungeon_27_EN_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/charmander_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 790
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/totodile_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 790
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/treecko_image950w.png",
+        "category": "art",
+        "width": 950,
+        "height": 790
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/paper_tex.png",
+        "category": "art",
+        "width": 300,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/disclaimerbg.jpg",
+        "category": "art",
+        "width": 1360,
+        "height": 800
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/demobg.jpg",
+        "category": "art",
+        "width": 2672,
+        "height": 1754
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/scrbg.png",
+        "category": "art",
+        "width": 1420,
+        "height": 866
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/gold_points_stones.png",
+        "category": "art",
+        "width": 240,
+        "height": 240
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/map.jpg",
+        "category": "art",
+        "width": 2770,
+        "height": 1834
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_pokemonmysterydungeonrescueteamdx/burst.png",
+        "category": "art",
+        "width": 900,
+        "height": 768
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=owP_cD06_3s",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/owP_cD06_3s/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Pokemon-Mystery-Dungeon-Rescue-Team-DX-1695693.html",
+        "updatedAt": "2026-12-29T19:33:20.516Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/pokemon-mystery-dungeon-rescue-team-dx-switch/",
+        "updatedAt": "2026-12-29T19:33:20.516Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/AQ42A.jpg",
+        "updatedAt": "2026-12-29T23:48:59.844Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAQ42A",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_PokemonMysteryDungeonDX_enGB_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_PokemonMysteryDungeonDX_EN_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AQ42A-EN-03e8b0f65918.jpg"
+  }
+}

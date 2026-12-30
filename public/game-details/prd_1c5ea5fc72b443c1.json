@@ -1,0 +1,209 @@
+{
+  "id": "prd_1c5ea5fc72b443c1",
+  "slug": "dragon-ball-sparking-zero-switch2",
+  "title": "Dragon Ball: Sparking! ZERO",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:02:31.266Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Spike Chunsoft",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action",
+      "Fighting"
+    ],
+    "completionMain": 11,
+    "completionExtras": 26,
+    "completionAll": 44.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dragon-ball-sparking-zero-switch-2/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-11-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "nintendoCloudSaves": true,
+    "size": "12.0 GB",
+    "downloadSizeGb": 12,
+    "numberOfPlayers": "Single System (1-6), Local Wireless (2), Online (1-8)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonballsparkingzero_1/16x9_DragonBallSparkingZero_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonballsparkingzero_1/nswitch2_dragonballsparkingzero/DragonBallSparkingZero_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonballsparkingzero_1/nswitch2_dragonballsparkingzero/DragonBallSparkingZero_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonballsparkingzero_1/nswitch2_dragonballsparkingzero/DragonBallSparkingZero_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonballsparkingzero_1/nswitch2_dragonballsparkingzero/DragonBallSparkingZero_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonballsparkingzero_1/nswitch2_dragonballsparkingzero/DragonBallSparkingZero_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragonballsparkingzero_1/nswitch2_dragonballsparkingzero/DragonBallSparkingZero_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000102645/2d2edef027a1a4c847799faf201ecbdd96e3d636e07f7fce2e356282962c86f7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000102645/e928163b678cfc16e7c42d9d20f5f7fa252ab8074d6a61978281d52ae143a5b8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000102645/10aead2cd13ac7572084bcea6c37238a379af6616bc9fd638d0e773aa2b23254",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000102645/8d2d92b956c2e627e7354494ffeb980809e79cd0dc12b9bb1d41353cb6970123",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000102645/f90a5eac412bc6a685661f3b7d9a5b19668e8bad1f796f7560c35a389d5f0fd1",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000102645/f28785b1a8c8f66c8dd2d0d568371a319e3eda376a7f5f1db268a3de513b2da7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000102127/6f3496bae0381fed9775cf81dd476fd587075007244e133a0b782ef77e4e8264",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000102127/042d10ca89bb89a688d7c84547643cc0e7c5a3a35d7c3eb89c31182706b67309",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000102127/d19a04c87b99b2b176d3c90ac18656cb9547592978a9ece25412a77b82096135",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000102127/fea6baf07f2a6856a0ed908a232316c5acf746def8437fab76d39bfefe6a4e27",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000102127/1ed1743edba6233f72f2c42ec111fc0cbacdbf598434500f53ba7556a3c9ce24",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000102127/706aa3749c3890e67bc0c1ff53c83d2c6045c84912095ceb158cca154845c3e8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000102645/Video/debbed7ab9d30bb46cbe54c892b3d1a5ec9898888327403fe2a58800949e9868.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000102645/Video/debbed7ab9d30bb46cbe54c892b3d1a5ec9898888327403fe2a58800949e9868.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000102645/Video/b39490dcdb3862a2a938167feb3eba89070e5061cddfae04dc8254e070ddfb03.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000102645/Video/b39490dcdb3862a2a938167feb3eba89070e5061cddfae04dc8254e070ddfb03.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/DRAGON-BALL-Sparking-ZERO-2882381.html",
+        "updatedAt": "2026-12-29T18:47:37.288Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dragon-ball-sparking-zero-switch-2/",
+        "updatedAt": "2026-12-29T18:47:37.288Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dragon-ball-sparking-zero",
+        "updatedAt": "2026-12-29T18:47:37.288Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "DRAGON BALL: Sparking! ZERO Pre-Order Pack"
+      },
+      {
+        "name": "DRAGON BALL: Sparking! ZERO Season Pass Bonus"
+      },
+      {
+        "name": "DRAGON BALL: Sparking! ZERO HERO OF JUSTICE Pack"
+      },
+      {
+        "name": "DRAGON BALL: Sparking! ZERO - Dragon Ball DAIMA: Character Pack 1"
+      },
+      {
+        "name": "DRAGON BALL: Sparking! ZERO - Dragon Ball DAIMA: Character Pack 2"
+      },
+      {
+        "name": "DRAGON BALL: Sparking! ZERO - Shallot (DRAGON BALL LEGENDS)"
+      },
+      {
+        "name": "DRAGON BALL: Sparking! ZERO Ultimate Edition Bonus"
+      },
+      {
+        "name": "DRAGON BALL: Sparking! ZERO Ultimate Upgrade Pack"
+      },
+      {
+        "name": "DRAGON BALL: Sparking! ZERO Anime Music Pack 1"
+      },
+      {
+        "name": "DRAGON BALL: Sparking! ZERO Anime Music Pack 2"
+      },
+      {
+        "name": "DRAGON BALL: Sparking! ZERO Season Pass"
+      }
+    ]
+  }
+}

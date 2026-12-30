@@ -1,0 +1,151 @@
+{
+  "id": "prd_cat_motogp-25",
+  "slug": "motogp-25",
+  "title": "MotoGP 25",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:44:17.239Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Milestone Srl",
+    "publisher": "Milestone",
+    "genres": [
+      "Simulation",
+      "Sports",
+      "Racing"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 12.5,
+    "completionAll": 34.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/motogp-25-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-04-30",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "9.6 GB",
+    "downloadSizeGb": 9.6,
+    "numberOfPlayers": "Single System (1), Local Wireless (2-8)",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      },
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/motogp25/2x1_MotoGp25_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/motogp25/nswitchds_motogp25/MotoGp25_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/motogp25/nswitchds_motogp25/MotoGp25_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/motogp25/nswitchds_motogp25/MotoGp25_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/motogp25/nswitchds_motogp25/MotoGp25_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/motogp25/nswitchds_motogp25/MotoGp25_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/motogp25/nswitchds_motogp25/MotoGp25_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088853/6b00f02eadf0c52d9fc5e2ea7a992524ef91f9c68303b47ea444ae28a7917f24",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088853/56aaf5d09cb2e893ebfb636093cc7de40ca4a954c23e016fa52e777728f3bb37",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088853/915836820232a5643cad91b48d8df4e897a7ac808cf0d5763a0d60d715305d27",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088853/855a237a934899298ad627910ac6c1059d43bb8b617f271588ab60de8f4c32da",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088853/4e0aa1a309ca7aa7d078d901993961e057da73bf9712462d594c04a82b5aa8bb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000088853/2ff3ae6183f6d974172f8762b8d3771cf71ae7eec950d0b56f038788452b80bd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/MotoGP-25-2777283.html",
+        "updatedAt": "2026-12-29T19:24:40.845Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/motogp-25-switch/",
+        "updatedAt": "2026-12-29T19:24:40.845Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/motogp-25",
+        "updatedAt": "2026-12-29T19:24:40.845Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "prd_cat_fitness-boxing-2-rhythm-exercise",
+  "slug": "fitness-boxing-2-rhythm-exercise",
+  "title": "Fitness Boxing 2: Rhythm & Exercise",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:33:29.035Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Imagineer",
+    "publisher": "Nintendo",
+    "releaseDate": "2020-12-04",
+    "genres": [
+      "Sports",
+      "Training"
+    ],
+    "ageRating": "ESRB Everyone",
+    "completionMain": 2,
+    "completionExtras": 14,
+    "numberOfPlayers": "1 - 2",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000035030/b7a93e4b856371adbef73f95d8925694f6e15c8a01ec365b80321c84c96c364f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000035030/73dea60939647db74faa0158d0810b0e0afb7f177f55a01bbb359c704f4b2dbb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000035030/c67204e053397feb37227bd99afb5b7b6740f0412e928b0fc7c0630e55990c69",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000035030/4a40640a46c88242ed44a6b9195accfe49768084cd774b95c4944a3ae90c1172",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000035030/e2269d6ddd302272fd7ff09212f68aec2a571d155fc88c2bf8cdbfa735d44fe8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/store/software/switch/70010000035030/1f0674e9beb61501b11bc174a7edd54d984e1e184579bde853b558803029c04e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/fitness-boxing-2-rhythm-and-exercise",
+        "updatedAt": "2026-12-29T19:12:04.842Z"
+      }
+    ]
+  }
+}

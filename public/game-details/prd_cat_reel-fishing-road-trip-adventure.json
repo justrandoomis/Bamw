@@ -1,0 +1,117 @@
+{
+  "id": "prd_cat_reel-fishing-road-trip-adventure",
+  "slug": "reel-fishing-road-trip-adventure",
+  "title": "Reel Fishing: Road Trip Adventure",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:14:34.281Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Tachyon inc.",
+    "publisher": "Natsume Inc.",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Sports",
+      "RPG"
+    ],
+    "completionMain": 11,
+    "completionExtras": 12,
+    "completionAll": 20.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/reel-fishing-road-trip-adventure-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2019-09-17",
+    "supportedLanguages": "Japanese, English",
+    "languages": "Japanese, English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.4 GB",
+    "downloadSizeGb": 2.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_ReelFishingRoadTripAdventure_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_reelfishingroadtripadventure/NSwitchDS_ReelFishingRoadTripAdventure_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_reelfishingroadtripadventure/NSwitchDS_ReelFishingRoadTripAdventure_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_reelfishingroadtripadventure/NSwitchDS_ReelFishingRoadTripAdventure_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_reelfishingroadtripadventure/NSwitchDS_ReelFishingRoadTripAdventure_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_reelfishingroadtripadventure/NSwitchDS_ReelFishingRoadTripAdventure_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_reelfishingroadtripadventure/NSwitchDS_ReelFishingRoadTripAdventure_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020335/b3122bc84ccf0f34cde0cdb08fd42300e34e9c599624943d8da34423ffe23c41",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020335/6e05b1d6b53fbd04f13fb5aeeee8122edc232193d75bc426c1fb443dab9f5539",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Reel-Fishing-Road-Trip-Adventure-1644981.html",
+        "updatedAt": "2026-12-29T20:59:25.128Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/reel-fishing-road-trip-adventure-switch/",
+        "updatedAt": "2026-12-29T20:59:25.128Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/reel-fishing-road-trip-adventure",
+        "updatedAt": "2026-12-29T20:59:25.128Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAULRA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_ReelFishingRoadTripAdventure_image500w.jpg"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "prd_cat_the-prince-of-tennis-sweet-school-festival-40-and-more-nintendo-switch-2-edition",
+  "slug": "the-prince-of-tennis-sweet-school-festival-40-and-more-nintendo-switch-2-edition",
+  "title": "The Prince of Tennis: Sweet School Festival ♡-40 and more... – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:22:32.228Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "KONAMI",
+    "releaseDate": "2026-07-30",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1",
+    "size": "8.47 GB",
+    "downloadSizeGb": 8.4677734375,
+    "product_code": "HACPBRKXA",
+    "nintendoGameCode": "HACPBRKXA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-prince-of-tennis-sweet-school-festival-40-and-more-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese, Simplified Chinese, Traditional Chinese, American English",
+    "languages": "Japanese, Simplified Chinese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode, 3002, 3003",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121184/e64e5ee24e0d9134a04e7727376bddc69e6a7ba7b490f3b87f8d1308191d69d3",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000121184/594b21e06aa00a73534a87ee27790c1e70c568d4653117b8d33976ee8eaade2e",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121184/80bb42c341ffea4d64e976a5625088c11027da808fc648599f6c2cfea26a86ec",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121184/d30fb4b01528695b0b62ccfa9f7e5cd3ef9606bcab6873106c3d7aa5fd8453b8",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121184/3993272e0738852fd8a079b097967ad2bb4e64daafec0ea58828a15a09b91645",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121184/761738be60b221a234394e0bb6555e3862b8405f3a2ca47c973f409adbf037fd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121184/bdeedb025d6435dc536dcad0fdb5676d035666e74c9a99e61f731d5857079071",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000121184/5a54e9c07111d57324d4b3be747b3c4700325dd7a79f5bdf88aec4efca9eef3a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000121184/Video/ad620d601ebd710efb7748e86873fab1889b7802193f51f154ec21dbf2b855d3.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000121184/Video/ad620d601ebd710efb7748e86873fab1889b7802193f51f154ec21dbf2b855d3.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-prince-of-tennis-sweet-school-festival-40-and-more-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T19:01:45.099Z"
+      }
+    ]
+  }
+}

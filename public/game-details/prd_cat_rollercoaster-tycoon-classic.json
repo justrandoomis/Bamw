@@ -1,0 +1,97 @@
+{
+  "id": "prd_cat_rollercoaster-tycoon-classic",
+  "slug": "rollercoaster-tycoon-classic",
+  "title": "RollerCoaster Tycoon Classic",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:34:04.304Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Graphite Lab",
+    "publisher": "Atari",
+    "genres": [
+      "Simulation"
+    ],
+    "completionMain": 13,
+    "completionExtras": 325,
+    "completionAll": 430,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-12-05",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoCloudSaves": true,
+    "size": "423.0 MB",
+    "downloadSizeGb": 0.4130859375,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rollercoastertycoonclassic/2x1_RollerCoasterTycoonClassic_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rollercoastertycoonclassic/nswitchds_rollercoastertycoonclassic/RollerCoasterTycoonClassic_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127473/4efebec5638798bc22fb48d07d34714e757bac9ae9a8411d6fc472f38a69204a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127473/659504182b55b717020dbdba8bbb34fa41820688a05b513221c5648b220e2ea7",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127473/4755838d34e5fbba2780f6bb302fb7ed4447f7c7e594b152f2b11dae1832ed81",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127473/62a334c24798ec147e4408377e05fe76679d246ae7aa530fbc6b9dd15484a211",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rollercoastertycoonclassic/nswitchds_rollercoastertycoonclassic/RollerCoasterTycoonClassic_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127473/8289a7db872f9802bdcb8a900a7cdd427943f8e0695d56785ecec408c92d183f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000127473/06c86cc1664d5497b00317d5d7373ecb6a028d7929ca055c3afa7cfc683374cf",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/mewl040rv6etnwomjcoi.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/RollerCoaster-Tycoon-Classic-2702780.html",
+        "updatedAt": "2026-12-29T19:13:06.742Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/rollercoaster-tycoon-classic",
+        "updatedAt": "2026-12-29T19:13:06.742Z"
+      }
+    ]
+  }
+}

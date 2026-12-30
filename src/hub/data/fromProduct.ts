@@ -10,19 +10,18 @@ import {
   youtubeEmbed,
   youtubeThumbnail,
   readOffers,
-  type ListRow,
   str,
   slugify,
   num,
   bool,
   getTextValue,
 } from "@/lib/hub";
-import { resolveNintendoImage, resolveCaseSleeve } from "@/lib/nintendoImages";
+import { isUsableImageUrl, resolveNintendoImage, resolveCaseSleeve } from "@/lib/nintendoImages";
 import { buildFitFor, buildFeatures } from "./mappers";
 import { toAmount, isVisibleToPublic } from "@/lib/purchasable";
 import { liveDealOf } from "@/lib/deals";
 import { gb } from "@/hub/utils/format";
-import { getDevicePerformanceList } from "@/lib/devicePerformance";
+import { getDevicePerformanceList, normalizePlatform } from "@/lib/devicePerformance";
 import { getProductSlug } from "@/lib/productRouting";
 import { hubOptionName } from "@/hub/optionNames";
 import { resolveCategoryType } from "@/lib/productSection";
@@ -39,7 +38,6 @@ import type {
   GameplayPillar,
   GameplayPillarId,
   StorySection,
-  FeatureTag,
   PerformanceProfile,
   StorageInfo,
   LanguageSupport,
@@ -129,78 +127,160 @@ function buildCore(p: Record<string, unknown>, locale: "ar" | "en") {
   };
 }
 
+const imageCategories: NonNullable<GameImage["category"]>[] = [
+  "screenshot",
+  "gameplay",
+  "characters",
+  "world",
+  "combat",
+  "ui",
+  "art",
+];
+const videoKinds: GameVideo["kind"][] = [
+  "announcement",
+  "trailer",
+  "launch-trailer",
+  "gameplay",
+  "direct",
+  "review",
+  "tips",
+  "walkthrough",
+];
+
+function mediaRow(value: unknown): Record<string, unknown> {
+  if (typeof value === "string") return { url: value };
+  return value && typeof value === "object" ? (value as Record<string, unknown>) : {};
+}
+
+function positiveNumber(value: unknown): number | undefined {
+  const number = Number(str(value));
+  return Number.isFinite(number) && number > 0 ? number : undefined;
+}
+
+function galleryFromProduct(p: Record<string, unknown>, locale: "ar" | "en"): GameImage[] {
+  const images: GameImage[] = [];
+  const seen = new Set<string>();
+  const title = str(p["titleEn"]) || str(p["english_name"]) || str(p["title"]);
+  const metadata = mediaRow(p["metadata"]);
+  const gallery = p["gallery"];
+  // Read the editor's rows first, then fill in missing shots from older imports.
+  const sources = [
+    p["galleryImages"],
+    typeof gallery === "string" ? gallery.split(/,\s*(?=https?:\/\/|\/)/i) : gallery,
+    p["galleryDetails"],
+    p["screenshots"],
+    mediaRow(p["images"])["screenshots"],
+    metadata["screenshots"],
+    mediaRow(metadata["images"])["screenshots"],
+  ];
+  for (const source of sources) {
+    if (!Array.isArray(source)) continue;
+    for (const item of source) {
+      const row = mediaRow(item);
+      const url = [row.url, row.imageUrl, row.image, row.src].find(isUsableImageUrl)?.trim();
+      if (!url || seen.has(url)) continue;
+      seen.add(url);
+      const category = str(row.category || row.type).toLowerCase();
+      images.push({
+        id: `img-${images.length}`,
+        url,
+        alt:
+          localizedValue(row, "alt", "altEn", locale) ||
+          localizedValue(row, "description", "descriptionEn", locale) ||
+          str(row.caption) ||
+          str(row.title) ||
+          title,
+        category: imageCategories.find((key) => key === category),
+        thumbUrl: [row.thumbUrl, row.thumbnailUrl, row.thumbnail].find(isUsableImageUrl)?.trim(),
+        width: positiveNumber(row.width),
+        height: positiveNumber(row.height),
+      });
+    }
+  }
+  return images;
+}
+
+// Canonicalise watch, short and embed links before checking for duplicate clips.
+// The importer also carries direct video files with query strings.
+function videoSource(url: string, allowLink = false): string | undefined {
+  if (
+    /^[\w-]{6,15}$/.test(url) ||
+    /^(?:https?:\/\/)?(?:[\w-]+\.)*(?:youtube(?:-nocookie)?\.com|youtu\.be)\//i.test(url)
+  ) {
+    return youtubeEmbed(url);
+  }
+  if (!/^(?:https?:\/\/|\/(?!\/))/i.test(url)) return undefined;
+  return allowLink || /\.(?:mp4|m4v|webm)(?:[?#]|$)/i.test(url) ? url : undefined;
+}
+
+function videosFromProduct(p: Record<string, unknown>, locale: "ar" | "en"): GameVideo[] {
+  const trailer = mediaRow(p["trailer"]);
+  const trailerUrl = videoSource(
+    str(p["trailerUrl"]) ||
+      str(p["youtubeTrailer"]) ||
+      str(p["trailer_url"]) ||
+      str(trailer.youtubeUrl || trailer.url),
+    true,
+  );
+  const entries: unknown[] = Array.isArray(p.videos) ? [...p.videos] : [];
+  // If the trailer is already listed, keep that row's custom poster and details.
+  if (trailerUrl) entries.push({ ...trailer, url: trailerUrl });
+
+  const trailerLabel = locale === "en" ? "Official Trailer" : "الإعلان الرسمي";
+  const videoLabel = locale === "en" ? "Video" : "فيديو";
+  const videos: GameVideo[] = [];
+  const seen = new Set<string>();
+  for (const [i, entry] of entries.entries()) {
+    const original = mediaRow(entry);
+    const url = str(original.url) || str(original.youtubeUrl) || str(original.embedUrl);
+    const embedUrl = videoSource(url, url === trailerUrl);
+    if (!embedUrl || seen.has(embedUrl)) continue;
+    seen.add(embedUrl);
+
+    const row = {
+      url: embedUrl,
+      thumbnailUrl: [original.thumbnailUrl, original.thumbnail].find(isUsableImageUrl),
+    };
+    const poster = embedUrl.startsWith("https://www.youtube.com/embed/")
+      ? str(row["thumbnailUrl"]) || youtubeThumbnail(row["url"])
+      : row.thumbnailUrl?.trim();
+    const type = str(original.kind || original.type).toLowerCase();
+    const kind =
+      embedUrl === trailerUrl ? "trailer" : (videoKinds.find((key) => key === type) ?? "gameplay");
+    const label = kind === "trailer" ? trailerLabel : videoLabel;
+    videos.push({
+      id: embedUrl === trailerUrl ? "trailer" : `video-${i}`,
+      kind,
+      title: localizedValue(original, "title", "titleEn", locale) || label,
+      embedUrl,
+      thumbnailUrl: poster,
+      duration: positiveNumber(original.duration),
+      channel: str(original.channel) || undefined,
+      publishedAt: str(original.publishedAt) || undefined,
+    });
+  }
+
+  const lead = videos.findIndex((video) =>
+    trailerUrl ? video.embedUrl === trailerUrl : video.kind === "trailer",
+  );
+  if (lead > 0) videos.unshift(...videos.splice(lead, 1));
+  return videos;
+}
+
 function buildMedia(p: Record<string, unknown>, locale: "ar" | "en") {
   // The hub used to read `coverImage → image → cartridgeImage`, while the home
   // strips read the same three fields in the opposite order — so one product
   // legitimately showed two different covers. Both now ask the resolver.
   const front = resolveNintendoImage(p, "front-box");
   const coverUrl = front.isPlaceholder ? undefined : front.url;
-  // The detail page's primary cover is its own field. It is what the flat 2D
-  // case shows while the 3D one loads, and on a device that cannot run WebGL.
+  // The wide detail cover belongs behind the box.
   const detail = resolveNintendoImage(p, "detail-cover");
   const banner = resolveNintendoImage(p, "banner");
   const keyArtUrl = banner.isPlaceholder ? undefined : banner.url;
   const texture = resolveNintendoImage(p, "3d-texture");
 
-  const productTitleEng = str(p["titleEn"]) || str(p["english_name"]) || str(p["title"]);
-
-  const galleryRows = rows(p["galleryImages"]);
-  const legacyGallery = Array.isArray(p["gallery"])
-    ? (p["gallery"] as unknown[]).map(str).filter(Boolean)
-    : [];
-  const images: GameImage[] = [
-    ...rows(p["galleryImages"]).map((row, i) => ({
-      id: `img-${i}`,
-      url: str(row["url"]),
-      alt: localizedValue(row, "alt", "altEn", locale) || productTitleEng || "",
-    })),
-    ...legacyGallery.map((url, i) => ({
-      id: `legacy-img-${i}`,
-      url,
-      alt: productTitleEng || "",
-    })),
-  ].filter((img) => img.url);
-
-  const videoRows = rows(p["videos"]);
-  /*
-    The import schema stores `trailer_url=` under `youtubeTrailer` (and the
-    admin form edits that same field); `trailerUrl` only ever existed on legacy
-    records. Reading just the legacy name left the trailer card empty on every
-    imported game while the URL sat in the document.
-  */
-  const trailerUrl = str(p["trailerUrl"]) || str(p["youtubeTrailer"]) || str(p["trailer_url"]);
-  const videos: GameVideo[] = [
-    ...(trailerUrl
-      ? [
-          {
-            id: "trailer",
-            kind: "trailer" as const,
-            title: locale === "en" ? "Official Trailer" : "الإعلان الرسمي",
-            embedUrl: youtubeEmbed(trailerUrl) ?? trailerUrl,
-            // Without a poster the card paints an empty gradient rectangle at
-            // the size it reserved. See `youtubeThumbnail`.
-            ...(youtubeThumbnail(trailerUrl)
-              ? { thumbnailUrl: youtubeThumbnail(trailerUrl)! }
-              : {}),
-          },
-        ]
-      : []),
-    ...videoRows.reduce<GameVideo[]>((acc, row, i) => {
-      const embedUrl = youtubeEmbed(row["url"]);
-      if (!embedUrl) return acc;
-      const poster = str(row["thumbnailUrl"]) || youtubeThumbnail(row["url"]);
-      acc.push({
-        id: `video-${i}`,
-        kind: "gameplay" as const,
-        title:
-          localizedValue(row, "title", "titleEn", locale) || (locale === "en" ? "Video" : "فيديو"),
-        embedUrl,
-        ...(poster ? { thumbnailUrl: poster } : {}),
-      });
-      return acc;
-    }, []),
-  ];
-
+  const images = galleryFromProduct(p, locale);
+  const videos = videosFromProduct(p, locale);
   const caseSleeve = resolveCaseSleeve(p);
 
   return {
@@ -208,7 +288,7 @@ function buildMedia(p: Record<string, unknown>, locale: "ar" | "en") {
     detailCoverUrl: detail.isPlaceholder ? undefined : detail.url,
     keyArtUrl,
     caseSleeve,
-    /** Highest-resolution front cover available; what the 3D sleeve should sample. */
+    /** The full printed wrap, never a front-only packshot. */
     coverTextureUrl: texture.isPlaceholder ? undefined : texture.url,
     /** Stored crop for `coverUrl`, when the catalogue carries one. */
     coverTrim: front.trim,
@@ -248,35 +328,57 @@ function buildNintendo(
   p: Record<string, unknown>,
   locale: "ar" | "en",
 ): NintendoDetail | undefined {
-  const platform = str(p["platform"]);
-  const switch2Enhanced = bool(p["switch2Enhanced"]);
-  const isSwitch2Only = platform === "switch2" && !switch2Enhanced;
+  const normalized = normalizePlatform(p["platform"]);
+  const platform = ["ns1", "nintendoswitch1"].includes(normalized) ? "switch" : normalized;
+  const switch2Enhanced = optionalFlag(p["switch2Enhanced"]);
+  const isSwitch2Only = optionalFlag(p["switch2Exclusive"]);
+  const edition = optionalFlag(mediaRow(p["switch2"])["isSwitch2Edition"]);
+  const devices = Array.isArray(p["compatibility"])
+    ? p["compatibility"].filter((v) => typeof v === "string").map(normalizePlatform)
+    : [];
+  const confirmedBoth = devices.includes("switch") && devices.includes("switch2");
+  // A Switch listing alone says nothing about its compatibility with Switch 2.
+  const runsOn: NintendoDetail["runsOn"] = [];
+  if (isSwitch2Only) runsOn.push("switch2");
+  else if (
+    platform === "both" ||
+    (confirmedBoth && optionalFlag(p["switch2Compatible"]) !== false) ||
+    switch2Enhanced ||
+    (platform === "switch" && optionalFlag(p["switch2Compatible"]) === true)
+  )
+    runsOn.push("switch", "switch2");
+  else if (platform === "switch2" || edition) runsOn.push("switch2");
+  else if (platform === "switch") runsOn.push("switch");
 
-  const runsOn: NintendoDetail["runsOn"] = isSwitch2Only ? ["switch2"] : ["switch", "switch2"];
-
-  const playModesText = str(p["nintendoPlayModes"]);
-  const playModes: PlayMode[] | undefined = playModesText
-    ? (["tv", "handheld", "tabletop"] as PlayMode[]).filter((mode) => {
-        const kw: Record<PlayMode, RegExp> = {
-          tv: /تلفاز|tv|dock/i,
-          handheld: /محمول|handheld/i,
-          tabletop: /طاولة|tabletop/i,
-        };
-        return kw[mode].test(playModesText);
-      })
-    : undefined;
+  const playModesText = lines(p["nintendoPlayModes"]).join(", ");
+  const keywords: Record<PlayMode, RegExp> = {
+    tv: /تلفاز|تلفزيون|\btv\b|\bdock(?:ed)?\b/i,
+    handheld: /محمول|handheld/i,
+    tabletop: /طاولة|مكتبي|tabletop/i,
+  };
+  const playModes = (Object.keys(keywords) as PlayMode[]).filter(
+    (mode) => optionalFlag(p[mode + "Mode"]) ?? keywords[mode].test(playModesText),
+  );
 
   const features: NintendoDetail["features"] = [];
-  if ("nintendoCloudSaves" in p) {
-    features.push({ id: "cloud-saves", supported: bool(p["nintendoCloudSaves"]) });
-  }
+  const cloudSaves = optionalFlag(p["nintendoCloudSaves"]);
+  if (cloudSaves !== undefined) features.push({ id: "cloud-saves", supported: cloudSaves });
+  const keyCard = optionalFlag(p["nintendoGameKeyCard"]);
+  const physical = optionalFlag(p["nintendoPhysicalNeedsDownload"]);
+  const online = optionalFlag(p["nintendoOnlineRequired"]);
 
-  const enhancementLines = rows(p["switch2Features"])
-    .map((r) => {
-      const v = locale === "en" && r["valueEn"] ? r["valueEn"] : r["value"];
-      return getTextValue(v !== undefined ? v : r);
-    })
-    .filter(Boolean);
+  const featuresRaw = p["switch2Features"];
+  const enhancementLines = Array.isArray(featuresRaw)
+    ? featuresRaw
+        .map((item) => {
+          const row = mediaRow(item);
+          return localizedValue(row, "value", "valueEn", locale) || getTextValue(item);
+        })
+        .filter(Boolean)
+    : str(featuresRaw)
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
   const enhancementMatchers: Array<{ id: Switch2Enhancement["id"]; re: RegExp }> = [
     { id: "resolution", re: /دقة|resolution|4k|1080|1440/i },
     { id: "framerate", re: /إطار|fps|frame ?rate|60|120/i },
@@ -287,32 +389,30 @@ function buildNintendo(
     { id: "mouse-controls", re: /ماوس|mouse/i },
     { id: "gamechat", re: /gamechat|دردشة/i },
   ];
-  const enhancements: Switch2Enhancement[] = enhancementLines.map((label, i) => {
+  const enhancements: Switch2Enhancement[] = enhancementLines.map((label) => {
     const match = enhancementMatchers.find((m) => m.re.test(label));
     return { id: match?.id ?? "effects", label };
   });
 
+  const notes = localizedValue(p, "nintendoNotes", "nintendoNotesEn", locale);
   const detail: NintendoDetail = {
     runsOn,
+    ...(notes ? { notes } : {}),
     ...(isSwitch2Only ? { switch2Only: true } : {}),
+    ...(edition ? { switch2Edition: { available: true } } : {}),
     ...(switch2Enhanced
       ? { switch2Enhanced: { available: true, ...(enhancements.length ? { enhancements } : {}) } }
       : {}),
-    ...(playModes && playModes.length ? { playModes } : {}),
+    ...(playModes.length ? { playModes } : {}),
     ...(features.length ? { features } : {}),
-    ...("nintendoGameKeyCard" in p
-      ? { gameKeyCard: confirmed(bool(p["nintendoGameKeyCard"])) }
-      : {}),
-    ...("nintendoPhysicalNeedsDownload" in p
-      ? { physicalRequiresDownload: confirmed(bool(p["nintendoPhysicalNeedsDownload"])) }
-      : {}),
-    ...("nintendoOnlineRequired" in p
-      ? { switchOnline: { requiredForOnlinePlay: confirmed(bool(p["nintendoOnlineRequired"])) } }
-      : {}),
+    ...(keyCard !== undefined ? { gameKeyCard: confirmed(keyCard) } : {}),
+    ...(physical !== undefined ? { physicalRequiresDownload: confirmed(physical) } : {}),
+    ...(online !== undefined ? { switchOnline: { requiredForOnlinePlay: confirmed(online) } } : {}),
   };
 
   const hasAnyData =
-    detail.switch2Only ||
+    runsOn.length ||
+    notes ||
     detail.switch2Enhanced ||
     detail.playModes ||
     detail.features?.length ||
@@ -327,17 +427,31 @@ function buildPerformance(
   platform: PlatformId,
   _locale: "ar" | "en",
 ): PerformanceProfile[] | undefined {
-  const records = getDevicePerformanceList(p);
+  const records = getDevicePerformanceList(p).filter(
+    (record) =>
+      record.handheld ||
+      record.tv ||
+      record.modes?.length ||
+      record.loadingTime ||
+      record.loadingNotes ||
+      record.performanceNotes ||
+      record.upscaling ||
+      record.rayTracing !== undefined ||
+      record.rayTracingMode ||
+      record.unavailableReason ||
+      record.informationStatus === "not_published" ||
+      record.informationStatus === "not_tested",
+  );
   if (!records.length) return undefined;
 
   return records.map((record) => {
     const status =
       record.verificationStatus === "technical_analysis"
         ? "measured"
-        : record.verificationStatus === "unverified"
-          ? "unconfirmed"
-          : "confirmed";
-    const source = record.sourceName || record.sourceUrl || "Game performance record";
+        : record.verificationStatus === "official" || record.verificationStatus === "verified"
+          ? "confirmed"
+          : "unconfirmed";
+    const source = record.sourceName || record.sourceUrl;
     const fact = <T>(value: T): Fact<T> => ({
       value,
       status,
@@ -349,7 +463,7 @@ function buildPerformance(
       values: typeof record.handheld,
     ): NonNullable<PerformanceProfile["modes"]>[number] | undefined => {
       if (!values) return undefined;
-      const resolution = values.outputResolution || values.resolution;
+      const resolution = values.resolution || values.outputResolution;
       return {
         mode,
         ...(values.supported !== undefined ? { supported: values.supported } : {}),
@@ -370,12 +484,12 @@ function buildPerformance(
     const modes = [mapMode("handheld", record.handheld), mapMode("tv", record.tv)].filter(
       Boolean,
     ) as NonNullable<PerformanceProfile["modes"]>;
+    const device = normalizePlatform(record.deviceSlug);
     const mappedPlatform: PlatformId =
-      record.deviceSlug === "nintendo-switch-2"
-        ? "switch2"
-        : record.deviceSlug === "nintendo-switch"
-          ? "switch"
-          : platform;
+      device === "switch2" || device === "switch" ? device : platform;
+    const notes = [...new Set([record.performanceNotes, record.loadingNotes].filter(Boolean))].join(
+      "\n",
+    );
 
     return {
       platform: mappedPlatform,
@@ -400,21 +514,31 @@ function buildPerformance(
       ...(record.sourceName ? { sourceName: record.sourceName } : {}),
       ...(record.sourceUrl ? { sourceUrl: record.sourceUrl } : {}),
       ...(record.verifiedAt ? { verifiedAt: record.verifiedAt } : {}),
-      ...(record.verificationStatus ? { verificationStatus: record.verificationStatus } : {}),
-      ...(record.performanceNotes ? { notes: record.performanceNotes } : {}),
+      verificationStatus: status === "unconfirmed" ? "unverified" : record.verificationStatus,
+      ...(notes ? { notes } : {}),
     };
   });
 }
 
-function buildStorage(p: Record<string, unknown>): StorageInfo | undefined {
-  const downloadGb = num(p["downloadSizeGb"]);
-  const requiredGb = num(p["requiredSpaceGb"]);
-  const microSdRecommended = bool(p["microSdRecommended"]);
-  if (!downloadGb && !requiredGb && !("microSdRecommended" in p)) return undefined;
+function buildStorage(p: Record<string, unknown>, locale: "ar" | "en"): StorageInfo | undefined {
+  // The legacy size field is either GB or a number with an explicit unit.
+  // Keep differently labelled device sizes separate instead of concatenating digits.
+  const sizeGb = (value: unknown) => {
+    const size = /^(\d+(?:\.\d+)?)\s*(GB|MB)?$/i.exec(str(value));
+    if (!size) return 0;
+    const number = Number(size[1]);
+    return Number.isFinite(number) ? number / (size[2]?.toUpperCase() === "MB" ? 1024 : 1) : 0;
+  };
+  const downloadGb = sizeGb(p["downloadSizeGb"]) || sizeGb(p["size"]);
+  const requiredGb = sizeGb(p["requiredSpaceGb"]);
+  const microSdRecommended = optionalFlag(p["microSdRecommended"]);
+  const notes = localizedValue(p, "storageNotes", "storageNotesEn", locale);
+  if (!downloadGb && !requiredGb && !notes && microSdRecommended === undefined) return undefined;
   return {
+    ...(notes ? { notes } : {}),
     ...(downloadGb ? { downloadSizeBytes: confirmed(gb(downloadGb)) } : {}),
     ...(requiredGb ? { requiredSpaceBytes: confirmed(gb(requiredGb)) } : {}),
-    ...("microSdRecommended" in p ? { microSdRecommended } : {}),
+    ...(microSdRecommended !== undefined ? { microSdRecommended } : {}),
   };
 }
 
@@ -426,61 +550,63 @@ function buildStorage(p: Record<string, unknown>): StorageInfo | undefined {
   under the cap and never use referral vocabulary.
 */
 const REFERRAL_WORDS =
-  /\b(see|varies|vary|check|refer|according|official|page|listing|information|details|availability|supported)\b/i;
+  /\b(see|varies|vary|check|refer|according|official|page|listing|information|details|availability|supported|vocalizations?|voices?|announcer|music|effects)\b/i;
 const isLanguageName = (value: string) =>
-  value.length > 0 && value.length <= 48 && !REFERRAL_WORDS.test(value);
+  value.length <= 48 &&
+  /\p{Letter}/u.test(value) &&
+  !/^(?:none|n\/a|unknown|not available|null|لا يوجد|غير متوفر)$/i.test(value) &&
+  !REFERRAL_WORDS.test(value);
 
 function buildLanguages(p: Record<string, unknown>): LanguageSupport[] | undefined {
   const splitNames = (value: unknown) =>
     lines(value)
-      .flatMap((l) => l.split(","))
+      .filter((line) => !/^n\/a$/i.test(line))
+      .flatMap((l) => l.split(/[,/|؛]/))
       .map((s) => s.trim())
       .filter(isLanguageName);
 
   const audioNames = splitNames(p["languagesAudio"]);
   const textNames = splitNames(p["languagesText"]);
-  /*
-    The free-text official list (`supported_languages_raw`). When the per-channel
-    fields are empty this is everything the catalogue knows, and it used to be
-    ignored — so the page said nothing at all. A plain supported-language list
-    means the game's interface ships in it.
-  */
-  const rawNames =
-    audioNames.length || textNames.length
-      ? []
-      : splitNames(p["supportedLanguages"] ?? p["supported_languages_details"]);
-  if (!audioNames.length && !textNames.length && !rawNames.length) return undefined;
+  const interfaceNames = splitNames(p["languagesInterface"]);
+  // Nintendo lists supported languages without always specifying the channel.
+  // Preserve these even alongside a narrower audio list, with no channel claim.
+  const rawNames = splitNames(
+    p["supportedLanguages"] || p["supported_languages_raw"] || p["supported_languages_details"],
+  );
 
   const byName = new Map<string, LanguageSupport>();
-  const upsert = (name: string, channel: LanguageSupport["channels"][number]) => {
+  const upsert = (name: string, channel?: LanguageSupport["channels"][number]) => {
     const key = name.toLowerCase();
     const existing = byName.get(key);
     if (existing) {
-      if (!existing.channels.includes(channel)) existing.channels.push(channel);
+      if (channel && !existing.channels.includes(channel)) existing.channels.push(channel);
     } else {
-      byName.set(key, { code: slugify(name).slice(0, 8), name, channels: [channel] });
+      byName.set(key, { code: key.replace(/\s+/g, "-"), name, channels: channel ? [channel] : [] });
     }
   };
   audioNames.forEach((n) => upsert(n, "audio"));
   textNames.forEach((n) => upsert(n, "subtitles"));
-  rawNames.forEach((n) => upsert(n, "interface"));
-  return Array.from(byName.values());
+  interfaceNames.forEach((n) => upsert(n, "interface"));
+  rawNames.forEach((n) => upsert(n));
+  if (optionalFlag(p["arabicSupport"]) && !byName.has("العربية") && !byName.has("arabic")) {
+    byName.set("arabic", { code: "ar", name: "Arabic", nativeName: "العربية", channels: [] });
+  }
+  return byName.size ? Array.from(byName.values()) : undefined;
 }
 
 function parseRange(text: string): { min: number; max: number } | undefined {
-  const m = /(\d+)\s*[-–]\s*(\d+)/.exec(text);
-  if (m) return { min: Number(m[1]), max: Number(m[2]) };
-  const single = /(\d+)/.exec(text);
-  if (single) return { min: Number(single[1]), max: Number(single[1]) };
-  return undefined;
+  const m = /^(\d+)(?:\s*[-–—]\s*(\d+))?$/.exec(text);
+  if (!m) return undefined;
+  const min = Number(m[1]);
+  const max = Number(m[2] ?? m[1]);
+  return min > 0 && max >= min && Number.isSafeInteger(max) ? { min, max } : undefined;
 }
 
-/** true/false written in the field, as opposed to a legacy player count. */
-function flag(value: unknown): boolean | undefined {
-  if (typeof value === "boolean") return value;
-  const text = str(value).trim().toLowerCase();
-  if (text === "true") return true;
-  if (text === "false") return false;
+/** Empty flags have no value. A legacy player count must keep numeric text. */
+function optionalFlag(value: unknown, numeric = true): boolean | undefined {
+  const text = str(value).toLowerCase();
+  if (text === "true" || text === "yes" || (numeric && text === "1")) return true;
+  if (text === "false" || text === "no" || (numeric && text === "0")) return false;
   return undefined;
 }
 
@@ -491,34 +617,33 @@ function buildMultiplayer(p: Record<string, unknown>): MultiplayerInfo | undefin
     ("1-4") still parse as a range, so nothing already in the catalogue loses
     its numbers; the player count for new imports lives in `numberOfPlayers`.
   */
-  const localFlag = flag(p["mpLocalPlayers"]);
-  const onlineFlag = flag(p["mpOnlinePlayers"]);
+  const count = str(p["numberOfPlayers"]);
+  // Multi-mode counts must keep their labels. "1–4 local" is not the online limit.
+  const players = parseRange(count);
+  const notes = !players && /\d/.test(count) && /\p{Letter}/u.test(count) ? count : undefined;
+  const localFlag = optionalFlag(p["mpLocalPlayers"], false);
+  const onlineFlag = optionalFlag(p["mpOnlinePlayers"], false);
   const localPlayers = localFlag === undefined ? parseRange(str(p["mpLocalPlayers"])) : undefined;
   const onlinePlayers =
     onlineFlag === undefined ? parseRange(str(p["mpOnlinePlayers"])) : undefined;
 
-  const flagsPresent = ["mpCoop", "mpCompetitive", "mpSplitScreen", "mpLocalWireless"].some(
-    (k) => k in p,
-  );
-  if (
-    !localPlayers &&
-    !onlinePlayers &&
-    localFlag === undefined &&
-    onlineFlag === undefined &&
-    !flagsPresent
-  ) {
-    return undefined;
-  }
-  return {
+  const flags = {
+    coop: optionalFlag(p["mpCoop"]),
+    competitive: optionalFlag(p["mpCompetitive"]),
+    splitScreen: optionalFlag(p["mpSplitScreen"]),
+    sharedScreen: optionalFlag(p["mpSharedScreen"]),
+    localWireless: optionalFlag(p["mpLocalWireless"]),
+  };
+  const details: MultiplayerInfo = {
+    ...(players ? { players } : {}),
+    ...(notes ? { notes } : {}),
     ...(localPlayers ? { localPlayers } : {}),
     ...(onlinePlayers ? { onlinePlayers, onlineMultiplayer: true } : {}),
     ...(localFlag === undefined ? {} : { localMultiplayer: localFlag }),
     ...(onlineFlag === undefined ? {} : { onlineMultiplayer: onlineFlag }),
-    ...("mpCoop" in p ? { coop: bool(p["mpCoop"]) } : {}),
-    ...("mpCompetitive" in p ? { competitive: bool(p["mpCompetitive"]) } : {}),
-    ...("mpSplitScreen" in p ? { splitScreen: bool(p["mpSplitScreen"]) } : {}),
-    ...("mpLocalWireless" in p ? { localWireless: bool(p["mpLocalWireless"]) } : {}),
+    ...Object.fromEntries(Object.entries(flags).filter(([, value]) => value !== undefined)),
   };
+  return Object.keys(details).length ? details : undefined;
 }
 
 const money = (amount: number): Money => ({ amount, currency: "IQD" });
@@ -627,6 +752,7 @@ function buildStory(p: Record<string, unknown>, locale: "ar" | "en"): StorySecti
         localizedValue(row, "title", "titleEn", locale) ||
         (locale === "en" ? `Chapter ${i + 1}` : `فصل ${i + 1}`),
       body: localizedValue(row, "body", "bodyEn", locale),
+      ...(optionalFlag(row["spoiler"]) ? { spoiler: true } : {}),
       ...(str(row["imageUrl"]) ? { imageId: str(row["imageUrl"]) } : {}),
     })),
   ];
@@ -1206,16 +1332,24 @@ function buildPatchNotes(p: Record<string, unknown>, locale: "ar" | "en"): Patch
   return list.map((row) => ({
     version: str(row["version"]),
     date: str(row["date"]),
+    ...(/^https?:[/][/]/i.test(str(row["url"])) ? { url: str(row["url"]) } : {}),
     ...(str(row["body"])
-      ? { added: locale === "en" && row["bodyEn"] ? lines(row["bodyEn"]) : lines(row["body"]) }
+      ? {
+          [row["kind"] === "fix" ? "fixed" : "added"]:
+            locale === "en" && row["bodyEn"] ? lines(row["bodyEn"]) : lines(row["body"]),
+        }
       : {}),
   }));
 }
 
 function buildSoundtrack(p: Record<string, unknown>, locale: "ar" | "en"): Soundtrack | undefined {
-  const list = rows(p["soundtrack"]);
-  if (!list.length) return undefined;
+  const list = rows(p["soundtrack"]).filter((row) => /^https?:[/][/]/i.test(str(row["url"])));
+  const composer = str(p["soundtrackComposer"]);
+  const trackCount = positiveNumber(p["soundtrackTrackCount"]);
+  if (!list.length && !composer) return undefined;
   return {
+    ...(composer ? { composer } : {}),
+    ...(trackCount ? { trackCount } : {}),
     links: list.map((row) => ({
       label: localizedValue(row, "title", "titleEn", locale),
       url: str(row["url"]),
@@ -1452,8 +1586,10 @@ export function gameFromProduct(
 ): Game {
   const p = product;
   const id = String(p["id"] ?? "");
-  const platform: PlatformId = str(p["platform"]) === "switch2" ? "switch2" : "switch";
-  const platforms: PlatformId[] = bool(p["switch2Enhanced"]) ? ["switch", "switch2"] : [platform];
+  const nintendo = buildNintendo(p, locale);
+  const platform: PlatformId =
+    normalizePlatform(p["platform"]) === "switch2" || nintendo?.switch2Only ? "switch2" : "switch";
+  const platforms: PlatformId[] = nintendo?.runsOn.length ? nintendo.runsOn : [platform];
 
   const core = buildCore(p, locale);
   const media = buildMedia(p, locale);
@@ -1481,23 +1617,30 @@ export function gameFromProduct(
 
   const ageRating = buildAgeRating(p);
   const releaseDate = str(p["releaseDate"]) || undefined;
-  const dataSources = dataSourceRows.length
-    ? dataSourceRows
-        .map((row) => {
-          const label = getTextValue(
-            locale === "en" && row["nameEn"]
-              ? row["nameEn"]
-              : row["name"] || row["source"] || row["label"] || row["title"] || row,
-          );
-          const url = str(row["url"] || row["link"] || row["sourceUrl"]);
-          if (!label && !url) return null;
-          return {
-            label: label || url,
-            ...opt("url", url || undefined),
-          };
-        })
-        .filter((d): d is { label: string; url?: string } => Boolean(d))
-    : undefined;
+  const sources: NonNullable<Game["dataSources"]> = [];
+  const seenSources = new Set<string>();
+  for (const row of dataSourceRows) {
+    const label = getTextValue(
+      (locale === "en" && row["nameEn"]) ||
+        row["name"] ||
+        row["source"] ||
+        row["label"] ||
+        row["title"] ||
+        row,
+    ).trim();
+    const raw = str(row["url"] || row["link"] || row["sourceUrl"]).trim();
+    const url = /^https?:[/][/]/i.test(raw) && URL.canParse(raw) ? new URL(raw).href : undefined;
+    const key = url ?? label;
+    if (!key || seenSources.has(key)) continue;
+    const date = str(row["updatedAt"]).trim();
+    seenSources.add(key);
+    sources.push({
+      label: label || key,
+      ...opt("url", url),
+      ...opt("updatedAt", Number.isFinite(Date.parse(date)) ? date : undefined),
+    });
+  }
+  const dataSources = sources.length ? sources : undefined;
 
   const game: Game = {
     id,
@@ -1533,9 +1676,9 @@ export function gameFromProduct(
       : {}),
     ...opt("userScore", userScore || undefined),
     ...opt("audienceTags", buildFitFor(p, locale)),
-    ...opt("nintendo", buildNintendo(p, locale)),
+    ...opt("nintendo", nintendo),
     ...opt("performance", buildPerformance(p, platform, locale)),
-    ...opt("storage", buildStorage(p)),
+    ...opt("storage", buildStorage(p, locale)),
     ...opt("languages", buildLanguages(p)),
     ...opt("multiplayer", buildMultiplayer(p)),
     ...opt("editions", buildEditions(p, locale)),
@@ -1554,9 +1697,9 @@ export function gameFromProduct(
     ...opt("series", buildSeries(p, locale)),
     ...opt("verdict", buildVerdict(p, locale)),
     ...opt("dataSources", dataSources),
-    gameIsOffline: bool(p["gameIsOffline"]),
-    gameIsOnline: bool(p["gameIsOnline"]),
-    gameLanguageLocked: bool(p["gameLanguageLocked"]),
+    ...opt("gameIsOffline", optionalFlag(p["gameIsOffline"])),
+    ...opt("gameIsOnline", optionalFlag(p["gameIsOnline"])),
+    ...opt("gameLanguageLocked", optionalFlag(p["gameLanguageLocked"])),
     ...opt("options", buildCatalogOptions(p, locale)),
     ...opt("types", buildCatalogTypes(p, locale)),
     rawProduct: p,

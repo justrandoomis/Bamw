@@ -1,0 +1,124 @@
+{
+  "id": "prd_cat_mysims-cozy-bundle",
+  "slug": "mysims-cozy-bundle",
+  "title": "MySims: Cozy Bundle",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:53.264Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Maxis",
+    "publisher": "Electronic Arts",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Other",
+      "Lifestyle"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mysims-cozy-bundle-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-11-19",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Korean",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MySimsCozyBundle_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mysimscozybundle/NSwitch_MySimsCozyBundle_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mysimscozybundle/NSwitch_MySimsCozyBundle_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mysimscozybundle/NSwitch_MySimsCozyBundle_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mysimscozybundle/NSwitch_MySimsCozyBundle_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mysimscozybundle/NSwitch_MySimsCozyBundle_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mysimscozybundle/NSwitch_MySimsCozyBundle_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084815/82889b90f728474f21ac75de9d09b174ef75e29b116ac11fbf7219cfbe122b4a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000084815/65efd9c97087d8fbc62fa7e984a4c53be87c38bda449e0bec6951f64f516d1ae",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084815/Video/ad7501722fb83b60e244b2fc14b7be5ed250792dda8419e301fc2e52c8add5a4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000084815/Video/ad7501722fb83b60e244b2fc14b7be5ed250792dda8419e301fc2e52c8add5a4.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/MySims-Cozy-Bundle-2640109.html",
+        "updatedAt": "2026-12-29T22:26:44.158Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mysims-cozy-bundle-switch/",
+        "updatedAt": "2026-12-29T22:26:44.158Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mysims-cozy-bundle",
+        "updatedAt": "2026-12-29T22:26:44.158Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_touhou-mystia-s-izakaya",
+  "slug": "touhou-mystia-s-izakaya",
+  "title": "Touhou Mystia's Izakaya",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:01:02.549Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Dichroic Purpilion",
+    "publisher": "Phoenixx",
+    "genres": [
+      "Music",
+      "Simulation"
+    ],
+    "completionMain": 38,
+    "completionExtras": 47,
+    "completionAll": 62,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/touhou-mystias-izakaya-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-05-02",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.7 GB",
+    "downloadSizeGb": 2.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_TouhouMystiasIzakaya_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_touhoumystiasizakaya/NSwitchDS_TouhouMystiasIzakaya_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_touhoumystiasizakaya/NSwitchDS_TouhouMystiasIzakaya_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_touhoumystiasizakaya/NSwitchDS_TouhouMystiasIzakaya_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_touhoumystiasizakaya/NSwitchDS_TouhouMystiasIzakaya_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_touhoumystiasizakaya/NSwitchDS_TouhouMystiasIzakaya_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_touhoumystiasizakaya/NSwitchDS_TouhouMystiasIzakaya_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073905/f2f1a489d4f801fd94cfe5ff6a566e59142bfdc335cdad3e39905a6549022fa1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073905/2611764520bb608cb0cb506b47ae16a3ad60f65139de80c21457fca2f251d9eb",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073905/ab2c727bf0a7c5bc52079bea2c829fc11cd8417dd8bc1e91296302529200829b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Touhou-Mystia-s-Izakaya-2559046.html",
+        "updatedAt": "2026-12-29T19:56:31.521Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/touhou-mystias-izakaya-switch/",
+        "updatedAt": "2026-12-29T19:56:31.521Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/touhou-mystias-izakaya",
+        "updatedAt": "2026-12-29T19:56:31.521Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_TouhouMystiasIzakaya_image500w.jpg"
+  }
+}

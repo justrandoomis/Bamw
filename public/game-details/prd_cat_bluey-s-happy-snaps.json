@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_bluey-s-happy-snaps",
+  "slug": "bluey-s-happy-snaps",
+  "title": "Bluey's Happy Snaps",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:13:38.764Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Gameloft",
+    "publisher": "Gameloft",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 3.5,
+    "completionExtras": 5,
+    "completionAll": 6,
+    "releaseDate": "2026-10-15",
+    "ageRating": "ESRB Everyone",
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "size": "2.35 GB",
+    "downloadSizeGb": 2.3544921875,
+    "product_code": "HACPBSK2A",
+    "nintendoGameCode": "HACPBSK2A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/blueys-happy-snaps-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106964/9e68b7f2f7fed7d3677bd71dd6c688bac98de9c70b493f9f0f0d81ac1fd3dd40",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000106964/20ceaf36c54ae2212dd65e6128e0856f1141d34ec211543b6bf3f8bb3c11d1f7",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106964/951c594f2574cbcfe1b825f8d4bca496e0b090d26b982a5339d6e4ecc0bc722a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106964/46dea93056ba8985a890a3298cdc6b3b052072f36eb6ae61950d76aaa975594c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106964/0dae4366132de81b20dafac7faf120d6be3e6b0c6f98dc7d892166c652172857",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106964/6c31d19e65ce3b451e89c0895f9847b206955dc693cc8cde5a85cc50b8a49710",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106964/01a8c14868ed2373900f9f29a1a90a1c939566068dfa36d98e9563e56c66d9e3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106964/ec5316d73195dec49c6b1de8fc415d2636e3a7e978e2389b7058b7466effe735",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000106964/Video/bc5ad6039cc1687dea8b3b6b83a565e3f25c9bfc353d4e35c117bf9d4312f1d6.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000106964/Video/bc5ad6039cc1687dea8b3b6b83a565e3f25c9bfc353d4e35c117bf9d4312f1d6.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000106964/Video/f4846b58187b1eeb7cc58a685ba5a5c66277a70f0bb0e0244787eb996671a060.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000106964/Video/f4846b58187b1eeb7cc58a685ba5a5c66277a70f0bb0e0244787eb996671a060.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/blueys-happy-snaps-switch/",
+        "updatedAt": "2026-12-29T21:12:28.452Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/blueys-happy-snaps",
+        "updatedAt": "2026-12-29T21:12:28.452Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "prd_cat_loop8-summer-of-gods",
+  "slug": "loop8-summer-of-gods",
+  "title": "LOOP8: Summer of Gods",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:11:34.157Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Marvelous Inc.",
+    "publisher": "Marvelous Europe",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 19.5,
+    "completionAll": 34,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/loop8-summer-of-gods-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2023-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German",
+    "languages": "Japanese, English, Spanish, French, German",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.5 GB",
+    "downloadSizeGb": 3.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_Loop8SummerOfGods_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_loop8summerofgods/NSwitch_Loop8SummerOfGods_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_loop8summerofgods/NSwitch_Loop8SummerOfGods_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_loop8summerofgods/NSwitch_Loop8SummerOfGods_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_loop8summerofgods/NSwitch_Loop8SummerOfGods_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_loop8summerofgods/Nswitch_Loop8SummerOfGods_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_loop8summerofgods/NSwitch_Loop8SUmmerOfGods_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000056170/2696a69e4659d28d1d0349ee2d6fb96b4e8d4d890ef74f3d79224a84c301478b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/z2hlo8vkgat05mqnmy0o.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Loop8-Summer-of-Gods-2339788.html",
+        "updatedAt": "2026-12-29T20:17:33.497Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/loop8-summer-of-gods-switch/",
+        "updatedAt": "2026-12-29T20:17:33.497Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/loop8-summer-of-gods",
+        "updatedAt": "2026-12-29T20:17:33.497Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A2J2B.jpg",
+        "updatedAt": "2026-12-30T00:11:34.157Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Sporty Mix"
+      },
+      {
+        "name": "Casual Outfit Set"
+      },
+      {
+        "name": "Summer Outfit Set"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A2J2B-US-c33e936c7cb6.jpg"
+  }
+}

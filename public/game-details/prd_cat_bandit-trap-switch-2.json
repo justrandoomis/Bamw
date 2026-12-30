@@ -1,0 +1,102 @@
+{
+  "id": "prd_cat_bandit-trap-switch-2",
+  "slug": "bandit-trap-switch-2",
+  "title": "Bandit Trap",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:12:23.508Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "PICOMY",
+    "publisher": "PM Studios",
+    "genres": [
+      "Action",
+      "Strategy"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bandit-trap-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-04-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "4.4 GB",
+    "downloadSizeGb": 4.4,
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": "1-4",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bandittrap/16x9_BanditTrap_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bandittrap/nswitch2_bandittrap/BanditTrap_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bandittrap/nswitch2_bandittrap/BanditTrap_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bandittrap/nswitch2_bandittrap/BanditTrap_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bandittrap/nswitch2_bandittrap/BanditTrap_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bandittrap/nswitch2_bandittrap/BanditTrap_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bandittrap/nswitch2_bandittrap/BanditTrap_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098651/Video/a66be0e56b2671b3f04d2bf19b44257d4b1b08f72072613355f303a821fc3fcc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000098651/Video/a66be0e56b2671b3f04d2bf19b44257d4b1b08f72072613355f303a821fc3fcc.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Bandit-Trap-3070564.html",
+        "updatedAt": "2026-12-29T21:11:26.659Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bandit-trap-switch-2/",
+        "updatedAt": "2026-12-29T21:11:26.659Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/bandit-trap",
+        "updatedAt": "2026-12-29T21:11:26.659Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "features": [
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/bandittrap/1x1_BanditTrap_image500w.jpg"
+  }
+}

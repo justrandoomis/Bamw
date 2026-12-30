@@ -1,0 +1,138 @@
+{
+  "id": "prd_cat_handyman-flipper-house-stories",
+  "slug": "handyman-flipper-house-stories",
+  "title": "Handyman Flipper: House Stories",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:56:39.884Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Play Lab",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/handyman-flipper-house-stories-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Action",
+      "Adventure",
+      "Simulation",
+      "Strategy"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-08-14",
+    "supportedLanguages": "English, Spanish, Russian, Chinese",
+    "languages": "English, Spanish, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "431.0 MB",
+    "downloadSizeGb": 0.4208984375,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/merdszyi7oicefo4hfd2",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000126741/857fd7b56b6ac408424bf4642070a8c7b5accaa1d6a7337b5a7e6a8d64253ac6",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/ghcooxdzhobgzgu9sc5x",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/vdt1bh3undnu1prunmgj",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/cgskm636osnynvutx4dp",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/v0vslwmgmdnjnuc3uwj8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/peobm6pntgv6vl1umdp3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/gsibl8w5rnaaa4undjjr",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000126741/fc2862a596bfa3d2189efbdd461497a7a5985c699772f7822c7443f95d3e203e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000126741/26775646bfe9c8529620f0604fafe09735e75b5246c03fa10c61dd7e35623b46",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000126741/3c6a5ffe9ad27838afd32664ce74ffbc9aea3fb88b2b081bf962613298a00e65",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000126741/b7718d4d3510899b07571c6e450b4d13e0b1eadc33af77cb91bbfc35f035ad11",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000126741/f966a3e68d71923cb16273a72738fffe1ec109c16f34d8cc22aa7e8e20385816",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/t8mf1rocf3nfgu25ekrz.jpg",
+        "category": "art",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000126741/Video/17c6ddd9d15ffe5ca2097701807b4338cecfcb6edaf5b835a04e6beab89042dc.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000126741/Video/17c6ddd9d15ffe5ca2097701807b4338cecfcb6edaf5b835a04e6beab89042dc.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Handyman-Flipper-House-Stories-3148521.html",
+        "updatedAt": "2026-12-29T19:47:43.299Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/handyman-flipper-house-stories-switch/",
+        "updatedAt": "2026-12-29T19:47:43.299Z"
+      }
+    ]
+  }
+}

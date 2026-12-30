@@ -1,0 +1,132 @@
+{
+  "id": "prd_cat_axiom-verge-1-2-bundle",
+  "slug": "axiom-verge-1-2-bundle",
+  "title": "Axiom Verge 1 & 2 Bundle",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:12:11.936Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Thomas Happ Games",
+    "publisher": "Thomas Happ Games",
+    "genres": [
+      "Action",
+      "Platformer",
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/axiom-verge-1-and-2-bundle-switch/",
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-03-24",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_AxiomVerge1And2Bundle_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_axiomverge1and2bundle/NSwitchDS_AxiomVerge1And2Bundle_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_axiomverge1and2bundle/NSwitchDS_AxiomVerge1And2Bundle_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_axiomverge1and2bundle/NSwitchDS_AxiomVerge1And2Bundle_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_axiomverge1and2bundle/NSwitchDS_AxiomVerge1And2Bundle_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_axiomverge1and2bundle/NSwitchDS_AxiomVerge1And2Bundle_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_axiomverge1and2bundle/NSwitchDS_AxiomVerge1And2Bundle_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000013660/712afb007096f727f18de618e63e00d305d8f8113372392c9f4abb205a1a524b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000013660/83c2c650a98a5be40b2ef2bb11149ff7d8c5aa0973f8268796df084edb41e5ac",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000013660/823493b66eb55cb0ccd3cecf03fc23ab782d7472b4b6e79c95e7c588dec9593a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000013660/987f169c06d304ede021f0b317e7b7f130d2feffcdaf6c4ab7e20aee2e9b5506",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000013660/0ebfe204fe7dd92bbd65c654f27f136f4239da88843b118fbd46daec0d8f11e6",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70070000013660/19b39dbb8ad34c5df236034dad1b80ec9c26983dac235e205366efd0463192f4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Axiom-Verge-1-2-Bundle-2190645.html",
+        "updatedAt": "2026-12-30T13:12:12.085Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/axiom-verge-1-and-2-bundle-switch/",
+        "updatedAt": "2026-12-30T13:12:12.085Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/axiom-verge-1-2-bundle",
+        "updatedAt": "2026-12-30T13:12:12.085Z"
+      }
+    ],
+    "nintendoGameCode": "HACYA7WEA",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_AxiomVerge1And2Bundle_image500w.jpg"
+  }
+}

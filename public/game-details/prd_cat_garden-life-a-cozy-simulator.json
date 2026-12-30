@@ -1,0 +1,144 @@
+{
+  "id": "prd_cat_garden-life-a-cozy-simulator",
+  "slug": "garden-life-a-cozy-simulator",
+  "title": "Garden Life: A Cozy Simulator",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:16:26.376Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nacon",
+    "developer": "Marjorie ROY",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/garden-life-a-cozy-simulator-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Simulation",
+      "Other"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2024-03-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.7 GB",
+    "downloadSizeGb": 2.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_GardenLifeACozySimulator_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gardenlifeacozysimulator/NSwitchDS_GardenLifeACozySimulator_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gardenlifeacozysimulator/NSwitchDS_GardenLifeACozySimulator_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gardenlifeacozysimulator/NSwitchDS_GardenLifeACozySimulator_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gardenlifeacozysimulator/NSwitchDS_GardenLifeACozySimulator_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gardenlifeacozysimulator/NSwitchDS_GardenLifeACozySimulator_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_gardenlifeacozysimulator/NSwitchDS_GardenLifeACozySimulator_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064993/bd17fd3d8266a700774c43c668b76c96ee1dec638d02bc5d32a210bb63c21208",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064993/d10da4826a96c5fa390d0bdc86e8afd510c9e5e53b45575cb797fbafea9b7be0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064993/4271f265127e38b05477d96d8c12a7576c92884ee6e2a43575fedbd6ae569abd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064993/11588d52f4a69488b6d670153c82637d40a02cbe429780590ceb940b55315e45",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064993/5acc076566c29ab2ba9be3bcc3f035b06b01be0ad9a536dba4f3ad6e6f60613b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000064993/aabd010f2d55e982b5e73735177071d38fce8b1809fcaf6bef001cea2bb6d34a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Garden-Life-A-Cozy-Simulator-2520567.html",
+        "updatedAt": "2026-12-29T21:03:02.468Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/garden-life-a-cozy-simulator-switch/",
+        "updatedAt": "2026-12-29T21:03:02.468Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Garden Life - Eco-friendly Decoration Set"
+      },
+      {
+        "name": "Garden Life - Garden Party Pack"
+      }
+    ],
+    "nintendoGameCode": "HACPBCBHA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "features": [
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_GardenLifeACozySimulator_image500w.jpg"
+  }
+}

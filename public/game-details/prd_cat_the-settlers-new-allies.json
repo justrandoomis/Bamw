@@ -1,0 +1,98 @@
+{
+  "id": "prd_cat_the-settlers-new-allies",
+  "slug": "the-settlers-new-allies",
+  "title": "The Settlers: New Allies",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:16:48.600Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft Düsseldorf",
+    "publisher": "Ubisoft",
+    "genres": [
+      "Strategy"
+    ],
+    "completionMain": 37.5,
+    "completionExtras": 38,
+    "releaseDate": "2023-07-04",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1), Online (1-8)",
+    "mpOnlinePlayers": true,
+    "size": "7.36 GB",
+    "downloadSizeGb": 7.35546875,
+    "product_code": "HACPAUNVA",
+    "nintendoGameCode": "HACPAUNVA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-settlers-new-allies-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020563/1f85c777be17fb4593847766d6053ea4fa1b68a213502c8b4c36124b078b93ec",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020563/98cd22a3b9afae82971fadec3544c1c6f7bc5e28678fdeb23db58516d34434d0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020563/dc946fe7eba2040ff9cb175c6f1da36117d345ccff501ce62d7f356347ef550e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020563/0fbedcc74051bc61ac407a0a96fc4a618d6378244ceb3b3e46f0c7a6951f69b0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020563/541184cc7ed78c5d34aa4996115490f75f82816421ba0a256cf755dd3df50418",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000020563/df865b27b9ba8930de4aac1e05b9b433d5561b65d96cc21d9e48efb79e83e7ed",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020563/Video/50fab8df96c9c7777b1b1383065c8541b4418d96ac9813b09fd9bacdf39f18cd.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000020563/Video/50fab8df96c9c7777b1b1383065c8541b4418d96ac9813b09fd9bacdf39f18cd.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-settlers-new-allies-switch/",
+        "updatedAt": "2026-12-29T21:03:30.029Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-settlers-new-allies",
+        "updatedAt": "2026-12-29T21:03:30.029Z"
+      }
+    ]
+  }
+}

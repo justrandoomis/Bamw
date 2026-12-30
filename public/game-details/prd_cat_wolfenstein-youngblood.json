@@ -1,0 +1,33 @@
+{
+  "id": "prd_cat_wolfenstein-youngblood",
+  "slug": "wolfenstein-youngblood",
+  "title": "Wolfenstein: Youngblood",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T18:37:39.141Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "MachineGames",
+    "publisher": "Bethesda",
+    "releaseDate": "2019-07-26",
+    "genres": [
+      "Action",
+      "Adventure",
+      "First-Person",
+      "Multiplayer"
+    ],
+    "completionMain": 9,
+    "completionExtras": 14.5,
+    "completionAll": 32,
+    "numberOfPlayers": "Offline (1), Online (1 - 2)",
+    "supportedLanguages": "English, Spanish, French, Italian, Russian, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/wolfenstein-youngblood",
+        "updatedAt": "2026-12-29T18:37:39.141Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "prd_cat_drag-x-drive",
+  "slug": "drag-x-drive",
+  "title": "Drag x Drive",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:49:01.980Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Sports"
+    ],
+    "completionMain": 2.5,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/drag-x-drive-switch-2/",
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-08-14",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.9 GB",
+    "downloadSizeGb": 1.9,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "دعم الصوت المحيطي",
+        "valueEn": "Surround sound"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/16x9_NSwitch2_DragXDrive_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099951/baf49bff9d9d32b70fee8c0b2c0d6b223bfd5884b875fd37d8de1b51a20242b5",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099951/0b14cb5ceed312f84d2f954643850b7cffc5dff662a85dd1ab3736f6bd550efb",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099951/56d1c0077eebcff36b10e6bba1cc729639620fd708eb16e933a8d44ec965527a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099951/b2a7565cefb430babcdbcb2ee7694354c39183bfba737d417b0ce1c2cbe05114",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099951/e7725c331eda249b975792d04174b9528cead380e4c1fced0d62fec048d018fa",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000099951/d3cdd8b4ad7b49ea8a5bfdd669c4b9b0fcec03bfe828be68bcb58290e6fdf82d",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/NSwitch2_DragXDrive_OfflineDemo_GBen_image600w.jpg",
+        "category": "art",
+        "width": 600,
+        "height": 610
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/CI_NSwitch2_DragxDrive_screenshot4_image950w.png",
+        "category": "screenshot",
+        "width": 950,
+        "height": 477
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/CI_NSwitch2_DragxDrive_screenshot9_image950w.png",
+        "category": "screenshot",
+        "width": 950,
+        "height": 477
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/CI_NSwitch2_DragxDrive_screenshot1_image950w.png",
+        "category": "screenshot",
+        "width": 950,
+        "height": 477
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/CI_NSwitch2_DragxDrive_screenshot6_image950w.png",
+        "category": "screenshot",
+        "width": 950,
+        "height": 477
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/NSwitch2_DragXDrive_FriendPark_EN_FR_IT_NL_PT_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/NSwitch2_DragXDrive_15_Circuit_Sprint_GBen_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/NSwitch2_DragXDrive_16_Rebound_Scramble_GBen_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/NSwitch2_DragXDrive_17_Shooting_Contest_GBen_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/NSwitch2_DragXDrive_18_Time_Trial_GBen_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/NSwitch2_DragXDrive_11_guard_GBen_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/NSwitch2_DragXDrive_13_forward_GBen_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/NSwitch2_DragXDrive_12_center_GBen_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/nswitch2_dragxdrive/NSwitch2_DragXDrive_14_customization_GBen_image950w.jpg",
+        "category": "art",
+        "width": 950,
+        "height": 534
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=v18WVA3NMJ8",
+        "thumbnailUrl": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/16x9_NSwitch2_DragXDrive_image1280w.jpg",
+        "kind": "trailer"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5aDS3U27SSY",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/5aDS3U27SSY/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099951/Video/02fa9f7ce37ac836ea528c29f0277e15416f48fcc504642bd92c0be698265129.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099951/Video/02fa9f7ce37ac836ea528c29f0277e15416f48fcc504642bd92c0be698265129.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099951/Video/f428e017c6ce59e9f10b3ea2cc594b3360fd2e25d0b0c2bccdf61a231ab767c7.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000099951/Video/f428e017c6ce59e9f10b3ea2cc594b3360fd2e25d0b0c2bccdf61a231ab767c7.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Drag-x-Drive-2785803.html",
+        "updatedAt": "2026-12-29T18:27:00.591Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/drag-x-drive-switch-2/",
+        "updatedAt": "2026-12-29T18:27:00.591Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/drag-x-drive",
+        "updatedAt": "2026-12-29T18:27:00.591Z"
+      }
+    ],
+    "numberOfPlayers": "1-12",
+    "nintendoGameCode": "BEEPAAAQA",
+    "nintendoPlayModes": "TV mode, Tabletop mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/dragxdrive/1x1_NSwitch2_DragXDrive_image500w.jpg"
+  }
+}

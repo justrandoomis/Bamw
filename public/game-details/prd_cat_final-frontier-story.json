@@ -1,0 +1,131 @@
+{
+  "id": "prd_cat_final-frontier-story",
+  "slug": "final-frontier-story",
+  "title": "Final Frontier Story",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:03:48.706Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Kairosoft",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/final-frontier-story-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Simulation",
+      "Strategy",
+      "RPG",
+      "Shooter"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-11-05",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "84.0 MB",
+    "downloadSizeGb": 0.08203125,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/finalfrontierstory/16x9_FinalFrontierStory_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/finalfrontierstory/nswitch_finalfrontierstory/FinalFrontierStory_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/finalfrontierstory/nswitch_finalfrontierstory/FinalFrontierStory_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/finalfrontierstory/nswitch_finalfrontierstory/FinalFrontierStory_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/finalfrontierstory/nswitch_finalfrontierstory/FinalFrontierStory_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/finalfrontierstory/nswitch_finalfrontierstory/FinalFrontierStory_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000105875/b64523f22adf9c570067ddaa0e2cd812359a0af3024e1334ae318f43dbe26d76",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000105875/68732b40bb967c2a38589e4c0a9b17cf8178f7f510170e2438c00a8b95c79359",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000105875/defcee66348949a93abc09fe464950dd3a0a578fa6e291bcfa6090b135663c29",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000105875/3a19f1c0bc93bab53aaf40bbfd689ee2fa4f35b4d0a67f9c4381e7f5ba23103c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000105875/6eb697388934fe449df611497605479aab9b2374f1fd9f364f905f602e898bed",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/fp7r6qmpwho2e89o3mpn.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Final-Frontier-Story-2950382.html",
+        "updatedAt": "2026-12-29T20:01:13.325Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/final-frontier-story-switch/",
+        "updatedAt": "2026-12-29T20:01:13.325Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/finalfrontierstory/1x1_FinalFrontierStory_image500w.jpg"
+  }
+}

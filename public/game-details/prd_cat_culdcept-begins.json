@@ -1,0 +1,64 @@
+{
+  "id": "prd_cat_culdcept-begins",
+  "slug": "culdcept-begins",
+  "title": "Culdcept Begins",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:48:15.860Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "ネオス株式会社",
+    "publisher": "neos",
+    "releaseDate": "2026-07-16",
+    "completionMain": 19,
+    "completionExtras": 22,
+    "numberOfPlayers": "Offline (1), Online (1 - 4)",
+    "supportedLanguages": "Japanese, English, Korean, Chinese (Simplified), Chinese (Traditional)",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117473/cef926df4c793ed9c50fa30f358248f78371bdabc3d3bc77c571174640bdee10",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117473/f55f4c2a19c272efe72973cce846a6a3892506fb2ba741e8112a2351eb9f8d39",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117473/d2952407f2c310e00e35461f9baa0607f8c6879a2566f69e70da1633523c32a3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117473/811a5cac5ab1bff17beb7ea74918f121beaaed01f84361443ec032a666a7c062",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117473/5e9fa6cf567574f4bbcddb1e2f18f2f291e4ba932fdf13d36ca2485c68a1f1b3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000117473/b9e7d7a1825a8d50b22ec2d25b1a1059dcde9dd2df9fd794f38192a46690737a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/culdcept-begins",
+        "updatedAt": "2026-12-29T18:25:15.743Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "prd_cat_downward-enhanced-edition",
+  "slug": "downward-enhanced-edition",
+  "title": "Downward: Enhanced Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:52:02.567Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Caracal Games Studio",
+    "publisher": "Plug In Digital",
+    "genres": [
+      "Platformer",
+      "Adventure"
+    ],
+    "completionExtras": 3.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/downward-enhanced-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2024-06-04",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.9 GB",
+    "downloadSizeGb": 2.9,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_DownwardEnhancedEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_downwardenhancededition/NSwitchDS_DownwardEnhancedEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_downwardenhancededition/NSwitchDS_DownwardEnhancedEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_downwardenhancededition/NSwitchDS_DownwardEnhancedEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_downwardenhancededition/NSwitchDS_DownwardEnhancedEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_downwardenhancededition/NSwitchDS_DownwardEnhancedEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_downwardenhancededition/NSwitchDS_DownwardEnhancedEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000069164/1160cce6039bace884c7758bd1517d9bfb5121ffb1b827b1334cba01018b114b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000069164/Video/b6dcde197f911282f768e1c7140083779501e8cef92956e85715358873be0d01.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000069164/Video/b6dcde197f911282f768e1c7140083779501e8cef92956e85715358873be0d01.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Downward-Enhanced-Edition-2578908.html",
+        "updatedAt": "2026-12-29T19:40:11.261Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/downward-enhanced-edition-switch/",
+        "updatedAt": "2026-12-29T19:40:11.261Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/downward-enhanced-edition",
+        "updatedAt": "2026-12-29T19:40:11.261Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_DownwardEnhancedEdition_image500w.jpg"
+  }
+}

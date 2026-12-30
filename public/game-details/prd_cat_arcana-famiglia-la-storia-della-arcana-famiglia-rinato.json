@@ -1,0 +1,78 @@
+{
+  "id": "prd_cat_arcana-famiglia-la-storia-della-arcana-famiglia-rinato",
+  "slug": "arcana-famiglia-la-storia-della-arcana-famiglia-rinato",
+  "title": "Arcana Famiglia -La storia della Arcana Famiglia- Rinato",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:11:23.403Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "HuneX",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-07-23",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.1 GB",
+    "downloadSizeGb": 2.1,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/arcanafamiglialastoriadellaarcanafamigliarinato/2x1_ArcanaFamigliaLaStoriaDellaArcanaFamigliaRinato_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/arcanafamiglialastoriadellaarcanafamigliarinato/nswitchds_arcanafamiglialastoriadellaarcanafamigliarinato/ArcanaFamigliaLaStoriaDellaArcanaFamigliaRinato_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/arcanafamiglialastoriadellaarcanafamigliarinato/nswitchds_arcanafamiglialastoriadellaarcanafamigliarinato/ArcanaFamigliaLaStoriaDellaArcanaFamigliaRinato_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/arcanafamiglialastoriadellaarcanafamigliarinato/nswitchds_arcanafamiglialastoriadellaarcanafamigliarinato/ArcanaFamigliaLaStoriaDellaArcanaFamigliaRinato_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/arcanafamiglialastoriadellaarcanafamigliarinato/nswitchds_arcanafamiglialastoriadellaarcanafamigliarinato/ArcanaFamigliaLaStoriaDellaArcanaFamigliaRinato_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/arcanafamiglialastoriadellaarcanafamigliarinato/nswitchds_arcanafamiglialastoriadellaarcanafamigliarinato/ArcanaFamigliaLaStoriaDellaArcanaFamigliaRinato_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/arcanafamiglialastoriadellaarcanafamigliarinato/nswitchds_arcanafamiglialastoriadellaarcanafamigliarinato/ArcanaFamigliaLaStoriaDellaArcanaFamigliaRinato_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/unrdh5nvfxllwafoxtxf.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Arcana-Famiglia-La-storia-della-Arcana-Famiglia-Rinato-2866627.html",
+        "updatedAt": "2026-12-29T21:10:31.337Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/arcanafamiglialastoriadellaarcanafamigliarinato/1x1_ArcanaFamigliaLaStoriaDellaArcanaFamigliaRinato_image500w.jpg"
+  }
+}

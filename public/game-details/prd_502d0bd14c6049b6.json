@@ -1,0 +1,159 @@
+{
+  "id": "prd_502d0bd14c6049b6",
+  "slug": "hitman-world-of-assassination-signature-edition",
+  "title": "HITMAN World of Assassination - Signature Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:03:45.347Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "IO Interactive",
+    "genres": [
+      "Action"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hitman-world-of-assassination-signature-edition-switch-2/",
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-06-05",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "56.1 GB",
+    "downloadSizeGb": 56.1,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      },
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hitmanworldofassassinationsignatureedition/2x1_NSwitch2_HitmanWolrdOfAssass_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hitmanworldofassassinationsignatureedition/nswitch2_hitmanworldofassassinationsignatureedition_1/HitmanWorldOfAssassinationSignatureEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hitmanworldofassassinationsignatureedition/nswitch2_hitmanworldofassassinationsignatureedition_1/HitmanWorldOfAssassinationSignatureEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hitmanworldofassassinationsignatureedition/nswitch2_hitmanworldofassassinationsignatureedition_1/HitmanWorldOfAssassinationSignatureEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hitmanworldofassassinationsignatureedition/nswitch2_hitmanworldofassassinationsignatureedition_1/HitmanWorldOfAssassinationSignatureEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hitmanworldofassassinationsignatureedition/nswitch2_hitmanworldofassassinationsignatureedition_1/HitmanWorldOfAssassinationSignatureEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hitmanworldofassassinationsignatureedition/nswitch2_hitmanworldofassassinationsignatureedition_1/HitmanWorldOfAssassinationSignatureEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095780/Video/df74c6286a39648b98ba36d1ece0e7d5aa5ba59f808924fec087f5452512c557.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095780/Video/df74c6286a39648b98ba36d1ece0e7d5aa5ba59f808924fec087f5452512c557.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/HITMAN-World-of-Assassination-Signature-Edition-2792849.html",
+        "updatedAt": "2026-12-29T18:49:06.549Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hitman-world-of-assassination-signature-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:49:06.549Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hitman-world-of-assassination-signature-edition",
+        "updatedAt": "2026-12-29T18:49:06.549Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "HITMAN World of Assassination - Makeshift Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - Street Art Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - The Trinity Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - The Sarajevo Six Campaign Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - The Undying Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - The Drop Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - The Splitter Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - The Banker Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - The Eminem vs. Slim Shady Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - Patient Zero Requiem Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - World Champions Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - The Wizard Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - The Herbalist Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - The Getaway Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - The Host Pack"
+      },
+      {
+        "name": "HITMAN World of Assassination - Alter Ego Pack"
+      }
+    ],
+    "numberOfPlayers": "1",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/hitmanworldofassassinationsignatureedition/1x1_NSwitch2_HitmanWolrdOfAssass_image500w.jpg"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "prd_cat_ravenswatch",
+  "slug": "ravenswatch",
+  "title": "Ravenswatch",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:39:46.452Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nacon",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Other"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-01-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.4 GB",
+    "downloadSizeGb": 4.4,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ravenswatch/2x1_Ravenswatch_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ravenswatch/nswitch_ravenswatch/Ravenswatch_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ravenswatch/nswitch_ravenswatch/Ravenswatch_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ravenswatch/nswitch_ravenswatch/Ravenswatch_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ravenswatch/nswitch_ravenswatch/Ravenswatch_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ravenswatch/nswitch_ravenswatch/Ravenswatch_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Ravenswatch-2724931.html",
+        "updatedAt": "2026-12-29T19:18:54.280Z"
+      }
+    ],
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ravenswatch/1x1_Ravenswatch_image500w.jpg"
+  }
+}

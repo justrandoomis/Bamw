@@ -1,0 +1,119 @@
+{
+  "id": "prd_cat_story-of-seasons-grand-bazaar-nintendo-switch-2-edition",
+  "slug": "story-of-seasons-grand-bazaar-nintendo-switch-2-edition",
+  "title": "Story of Seasons: Grand Bazaar Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T13:25:14.522Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Marvelous Europe",
+    "developer": "Marvelous",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/story-of-seasons-grand-bazaar-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Simulation"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-08-27",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Complete Sweetheart Set"
+      },
+      {
+        "name": "Bachelor Sweetheart Set"
+      },
+      {
+        "name": "Bachelorette Sweetheart Set"
+      },
+      {
+        "name": "New You Outfit Set"
+      },
+      {
+        "name": "STORY OF SEASONS: Grand Bazaar - Super Digital Deluxe DLC Set"
+      },
+      {
+        "name": "Trunk of Transformation"
+      },
+      {
+        "name": "Pine Hoverfly Set"
+      },
+      {
+        "name": "Cow Set"
+      },
+      {
+        "name": "STORY OF SEASONS: Grand Bazaar Digital Art Book & Soundtrack"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/storyofseasonsgrandbazaarnintendoswitch2edition/2x1_StoryOfSeasonsGrandBazaarNintendoSwitch2Edition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/storyofseasonsgrandbazaarnintendoswitch2edition/nswitch2_storyofseasonsgrandbazaarnintendoswitch2edition/StoryOfSeasonsGrandBazaarNintendoSwitch2Edition_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/storyofseasonsgrandbazaarnintendoswitch2edition/nswitch2_storyofseasonsgrandbazaarnintendoswitch2edition/StoryOfSeasonsGrandBazaarNintendoSwitch2Edition_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/storyofseasonsgrandbazaarnintendoswitch2edition/nswitch2_storyofseasonsgrandbazaarnintendoswitch2edition/StoryOfSeasonsGrandBazaarNintendoSwitch2Edition_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/storyofseasonsgrandbazaarnintendoswitch2edition/nswitch2_storyofseasonsgrandbazaarnintendoswitch2edition/StoryOfSeasonsGrandBazaarNintendoSwitch2Edition_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/storyofseasonsgrandbazaarnintendoswitch2edition/nswitch2_storyofseasonsgrandbazaarnintendoswitch2edition/StoryOfSeasonsGrandBazaarNintendoSwitch2Edition_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/storyofseasonsgrandbazaarnintendoswitch2edition/nswitch2_storyofseasonsgrandbazaarnintendoswitch2edition/StoryOfSeasonsGrandBazaarNintendoSwitch2Edition_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000097148/e51a31cf80e9a83a1ed57cb418f022fd61e5c3aa2ba39d0488488629aff7260f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-Edition/Story-of-Seasons-Grand-Bazaar-Nintendo-Switch-2-Edition-2807329.html",
+        "updatedAt": "2026-12-29T22:34:46.564Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/story-of-seasons-grand-bazaar-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T22:34:46.564Z"
+      }
+    ]
+  }
+}

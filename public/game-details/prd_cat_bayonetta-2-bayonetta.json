@@ -1,0 +1,79 @@
+{
+  "id": "prd_cat_bayonetta-2-bayonetta",
+  "slug": "bayonetta-2-bayonetta",
+  "title": "Bayonetta 2 + Bayonetta",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:12:31.301Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "developer": "PlatinumGames",
+    "genres": [
+      "Action"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2021-12-10",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian",
+    "languages": "Japanese, English, Spanish, French, German, Italian",
+    "nintendoCloudSaves": true,
+    "numberOfPlayers": "Single System (1), Local Wireless (1-2), Online (1-2)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "faq": [
+      {
+        "q": "هل يمكننا اللعب معًا على جهاز واحد؟",
+        "qEn": "Can we play together on one console?",
+        "a": "يدعم كل جهاز لاعبًا واحدًا. يمكنكم اللعب محليًا عبر ربط أجهزة منفصلة لاسلكيًا.",
+        "aEn": "One console supports one player. For local multiplayer, connect separate consoles wirelessly."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_Bayonetta_SpecialEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bayonetta2plusbayonetta1/NSwitchDS_Bayonetta2PlusBayonetta1_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bayonetta2plusbayonetta1/NSwitchDS_Bayonetta2PlusBayonetta1_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bayonetta2plusbayonetta1/NSwitchDS_Bayonetta2PlusBayonetta1_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bayonetta2plusbayonetta1/NSwitchDS_Bayonetta2PlusBayonetta1_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bayonetta2plusbayonetta1/NSwitchDS_Bayonetta2PlusBayonetta1_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_bayonetta2plusbayonetta1/NSwitchDS_Bayonetta2PlusBayonetta1_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Bayonetta-2-Bayonetta--2203025.html",
+        "updatedAt": "2026-12-30T13:12:31.389Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "prd_cat_valiant-hearts-coming-home",
+  "slug": "valiant-hearts-coming-home",
+  "title": "Valiant Hearts: Coming Home",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:55:39.086Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft Da Nang , Ubisoft Montpellier",
+    "publisher": "Ubisoft",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 3,
+    "completionExtras": 3,
+    "completionAll": 4,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/valiant-hearts-coming-home-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-03-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.0 GB",
+    "downloadSizeGb": 2,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "التسلل",
+        "valueEn": "Stealth"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_ValiantHeartsComingHome_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_valiantheartscominghome/NSwitchDS_ValiantHeartsComingHome_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_valiantheartscominghome/NSwitchDS_ValiantHeartsComingHome_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_valiantheartscominghome/NSwitchDS_ValiantHeartsComingHome_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_valiantheartscominghome/NSwitchDS_ValiantHeartsComingHome_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073497/33c3c06a0fe507d8cd9f239e61e0e187e8fa07495483a5764bf2d1047812e59a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073497/0b99a7c781f36a418e1439b7892432916e156b7c3ab098b351d1a34ad986ae20",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000073497/424c88e022e04ade992f07f4fb35498b454586f7e3f3e22e9e184017199f07c8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Valiant-Hearts-Coming-Home-2538127.html",
+        "updatedAt": "2026-12-29T19:45:54.804Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/valiant-hearts-coming-home-switch/",
+        "updatedAt": "2026-12-29T19:45:54.804Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/valiant-hearts-coming-home",
+        "updatedAt": "2026-12-29T19:45:54.804Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_ValiantHeartsComingHome_image500w.jpg"
+  }
+}

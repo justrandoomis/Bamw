@@ -1,0 +1,110 @@
+{
+  "id": "prd_cat_asfalia-panic-at-the-mansion",
+  "slug": "asfalia-panic-at-the-mansion",
+  "title": "Asfalia: Panic at the Mansion",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:07:57.967Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Funtomata",
+    "developer": "Funtomata",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/asfalia-panic-at-the-mansion-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-10-29",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.0 GB",
+    "downloadSizeGb": 3,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asfaliapanicatthemansion/16x9_AsfaliaPanicAtTheMansion_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asfaliapanicatthemansion/nswitch_asfaliapanicatthemansion/AsfaliaPanicAtTheMansion_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asfaliapanicatthemansion/nswitch_asfaliapanicatthemansion/AsfaliaPanicAtTheMansion_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asfaliapanicatthemansion/nswitch_asfaliapanicatthemansion/AsfaliaPanicAtTheMansion_03_GBen.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asfaliapanicatthemansion/nswitch_asfaliapanicatthemansion/AsfaliaPanicAtTheMansion_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asfaliapanicatthemansion/nswitch_asfaliapanicatthemansion/AsfaliaPanicAtTheMansion_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/asfaliapanicatthemansion/nswitch_asfaliapanicatthemansion/AsfaliaPanicAtTheMansion_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000096363/e9e743a64713ab1797e3d8a8d575538a4ebf75f7ac7b1f83d100186ab215e588",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/adlgndm6brvvhlqo724h.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096363/Video/b846e32c701388b1c00c8589938ac80b78da978a074dee864106b8266d411cde.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000096363/Video/b846e32c701388b1c00c8589938ac80b78da978a074dee864106b8266d411cde.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Asfalia-Panic-at-the-Mansion-2928822.html",
+        "updatedAt": "2026-12-29T20:10:17.648Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/asfalia-panic-at-the-mansion-switch/",
+        "updatedAt": "2026-12-29T20:10:17.648Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "prd_cat_guilty-gear-strive-nintendo-switch-edition",
+  "slug": "guilty-gear-strive-nintendo-switch-edition",
+  "title": "Guilty Gear -Strive- Nintendo Switch Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:20:20.557Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "ARC SYSTEM WORKS",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/guilty-gear-strive-nintendo-switch-edition-switch/",
+    "genres": [
+      "Action",
+      "Fighting"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2025-01-23",
+    "supportedLanguages": "English, Spanish, French, German, Italian",
+    "languages": "English, Spanish, French, German, Italian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "15.4 GB",
+    "downloadSizeGb": 15.4,
+    "numberOfPlayers": "Single System (1), Online (2)",
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "GGST Additional Character Venom"
+      },
+      {
+        "name": "GGST Additional Character Unika"
+      },
+      {
+        "name": "GGST Additional Character Lucy"
+      },
+      {
+        "name": "GGST Additional Character Color Pack"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/guiltygearstrivenintendoswitchedition/2x1_GuiltyGearStriveNintendoSwitchEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/guiltygearstrivenintendoswitchedition/nswitch_guiltygearstrivenintendoswitchedition/GuiltyGearStriveNintendoSwitchEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/guiltygearstrivenintendoswitchedition/nswitch_guiltygearstrivenintendoswitchedition/GuiltyGearStriveNintendoSwitchEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/guiltygearstrivenintendoswitchedition/nswitch_guiltygearstrivenintendoswitchedition/GuiltyGearStriveNintendoSwitchEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/guiltygearstrivenintendoswitchedition/nswitch_guiltygearstrivenintendoswitchedition/GuiltyGearStriveNintendoSwitchEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/guiltygearstrivenintendoswitchedition/nswitch_guiltygearstrivenintendoswitchedition/GuiltyGearStriveNintendoSwitchEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/guiltygearstrivenintendoswitchedition/nswitch_guiltygearstrivenintendoswitchedition/GuiltyGearStriveNintendoSwitchEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081021/27c43a4d62ab02bc49ca9b7427cfe65a5a3ca4192cef2b99858329fd25310f2d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081021/9bd5b1a7e845994cfa3243018a27c3a07f5c851c1569aff40938cf0420ff3f44",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081021/8b834cd58cac65611036b8f684ffc3f59057389310fb7c315c8f77cdb5a6f228",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081021/096fcfdeb4d2567221e6f303390cfaa92334475d8b6b3b99f0ef1053b13378ec",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Guilty-Gear-Strive-Nintendo-Switch-Edition-2709714.html",
+        "updatedAt": "2026-12-29T22:18:32.468Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/guilty-gear-strive-nintendo-switch-edition-switch/",
+        "updatedAt": "2026-12-29T22:18:32.468Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/BJBLA.jpg",
+        "updatedAt": "2026-12-30T13:20:20.557Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BJBLA-US-2ff603fd98f1.jpg"
+  }
+}

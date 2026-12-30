@@ -1,0 +1,137 @@
+{
+  "id": "prd_cat_let-s-build-a-zoo",
+  "slug": "let-s-build-a-zoo",
+  "title": "Let's Build a Zoo",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:49:30.346Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Springloaded",
+    "publisher": "No More Robots",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 36,
+    "completionExtras": 44,
+    "completionAll": 57,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/lets-build-a-zoo-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2022-09-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "865.0 MB",
+    "downloadSizeGb": 0.8447265625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_LetsBuildAZoo_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_letsbuildazoo/NSwitch_LetsBuildAZoo_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_letsbuildazoo/NSwitch_LetsBuildAZoo_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_letsbuildazoo/NSwitch_LetsBuildAZoo_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_letsbuildazoo/NSwitch_LetsBuildAZoo_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_letsbuildazoo/NSwitch_LetsBuildAZoo_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_letsbuildazoo/NSwitch_LetsBuildAZoo_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050794/32e6650572ed83bbd2b47c392c9ae1305162776f971e5ee365609dcd588c5519",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/hgbbsayt8pd8nwucnalr.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050794/Video/cda89c075b3483e16dd2a11a92683f3e5f8c6a620d1d3e96ef90726eac923e5c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050794/Video/cda89c075b3483e16dd2a11a92683f3e5f8c6a620d1d3e96ef90726eac923e5c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Let-s-Build-a-Zoo-2273192.html",
+        "updatedAt": "2026-12-29T19:34:46.911Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/lets-build-a-zoo-switch/",
+        "updatedAt": "2026-12-29T19:34:46.911Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lets-build-a-zoo",
+        "updatedAt": "2026-12-29T19:34:46.911Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Dinosaur Island DLC"
+      },
+      {
+        "name": "Aquarium Odyssey DLC"
+      }
+    ],
+    "nintendoGameCode": "HACPA4W4A",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_LetsBuildAZoo_image500w.jpg"
+  }
+}

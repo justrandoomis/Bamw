@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_castlevania-belmont-s-curse",
+  "slug": "castlevania-belmont-s-curse",
+  "title": "Castlevania: Belmont's Curse",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:13:58.683Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KONAMI, Evil Empire",
+    "publisher": "KONAMI",
+    "genres": [
+      "Action",
+      "RPG"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 20,
+    "completionAll": 24.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/castlevania-belmonts-curse-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-10-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.5 GB",
+    "downloadSizeGb": 3.5,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.eu/image/private/f_auto,q_auto/bt0sclfzgtc9k3nwuk79",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000116851/12a370005f72a57d1f11d6d03e9730f4a287597bfd6171e59d56c37e13705601",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/fsyc0lkizz9m49q8gih9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/p1ehgntusbd87kkv6pgg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/da0nhl8f0y65lwhlclx4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/zc02vixaeditxjblfvoa",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/zzsg15ffro0rt1lt3evq",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/image/private/f_auto,q_auto/x4vkhgkmykrgjlvsa9cv",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000116851/Video/a5f7131509b6c3df863de7f941e5bb3be269ef89db0ac45f0da4e9c0e11d1209.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000116851/Video/a5f7131509b6c3df863de7f941e5bb3be269ef89db0ac45f0da4e9c0e11d1209.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000116851/Video/e914b87be84dede9fa1e86b42d80e636d8b830ec2348600d639f16be949b6d7a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000116851/Video/e914b87be84dede9fa1e86b42d80e636d8b830ec2348600d639f16be949b6d7a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Castlevania-Belmont-s-Curse-3147431.html",
+        "updatedAt": "2026-12-29T21:13:04.939Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/castlevania-belmonts-curse-switch/",
+        "updatedAt": "2026-12-29T21:13:04.939Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/castlevania-belmonts-curse",
+        "updatedAt": "2026-12-29T21:13:04.939Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Bonus Contents Pack"
+      },
+      {
+        "name": "Castlevania: Belmont's Curse Digital Sound & Art Gallery"
+      }
+    ]
+  }
+}

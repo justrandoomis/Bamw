@@ -1,0 +1,104 @@
+{
+  "id": "prd_cat_okami-hd",
+  "slug": "okami-hd",
+  "title": "Okami HD",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:53:26.682Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CAPCOM",
+    "publisher": "CAPCOM",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 32.5,
+    "completionExtras": 40.5,
+    "completionAll": 53,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/okami-hd-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2018-08-09",
+    "supportedLanguages": "Japanese, English, French, German",
+    "languages": "Japanese, English, French, German",
+    "size": "9.2 GB",
+    "downloadSizeGb": 9.2,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_OkamiHD_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_okamihd/NSwitchDS_OkamiHd_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_okamihd/NSwitchDS_OkamiHd_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_okamihd/NSwitchDS_OkamiHd_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000006415/c2e0a52fd4cf04af004e1fbc71e9e5bba0dac5d0a38135bfb70fd4d4f2b928dd",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000006415/8f92ed08fb4771cf4cf694f24ad6fa0443bfcb37a2283c6ea00287b4c05d158f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=zAUD1jKGePc",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/zAUD1jKGePc/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/-KAMI-HD-1347782.html",
+        "updatedAt": "2026-12-29T23:53:26.785Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/okami-hd-switch/",
+        "updatedAt": "2026-12-29T23:53:26.785Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/okami-hd",
+        "updatedAt": "2026-12-29T23:53:26.785Z"
+      }
+    ]
+  }
+}

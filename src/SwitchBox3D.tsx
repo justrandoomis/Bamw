@@ -50,6 +50,7 @@ import { applySleeveTexture } from "@/lib/sleeveTexture";
 
 export interface SwitchBox3DHandle {
   resetView: () => void;
+  flip: () => void;
   zoomIn: () => void;
   zoomOut: () => void;
 }
@@ -180,7 +181,7 @@ export const SwitchBox3D = forwardRef<SwitchBox3DHandle, SwitchBox3DProps>(
     const materials = gltf?.materials || {};
     const scene = gltf?.scene;
     const group = useRef<THREE.Group>(null);
-    const controlsRef = useRef<any>(null);
+    const controlsRef = useRef<React.ElementRef<typeof OrbitControls>>(null);
 
     // Resolve the three authored meshes once per loaded model. `gltf.nodes` is
     // a fresh object each render, so reading it inline made every effect that
@@ -200,13 +201,26 @@ export const SwitchBox3D = forwardRef<SwitchBox3DHandle, SwitchBox3DProps>(
     const placeholderRef = useRef<THREE.Mesh>(null);
     const foilRef = useRef<THREE.Mesh>(null);
 
-    useImperativeHandle(ref, () => ({
-      resetView: () => {
-        if (controlsRef.current) controlsRef.current.reset();
-      },
-      zoomIn: () => {},
-      zoomOut: () => {},
-    }));
+    useImperativeHandle(ref, () => {
+      const zoom = (factor: number) => {
+        const controls = controlsRef.current;
+        if (!controls) return;
+        controls.object.position.multiplyScalar(factor);
+        controls.update();
+      };
+      return {
+        resetView: () => controlsRef.current?.reset(),
+        flip: () => {
+          const controls = controlsRef.current;
+          if (!controls) return;
+          const pos = controls.object.position;
+          pos.set(-pos.x, pos.y, -pos.z);
+          controls.update();
+        },
+        zoomIn: () => zoom(0.8),
+        zoomOut: () => zoom(1.25),
+      };
+    });
 
     useEffect(() => {
       onReady?.();
@@ -248,7 +262,11 @@ export const SwitchBox3D = forwardRef<SwitchBox3DHandle, SwitchBox3DProps>(
       canvas.width = SLEEVE.width;
       canvas.height = SLEEVE.height;
       const ctx = canvas.getContext("2d", { alpha: false });
-      if (!ctx) return;
+      if (!ctx) {
+        onTextureError?.("canvas_unavailable");
+        return;
+      }
+      ctx.imageSmoothingQuality = "high";
 
       const isSwitch2 = platform === "ns2" || platform === "switch2";
       const brandColor = isSwitch2 ? "#d60012" : "#e60012";
@@ -259,13 +277,12 @@ export const SwitchBox3D = forwardRef<SwitchBox3DHandle, SwitchBox3DProps>(
           ctx.fillStyle = "#111317";
           ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-          try {
+          // A complete wrap replaces every pixel, so it needs no base download.
+          if (textureMode !== "wrap") {
             const baseImg = await loadBaseTexture();
             if (isMounted && baseImg && baseImg.complete && baseImg.naturalWidth > 0) {
               ctx.drawImage(baseImg, 0, 0, canvas.width, canvas.height);
             }
-          } catch {
-            // base texture is optional
           }
 
           let artworkDrawn = false;
@@ -418,14 +435,11 @@ export const SwitchBox3D = forwardRef<SwitchBox3DHandle, SwitchBox3DProps>(
           tex.colorSpace = THREE.SRGBColorSpace;
           // The model's V axis runs top→bottom, matching image order.
           tex.flipY = false;
+          tex.anisotropy = 4;
           tex.needsUpdate = true;
 
-          if (isMounted) {
-            setTexture((prev) => {
-              if (prev) prev.dispose();
-              return tex;
-            });
-          }
+          if (isMounted) setTexture(tex);
+          else tex.dispose();
         } catch (err) {
           console.error("[3D] texture composition failed:", err);
           onTextureError?.("texture_composition_failed");
@@ -442,13 +456,8 @@ export const SwitchBox3D = forwardRef<SwitchBox3DHandle, SwitchBox3DProps>(
     // Dispose the canvas texture when the case unmounts, so repeatedly opening
     // product pages on a phone does not accumulate GPU memory.
     useEffect(() => {
-      return () => {
-        setTexture((prev) => {
-          if (prev) prev.dispose();
-          return null;
-        });
-      };
-    }, []);
+      return () => texture?.dispose();
+    }, [texture]);
 
     const isSwitch2 = platform === "ns2" || platform === "switch2";
 
@@ -470,7 +479,9 @@ export const SwitchBox3D = forwardRef<SwitchBox3DHandle, SwitchBox3DProps>(
     // Make sure foil has alpha
     if (materials?.foil) {
       materials.foil.transparent = true;
-      materials.foil.opacity = 0.5;
+      // This mesh sits in front of the entire print. Its dark material should
+      // catch highlights at the edges without dimming the artwork underneath.
+      materials.foil.opacity = 0.065;
       materials.foil.depthWrite = false;
     }
 
@@ -492,8 +503,7 @@ export const SwitchBox3D = forwardRef<SwitchBox3DHandle, SwitchBox3DProps>(
         ref={group}
         dispose={null}
         scale={0.65}
-        position={[0, -0.5, 0]}
-        rotation={[0, -Math.PI / 6, 0]}
+        rotation={[0.025, Math.PI / 7, 0]}
         /*
           Nothing is drawn until the sleeve is wearing its artwork. The stage
           only reveals this layer once `onTextured` fires, so this is belt and
@@ -505,11 +515,11 @@ export const SwitchBox3D = forwardRef<SwitchBox3DHandle, SwitchBox3DProps>(
         <OrbitControls
           ref={controlsRef}
           enablePan={false}
-          enableZoom={true}
+          enableZoom={false}
           enableDamping={true}
-          dampingFactor={0.05}
-          minDistance={2}
-          maxDistance={30}
+          dampingFactor={0.12}
+          minDistance={13}
+          maxDistance={28}
         />
         {boxGeometry && (
           <mesh ref={boxRef} geometry={boxGeometry} material={materials?.plastic || plasticMaterial} />
@@ -525,8 +535,9 @@ export const SwitchBox3D = forwardRef<SwitchBox3DHandle, SwitchBox3DProps>(
             */}
             <meshStandardMaterial
               ref={sleeveMaterialRef}
-              roughness={0.6}
-              metalness={0.1}
+              roughness={0.86}
+              metalness={0}
+              toneMapped={false}
               side={THREE.DoubleSide}
               transparent={false}
               opacity={1}

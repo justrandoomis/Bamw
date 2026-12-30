@@ -1,0 +1,106 @@
+{
+  "id": "prd_cat_the-arcana-dark-tarot-queens-of-madness",
+  "slug": "the-arcana-dark-tarot-queens-of-madness",
+  "title": "The Arcana: Dark Tarot & Queens of Madness",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:25:50.339Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Red Fables",
+    "genres": [
+      "Simulation",
+      "Board Game",
+      "Strategy",
+      "Lifestyle"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/the-arcana-dark-tarot-and-queens-of-madness-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-02-19",
+    "supportedLanguages": "Japanese, English, Spanish, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thearcanadarktarotqueensofmadness/16x9_TheArcanaDarkTarotQueensOfMadness_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thearcanadarktarotqueensofmadness/nswitch_thearcanadarktarotqueensofmadness/TheArcanaDarkTarotQueensOfMadness_GBen_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thearcanadarktarotqueensofmadness/nswitch_thearcanadarktarotqueensofmadness/TheArcanaDarkTarotQueensOfMadness_GBen_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thearcanadarktarotqueensofmadness/nswitch_thearcanadarktarotqueensofmadness/TheArcanaDarkTarotQueensOfMadness_GBen_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thearcanadarktarotqueensofmadness/nswitch_thearcanadarktarotqueensofmadness/TheArcanaDarkTarotQueensOfMadness_GBen_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thearcanadarktarotqueensofmadness/nswitch_thearcanadarktarotqueensofmadness/TheArcanaDarkTarotQueensOfMadness_GBen_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thearcanadarktarotqueensofmadness/nswitch_thearcanadarktarotqueensofmadness/TheArcanaDarkTarotQueensOfMadness_GBen_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/The-Arcana-Dark-Tarot-Queens-of-Madness-3021903.html",
+        "updatedAt": "2026-12-30T13:25:50.418Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/the-arcana-dark-tarot-and-queens-of-madness-switch/",
+        "updatedAt": "2026-12-30T13:25:50.418Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/the-arcana-dark-tarot-and-queens-of-madness",
+        "updatedAt": "2026-12-30T13:25:50.418Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/thearcanadarktarotqueensofmadness/1x1_TheArcanaDarkTarotQueensOfMadness_image500w.jpg"
+  }
+}

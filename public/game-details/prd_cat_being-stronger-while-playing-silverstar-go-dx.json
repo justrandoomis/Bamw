@@ -1,0 +1,131 @@
+{
+  "id": "prd_cat_being-stronger-while-playing-silverstar-go-dx",
+  "slug": "being-stronger-while-playing-silverstar-go-dx",
+  "title": "Being Stronger While Playing! SilverStar Go DX",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:12:34.798Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "SilverStarJapan",
+    "publisher": "SILVERSTAR",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/being-stronger-while-playing-silverstar-go-dx-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle",
+      "Board Game"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2020-06-25",
+    "supportedLanguages": "English, Chinese",
+    "languages": "English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "529.0 MB",
+    "downloadSizeGb": 0.5166015625,
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_BeingStrongerWhilePlayingSilverStarGoDx_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_beingstrongerwhileplayingsilverstargodx/NSwitchDS_BeingStrongerWhilePlayingSilverStarGoDx_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_beingstrongerwhileplayingsilverstargodx/NSwitchDS_BeingStrongerWhilePlayingSilverStarGoDx_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_beingstrongerwhileplayingsilverstargodx/NSwitchDS_BeingStrongerWhilePlayingSilverStarGoDx_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_beingstrongerwhileplayingsilverstargodx/NSwitchDS_BeingStrongerWhilePlayingSilverStarGoDx_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_beingstrongerwhileplayingsilverstargodx/NSwitchDS_BeingStrongerWhilePlayingSilverStarGoDx_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_beingstrongerwhileplayingsilverstargodx/NSwitchDS_BeingStrongerWhilePlayingSilverStarGoDx_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029039/5dc14a2814ff12014ae91aa714f67096f0a7641470d0c985aa605adf4385b19f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029039/9730e80e9aee5d7acc90d413a733431a2a192f993f733c8c795ea05fd997c743",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029039/23bb8e9b00ad1897b8fae4127cc7d7b839fe4a599607b985c7dba9b100a82cea",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000029039/90008004e9f083a8ad887f8430abee31c471785c92cf88904ed531aa85c996d3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Being-Stronger-While-Playing-SilverStar-Go-DX-1801542.html",
+        "updatedAt": "2026-12-29T21:11:49.642Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/being-stronger-while-playing-silverstar-go-dx-switch/",
+        "updatedAt": "2026-12-29T21:11:49.642Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/being-stronger-while-playing-silverstar-go-dx",
+        "updatedAt": "2026-12-29T21:11:49.642Z"
+      }
+    ],
+    "nintendoGameCode": "HACPARAXB",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_BeingStrongerWhilePlayingSilverStarGoDx_image500w.jpg"
+  }
+}

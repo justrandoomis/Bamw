@@ -1,0 +1,139 @@
+{
+  "id": "prd_cat_demon-gaze-extra",
+  "slug": "demon-gaze-extra",
+  "title": "Demon Gaze EXTRA",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:07:55.240Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "DRAGAMI GAMES",
+    "publisher": "Clouded Leopard Entertainment",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 41.5,
+    "completionExtras": 47,
+    "completionAll": 47,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/demon-gaze-extra-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-01-06",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "4.3 GB",
+    "downloadSizeGb": 4.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DemonGazeExtra_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_demongazeextra/NSwitch_DemonGazeExtra_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_demongazeextra/NSwitch_DemonGazeExtra_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_demongazeextra/NSwitch_DemonGazeExtra_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_demongazeextra/NSwitch_DemonGazeExtra_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_demongazeextra/NSwitch_DemonGazeExtra_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_demongazeextra/NSwitch_DemonGazeExtra_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047131/6625995696efe92cd15ff84ea92af5cca1a9db275f16b45ee81d5fd4376b2483",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000047131/0a7d3232cd45b5e477b0ef02cd56bf891cd32685594a6549c96f4be978d1ff58",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/DEMON-GAZE-EXTRA-2101581.html",
+        "updatedAt": "2026-12-29T21:06:27.821Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/demon-gaze-extra-switch/",
+        "updatedAt": "2026-12-29T21:06:27.821Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/demon-gaze-extra",
+        "updatedAt": "2026-12-29T21:06:27.821Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Artifact Gem Assortment"
+      },
+      {
+        "name": "Equipment (Weapons & Armor) Gem Assortment"
+      },
+      {
+        "name": "Spicy (Special) Gem Assortment"
+      },
+      {
+        "name": "Live the Posh Hunter Life! Luxury Furniture Set"
+      },
+      {
+        "name": "Assorted Rare Items of the Gods Set"
+      },
+      {
+        "name": "Tons of Fun! Perfect Gem Set"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DemonGazeExtra_image500w.jpg"
+  }
+}

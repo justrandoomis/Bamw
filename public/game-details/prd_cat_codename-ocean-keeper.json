@@ -1,0 +1,75 @@
+{
+  "id": "prd_cat_codename-ocean-keeper",
+  "slug": "codename-ocean-keeper",
+  "title": "Codename: Ocean Keeper",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:12:24.027Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "RetroStyle Games",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Other",
+      "Shooter"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-01-17",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.2 GB",
+    "downloadSizeGb": 1.2,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/codenameoceankeeper/2x1_CodenameOceanKeeper_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/codenameoceankeeper/nswitchds_codenameoceankeeper/CodenameOceanKeeper_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/codenameoceankeeper/nswitchds_codenameoceankeeper/CodenameOceanKeeper_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/codenameoceankeeper/nswitchds_codenameoceankeeper/CodenameOceanKeeper_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/codenameoceankeeper/nswitchds_codenameoceankeeper/CodenameOceanKeeper_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/codenameoceankeeper/nswitchds_codenameoceankeeper/CodenameOceanKeeper_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/codenameoceankeeper/nswitchds_codenameoceankeeper/CodenameOceanKeeper_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Codename-Ocean-Keeper-2734046.html",
+        "updatedAt": "2026-12-29T20:19:38.486Z"
+      }
+    ],
+    "nintendoGameCode": "HACPBLPBA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/codenameoceankeeper/1x1_CodenameOceanKeeper_image500w.jpg"
+  }
+}

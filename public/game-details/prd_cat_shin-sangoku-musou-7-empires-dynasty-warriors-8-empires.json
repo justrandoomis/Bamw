@@ -1,0 +1,68 @@
+{
+  "id": "prd_cat_shin-sangoku-musou-7-empires-dynasty-warriors-8-empires",
+  "slug": "shin-sangoku-musou-7-empires-dynasty-warriors-8-empires",
+  "title": "Shin Sangoku Musou 7 Empires (Dynasty Warriors 8 Empires)",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:24:39.471Z",
+  "origin": "matched",
+  "patch": {
+    "numberOfPlayers": "1-2",
+    "mpLocalPlayers": true,
+    "genres": [
+      "Action",
+      "Simulation"
+    ],
+    "supportedLanguages": "Japanese",
+    "languages": "Japanese",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "bannerImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw736c2e52/products/D70010000001571/heroBanner/c4662b861d41c8651cb334e00b122b13ad30a874d7ab2678b458f8e56f8f1b0d.jpg",
+    "nintendoCardImage": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw7b1b6b1e/products/D70010000001571/squareHeroBanner/ddf7805b9043855d56e33598f5dadddaf314e281d5c70f25d1ab3b44b77ce045.jpg",
+    "galleryImages": [
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwb667b6aa/products/D70010000001571/screenShot/d8d94c80d25badfb958c41091da9146766ba1abebe0758e9758abe60a129024c.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe3038666/products/D70010000001571/screenShot/658a28ec46da4593d424efb7d38282c0f4897d28e9c870ac40ce30857f98a70a.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dwe55cabe3/products/D70010000001571/screenShot/633be338d452b4b95d1e47e99e5085a20dc1e52b5425ef9fcd7e4e47711b5cd0.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw5f5261f3/products/D70010000001571/screenShot/29c463560aa0224b413eebf49a0c89a01f3f6889e303a456720aea0d92a99eba.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw699f62da/products/D70010000001571/screenShot/9eaf06761142ff2bb15fbed66dadeb9d490cdf528e911260a6ba1f3749b9e987.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://store-jp.nintendo.com/on/demandware.static/-/Sites-all-master-catalog/ja_JP/dw888a75a3/products/D70010000001571/screenShot/8aea05fac99200267342dc1b830b4cf97307a5b1a472ce974fa6de546abc58ab.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "متجر نينتندو الياباني",
+        "nameEn": "My Nintendo Store Japan",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000001571",
+        "updatedAt": "2026-12-29T22:33:09.346Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "id": "prd_e395bfb05dc141f1",
+  "slug": "mario-strikers-battle-league-switch-1",
+  "title": "Mario Strikers: Battle League",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:01:46.611Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo / Next Level Games",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action",
+      "Sports"
+    ],
+    "completionMain": 4,
+    "completionExtras": 9,
+    "completionAll": 15.5,
+    "releaseDate": "2022-06-10",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "Single System (1-8), Local Wireless (2-8), Online (1-8)",
+    "mpLocalPlayers": true,
+    "mpLocalWireless": true,
+    "mpOnlinePlayers": true,
+    "size": "2.78 GB",
+    "downloadSizeGb": 2.78125,
+    "product_code": "HACPAWN6A",
+    "nintendoGameCode": "HACPAWN6A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mario-strikers-battle-league-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "supportedLanguages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Canadian French, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, British English, French, German, Italian, Spanish, Korean, Dutch, Portuguese, Russian, Simplified Chinese, Latin American Spanish, Canadian French, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049936/c280b6843af262757f041d2aa3543992ec076b97545abea4dbadda797d9056fc",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049936/b251b331f6d0f691121d1df78f9461c66c7537013205a60af431bb33206d454f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049936/197c3c4a052ac6990e96c5827f67a4a2631c6853331007a2cda87851500f50ec",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049936/ce363f4712ccdad748af43d96e13a1c3260912d920a2b9bda93ac67aff02d619",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049936/f2678b33615746fb4e0bb0ab7d91404e726ad1e59623434eff83ff30392943dc",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049936/646ea61ae1da2ed1b87ade13d115cc61a5840e8d4c1d5502ea8db3708f253341",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000049936/1f3bcb3dc0d91c95af22b2e25d3f5e5e6eb26b8aa38c58c1b7212d94a7d9c708",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/b6154c60387f6bdc500eb069f7cf9ca61c046b167c79648f99804df1cc7cc6a2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/b6154c60387f6bdc500eb069f7cf9ca61c046b167c79648f99804df1cc7cc6a2.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/6f89add2b465374f087dfc6280d4237765767308b0de99a5aaa4664bb06eee19.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/6f89add2b465374f087dfc6280d4237765767308b0de99a5aaa4664bb06eee19.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/cf41d8cf18117de5387ec28a03d11f6b57e60a90b9fc2560df33e7db248e6c8c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/cf41d8cf18117de5387ec28a03d11f6b57e60a90b9fc2560df33e7db248e6c8c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/8619da98612dbcac3c4e55becfc01389dd793a9a3d4201ccb207e8774ced82f2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/8619da98612dbcac3c4e55becfc01389dd793a9a3d4201ccb207e8774ced82f2.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/cc42875749dc2375436841f2c3533de52c861f3ac4cf2957da32350d055afeca.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/cc42875749dc2375436841f2c3533de52c861f3ac4cf2957da32350d055afeca.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/c1c94d128ed8e6809a8f48da3572143b60cc3124fca86fdc27b04bae30530b1c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/c1c94d128ed8e6809a8f48da3572143b60cc3124fca86fdc27b04bae30530b1c.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/5be345b8d87262be4d4bbc079547a47e28ca39a612e03ffb77ee36d040474cd0.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000049936/Video/5be345b8d87262be4d4bbc079547a47e28ca39a612e03ffb77ee36d040474cd0.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mario-strikers-battle-league-switch/",
+        "updatedAt": "2026-12-29T18:47:06.222Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mario-strikers-battle-league",
+        "updatedAt": "2026-12-29T18:47:06.222Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AWN6A.jpg",
+        "updatedAt": "2026-12-29T23:01:46.611Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/AWN6A-US-01bb08c5fa1d.jpg"
+  }
+}

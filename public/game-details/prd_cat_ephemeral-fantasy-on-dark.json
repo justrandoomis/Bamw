@@ -1,0 +1,126 @@
+{
+  "id": "prd_cat_ephemeral-fantasy-on-dark",
+  "slug": "ephemeral-fantasy-on-dark",
+  "title": "EPHEMERAL -FANTASY ON DARK-",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:28:57.522Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "HuneX",
+    "publisher": "HuneX",
+    "genres": [
+      "Adventure"
+    ],
+    "completionExtras": 9,
+    "completionAll": 24,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ephemeral-fantasy-on-dark-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2021-01-20",
+    "supportedLanguages": "Japanese, English, French, German",
+    "languages": "Japanese, English, French, German",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_EphemeralFantasyOnDark_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ephemeralfantasyondark/NSwitchDS_EphemeralFantasyOnDark_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ephemeralfantasyondark/NSwitchDS_EphemeralFantasyOnDark_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ephemeralfantasyondark/NSwitchDS_EphemeralFantasyOnDark_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ephemeralfantasyondark/NSwitchDS_EphemeralFantasyOnDark_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ephemeralfantasyondark/NSwitchDS_EphemeralFantasyOnDark_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_ephemeralfantasyondark/NSwitchDS_EphemeralFantasyOnDark_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000034389/597d37db5743d23f7fafd142dc89c74271c8c67bc1a73c9261e018971312087b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000034389/b0801355895b4beb04a228112ef141f0d5165257b5d82cd28c489fd4ff6fdcb2",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/fezwlnkc8956z5btkgsd.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000034389/Video/c9e6b1d96a16b29575745ef1062271a1e21645405489c2bf37f2a6a1824c5796.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000034389/Video/c9e6b1d96a16b29575745ef1062271a1e21645405489c2bf37f2a6a1824c5796.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/EPHEMERAL-FANTASY-ON-DARK-1903647.html",
+        "updatedAt": "2026-12-29T22:44:19.656Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ephemeral-fantasy-on-dark-switch/",
+        "updatedAt": "2026-12-29T22:44:19.656Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ephemeral-fantasy-on-dark",
+        "updatedAt": "2026-12-29T22:44:19.656Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAZUVA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_EphemeralFantasyOnDark_image500w.jpg"
+  }
+}

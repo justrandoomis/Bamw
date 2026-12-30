@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_dairoku-agents-of-sakuratani",
+  "slug": "dairoku-agents-of-sakuratani",
+  "title": "Dairoku: Agents of Sakuratani",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:14:58.036Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Aksys Games",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 10.5,
+    "completionExtras": 26.5,
+    "completionAll": 44,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dairoku-agents-of-sakuratani-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2021-12-02",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "4.0 GB",
+    "downloadSizeGb": 4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_DairokuAgentsOfSakuratani_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dairokuagentsofsakuratani/NSwitch_DairokuAgentsOfSakuratani_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dairokuagentsofsakuratani/NSwitch_DairokuAgentsOfSakuratani_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dairokuagentsofsakuratani/NSwitch_DairokuAgentsOfSakuratani_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dairokuagentsofsakuratani/NSwitch_DairokuAgentsOfSakuratani_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_dairokuagentsofsakuratani/NSwitch_DairokuAgentsOfSakuratani_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/lmmmabmybekmhzqpvhtq.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/lmmmabmybekmhzqpvhtq.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038430/Video/82c301c2c77615c89dfa67b8a21a0df1599d4cb89fce84fccd7f4672e9c433b8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038430/Video/82c301c2c77615c89dfa67b8a21a0df1599d4cb89fce84fccd7f4672e9c433b8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Dairoku-Agents-of-Sakuratani-2073549.html",
+        "updatedAt": "2026-12-29T21:14:36.698Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dairoku-agents-of-sakuratani-switch/",
+        "updatedAt": "2026-12-29T21:14:36.698Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/dairoku-agents-of-sakuratani",
+        "updatedAt": "2026-12-29T21:14:36.698Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A3JKA.jpg",
+        "updatedAt": "2026-12-30T13:14:58.036Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA3JKB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_DairokuAgentsOfSakuratani_PEGI_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_DairokuAgentsOfSakuratani_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A3JKA-US-435d102ad9a7.jpg"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "prd_cat_hakuoki-ssl-sweet-school-life",
+  "slug": "hakuoki-ssl-sweet-school-life",
+  "title": "Hakuoki SSL: sweet school life",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:57:44.567Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "eastasiasoft",
+    "developer": "IDEA FACTORY/DESIGN FACTORY, eastasiasoft",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hakuoki-ssl-sweet-school-life-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2026-02-12",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "3.3 GB",
+    "downloadSizeGb": 3.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hakuokisslsweetschoollife/16x9_HakuokiSSLSweetSchoolLife_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hakuokisslsweetschoollife/nswitch_hakuokisslsweetschoollife/HakuokiSSLSweetSchoolLife_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hakuokisslsweetschoollife/nswitch_hakuokisslsweetschoollife/HakuokiSSLSweetSchoolLife_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hakuokisslsweetschoollife/nswitch_hakuokisslsweetschoollife/HakuokiSSLSweetSchoolLife_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hakuokisslsweetschoollife/nswitch_hakuokisslsweetschoollife/HakuokiSSLSweetSchoolLife_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hakuokisslsweetschoollife/nswitch_hakuokisslsweetschoollife/HakuokiSSLSweetSchoolLife_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hakuokisslsweetschoollife/nswitch_hakuokisslsweetschoollife/HakuokiSSLSweetSchoolLife_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000094880/ea60afd46d253cd4034dd15eb91178902c3b97cb70d6ad6e3a079f2fa2c9b91a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000094880/613217856e87ed2b20b616a684e051780a171cb4631fb1d7701b1a1795ab8d94",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000094880/30e15544f79de01e255d0131473b9257954ce958b33badb20fcea8bc23ae3a42",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000094880/b3a04b921524b7716e916d28e49bfb064f34ad637a0d43ab0a0c3941293abd43",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/l0dplziatl6k9mjqtoir.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/l0dplziatl6k9mjqtoir.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/enuwnxa9lw7p4lwphruw.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000094880/Video/efe23a8400eeca4ee7a4b154fadec159a4d69eec947147cfcc84bc736c41387e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000094880/Video/efe23a8400eeca4ee7a4b154fadec159a4d69eec947147cfcc84bc736c41387e.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000094880/Video/677c0649fbccaa51c41aad0b0c3740c99b89f4c2c041f2f94660d069313a3800.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000094880/Video/677c0649fbccaa51c41aad0b0c3740c99b89f4c2c041f2f94660d069313a3800.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hakuoki-SSL-Sweet-School-Life--2991412.html",
+        "updatedAt": "2026-12-29T19:49:49.876Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hakuoki-ssl-sweet-school-life-switch/",
+        "updatedAt": "2026-12-29T19:49:49.876Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/hakuokisslsweetschoollife/1x1_HakuokiSSLSweetSchoolLife_image500w.jpg"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "prd_cat_farming-simulator-23-nintendo-switch-edition",
+  "slug": "farming-simulator-23-nintendo-switch-edition",
+  "title": "Farming Simulator 23: Nintendo Switch Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:49:51.463Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "GIANTS Software",
+    "developer": "GIANTS Software Entertainment GmbH",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/farming-simulator-23-nintendo-switch-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-05-23",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.4 GB",
+    "downloadSizeGb": 1.4,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_FarmingSimulator23NintendoSwitchEdition_enGB_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_farmingsimulator23nintendoswitchedition/NSwitch_FarmingSimulator23NintendoSwitchEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_farmingsimulator23nintendoswitchedition/NSwitch_FarmingSimulator23NintendoSwitchEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_farmingsimulator23nintendoswitchedition/NSwitch_FarmingSimulator23NintendoSwitchEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_farmingsimulator23nintendoswitchedition/NSwitch_FarmingSimulator23NintendoSwitchEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_farmingsimulator23nintendoswitchedition/NSwitch_FarmingSimulator23NintendoSwitchEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050770/bd27cdcf68dbf136608c7af95a67573486d159fb888cca767ed17b2f182bf8a1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050770/1e48ad928a78e1b6765e9ee949e6fdd0550819b7fbf60cc9a765fdb84e38ec43",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050770/a4f012c6fbcb398904c771cc90b0825d57aeed0142bd6c850ff42ef344b9695d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050770/f5aa9039936a340c745e6eecd4c22b4d9be256f55451780db8985c050fcb3f36",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000050770/07bed847bf3abed388dee06c1106f455fb988f4a63ba92c9caf8eec647826556",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050770/Video/93bc252607a4f09c670be40ff70e00cfd0e912b23ff96bf4676a37c5eb3ea919.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050770/Video/93bc252607a4f09c670be40ff70e00cfd0e912b23ff96bf4676a37c5eb3ea919.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050770/Video/4ede02bb7361ac07372f2ee88ecc53d25face016a0082424d132158813e4cfec.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000050770/Video/4ede02bb7361ac07372f2ee88ecc53d25face016a0082424d132158813e4cfec.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Farming-Simulator-23-Nintendo-Switch-Edition-2349578.html",
+        "updatedAt": "2026-12-29T19:35:50.884Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/farming-simulator-23-nintendo-switch-edition-switch/",
+        "updatedAt": "2026-12-29T19:35:50.884Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A7XCA.jpg",
+        "updatedAt": "2026-12-29T23:49:51.463Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A7XCA-US-8e5f1215a1ab.jpg"
+  }
+}

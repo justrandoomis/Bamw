@@ -1,0 +1,172 @@
+{
+  "id": "prd_cat_bratz-rhythm-style",
+  "slug": "bratz-rhythm-style",
+  "title": "Bratz: Rhythm & Style",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:50:25.782Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Outright Games",
+    "developer": "RecoTechnology SL.",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/bratz-rhythm-and-style-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Party",
+      "Music",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-09-12",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "languages": "English, Spanish, French, German, Italian, Dutch, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.2 GB",
+    "downloadSizeGb": 3.2,
+    "numberOfPlayers": "1-4",
+    "mpLocalPlayers": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "dlc": [
+      {
+        "name": "Bratz® Rhythm & Style - Roxxi and Nevra Pack"
+      },
+      {
+        "name": "Bratz® Rhythm & Style - Fashion Celebrity Pack"
+      },
+      {
+        "name": "Bratz® Rhythm & Style - Tweevils Pack"
+      },
+      {
+        "name": "Bratz® Rhythm & Style - Kumi and Felicia Pack"
+      },
+      {
+        "name": "Bratz® Rhythm & Style - Runway Ready"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bratzrhythmandstyle/2x1_BratzRhythmAndStyle_GBen_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bratzrhythmandstyle/nswitch_bratzrhythmandstyle/BratzRhythmAndStyle_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bratzrhythmandstyle/nswitch_bratzrhythmandstyle/BratzRhythmAndStyle_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bratzrhythmandstyle/nswitch_bratzrhythmandstyle/BratzRhythmAndStyle_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bratzrhythmandstyle/nswitch_bratzrhythmandstyle/BratzRhythmAndStyle_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bratzrhythmandstyle/nswitch_bratzrhythmandstyle/BratzRhythmAndStyle_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/bratzrhythmandstyle/nswitch_bratzrhythmandstyle/BratzRhythmAndStyle_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077583/a4359a84ca1f5f13a1afec7c43caaa33b4dfb7b026f34c542e32cbc9f34c26d0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077583/7e38b34b9081dc90a73c334e9c76b20240f6bd14388edecde97233dbb2bb0b4d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077583/562e86eed1e53047db340277e43b2d6620770c93e38fb222a7265a7a3d0a4b45",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077583/22b38c2818515ae45a23eef7e2d1582536f13ed979a04d921f7b161d82bd02ad",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077583/81ad1ba1356f4f807d79e6e4c6da466e32c7ec2dd287a00e4a44dc8ff5189900",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000077583/0250f8e6aebbb3ca43aff1097f23fefada3145ff7e41fc125d19889908feb4b8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/wifu7vry1mp9ynvjg7up.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077583/Video/9b6421439e6555f5bdd87d2ce46cc9c0b866e6eaa43d7c19a09877ec2e9bfd04.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077583/Video/9b6421439e6555f5bdd87d2ce46cc9c0b866e6eaa43d7c19a09877ec2e9bfd04.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077583/Video/9c4dc8f34073b4adc7d2655b7baef66b21f26b54c643b67cfc3a96cfceddf41e.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000077583/Video/9c4dc8f34073b4adc7d2655b7baef66b21f26b54c643b67cfc3a96cfceddf41e.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Bratz-Rhythm-Style-2845229.html",
+        "updatedAt": "2026-12-29T23:50:25.887Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/bratz-rhythm-and-style-switch/",
+        "updatedAt": "2026-12-29T23:50:25.887Z"
+      }
+    ]
+  }
+}

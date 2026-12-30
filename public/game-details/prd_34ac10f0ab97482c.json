@@ -1,0 +1,318 @@
+{
+  "id": "prd_34ac10f0ab97482c",
+  "slug": "mario-tennis-fever-switch-2",
+  "title": "Mario Tennis Fever",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:02:48.117Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Nintendo",
+    "genres": [
+      "Sports"
+    ],
+    "completionMain": 4,
+    "completionExtras": 8.5,
+    "completionAll": 15,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/mario-tennis-fever-switch-2/",
+    "ageRating": "PEGI 7",
+    "releaseDate": "2026-02-12",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "7.7 GB",
+    "downloadSizeGb": 7.7,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (2-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/mariotennisfever/16x9_NSwitch2_MarioTennisFever_BASE_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105869/ca0b509acfe9ffee3f8769930cfb3f1538d19ada62c4a5943374d56096dbc0ff",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105869/8b23d94b7f1c39c73d81f554a4d7f5a8d5b5dc64ad50fee59353a39fa021be8e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105869/8e948f08e7c26b733f3935c848fb4aad533dcbce9103d76899d8b049adc08f3e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105869/55cf28e6e9a1ec75471f5fabacba963f02144bee3912f867779be055344f1e5e",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105869/924c03bf76cbdce435a2f9942cb5d8d068efda0550912e7b868d65000cc8dd93",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000105869/ec32db55368f772a85c84b739283c15fecfa08a5bac46f4bfca4b44d751f72bc",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_free_update_galaxy.webp",
+        "category": "art",
+        "width": 800,
+        "height": 450
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_Char2.webp",
+        "category": "characters",
+        "width": 760,
+        "height": 760
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_Char1.webp",
+        "category": "characters",
+        "width": 760,
+        "height": 760
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_Char3.webp",
+        "category": "characters",
+        "width": 760,
+        "height": 760
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_Char4.webp",
+        "category": "characters",
+        "width": 760,
+        "height": 760
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_flower.png",
+        "category": "art",
+        "width": 306,
+        "height": 276
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_best_shot_char1.webp",
+        "category": "screenshot",
+        "width": 443,
+        "height": 569
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_best_shot_char2.webp",
+        "category": "screenshot",
+        "width": 396,
+        "height": 704
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_best_shot_char3.webp",
+        "category": "screenshot",
+        "width": 691,
+        "height": 498
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_turn_tide_racket1.webp",
+        "category": "art",
+        "width": 394,
+        "height": 454
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_turn_tide_racket_Mini_Mushroom.webp",
+        "category": "art",
+        "width": 394,
+        "height": 454
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_turn_tide_racket_Amp.webp",
+        "category": "art",
+        "width": 394,
+        "height": 454
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_turn_tide_racket_Golden_Dash.webp",
+        "category": "art",
+        "width": 394,
+        "height": 454
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_turn_tide_racket_Shadow.webp",
+        "category": "art",
+        "width": 394,
+        "height": 454
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_turn_tide_racket_Metal.webp",
+        "category": "art",
+        "width": 394,
+        "height": 454
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_turn_tide_racket_Black_hole.webp",
+        "category": "art",
+        "width": 394,
+        "height": 454
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_return_favour_char1.webp",
+        "category": "characters",
+        "width": 638,
+        "height": 485
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_return_favour_char2.webp",
+        "category": "characters",
+        "width": 587,
+        "height": 581
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_meet_players_char1.webp",
+        "category": "characters",
+        "width": 1300,
+        "height": 1130
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_meet_players_char2.webp",
+        "category": "characters",
+        "width": 1300,
+        "height": 1130
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_meet_players_char3.webp",
+        "category": "characters",
+        "width": 1300,
+        "height": 1130
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_meet_players_char4.webp",
+        "category": "characters",
+        "width": 1300,
+        "height": 1130
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_games_char.webp",
+        "category": "characters",
+        "width": 699,
+        "height": 429
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_gameshare.webp",
+        "category": "art",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_amiibo_scr1.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_amiibo_scr3.webp",
+        "category": "screenshot",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_super_mario_hub.webp",
+        "category": "art",
+        "width": 760,
+        "height": 838
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_stripes_black.png",
+        "category": "art",
+        "width": 508,
+        "height": 508
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_logos_tile.png",
+        "category": "art",
+        "width": 612,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_logos_tile30.png",
+        "category": "art",
+        "width": 612,
+        "height": 422
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_return_favour_ball.webp",
+        "category": "art",
+        "width": 602,
+        "height": 600
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_turn_tide_ball.webp",
+        "category": "art",
+        "width": 387,
+        "height": 373
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_21/mariotennisfever_1/NSwitch2_MarioTennisFever_green.png",
+        "category": "art",
+        "width": 426,
+        "height": 425
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=o3MYOCWj3Fk",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/o3MYOCWj3Fk/hqdefault.jpg"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105869/Video/86b053af350171afd9d8ea0298b8b913e7d04f5fefc05250fa1a0899cb9ce105.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105869/Video/86b053af350171afd9d8ea0298b8b913e7d04f5fefc05250fa1a0899cb9ce105.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105869/Video/a7dec949c25b1e2f01c0b840effb3cfcfcb6840dcf95398b7eee801de4d9e21f.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105869/Video/a7dec949c25b1e2f01c0b840effb3cfcfcb6840dcf95398b7eee801de4d9e21f.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105869/Video/430830828fcf850cdf0349acbeed0db7e4f405d111ca7e57f32175d0ae2e8351.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000105869/Video/430830828fcf850cdf0349acbeed0db7e4f405d111ca7e57f32175d0ae2e8351.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Mario-Tennis-Fever-2915160.html",
+        "updatedAt": "2026-12-29T18:48:07.094Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/mario-tennis-fever-switch-2/",
+        "updatedAt": "2026-12-29T18:48:07.094Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/mario-tennis-fever",
+        "updatedAt": "2026-12-29T18:48:07.094Z"
+      }
+    ]
+  }
+}

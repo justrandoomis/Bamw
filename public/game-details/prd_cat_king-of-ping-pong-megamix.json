@@ -1,0 +1,138 @@
+{
+  "id": "prd_cat_king-of-ping-pong-megamix",
+  "slug": "king-of-ping-pong-megamix",
+  "title": "King of Ping Pong: Megamix",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:40:49.795Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "eastasiasoft",
+    "developer": "eastasiasoft, Suspicious Jam",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/king-of-ping-pong-megamix-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Fighting",
+      "Sports",
+      "Arcade"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-09-17",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "529.0 MB",
+    "downloadSizeGb": 0.5166015625,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingofpingpongmegamix/16x9_KingOfPingPongMegamix_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingofpingpongmegamix/nswitch_kingofpingpongmegamix/KingOfPingPongMegamix_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingofpingpongmegamix/nswitch_kingofpingpongmegamix/KingOfPingPongMegamix_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingofpingpongmegamix/nswitch_kingofpingpongmegamix/KingOfPingPongMegamix_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingofpingpongmegamix/nswitch_kingofpingpongmegamix/KingOfPingPongMegamix_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingofpingpongmegamix/nswitch_kingofpingpongmegamix/KingOfPingPongMegamix_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingofpingpongmegamix/nswitch_kingofpingpongmegamix/KingOfPingPongMegamix_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000094417/c7564f43c154970911ff500efeda24673e839ae69f089503dd3e2de30a73ea09",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000094417/3f32c2ce09d2cbc467cf677d03bdb9dc966071b7f331d2a6c8db45edfce1c24f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000094417/91797fb82a1d7fe47b7862def6f9038878b482a666811b6e177d74b0c3537ea0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000094417/4f3bc8bf180fbeec7009f2300304afbcb98e1c81969206264247832378226823",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/sslsxfb0n6plxj9yswlb.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/sslsxfb0n6plxj9yswlb.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000094417/Video/0c354e88ee4ec268753e66fe87c5ebe922803b06ab788a29382034d33200932a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000094417/Video/0c354e88ee4ec268753e66fe87c5ebe922803b06ab788a29382034d33200932a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/King-of-Ping-Pong-MEGAMIX-2910747.html",
+        "updatedAt": "2026-12-29T19:20:30.649Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/king-of-ping-pong-megamix-switch/",
+        "updatedAt": "2026-12-29T19:20:30.649Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kingofpingpongmegamix/1x1_KingOfPingPongMegamix_image500w.jpg"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "prd_cat_lollipop-chainsaw-repop",
+  "slug": "lollipop-chainsaw-repop",
+  "title": "Lollipop Chainsaw RePOP",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:51:07.193Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Dragami Games",
+    "publisher": "Dragami Games",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 6,
+    "completionExtras": 7.5,
+    "completionAll": 19,
+    "numberOfPlayers": "Offline (1), Online (1)",
+    "supportedLanguages": "Japanese, English, Spanish, Portuguese, French, German, Italian, Chinese (Traditional), Korean",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106161/6b821743efc80904924faafa5f2ca6df8cca8aa53667417f858f67b93bfc30cd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106161/ed59c6c19133af741ffda15cc2e5e5a3621638235f601d7dab435bd1b7bd0275",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106161/c433603361bf952a60f9b49a61d97ab5ca931409baffdb6aae63bf60dee5f523",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106161/143ae7198d5d432572481f6d0cb9bfdb822c656a0f7031f7af87ab59f842b983",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106161/cefa64ee06dd6ce1c51bf5a550581e804c7478bfd1c6d39f7d446c6a9bc858e6",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000106161/06f9e5db852f82a1a54043123d4bb7d8500d2def9a69029913fbb7882e77d780",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/lollipop-chainsaw-repop",
+        "updatedAt": "2026-12-29T18:30:50.534Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "prd_cat_buddy-mission-bond",
+  "slug": "buddy-mission-bond",
+  "title": "Buddy Mission BOND",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T19:25:37.312Z",
+  "origin": "matched",
+  "patch": {
+    "releaseDate": "2021-01-29",
+    "completionMain": 32.5,
+    "completionExtras": 33,
+    "completionAll": 44,
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/buddy-mission-bond",
+        "updatedAt": "2026-12-29T19:25:37.312Z"
+      }
+    ]
+  }
+}

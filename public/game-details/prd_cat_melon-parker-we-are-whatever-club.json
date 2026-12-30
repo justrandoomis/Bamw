@@ -1,0 +1,112 @@
+{
+  "id": "prd_cat_melon-parker-we-are-whatever-club",
+  "slug": "melon-parker-we-are-whatever-club",
+  "title": "MELON PARKER -We are Whatever Club!-",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:22:14.539Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "CyberStep",
+    "publisher": "CyberStep",
+    "genres": [
+      "Adventure",
+      "Simulation"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/melon-parker-we-are-whatever-club-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-11-27",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "762.0 MB",
+    "downloadSizeGb": 0.744140625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/melonparkerwearewhateverclub/16x9_MelonParkerWeAreWhateverClub_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/melonparkerwearewhateverclub/nswitch_melonparkerwearewhateverclub/MelonParkerWeAreWhateverClub_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/melonparkerwearewhateverclub/nswitch_melonparkerwearewhateverclub/MelonParkerWeAreWhateverClub_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/melonparkerwearewhateverclub/nswitch_melonparkerwearewhateverclub/MelonParkerWeAreWhateverClub_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/melonparkerwearewhateverclub/nswitch_melonparkerwearewhateverclub/MelonParkerWeAreWhateverClub_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/melonparkerwearewhateverclub/nswitch_melonparkerwearewhateverclub/MelonParkerWeAreWhateverClub_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/melonparkerwearewhateverclub/nswitch_melonparkerwearewhateverclub/MelonParkerWeAreWhateverClub_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000101778/4e108a8f4bfe9cbc3344d3bd42065f22f472271374b906c672e966df806e822b",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000101778/Video/100d45ae769d6c1597bc0ea4bcf2f320adf625212967a062a7cca7fde0a34acf.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000101778/Video/100d45ae769d6c1597bc0ea4bcf2f320adf625212967a062a7cca7fde0a34acf.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/MELON-PARKER-We-are-Whatever-Club--2970427.html",
+        "updatedAt": "2026-12-29T22:24:18.583Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/melon-parker-we-are-whatever-club-switch/",
+        "updatedAt": "2026-12-29T22:24:18.583Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/melon-parker-kimi-ga-nandemo-bu-no-buchou-san",
+        "updatedAt": "2026-12-29T22:24:18.583Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/melonparkerwearewhateverclub/1x1_MelonParkerWeAreWhateverClub_image500w.jpg"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "prd_5ba181a080d14238",
+  "slug": "star-wars-outlaws-gold-edition-switch-2",
+  "title": "Star Wars Outlaws Gold Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T22:57:25.915Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Ubisoft",
+    "publisher": "Ubisoft",
+    "genres": [
+      "Action",
+      "Shooting"
+    ],
+    "releaseDate": "2025-09-04",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "19.43 GB",
+    "downloadSizeGb": 19.4296875,
+    "product_code": "BEEPAAHFA",
+    "nintendoGameCode": "BEEPAAHFA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/star-wars-outlaws-gold-edition-switch-2/",
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      },
+      {
+        "value": "تحكم بالحركة",
+        "valueEn": "Motion controls"
+      },
+      {
+        "value": "منظور الشخص الثالث",
+        "valueEn": "Third-person view"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095790/455ca5fbddbef43bacd8d8c3f91f6dbb0e2dee372cddfdd7ad912ffcc1d6b329",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095790/aadd825ad67b944182e99e0496b680283d04c75fed4d5a5ae536c3c004a3e028",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095790/ed631fc12cfbb1d353db938103fffe78a9fdd0f89974d82fab6041db268b0176",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095790/63da34c20a553a71c27134fc33a872b5cfab390bdbaecf7cb45a9fef68f7c462",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000095790/3e54fc7d3f631a756ebc8da272e70a6855f34eef9b39b6547adad82cefe40c66",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095790/Video/ffd80f97ef63854e3b7ce3661fd5efba616390b43868a47f18ce8e8d6a54289c.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000095790/Video/ffd80f97ef63854e3b7ce3661fd5efba616390b43868a47f18ce8e8d6a54289c.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/star-wars-outlaws-gold-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:43:04.476Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/star-wars-outlaws-gold-edition",
+        "updatedAt": "2026-12-29T18:43:04.476Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "German Voice Pack"
+      },
+      {
+        "name": "French Voice Pack"
+      },
+      {
+        "name": "Spanish Voice Pack"
+      },
+      {
+        "name": "Japanese Voice Pack"
+      },
+      {
+        "name": "Brazilian Portuguese Voice Pack"
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "prd_cat_ofc-ultimate-fighting-club",
+  "slug": "ofc-ultimate-fighting-club",
+  "title": "OFC: Ultimate Fighting Club",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T22:52:01.368Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "XenoXeno",
+    "genres": [
+      "Fighting",
+      "Simulation",
+      "Sports",
+      "RPG"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ofc-ultimate-fighting-club-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2025-10-21",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "1.6 GB",
+    "downloadSizeGb": 1.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ofcultimatefightingclub/16x9_OFCUltimateFightingClub_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104517/1b62b8f2a4df3a6355874392e3e1004fb26ab510552e02514dc17708be964474",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104517/dedb797decd8e8d697293a0e5347c1194a39f53cdd3694f0ac382427027df3a3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104517/95a11abe30ceaad2515d4bea02b83287312821ae909ced11c58a9f92c06c49a3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104517/5bb2ff804cd5559381f07ba52877ab09d92b596165d588965424943c439945a7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104517/8c1216995f859f8eaea01df69e4eaf9aa6235b36051a5bc3cf752696bb337165",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000104517/e4be83d74f241e2545f0bed1ade0576e795e8f4db803bc3a449e7d9c6e3881e1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/OFC-Ultimate-Fighting-Club-2934301.html",
+        "updatedAt": "2026-12-29T18:32:26.320Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ofc-ultimate-fighting-club-switch/",
+        "updatedAt": "2026-12-29T18:32:26.320Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ofc-ultimate-fighting-club",
+        "updatedAt": "2026-12-29T18:32:26.320Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "OFC – Ultimate Fighting Club: Power Boost"
+      },
+      {
+        "name": "OFC - Ultimate Fighting Club: Born to Fight"
+      },
+      {
+        "name": "OFC - Ultimate Fighting Club: Ring Legend"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/ofcultimatefightingclub/1x1_OFCUltimateFightingClub_image500w.jpg"
+  }
+}

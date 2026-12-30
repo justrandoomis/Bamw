@@ -1,0 +1,115 @@
+{
+  "id": "prd_cat_garage-bad-dream-adventure",
+  "slug": "garage-bad-dream-adventure",
+  "title": "GARAGE: Bad Dream Adventure",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:38:44.497Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Sakuba Metal Works",
+    "publisher": "Sakuba Metal Works",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 10,
+    "completionExtras": 21,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/garage-bad-dream-adventure-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-06-06",
+    "supportedLanguages": "Japanese, English, Chinese",
+    "languages": "Japanese, English, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "490.0 MB",
+    "downloadSizeGb": 0.478515625,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_GarageBadDreamAdventure_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_garagebaddreamadventure/NSwitchDS_GarageBadDreamAdventure_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_garagebaddreamadventure/NSwitchDS_GarageBadDreamAdventure_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_garagebaddreamadventure/NSwitchDS_GarageBadDreamAdventure_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_garagebaddreamadventure/NSwitchDS_GarageBadDreamAdventure_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_garagebaddreamadventure/NSwitchDS_GarageBadDreamAdventure_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_garagebaddreamadventure/NSwitchDS_GarageBadDreamAdventure_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000081382/01180454e8954ca060bc78ef6d34f5d6f812181e7aa0c0013df64151c8a7f5e9",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000081382/175b70f102c3987b66222b3be7835dd20e6b614d43e99ee429b1d2215cbdd172",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Garage-Bad-Dream-Adventure-2583318.html",
+        "updatedAt": "2026-12-29T19:16:39.119Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/garage-bad-dream-adventure-switch/",
+        "updatedAt": "2026-12-29T19:16:39.119Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/garage-bad-dream-adventure",
+        "updatedAt": "2026-12-29T19:16:39.119Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_GarageBadDreamAdventure_image500w.jpg"
+  }
+}

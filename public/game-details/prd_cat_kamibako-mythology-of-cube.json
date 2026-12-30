@@ -1,0 +1,75 @@
+{
+  "id": "prd_cat_kamibako-mythology-of-cube",
+  "slug": "kamibako-mythology-of-cube",
+  "title": "KAMiBAKO: Mythology of Cube",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:08:28.046Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "GRAVITY GAME ARISE",
+    "publisher": "Gravity",
+    "genres": [
+      "Puzzle",
+      "Simulation",
+      "RPG"
+    ],
+    "completionAll": 150,
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-01-30",
+    "supportedLanguages": "Japanese, English, Korean, Chinese",
+    "languages": "Japanese, English, Korean, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "2.5 GB",
+    "downloadSizeGb": 2.5,
+    "numberOfPlayers": "1",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamibakomythologyofcube/2x1_KamibakoMythologyOfCube_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamibakomythologyofcube/nswitch_kamibakomythologyofcube/KamibakoMythologyOfCube_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamibakomythologyofcube/nswitch_kamibakomythologyofcube/KamibakoMythologyOfCube_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamibakomythologyofcube/nswitch_kamibakomythologyofcube/KamibakoMythologyOfCube_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamibakomythologyofcube/nswitch_kamibakomythologyofcube/KamibakoMythologyOfCube_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamibakomythologyofcube/nswitch_kamibakomythologyofcube/KamibakoMythologyOfCube_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/KAMiBAKO-Mythology-of-Cube-2739340.html",
+        "updatedAt": "2026-12-29T21:07:04.893Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/kamibako-mythology-of-cube",
+        "updatedAt": "2026-12-29T21:07:04.893Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/kamibakomythologyofcube/1x1_KamibakoMythologyOfCube_image500w.jpg"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "prd_cat_samurai-warriors-spirit-of-sanada",
+  "slug": "samurai-warriors-spirit-of-sanada",
+  "title": "Samurai Warriors: Spirit of Sanada",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:35:14.389Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO America",
+    "releaseDate": "2017-05-23",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 22.5,
+    "completionExtras": 30,
+    "completionAll": 45.5,
+    "numberOfPlayers": "1",
+    "nintendoPlayModes": "TV, Tabletop, Handheld",
+    "dataSources": [
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/samurai-warriors-spirit-of-sanada",
+        "updatedAt": "2026-12-29T23:35:14.494Z"
+      }
+    ]
+  }
+}

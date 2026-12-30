@@ -1,0 +1,141 @@
+{
+  "id": "prd_cat_hakuoki-chronicles-of-wind-and-blossom",
+  "slug": "hakuoki-chronicles-of-wind-and-blossom",
+  "title": "Hakuoki: Chronicles of Wind and Blossom",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:20:30.040Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Idea Factory, Design Factory",
+    "publisher": "eastasiasoft",
+    "genres": [
+      "Adventure"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/hakuoki-chronicles-of-wind-and-blossom-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 16",
+    "releaseDate": "2024-08-01",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "12.3 GB",
+    "downloadSizeGb": 12.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_HakuokiChroniclesOfWindAndBlossom_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hakuokichroniclesofwindandblossom/NSwitchDS_HakuokiChroniclesOfWindAndBlossom_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hakuokichroniclesofwindandblossom/NSwitchDS_HakuokiChroniclesOfWindAndBlossom_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hakuokichroniclesofwindandblossom/NSwitchDS_HakuokiChroniclesOfWindAndBlossom_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hakuokichroniclesofwindandblossom/NSwitchDS_HakuokiChroniclesOfWindAndBlossom_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hakuokichroniclesofwindandblossom/NSwitchDS_HakuokiChroniclesOfWindAndBlossom_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_hakuokichroniclesofwindandblossom/NSwitchDS_HakuokiChroniclesOfWindAndBlossom_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075488/1620d7d5bfe78245a93c0110d9df69abdf21258637d9c554bb3b58ce25fc59e3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000075488/7519bdb8b1be2e226aa6c54140888b51387ff9b3a8dc81cc7279a85c84bfcf51",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ittkskplfz1u8nciy9ez.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/op9xtsj9qamkjkdbacvn.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075488/Video/8eba0c1d90bfc12508045aced916afe7d8974f1a4890012ca803f3c28538f039.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075488/Video/8eba0c1d90bfc12508045aced916afe7d8974f1a4890012ca803f3c28538f039.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075488/Video/16e2edce8ee7039ab04cfd69e77f2ff62b7a713afefdb1e9e1f7c241b2b1022a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000075488/Video/16e2edce8ee7039ab04cfd69e77f2ff62b7a713afefdb1e9e1f7c241b2b1022a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hakuoki-Chronicles-of-Wind-and-Blossom-2602676.html",
+        "updatedAt": "2026-12-29T22:18:47.687Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/hakuoki-chronicles-of-wind-and-blossom-switch/",
+        "updatedAt": "2026-12-29T22:18:47.687Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/hakuoki-chronicles-of-wind-and-blossom",
+        "updatedAt": "2026-12-29T22:18:47.687Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (ZH)",
+        "nameEn": "GameTDB sleeve (ZH)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/ZH/AF7TC.jpg",
+        "updatedAt": "2026-12-30T13:20:30.040Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_HakuokiChroniclesOfWindAndBlossom_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AF7TC-ZH-faa6444923d4.jpg"
+  }
+}

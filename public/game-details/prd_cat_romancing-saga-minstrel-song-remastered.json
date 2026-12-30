@@ -1,0 +1,100 @@
+{
+  "id": "prd_cat_romancing-saga-minstrel-song-remastered",
+  "slug": "romancing-saga-minstrel-song-remastered",
+  "title": "Romancing SaGa -Minstrel Song- Remastered",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:04:30.702Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "SQUARE ENIX",
+    "releaseDate": "2022-12-01",
+    "ageRating": "ESRB Teen",
+    "numberOfPlayers": "1",
+    "size": "9.54 GB",
+    "downloadSizeGb": 9.537109375,
+    "product_code": "HACPA8B4A",
+    "nintendoGameCode": "HACPA8B4A",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/romancing-saga-minstrel-song-remastered-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Role playing"
+    ],
+    "supportedLanguages": "Japanese, American English",
+    "languages": "Japanese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053435/53a27cd4086afcc61ac11aaac12e8492899db70a4830e1bdb4d4ffbda80f6c6e",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053435/67daec6934454729cb6857bcd10300d3787a28be200c81bb63e494f356a02414",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053435/a04770355f50e5c4d8850e373aa9e5a871e0a569bf2d0082f6e83f104552ce9a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053435/c9425ef8a6d7b6f8c101e72ca98b807e6a19d7998d06229cb59a5b82461153a1",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053435/add68fb978f231c9e66c996e4297c53f1997d2dd998ccb177f4ffe5658e4ec73",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053435/b05185af889f2f5638a937bb06373d5a2ccfbf2f26b9c0b1a93c6dd946627ca5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000053435/55aa5b44ae9c5c34f3138a8b825690a2c416f1a1fc040ffc9baa293c3df07c56",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/romancing-saga-minstrel-song-remastered-switch/",
+        "updatedAt": "2026-12-30T00:04:30.806Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (ZH)",
+        "nameEn": "GameTDB sleeve (ZH)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/ZH/A8B4A.jpg",
+        "updatedAt": "2026-12-30T00:04:30.702Z"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A8B4A-ZH-876abab6de31.jpg"
+  }
+}

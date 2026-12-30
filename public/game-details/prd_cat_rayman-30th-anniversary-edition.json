@@ -1,0 +1,111 @@
+{
+  "id": "prd_cat_rayman-30th-anniversary-edition",
+  "slug": "rayman-30th-anniversary-edition",
+  "title": "Rayman 30th Anniversary Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:49:50.133Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Ubisoft",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/rayman-30th-anniversary-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Platformer",
+      "Adventure"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2026-02-13",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.5 GB",
+    "downloadSizeGb": 3.5,
+    "numberOfPlayers": "1",
+    "features": [
+      {
+        "value": "القفز بين المنصات",
+        "valueEn": "Platform jumping"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rayman30thanniversaryedition/16x9_Rayman30ThAnniversaryEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rayman30thanniversaryedition/nswitch_rayman30thanniversaryedition/Rayman30ThAnniversaryEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rayman30thanniversaryedition/nswitch_rayman30thanniversaryedition/Rayman30ThAnniversaryEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rayman30thanniversaryedition/nswitch_rayman30thanniversaryedition/Rayman30ThAnniversaryEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rayman30thanniversaryedition/nswitch_rayman30thanniversaryedition/Rayman30ThAnniversaryEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rayman30thanniversaryedition/nswitch_rayman30thanniversaryedition/Rayman30ThAnniversaryEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/rayman30thanniversaryedition/nswitch_rayman30thanniversaryedition/Rayman30ThAnniversaryEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000106414/2857d9ddeacea389f82d6e6fe8a68cbb4fa8ec6d91c93e49c1c5b910c383df46",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000106414/Video/e888fb5747aa498676e754266babdfadedf41846c01cd0a38d48906cbebf2f37.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000106414/Video/e888fb5747aa498676e754266babdfadedf41846c01cd0a38d48906cbebf2f37.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Rayman-30th-Anniversary-Edition-3028001.html",
+        "updatedAt": "2026-12-29T19:35:46.258Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/rayman-30th-anniversary-edition-switch/",
+        "updatedAt": "2026-12-29T19:35:46.258Z"
+      }
+    ]
+  }
+}

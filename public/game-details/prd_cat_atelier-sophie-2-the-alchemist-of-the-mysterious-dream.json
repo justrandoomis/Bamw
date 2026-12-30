@@ -1,0 +1,203 @@
+{
+  "id": "prd_cat_atelier-sophie-2-the-alchemist-of-the-mysterious-dream",
+  "slug": "atelier-sophie-2-the-alchemist-of-the-mysterious-dream",
+  "title": "Atelier Sophie 2: The Alchemist of the Mysterious Dream",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:11:44.433Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "KOEI TECMO GAMES",
+    "publisher": "KOEI TECMO EUROPE",
+    "genres": [
+      "RPG"
+    ],
+    "completionMain": 43.5,
+    "completionExtras": 56.5,
+    "completionAll": 67.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/atelier-sophie-2-the-alchemist-of-the-mysterious-dream-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-02-25",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.3 GB",
+    "downloadSizeGb": 6.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_AtelierSophie2TheAlchemistOfTheMysteriousDream_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ateliersophie2thealchemistofthemysteriousdream/NSwitch_AtelierSophie2TheAlchemistOfTheMysteriousDream_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ateliersophie2thealchemistofthemysteriousdream/NSwitch_AtelierSophie2TheAlchemistOfTheMysteriousDream_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ateliersophie2thealchemistofthemysteriousdream/NSwitch_AtelierSophie2TheAlchemistOfTheMysteriousDream_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_ateliersophie2thealchemistofthemysteriousdream/NSwitch_AtelierSophie2TheAlchemistOfTheMysteriousDream_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000041946/baaf97925fa273402111305c09b9d7a8726425859217369dde8238c7e14945c7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/xjtvgxftvj6bgw6t16p0.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041946/Video/b857e98a163f4ec5df872e66abafb9122ad543cb623c3ee0aab7d907db008420.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000041946/Video/b857e98a163f4ec5df872e66abafb9122ad543cb623c3ee0aab7d907db008420.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Atelier-Sophie-2-The-Alchemist-of-the-Mysterious-Dream-2163431.html",
+        "updatedAt": "2026-12-29T21:10:54.726Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/atelier-sophie-2-the-alchemist-of-the-mysterious-dream-switch/",
+        "updatedAt": "2026-12-29T21:10:54.726Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/atelier-sophie-2-the-alchemist-of-the-mysterious-dream",
+        "updatedAt": "2026-12-29T21:10:54.726Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A25GB.jpg",
+        "updatedAt": "2026-12-30T13:11:44.433Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Sophie's Costume \"Comfy and Casual\""
+      },
+      {
+        "name": "Sophie's Costume \"Easy Breezy\""
+      },
+      {
+        "name": "Sophie's Costume \"My New Look\""
+      },
+      {
+        "name": "Sophie's Jackets \"Butterfly Dream,\" \"Blue Puni Costume\""
+      },
+      {
+        "name": "Atelier Sophie 2 Season Pass"
+      },
+      {
+        "name": "Extra Scenario/Area \"Atelier Plachta\""
+      },
+      {
+        "name": "Sophie's Swimsuit \"White Canvas\""
+      },
+      {
+        "name": "Plachta's Swimsuit \"Clivia Nobilis\""
+      },
+      {
+        "name": "Ramizel's Swimsuit \"Agapanthus Romance\""
+      },
+      {
+        "name": "Alette's Swimsuit \"Rainmaker\""
+      },
+      {
+        "name": "Olias's Swimsuit \"Vegetable Garden\""
+      },
+      {
+        "name": "Diebold's Swimsuit \"Knight Commander\""
+      },
+      {
+        "name": "Atelier Series Legacy BGM Pack"
+      },
+      {
+        "name": "Sophie/Plachta/Ramizel/Alette's Costume \"Bunny-Eared Salesgirl\""
+      },
+      {
+        "name": "Recipe Expansion Pack \"The Art of Synthesis\""
+      },
+      {
+        "name": "Recipe Expansion Pack \"The Art of Battle\""
+      },
+      {
+        "name": "Gust Extra BGM Pack"
+      },
+      {
+        "name": "Extra Area \"Heartscape\""
+      },
+      {
+        "name": "Sophie's Costume \"Alchemist of the Mysterious Journey\""
+      },
+      {
+        "name": "Plachta's Costume \"Haute Couture\""
+      },
+      {
+        "name": "Ramizel's Costume \"Ertona Hunter\""
+      },
+      {
+        "name": "Accessory \"25 Glasses\""
+      },
+      {
+        "name": "Accessory \"Animal Headband\""
+      },
+      {
+        "name": "Atelier Series Legacy Swimsuit Set"
+      },
+      {
+        "name": "Useful Weapons Set"
+      },
+      {
+        "name": "Useful Items Set"
+      },
+      {
+        "name": "Sophie/Ramizel's Costumes \"Grandma's Outfit (Matching Set)\""
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/A25GB-US-9e4be06d626a.jpg"
+  }
+}

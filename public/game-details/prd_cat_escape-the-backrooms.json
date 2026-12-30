@@ -1,0 +1,109 @@
+{
+  "id": "prd_cat_escape-the-backrooms",
+  "slug": "escape-the-backrooms",
+  "title": "Escape the Backrooms",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:26:05.820Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Blackbird Interactive",
+    "publisher": "Secret Mode",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 9,
+    "completionExtras": 11.5,
+    "completionAll": 15,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/escape-the-backrooms-switch-2/",
+    "ageRating": "PEGI 16",
+    "releaseDate": "2026-07-07",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese, Polish",
+    "languages": "Japanese, English, Spanish, French, German, Portuguese, Russian, Korean, Chinese, Polish",
+    "nintendoCloudSaves": true,
+    "size": "13.6 GB",
+    "downloadSizeGb": 13.6,
+    "numberOfPlayers": "Single System (1), Online (1-4)",
+    "mpOnlinePlayers": "1-4",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/escapethebackrooms_1/16x9_EscapeTheBackrooms_image1280w.jpg",
+    "nintendoCardImage": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch2/70010000116714/8a700252dc72a9613a2497ab872801f6bcdecc1e15ed88da8b19f13c49885645",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/escapethebackrooms_1/nswitch2_escapethebackrooms/EscapeTheBackrooms_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/escapethebackrooms_1/nswitch2_escapethebackrooms/EscapeTheBackrooms_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/escapethebackrooms_1/nswitch2_escapethebackrooms/EscapeTheBackrooms_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/escapethebackrooms_1/nswitch2_escapethebackrooms/EscapeTheBackrooms_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/escapethebackrooms_1/nswitch2_escapethebackrooms/EscapeTheBackrooms_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/escapethebackrooms_1/nswitch2_escapethebackrooms/EscapeTheBackrooms_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116714/Video/eddcc40d9876ae5aeeaca6f169d035883e0fd346fd140589d66eb1baf0a2e537.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch2/70010000116714/Video/eddcc40d9876ae5aeeaca6f169d035883e0fd346fd140589d66eb1baf0a2e537.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Escape-the-Backrooms-3135534.html",
+        "updatedAt": "2026-12-29T19:05:47.455Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/escape-the-backrooms-switch-2/",
+        "updatedAt": "2026-12-29T19:05:47.455Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/escape-the-backrooms",
+        "updatedAt": "2026-12-29T19:05:47.455Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Lost & Found Cosmetic Pack"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoOnlineRequired": true,
+    "features": [
+      {
+        "value": "دعم النطاق الديناميكي العالي (HDR)",
+        "valueEn": "HDR support"
+      }
+    ]
+  }
+}

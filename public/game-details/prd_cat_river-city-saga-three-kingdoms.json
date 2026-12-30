@@ -1,0 +1,143 @@
+{
+  "id": "prd_cat_river-city-saga-three-kingdoms",
+  "slug": "river-city-saga-three-kingdoms",
+  "title": "River City Saga: Three Kingdoms",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:46:13.325Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "アークシステムワークス株式会社",
+    "publisher": "ARC SYSTEM WORKS",
+    "genres": [
+      "Action",
+      "Fighting",
+      "Arcade",
+      "RPG"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 19,
+    "completionAll": 37,
+    "mpLocalWireless": true,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/river-city-saga-three-kingdoms-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2022-07-21",
+    "supportedLanguages": "English, French",
+    "languages": "English, French",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "4.1 GB",
+    "downloadSizeGb": 4.1,
+    "numberOfPlayers": "Single System (1-4), Local Wireless (1-4), Online (1-4)",
+    "mpLocalPlayers": "1-4",
+    "mpOnlinePlayers": "1-4",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_RiverCitySagaThreeKingdoms_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rivercitysagathreekingdoms/NSwitchDS_RiverCitySagaThreeKingdoms_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rivercitysagathreekingdoms/NSwitchDS_RiverCitySagaThreeKingdoms_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rivercitysagathreekingdoms/NSwitchDS_RiverCitySagaThreeKingdoms_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rivercitysagathreekingdoms/NSwitchDS_RiverCitySagaThreeKingdoms_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_rivercitysagathreekingdoms/NSwitchDS_RiverCitySagaThreeKingdoms_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048789/c55b05dbcb16c491e4e1cf3f49c00c3215c9b80b4780ba5d39462eb4d3e62f97",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048789/881abe290402c2121e6faa1ef4442a71a20da34ca7c4843ddcfebd03b0ad7cb7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048789/afb3db397c070deaaeac710cd6240c4fb8039d23aca56c2fa0307b0efe9da5fe",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048789/128ca8afca7aa2c57b5b1cef47cb2ca9bc5958c004cc3d35e8fc5f335e0a637c",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048789/a1c820eead973abcc0f1f344b89f829689c403745b05420b51a8bcc14c44ba12",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/River-City-Saga-Three-Kingdoms-2233638.html",
+        "updatedAt": "2026-12-29T19:28:05.864Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/river-city-saga-three-kingdoms-switch/",
+        "updatedAt": "2026-12-29T19:28:05.864Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/river-city-saga-three-kingdoms",
+        "updatedAt": "2026-12-29T19:28:05.864Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA4FPD",
+    "nintendoOnlineRequired": true,
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_RiverCitySagaThreeKingdoms_image500w.jpg"
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "id": "prd_99e5727e6bc7469f",
+  "slug": "super-mario-bros-wonder-switch",
+  "title": "Super Mario Bros. Wonder",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:05:18.254Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Nintendo",
+    "publisher": "Nintendo",
+    "genres": [
+      "Action"
+    ],
+    "completionMain": 10,
+    "completionExtras": 14,
+    "completionAll": 20,
+    "ageRating": "PEGI 3",
+    "releaseDate": "2023-10-20",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Dutch, Portuguese, Russian, Korean, Chinese, Polish, Thai",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.7 GB",
+    "downloadSizeGb": 3.7,
+    "numberOfPlayers": "Single System (1-4), Online (1-4)",
+    "mpLocalPlayers": true,
+    "mpOnlinePlayers": true,
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_SuperMarioBrosWonder_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_01.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_02.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_03.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_04.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_05.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_06.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_07.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_08.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_09.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_10.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_11.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_12.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_13.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_14.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_15.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_supermariobroswonder/NSwitch_SuperMarioBrosWonder_16.jpg",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000068688/7f1845a5e8d8ec895ad188a6b0f46b59036a363db1b2d9b79d23b913b0b9ab8a",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000068688/e1ee4f690cec788fc2a75e85ddc12f6d7ef69501bbb362ad918e1ffcbc14936f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000068688/9669405e5f3f899993cddbc02bd570d530eb39410ed3b50e6bd102381fbe6916",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000068688/befae68cae3bdd5e0cce98fc224ccdbb4b5885d2df3a642855f2c272fa4e7033",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Switch2Edition_sideImg.png",
+        "category": "art",
+        "width": 568,
+        "height": 448
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Unexpected_img.png",
+        "category": "art",
+        "width": 478,
+        "height": 408
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Kingdom_scr.png",
+        "category": "screenshot",
+        "width": 1232,
+        "height": 726
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Kingdom_sideImg_03.png",
+        "category": "art",
+        "width": 455,
+        "height": 479
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_World_sideImg_01.png",
+        "category": "art",
+        "width": 436,
+        "height": 396
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_World_sideImg_02.png",
+        "category": "art",
+        "width": 436,
+        "height": 396
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Gang_img.png",
+        "category": "art",
+        "width": 1259,
+        "height": 659
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Gang_carousel_img_01_mob.png",
+        "category": "art",
+        "width": 658,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Gang_carousel_img_02_mob.png",
+        "category": "art",
+        "width": 658,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Gang_carousel_img_03_mob.png",
+        "category": "art",
+        "width": 658,
+        "height": 366
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Fun_scr_01.jpg",
+        "category": "screenshot",
+        "width": 1180,
+        "height": 662
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Fun_scr_02.jpg",
+        "category": "screenshot",
+        "width": 1180,
+        "height": 662
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Fun_scr_03.jpg",
+        "category": "screenshot",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Fun_sideImg_01.png",
+        "category": "art",
+        "width": 311,
+        "height": 502
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Fun_sideImg_02.png",
+        "category": "art",
+        "width": 391,
+        "height": 458
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Power_carousel_img_01.png",
+        "category": "art",
+        "width": 437,
+        "height": 343
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Power_carousel_img_02.png",
+        "category": "art",
+        "width": 403,
+        "height": 345
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Power_carousel_img_03.png",
+        "category": "art",
+        "width": 256,
+        "height": 349
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Badges_sideImg_01.png",
+        "category": "art",
+        "width": 271,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Badges_sideImg_02.png",
+        "category": "art",
+        "width": 271,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Badges_sideImg_04.png",
+        "category": "art",
+        "width": 271,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Badges_sideImg_08.png",
+        "category": "art",
+        "width": 271,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Badges_sideImg_05.png",
+        "category": "art",
+        "width": 271,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Badges_sideImg_07.png",
+        "category": "art",
+        "width": 271,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Badges_sideImg_06.png",
+        "category": "art",
+        "width": 271,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Badges_sideImg_03.png",
+        "category": "art",
+        "width": 271,
+        "height": 300
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/supermariobroswonderns2edbellabelpark/Smbwmuibp_amiibo_sideimg_01.png",
+        "category": "art",
+        "width": 393,
+        "height": 347
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/supermariobroswonderns2edbellabelpark/Smbwmuibp_amiibo_sideimg_02.png",
+        "category": "art",
+        "width": 393,
+        "height": 476
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_2_games/supermariobroswonderns2edbellabelpark/Smbwmuibp_amiibo_sideimg_03.png",
+        "category": "art",
+        "width": 393,
+        "height": 475
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Power_carousel_thumbs.png",
+        "category": "art",
+        "width": 516,
+        "height": 525
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/08_content_images/games_6/nintendo_switch_7/nswitch_supermariobroswonder/SuperMarioBrosWonder_Border_scr.png",
+        "category": "screenshot",
+        "width": 1232,
+        "height": 726
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=5_RInEohkwA",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/5_RInEohkwA/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=MrA9jc1_2ko",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/MrA9jc1_2ko/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Ksgk6Mbvy6M",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/Ksgk6Mbvy6M/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=_f2_G3aEYBk",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/_f2_G3aEYBk/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=CgXK_BhwLTI",
+        "kind": "gameplay",
+        "thumbnailUrl": "https://i.ytimg.com/vi/CgXK_BhwLTI/hqdefault.jpg"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Super-Mario-Bros-Wonder-2404150.html",
+        "updatedAt": "2026-12-29T18:50:41.378Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/super-mario-bros-wonder",
+        "updatedAt": "2026-12-29T18:50:41.378Z"
+      }
+    ]
+  }
+}

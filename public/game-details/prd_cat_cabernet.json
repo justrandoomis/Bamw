@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_cabernet",
+  "slug": "cabernet",
+  "title": "Cabernet",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:12:11.745Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Party for Introverts",
+    "publisher": "Akupara Games",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "completionMain": 9.5,
+    "completionExtras": 14,
+    "completionAll": 21.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/cabernet-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 18",
+    "releaseDate": "2025-02-20",
+    "supportedLanguages": "English, Spanish, German, Chinese",
+    "languages": "English, Spanish, German, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "3.0 GB",
+    "downloadSizeGb": 3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cabernet/2x1_Cabernet_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cabernet/nswitch_cabernet/Cabernet_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cabernet/nswitch_cabernet/Cabernet_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cabernet/nswitch_cabernet/Cabernet_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cabernet/nswitch_cabernet/Cabernet_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cabernet/nswitch_cabernet/Cabernet_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cabernet/nswitch_cabernet/Cabernet_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/ptqnv8cqvrqywnh3tlfx.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085576/Video/a3efc8ebc3e761a0bed0f6971791912fc54b65b297c1a0ebf5c6a2f63549edf9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085576/Video/a3efc8ebc3e761a0bed0f6971791912fc54b65b297c1a0ebf5c6a2f63549edf9.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085576/Video/86c1cc7bcf72b7d8d5268bd079e043d9864a305840884fb0b76e54208b1789d8.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000085576/Video/86c1cc7bcf72b7d8d5268bd079e043d9864a305840884fb0b76e54208b1789d8.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Cabernet-2746637.html",
+        "updatedAt": "2026-12-29T20:18:58.531Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/cabernet-switch/",
+        "updatedAt": "2026-12-29T20:18:58.531Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/cabernet",
+        "updatedAt": "2026-12-29T20:18:58.531Z"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/cabernet/1x1_Cabernet_image500w.jpg"
+  }
+}

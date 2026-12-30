@@ -1,0 +1,199 @@
+{
+  "id": "prd_cat_ace-combat-7-skies-unknown-deluxe-edition",
+  "slug": "ace-combat-7-skies-unknown-deluxe-edition",
+  "title": "ACE COMBAT 7: Skies Unknown – Deluxe Edition",
+  "platform": "switch1",
+  "checkedAt": "2026-12-29T23:26:21.710Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "BANDAI NAMCO Studios",
+    "publisher": "Bandai Namco Entertainment",
+    "genres": [
+      "Action",
+      "Arcade",
+      "Shooter"
+    ],
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/ace-combat-7-skies-unknown-deluxe-edition-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2024-07-11",
+    "supportedLanguages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "languages": "English, Spanish, French, German, Italian, Portuguese, Russian",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "14.2 GB",
+    "downloadSizeGb": 14.2,
+    "numberOfPlayers": "Single System (1), Online (2-8)",
+    "mpOnlinePlayers": true,
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "اختيار مستوى الصعوبة",
+        "valueEn": "Adjustable difficulty"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_AceCombat7SkiesUnknownDeluxeEdition_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_acecombat7skiesunknowndeluxeedition/NSwitch_AceCombat7SkiesUnknownDeluxeEdition_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_acecombat7skiesunknowndeluxeedition/NSwitch_AceCombat7SkiesUnknownDeluxeEdition_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_acecombat7skiesunknowndeluxeedition/NSwitch_AceCombat7SkiesUnknownDeluxeEdition_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_acecombat7skiesunknowndeluxeedition/NSwitch_AceCombat7SkiesUnknownDeluxeEdition_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_acecombat7skiesunknowndeluxeedition/NSwitch_AceCombat7SkiesUnknownDeluxeEdition_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_acecombat7skiesunknowndeluxeedition/NSwitch_AceCombat7SkiesUnknownDeluxeEdition_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000074355/f62a4ea78e0e5bd50a3aa8ad265dad81de796b93ac1dd42c0e2701ac99346fff",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000074355/33cbdde592a2f88db1f98edf1073c9eac96a975887b9e8c1c9f2f0c80cf6fde0",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000074355/0bcd8fff1508620c76ac91cdc526dcf21061f7d34900e1459badcba8257f4807",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000074355/880cca5fff40d729cfba7088eaa05902e5f69879819f0d624db676727b2387d7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000074355/be9f7f379e83df49df3bb139c12fd75e4ec1334b70b60ee9c3ac4281e527824d",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000074355/7d35c8897e156289860c141e73f92c7aeeda7e0b0c433083727c2282577ad6e8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/ACE-COMBAT-7-SKIES-UNKNOWN-DELUXE-EDITION-2608140.html",
+        "updatedAt": "2026-12-29T19:06:06.602Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/ace-combat-7-skies-unknown-deluxe-edition-switch/",
+        "updatedAt": "2026-12-29T19:06:06.602Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/ace-combat-7-skies-unknown-deluxe-edition",
+        "updatedAt": "2026-12-29T19:06:06.602Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (EN)",
+        "nameEn": "GameTDB sleeve (EN)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/EN/BC7QB.jpg",
+        "updatedAt": "2026-12-29T23:26:21.710Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - TOP GUN: Maverick Aircraft Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - F-2A -Super Kai- Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - F-15 S/MTD Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - ASF-X Shinden II Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - XFA-27 Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - CFA-44 Nosferatu Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - F-16XL Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - FB-22 Strike Raptor Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - F/A-18F Super Hornet Block III Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - MiG-35D Super Fulcrum Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - Experimental Aircraft Series Special Bonus Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - Cutting-Edge Aircraft Series Special Bonus Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - Original Aircraft Series Special Bonus Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - Experimental Aircraft Series Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - Cutting-Edge Aircraft Series Set"
+      },
+      {
+        "name": "ACE COMBAT™7: SKIES UNKNOWN - Original Aircraft Series Set"
+      }
+    ],
+    "sleeveUrl": "/game-details/sleeves/BC7QB-EN-f7ad52a0b630.jpg"
+  }
+}

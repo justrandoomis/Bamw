@@ -1,0 +1,153 @@
+{
+  "id": "prd_cat_simon-the-sorcerer-origins",
+  "slug": "simon-the-sorcerer-origins",
+  "title": "Simon the Sorcerer Origins",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:10:59.514Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "ININ Games",
+    "developer": "Smallthing Studios",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/simon-the-sorcerer-origins-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2025-10-28",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "1.7 GB",
+    "downloadSizeGb": 1.7,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/simonthesorcererorigins/16x9_SimonTheSorcererOrigins_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/simonthesorcererorigins/nswitch_simonthesorcererorigins/SimonTheSorcererOrigins_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/simonthesorcererorigins/nswitch_simonthesorcererorigins/SimonTheSorcererOrigins_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/simonthesorcererorigins/nswitch_simonthesorcererorigins/SimonTheSorcererOrigins_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/simonthesorcererorigins/nswitch_simonthesorcererorigins/SimonTheSorcererOrigins_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/simonthesorcererorigins/nswitch_simonthesorcererorigins/SimonTheSorcererOrigins_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/simonthesorcererorigins/nswitch_simonthesorcererorigins/SimonTheSorcererOrigins_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099975/33dedbc6818f1dc5cc4f1b147dbd5bef4e18777e5844228893ee6aeb0b4d5444",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099975/cc830d1b81ab7217c8ad215e8b12464332d15e94d971fea97f976954dc853b62",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099975/a47476e31de5ac82e90bc78396bbba74dc49537d2802413afaa1e988cb480af7",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099975/f172a33223cff17ffbdfef129b4500027d05e5dc7f70e4572c426009205e5df4",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099975/7cff9e6388dc283aa2611f93a385c11f189976c4987cbe4b21cc8f977a4a01df",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000099975/bfd7604d20d171faf9640691e8f2f4c7b5773be701490bcfac22a825bcf16026",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/enovuaongnrlfmopwsnd.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000099975/Video/79e05c74cb94cb1f504d419edb2487fa6e09d50dfb93816b6677e42d1f0d75e4.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000099975/Video/79e05c74cb94cb1f504d419edb2487fa6e09d50dfb93816b6677e42d1f0d75e4.jpg",
+        "kind": "gameplay"
+      },
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000099975/Video/e5f5b783b06c51ee8d770e0f5fb908d1ddf42e5e156f19bcbccce30e7cc8c7f2.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000099975/Video/e5f5b783b06c51ee8d770e0f5fb908d1ddf42e5e156f19bcbccce30e7cc8c7f2.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Simon-the-Sorcerer-Origins-2884080.html",
+        "updatedAt": "2026-12-29T20:16:17.984Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/simon-the-sorcerer-origins-switch/",
+        "updatedAt": "2026-12-29T20:16:17.984Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Simon the Sorcerer: Origins - PONY DLC"
+      },
+      {
+        "name": "Simon the Sorcerer: Origins - Deluxe DLC"
+      }
+    ]
+  }
+}

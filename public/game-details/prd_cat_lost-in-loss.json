@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_lost-in-loss",
+  "slug": "lost-in-loss",
+  "title": "Lost in Loss",
+  "platform": "switch2",
+  "checkedAt": "2026-12-30T00:06:46.327Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Soroka Games",
+    "developer": "Soroka Games",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/lost-in-loss-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Other"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2025-08-23",
+    "supportedLanguages": "Japanese, English, French, German, Russian, Korean, Chinese",
+    "languages": "Japanese, English, French, German, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "2.4 GB",
+    "downloadSizeGb": 2.4,
+    "numberOfPlayers": "1",
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "nintendoNotes": "تخصّ هذه البيانات إصدار Nintendo Switch الذي تؤكد نينتندو توافقه مع Nintendo Switch 2.",
+    "nintendoNotesEn": "These details describe the original Nintendo Switch release, confirmed playable on Nintendo Switch 2.",
+    "bannerImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lostinloss/16x9_LostInLoss_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lostinloss/nswitch_lostinloss/LostInLoss_GBen_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lostinloss/nswitch_lostinloss/LostInLoss_GBen_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lostinloss/nswitch_lostinloss/LostInLoss_GBen_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lostinloss/nswitch_lostinloss/LostInLoss_GBen_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lostinloss/nswitch_lostinloss/LostInLoss_GBen_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lostinloss/nswitch_lostinloss/LostInLoss_GBen_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000102010/90b2ef1785d158f9100a77f9270c54acf32da7c76017ccf5b715cdd32a0b3f7e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/uwa2iofmvkgqzpi8eciy.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/uwa2iofmvkgqzpi8eciy.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000102010/Video/31dddf6c24535d46a4e35c52060c85b749cee55f0669df887c002d18d219f1c9.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000102010/Video/31dddf6c24535d46a4e35c52060c85b749cee55f0669df887c002d18d219f1c9.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Lost-in-Loss-2877987.html",
+        "updatedAt": "2026-12-29T20:07:19.831Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/lost-in-loss-switch/",
+        "updatedAt": "2026-12-29T20:07:19.831Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/assets/nintendo_switch_games/lostinloss/1x1_LostInLoss_image500w.jpg"
+  }
+}

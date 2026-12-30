@@ -1,0 +1,122 @@
+{
+  "id": "prd_cat_labyrinth-city-pierre-the-maze-detective",
+  "slug": "labyrinth-city-pierre-the-maze-detective",
+  "title": "Labyrinth City: Pierre the Maze Detective",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:07:36.649Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Darjeeling",
+    "publisher": "DARJEELING",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "completionMain": 4.5,
+    "completionExtras": 5,
+    "completionAll": 6.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/labyrinth-city-pierre-the-maze-detective-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2021-07-15",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "3.0 GB",
+    "downloadSizeGb": 3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_LabyrinthCityPierreTheMazeDetective_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_labyrinthcitypierrethemazedetective/NSwitchDS_LabyrinthCityPierreTheMazeDetective_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_labyrinthcitypierrethemazedetective/NSwitchDS_LabyrinthCityPierreTheMazeDetective_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_labyrinthcitypierrethemazedetective/NSwitchDS_LabyrinthCityPierreTheMazeDetective_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_labyrinthcitypierrethemazedetective/NSwitchDS_LabyrinthCityPierreTheMazeDetective_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_labyrinthcitypierrethemazedetective/NSwitchDS_LabyrinthCityPierreTheMazeDetective_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_labyrinthcitypierrethemazedetective/NSwitchDS_LabyrinthCityPierreTheMazeDetective_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038745/620e7cd95ae4a8ded22bb1057975ddb5c1e98e6dc670979263748422869bd300",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000038745/9bb503d320cbf047e318f4f55d15439ee92c5223f4a9e26f595f446b46a3f08f",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038745/Video/240f5aed43f2c426f7e88d969e2b5cecc608a01cba1178de704bcc7e00540973.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000038745/Video/240f5aed43f2c426f7e88d969e2b5cecc608a01cba1178de704bcc7e00540973.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Labyrinth-City-Pierre-the-Maze-Detective-1951279.html",
+        "updatedAt": "2026-12-29T20:09:11.756Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/labyrinth-city-pierre-the-maze-detective-switch/",
+        "updatedAt": "2026-12-29T20:09:11.756Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/labyrinth-city-pierre-the-maze-detective",
+        "updatedAt": "2026-12-29T20:09:11.756Z"
+      }
+    ],
+    "nintendoGameCode": "HACPA3MNA",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/SQ_NSwitchDS_LabyrinthCityPierreTheMazeDetective_image500w.jpg"
+  }
+}

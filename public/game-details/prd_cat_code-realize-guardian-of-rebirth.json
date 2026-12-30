@@ -1,0 +1,159 @@
+{
+  "id": "prd_cat_code-realize-guardian-of-rebirth",
+  "slug": "code-realize-guardian-of-rebirth",
+  "title": "Code: Realize ~Guardian of Rebirth~",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:14:23.182Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Idea Factory",
+    "publisher": "Aksys Games",
+    "genres": [
+      "Adventure"
+    ],
+    "completionMain": 12.5,
+    "completionExtras": 29.5,
+    "completionAll": 37,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/code-realize-guardian-of-rebirth-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 12",
+    "releaseDate": "2020-02-06",
+    "supportedLanguages": "English",
+    "languages": "English",
+    "nintendoCloudSaves": true,
+    "size": "3.3 GB",
+    "downloadSizeGb": 3.3,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/H2x1_NSwitch_CodeRealizeGuardianOfRebirth_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizeguardianofrebirth/NSwitch_CodeRealizeGuardianOfRebirth_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizeguardianofrebirth/NSwitch_CodeRealizeGuardianOfRebirth_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizeguardianofrebirth/NSwitch_CodeRealizeGuardianOfRebirth_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizeguardianofrebirth/NSwitch_CodeRealizeGuardianOfRebirth_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizeguardianofrebirth/NSwitch_CodeRealizeGuardianOfRebirth_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_coderealizeguardianofrebirth/NSwitch_CodeRealizeGuardianOfRebirth_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000022647/c9ca22ab4714acdbc063fdae6ca37643534db6aaf366394b6ca1594096b5f6b5",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000022647/2f50855f88ad475db16211b4d092438005448bf2874b6692247b766a15273933",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000022647/9827fff9db08c86332108fa8575cc52bcb8419029356a5dabc6ee3f781cd4a9e",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000022647/43248ac95a04a6b4a6f79a1d34057b0d4944319c065f3d45d73f47d8e7815cb3",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000022647/435b18e4b5399a8513369f383b0f3d80db0d5592a12263ff9a8157cd8db029c8",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/w_900/d3wcjw3spfc1xkiarxp8.jpg",
+        "category": "art",
+        "width": 900,
+        "height": 506
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/d3wcjw3spfc1xkiarxp8.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000022647/Video/8c1036f2692ed298f746b5581f73d2f85ac3e5907127654b8607ee884f9e799a.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000022647/Video/8c1036f2692ed298f746b5581f73d2f85ac3e5907127654b8607ee884f9e799a.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Code-Realize-Guardian-of-Rebirth--1708176.html",
+        "updatedAt": "2026-12-29T21:13:45.542Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/code-realize-guardian-of-rebirth-switch/",
+        "updatedAt": "2026-12-29T21:13:45.542Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/code-realize-guardian-of-rebirth",
+        "updatedAt": "2026-12-29T21:13:45.542Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/AVMEA.jpg",
+        "updatedAt": "2026-12-30T13:14:23.182Z"
+      }
+    ],
+    "nintendoGameCode": "HACPAVMEB",
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "cartridgeImage": "https://www.nintendo.com/eu/media/images/05_packshots/games_13/nintendo_switch_8/PS_NSwitch_CodeRealizeGuardianOfRebirth_image500w.jpg",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/SQ_NSwitch_CodeRealizeGuardianOfRebirth_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/AVMEA-US-88d762e51b6c.jpg"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "prd_032470e4f7dd4cf0",
+  "slug": "dave-the-diver-nintendo-switch-2-edition",
+  "title": "DAVE THE DIVER – Nintendo Switch 2 Edition",
+  "platform": "switch2",
+  "checkedAt": "2026-12-29T23:13:20.053Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Mintrocket",
+    "releaseDate": "2025-11-06",
+    "ageRating": "ESRB Everyone 10+",
+    "numberOfPlayers": "1",
+    "size": "8.81 GB",
+    "downloadSizeGb": 8.8095703125,
+    "product_code": "HACPA8XTA",
+    "nintendoGameCode": "HACPA8XTA",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/dave-the-diver-nintendo-switch-2-edition-switch-2/",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "supportedLanguages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "languages": "Japanese, French, German, Italian, Spanish, Korean, Russian, Simplified Chinese, Brazilian Portuguese, Traditional Chinese, American English",
+    "arabicSupport": false,
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCloudSaves": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "bannerImage": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111452/e9f85d4cd497fb6a93f9ae2a27e239299fa1e751e53a3357bf35c13fa8d0812c",
+    "galleryImages": [
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111452/d018a0805ae6611d187a62616485b78932411bf0a0dc7e706f65c0b44a870dcd",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111452/c2cb7a39e32f601dc6408ca6b553c10d3a7747f38a3101f755fdf7a2de326129",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111452/7fb1b042f8d2663ccbe639cc1ea7866d0519dfb24278d5a7f698042d2fed515a",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111452/88a439cc2b1302e86a9309db15a94ba056ae428f955d7fb492614f4a0df51ff0",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111452/a41be6e7813aeff824583be01b1f4f62d734b7a5e60a8bd41fd5f84c4e294373",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch2/70010000111452/40b59733f600374bb316f7f6bb56add1a00b9fb47736ab1c0ddf949235dffe2f",
+        "width": 1920,
+        "height": 1080,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/dave-the-diver-nintendo-switch-2-edition-switch-2/",
+        "updatedAt": "2026-12-29T18:54:08.232Z"
+      }
+    ]
+  }
+}

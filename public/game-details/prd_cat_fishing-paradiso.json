@@ -1,0 +1,120 @@
+{
+  "id": "prd_cat_fishing-paradiso",
+  "slug": "fishing-paradiso",
+  "title": "Fishing Paradiso",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T13:09:23.250Z",
+  "origin": "matched",
+  "patch": {
+    "publisher": "Odencat",
+    "developer": "Odencat",
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/fishing-paradiso-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "Sports",
+      "RPG"
+    ],
+    "ageRating": "PEGI 3",
+    "releaseDate": "2022-06-02",
+    "supportedLanguages": "Japanese, English, Spanish, Italian, Portuguese, Russian, Korean, Chinese",
+    "languages": "Japanese, English, Spanish, Italian, Portuguese, Russian, Korean, Chinese",
+    "nintendoCloudSaves": true,
+    "size": "188.0 MB",
+    "downloadSizeGb": 0.18359375,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "رسومات بكسل",
+        "valueEn": "Pixel graphics"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/2x1_NSwitchDS_FishingParadiso_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fishingparadiso/NSwitchDS_FishingParadiso_01_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fishingparadiso/NSwitchDS_FishingParadiso_02_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fishingparadiso/NSwitchDS_FishingParadiso_03_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fishingparadiso/NSwitchDS_FishingParadiso_04_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fishingparadiso/NSwitchDS_FishingParadiso_05_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_download_software_2/nswitchds_fishingparadiso/NSwitchDS_FishingParadiso_06_enGB.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.com/image/upload/f_auto,q_auto/store/software/switch/70010000048254/a79abd1994890477a1c922d737f12e7659c9a788e7a8d542ec81c1f08f6d8177",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://assets.nintendo.eu/video/private/f_auto,q_auto/p9lr0eogviufitkun8je.jpg",
+        "category": "art",
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://assets.nintendo.com/video/upload/store/software/switch/70010000048254/Video/89c0792f833b4dc379eae94096c3ddc50d2b85330d34a4a8ad219bcfbe739970.mp4",
+        "thumbnailUrl": "https://assets.nintendo.com/video/upload/store/software/switch/70010000048254/Video/89c0792f833b4dc379eae94096c3ddc50d2b85330d34a4a8ad219bcfbe739970.jpg",
+        "kind": "gameplay"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Fishing-Paradiso-2218250.html",
+        "updatedAt": "2026-12-29T21:08:06.827Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/fishing-paradiso-switch/",
+        "updatedAt": "2026-12-29T21:08:06.827Z"
+      }
+    ],
+    "nintendoPlayModes": "TV mode, Tabletop mode, Handheld mode",
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_download_software/1x1_NSwitchDS_FishingParadiso_image500w.jpg"
+  }
+}

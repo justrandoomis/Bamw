@@ -1,0 +1,168 @@
+{
+  "id": "prd_cat_my-time-at-sandrock",
+  "slug": "my-time-at-sandrock",
+  "title": "My Time at Sandrock",
+  "platform": "switch1",
+  "checkedAt": "2026-12-30T00:11:08.785Z",
+  "origin": "matched",
+  "patch": {
+    "developer": "Pathea Games",
+    "publisher": "PM Studios",
+    "genres": [
+      "Adventure",
+      "Simulation",
+      "RPG"
+    ],
+    "completionMain": 92.5,
+    "completionExtras": 126,
+    "completionAll": 164.5,
+    "nintendoEshopUrl": "https://www.nintendo.com/us/store/products/my-time-at-sandrock-switch/",
+    "compatibility": [
+      "Nintendo Switch",
+      "Nintendo Switch 2"
+    ],
+    "ageRating": "PEGI 7",
+    "releaseDate": "2023-11-02",
+    "supportedLanguages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "languages": "Japanese, English, Spanish, French, German, Italian, Portuguese, Russian, Chinese",
+    "nintendoPlayModes": "Handheld mode, Tabletop mode, TV mode",
+    "nintendoCloudSaves": true,
+    "size": "6.6 GB",
+    "downloadSizeGb": 6.6,
+    "numberOfPlayers": "1",
+    "switch2Compatible": true,
+    "features": [
+      {
+        "value": "تخصيص الشخصية",
+        "valueEn": "Character customization"
+      },
+      {
+        "value": "تحسين السمات",
+        "valueEn": "Stat upgrades"
+      },
+      {
+        "value": "إعداد الأطباق",
+        "valueEn": "Cooking"
+      }
+    ],
+    "faq": [
+      {
+        "q": "هل أحتاج إلى إصدار منفصل للعب على Nintendo Switch 2؟",
+        "qEn": "Do I need a separate edition to play on Nintendo Switch 2?",
+        "a": "لا. تؤكد نينتندو أن إصدار Nintendo Switch هذا يعمل على Nintendo Switch 2 أيضًا.",
+        "aEn": "No. Nintendo lists this Nintendo Switch release as playable on Nintendo Switch 2."
+      }
+    ],
+    "bannerImage": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_MyTimeAtSandrock_image1280w.jpg",
+    "galleryImages": [
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mytimeatsandrock/NSwitch_MyTimeAtSandrock_01.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mytimeatsandrock/NSwitch_MyTimeAtSandrock_03.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mytimeatsandrock/NSwitch_MyTimeAtSandrock_04.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mytimeatsandrock/NSwitch_MyTimeAtSandrock_06.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mytimeatsandrock/NSwitch_MyTimeAtSandrock_02.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      },
+      {
+        "url": "https://www.nintendo.com/eu/media/images/06_screenshots/games_5/nintendo_switch_6/nswitch_mytimeatsandrock/NSwitch_MyTimeAtSandrock_05.jpg",
+        "width": 1280,
+        "height": 720,
+        "category": "screenshot"
+      }
+    ],
+    "dataSources": [
+      {
+        "name": "نينتندو بريطانيا",
+        "nameEn": "Nintendo UK",
+        "url": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/My-Time-at-Sandrock-2370306.html",
+        "updatedAt": "2026-12-29T20:16:42.920Z"
+      },
+      {
+        "name": "نينتندو أمريكا",
+        "nameEn": "Nintendo US",
+        "url": "https://www.nintendo.com/us/store/products/my-time-at-sandrock-switch/",
+        "updatedAt": "2026-12-29T20:16:42.920Z"
+      },
+      {
+        "name": "Deku Deals · بيانات الإصدار وتقديرات اللعب",
+        "nameEn": "Deku Deals · release details and estimates",
+        "url": "https://www.dekudeals.com/items/my-time-at-sandrock",
+        "updatedAt": "2026-12-29T20:16:42.920Z"
+      },
+      {
+        "name": "غلاف العلبة · GameTDB (US)",
+        "nameEn": "GameTDB sleeve (US)",
+        "url": "https://art.gametdb.com/switch/coverfullHQ/US/A6RLA.jpg",
+        "updatedAt": "2026-12-30T00:11:08.785Z"
+      }
+    ],
+    "dlc": [
+      {
+        "name": "Builders Beach and Ball Clothing Pack"
+      },
+      {
+        "name": "Pet Pack: Lil Gecko"
+      },
+      {
+        "name": "Far East Furniture Pack"
+      },
+      {
+        "name": "Cute Critter Furniture Pack"
+      },
+      {
+        "name": "Interior Decorator Pack"
+      },
+      {
+        "name": "Super Furniture Pack"
+      },
+      {
+        "name": "Summer Heat Collection 1"
+      },
+      {
+        "name": "Summer Heat Collection 2"
+      },
+      {
+        "name": "Summer Heat Collection 3"
+      },
+      {
+        "name": "Starlight Collection 1"
+      },
+      {
+        "name": "Starlight Collection 2"
+      },
+      {
+        "name": "Starlight Collection 3"
+      },
+      {
+        "name": "Monster Whisperer"
+      },
+      {
+        "name": "Love Chronicles"
+      }
+    ],
+    "nintendoCardImage": "https://www.nintendo.com/eu/media/images/11_square_images/games_18/nintendo_switch_5/1x1_NSwitch_MyTimeAtSandrock_image500w.jpg",
+    "sleeveUrl": "/game-details/sleeves/A6RLA-US-944dbd5abed5.jpg"
+  }
+}
