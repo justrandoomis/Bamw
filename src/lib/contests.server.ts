@@ -1396,14 +1396,15 @@ async function notifyWinners(contestId: string, onlyWinnerId?: string): Promise<
     if (!chatId) continue;
     await sendTelegramMessage(
       chatId,
-      `🎉 <b>مبروك! فزت في مسابقة «${escapeHtml(row.title)}»</b>\n\n` +
-        `أُضيفت <b>${escapeHtml(settings.prizeTitle || "اللعبة")}</b> إلى ألعابك. ` +
-        `اضغط «استيراد» لتصلك كطلب هدية مجاني.`,
+      `🎉 <b>مبروك، فزت في مسابقة «${escapeHtml(row.title)}»</b>\n` +
+        `جائزتك  <b>${escapeHtml(settings.prizeTitle || "لعبة")}</b>\n\n` +
+        "افتح «جوائزي» واختر «استيراد» لتصلك اللعبة كطلب هدية مجاني.",
       {
         parse_mode: "HTML",
+        link_preview_options: { is_disabled: true },
         reply_markup: {
           inline_keyboard: [
-            [{ text: "🎁 افتح ألعابي", url: `${telegramPublicOrigin()}/banana` }],
+            [{ text: "فتح جوائزي", url: `${telegramPublicOrigin()}/banana`, style: "primary" }],
           ],
         },
       },

@@ -19,7 +19,9 @@ import { listKeys, mutateJson, readJson, writeJson } from "./storage.server";
 import { productIndexStatements, readProductIndexFingerprints } from "./product-index.server";
 import { sendWhatsappMessage } from "./whatsapp.server";
 import { getUserTelegramChatId } from "./telegram-notifications.server";
-import { escapeHtml, sendTelegramMessage } from "./telegram.server";
+import { escapeHtml, sendTelegramMessage, telegramPublicOrigin } from "./telegram.server";
+import { listingPrice } from "./productPricing";
+import { isVisibleToPublic } from "./purchasable";
 import { memberMessagePreview } from "./memberMessagePreview";
 import { allowsNotification } from "./notification-preferences";
 import { isOwnerAccount } from "./owner-auth.server";
@@ -1705,12 +1707,18 @@ export async function updateStore(
   // Collect the changes first: the previous version called getUsers() — a full
   // table scan — once per repriced product, so a bulk catalogue save loaded
   // every user hundreds of times while the admin's request was still open.
-  const previousPrices = new Map(
-    (current.products ?? []).map((product) => [String(product.id), product.price]),
+  const previousProducts = new Map(
+    (current.products ?? []).map((product) => [String(product.id), product]),
   );
-  const repriced = (next.products ?? []).filter((product) => {
-    const before = previousPrices.get(String(product.id));
-    return before !== undefined && before !== product.price;
+  const repriced = (next.products ?? []).flatMap((product) => {
+    const previous = previousProducts.get(String(product.id));
+    if (!previous || previous.price === product.price || !isVisibleToPublic(product)) return [];
+
+    // Match the public listing. A cheaper option may have kept the visible price unchanged.
+    const before = listingPrice(previous);
+    const now = listingPrice(product);
+    if (before <= 0 || now <= 0 || before === now) return [];
+    return [{ product, before, now }];
   });
 
   if (repriced.length > 0) {
@@ -1736,14 +1744,29 @@ export async function updateStore(
       if (chatId) chatIds.set(String(u.id), chatId);
     }
     const watchers = withFavourites.filter((u) => chatIds.has(String(u.id)));
-    for (const product of repriced) {
-      const before = previousPrices.get(String(product.id));
-      for (const watcher of watchers) {
-        if (!watcher.favorites?.includes(product.id)) continue;
-        await sendTelegramMessage(
-          chatIds.get(String(watcher.id))!,
-          `🔔 *تنبيه تغيير السعر*\n\nتغير سعر المنتج *${product.title}* الذي تتابعه.\n\nالسعر السابق: ${before} IQD\nالسعر الجديد: ${product.price} IQD`,
-        );
+    const iqd = (value: number) => `${value.toLocaleString("en-US")} د.ع`;
+    for (const { product, before, now } of repriced) {
+      const recipients = watchers.filter((user) => user.favorites?.includes(product.id));
+      if (!recipients.length) continue;
+      const title = Array.from(String(product.title ?? "").replace(/\s+/g, " ").trim());
+      const name = title.slice(0, 140).join("") + (title.length > 140 ? "…" : "");
+      const text = [
+        now < before ? "🔻 <b>انخفض السعر في مفضّلتك</b>" : "🔔 <b>ارتفع السعر في مفضّلتك</b>",
+        escapeHtml(name || "منتج من مفضّلتك"),
+        "",
+        `السعر الآن  <b>${iqd(now)}</b>`,
+        `السعر السابق  ${iqd(before)}`,
+        ...(now < before ? [`التوفير  <b>${iqd(before - now)}</b>`] : []),
+      ].join("\n");
+      const url = `${telegramPublicOrigin()}/product/${encodeURIComponent(String(product.id))}`;
+      for (const watcher of recipients) {
+        await sendTelegramMessage(chatIds.get(String(watcher.id))!, text, {
+          parse_mode: "HTML",
+          link_preview_options: { is_disabled: true },
+          reply_markup: {
+            inline_keyboard: [[{ text: "عرض التفاصيل", web_app: { url }, style: "primary" }]],
+          },
+        });
       }
     }
   }

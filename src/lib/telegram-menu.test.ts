@@ -3,6 +3,7 @@ import { Route } from "@/routes/api/public/telegram/webhook";
 import { telegramPublicOrigin, telegramWebAppUrl } from "./telegram.server";
 
 const bot = vi.hoisted(() => ({
+  lookup: vi.fn(async (): Promise<{ member_no: string } | null> => null),
   answerCallbackQuery: vi.fn(),
   callTelegram: vi.fn(async () => ({ ok: true })),
   checkChannelSubscription: vi.fn(async () => ({ isMember: true })),
@@ -17,7 +18,7 @@ vi.mock("@/lib/telegram.server", async (importOriginal) => ({
   ...bot,
   requireWebhookSecret: () => "test-secret",
 }));
-vi.mock("@/lib/d1.server", () => ({ ensureTelegramSchema: vi.fn() }));
+vi.mock("@/lib/d1.server", () => ({ ensureTelegramSchema: vi.fn(), d1First: bot.lookup }));
 vi.mock("@/lib/member-id.server", () => ({ assignTelegramMemberNo: vi.fn() }));
 vi.mock("@/lib/telegram-reach.server", () => ({ noteTelegramHeard: vi.fn() }));
 vi.mock("@/lib/telegram-admin-console.server", () => ({
@@ -136,6 +137,22 @@ describe("Telegram private menu", () => {
     expect(bot.bindSessionChat).not.toHaveBeenCalled();
   });
 
+  it("labels the linked member number separately from the private Telegram ID", async () => {
+    bot.lookup.mockResolvedValueOnce({ member_no: "123456" });
+    await press("get_id");
+    expect(bot.lookup).toHaveBeenCalledWith(
+      expect.stringMatching(/telegram_chat_id = \? AND l.telegram_user_id = \? AND l.verified = 1/),
+      "42",
+      "42",
+    );
+    const [, text, options] = bot.sendTelegramMessage.mock.calls[0];
+    expect(text).toContain("رقم عضويتك في بنانتو  <code>123456</code>");
+    expect(options.reply_markup.inline_keyboard).toMatchObject([
+      [{ copy_text: { text: "123456" } }],
+      [{ copy_text: { text: "42" } }],
+    ]);
+  });
+
   it("answers old identity buttons with a copyable ID", async () => {
     await press("get_id");
     expect(bot.answerCallbackQuery).toHaveBeenCalledWith("click");
@@ -151,6 +168,7 @@ describe("Telegram private menu", () => {
     await press("verify_sub_testtoken", destination);
     await press("get_id", destination);
     expect(bot.answerCallbackQuery).toHaveBeenCalledTimes(2);
+    expect(bot.lookup).not.toHaveBeenCalled();
     expect(bot.bindSessionChat).not.toHaveBeenCalled();
     expect(bot.sendTelegramMessage).not.toHaveBeenCalled();
     expect(bot.editTelegramMessageText).not.toHaveBeenCalled();

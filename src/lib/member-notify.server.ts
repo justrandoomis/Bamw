@@ -55,6 +55,7 @@ import {
 } from "./notification-routing";
 import { memberHasPush, pushToMember } from "./push-subscriptions.server";
 import { joinShared, SCHEMA_WAIT_MS, trackShared } from "./shared-wait.server";
+import { customerOptions, orderNumber } from "./telegram-customer.server";
 import {
   escapeHtml,
   sendTelegramMessage,
@@ -449,29 +450,21 @@ async function overTelegram(
     html ??
     [
       `${copy.emoji} <b>${escapeHtml(copy.title)}</b>`,
-      ...(copy.code ? [`رقم الطلب  <code>${escapeHtml(copy.code)}</code>`] : []),
+      ...(copy.code ? [orderNumber(copy.code)] : []),
       "",
       ...copy.lines.map((line) => escapeHtml(line)),
     ].join("\n").trimEnd();
-  const action = {
-    text: copy.button,
-    url: copy.startParam
-      ? telegramMiniAppDeepLink(copy.startParam)
-      : `${telegramPublicOrigin()}${copy.path}`,
-    style: "primary",
-  };
-  const result = await sendTelegramMessage(chatId, text, {
-    parse_mode: "HTML",
-    link_preview_options: { is_disabled: true },
-    reply_markup: {
-      inline_keyboard: [[
-        action,
-        ...(copy.code && copy.code.length <= 256
-          ? [{ text: "نسخ رقم الطلب", copy_text: { text: copy.code } }]
-          : []),
-      ]],
-    },
-  });
+  const url = copy.startParam
+    ? telegramMiniAppDeepLink(copy.startParam)
+    : `${telegramPublicOrigin()}${copy.path}`;
+  const extra = copy.telegramExtra
+    ? { text: copy.telegramExtra.text, url: telegramMiniAppDeepLink(copy.telegramExtra.destination) }
+    : undefined;
+  const result = await sendTelegramMessage(
+    chatId,
+    text,
+    customerOptions(copy.button, url, copy.code, extra),
+  );
   if (result?.ok) return "taken";
   const code = Number(result?.error_code ?? result?.status ?? 0);
   /*

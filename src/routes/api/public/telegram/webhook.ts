@@ -72,8 +72,8 @@ async function showMemberMenu(chatId: number, confirmation?: string, messageId?:
     "🍌 <b>أهلاً بك في بنانتو</b>",
     confirmation,
     "",
-    "هنا تصلك رموز التحقق وإشعارات الطلبات.",
-    "لربط حسابك، اختر «التحقق عبر تلغرام» في الموقع.",
+    "تابع طلباتك أو راسل فريق الدعم من الأزرار أدناه.",
+    "لتصلك تحديثات الطلبات هنا، اربط حسابك من «التحقق عبر تلغرام» في المتجر.",
   ]
     .filter((line) => line !== undefined)
     .join("\n");
@@ -87,7 +87,7 @@ async function showMemberMenu(chatId: number, confirmation?: string, messageId?:
           { text: "💬 الدعم", web_app: { url: telegramWebAppUrl("support") } },
         ],
         [
-          { text: "🆔 معرّفي", callback_data: "get_id" },
+          { text: "🆔 معرّفاتي", callback_data: "get_id" },
           { text: "🌐 فتح الموقع", url: telegramPublicOrigin() },
         ],
       ],
@@ -227,13 +227,31 @@ async function handleUpdate(update: any) {
 
     if (callback.id) await answerCallbackQuery(callback.id);
     if (callback.data === "get_id") {
+      const linked = await d1First<{ member_no: string | null }>(
+        `SELECT u.member_no FROM telegram_links l JOIN users u ON u.id = l.user_id
+         WHERE l.telegram_chat_id = ? AND l.telegram_user_id = ? AND l.verified = 1 LIMIT 1`,
+        String(chatId),
+        String(userId),
+      ).catch(() => null);
+      const memberNo = linked?.member_no;
+      const id = String(chatId);
       await sendTelegramMessage(
         chatId,
-        `معرّف تلغرام\n<code>${escapeHtml(String(chatId))}</code>`,
+        [
+          ...(memberNo ? [`رقم عضويتك في بنانتو  <code>${escapeHtml(memberNo)}</code>`, ""] : []),
+          `معرّف تلغرام  <code>${escapeHtml(id)}</code>`,
+          "",
+          memberNo
+            ? "استخدم رقم العضوية مع كلمة المرور لتسجيل الدخول إلى المتجر."
+            : "للعثور على رقم عضويتك، راجع حسابك في المتجر أو اربطه بتلغرام.",
+        ].join("\n"),
         {
           parse_mode: "HTML",
           reply_markup: {
-            inline_keyboard: [[{ text: "نسخ المعرّف", copy_text: { text: String(chatId) } }]],
+            inline_keyboard: [
+              ...(memberNo ? [[{ text: "نسخ رقم العضوية", copy_text: { text: memberNo } }]] : []),
+              [{ text: "نسخ معرّف تلغرام", copy_text: { text: id } }],
+            ],
           },
         },
       );
@@ -535,11 +553,20 @@ async function handleLinkToken(chatId: number, from: any, token: string) {
     await sendTelegramMessage(
       chatId,
       memberNo
-        ? `✅ تم ربط حسابك بنجاح!\n\nرقم عضويتك: <b>${escapeHtml(memberNo)}</b>\nاستخدمه مع كلمة المرور لتسجيل الدخول.`
+        ? `✅ <b>تم ربط حسابك ببنانتو</b>\nرقم العضوية  <code>${escapeHtml(memberNo)}</code>\n\nاستخدم هذا الرقم مع كلمة المرور لتسجيل الدخول.`
         : banantoUserId.startsWith("guest:")
-          ? `✅ تم ربط حسابك! يمكنك الآن طلب رمز التحقق عبر التلغرام لإكمال التسجيل. 🍌`
-          : "✅ تم ربط حسابك بنجاح! ستصلك رموز التحقق والإشعارات هنا. 🍌",
-      { parse_mode: "HTML" },
+          ? "✅ <b>تم ربط تلغرام</b>\n\nارجع إلى المتجر واطلب رمز التحقق لإكمال التسجيل."
+          : "✅ <b>تم ربط حسابك ببنانتو</b>\n\nستصلك رموز التحقق وتحديثات طلباتك هنا.",
+      {
+        parse_mode: "HTML",
+        ...(memberNo
+          ? {
+              reply_markup: {
+                inline_keyboard: [[{ text: "نسخ رقم العضوية", copy_text: { text: memberNo } }]],
+              },
+            }
+          : {}),
+      },
     );
   } catch (err) {
     console.error("[telegram:error] link failed:", (err as Error).message);

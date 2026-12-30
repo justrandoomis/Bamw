@@ -83,15 +83,10 @@ export function telegramOtpMessage(code: string, purpose: OtpPurpose): string {
     purposeTitle = "توثيق رقم الهاتف";
 
   return `🍌 <b>رمز التحقق الخاص بك في بنانتو</b>
+${purposeTitle}  ·  <code>${code}</code>
 
-الغرض: <b>${purposeTitle}</b>
-
-رمز التحقق:
-<code>${code}</code>
-<i>(اضغط على الرمز لنسخه)</i>
-
-⏱️ ينتهي الرمز خلال 5 دقائق.
-⚠️ لا تشارك هذا الرمز مع أي شخص لحماية حسابك.`;
+ينتهي الرمز خلال ${OTP_TTL_MS / 60_000} دقائق.
+لا تشاركه مع أحد، حتى مع فريق الدعم.`;
 }
 
 /**
@@ -613,7 +608,12 @@ export async function sendTelegramOtp(params: SendTelegramOtpParams): Promise<Ot
 
   // 7. Deliver OTP message via Telegram Bot API
   const message = telegramOtpMessage(code, purpose);
-  const tgRes = await sendTelegramMessage(resolvedChatId, message, { parse_mode: "HTML" });
+  const tgRes = await sendTelegramMessage(resolvedChatId, message, {
+    parse_mode: "HTML",
+    reply_markup: {
+      inline_keyboard: [[{ text: "نسخ رمز التحقق", copy_text: { text: code } }]],
+    },
+  });
 
   if (!tgRes.ok) {
     // Atomic rollback: Remove stored code so the user is never locked out with an undelivered code

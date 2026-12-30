@@ -168,13 +168,77 @@ it("gives the member an order action and a copyable number without URL previews"
   expect(options).toMatchObject({
     link_preview_options: { is_disabled: true },
     reply_markup: {
-      inline_keyboard: [[
-        { url: "https://t.me/bot/app?startapp=order_ord_7", style: "primary" },
-        { copy_text: { text: "BN-42" } },
-      ]],
+      inline_keyboard: [
+        [
+          { url: "https://t.me/bot/app?startapp=order_ord_7", style: "primary" },
+          { copy_text: { text: "BN-42" } },
+        ],
+      ],
     },
   });
 });
+it.each([
+  ["item_credentials", "عرض بيانات الحساب"],
+  ["item_verification_code", "عرض الرمز"],
+  ["shipping_update", "متابعة الشحنة"],
+])("opens the correct order from %s without disclosing the contents", async (kind, button) => {
+  const e = event(kind, "ord_42");
+  await notify.sendCopy(e.type, e.userId, notificationCopy(e));
+  const [, text, options] = sendTelegramMessage.mock.calls[0]!;
+  expect(text).not.toMatch(/private-password|secret-code/);
+  expect(options).toMatchObject({
+    reply_markup: {
+      inline_keyboard: [[{ text: button, url: "https://t.me/bot/app?startapp=order_ord_42" }]],
+    },
+  });
+});
+
+it.each(["topup_approved", "topup_rejected"] as const)(
+  "opens the wallet in Telegram and offers help for a rejected top-up (%s)",
+  async (type) => {
+    const copy = notificationCopy({
+      type,
+      userId: thread.userId,
+      requestId: "r_1",
+      amountIqd: 12500,
+    });
+    await notify.sendCopy(type, thread.userId, copy);
+    const [, text, options] = sendTelegramMessage.mock.calls[0]!;
+    expect(text).toContain("12,500 د.ع");
+    expect(options).toMatchObject({
+      reply_markup: {
+        inline_keyboard: [
+          [{ url: "https://t.me/bot/app?startapp=wallet" }],
+          ...(type === "topup_rejected"
+            ? [[{ url: "https://t.me/bot/app?startapp=support" }]]
+            : []),
+        ],
+      },
+    });
+  },
+);
+
+it("keeps both the order and wallet accessible on a refund", async () => {
+  const copy = notificationCopy({
+    type: "order_refunded",
+    userId: thread.userId,
+    orderId: "ord_42",
+    orderCode: "BN-42",
+    amountIqd: 12000,
+  });
+  await notify.sendCopy("order_refunded", thread.userId, copy);
+  const [, text, options] = sendTelegramMessage.mock.calls[0]!;
+  expect(text).toContain("12,000 د.ع");
+  expect(options).toMatchObject({
+    reply_markup: {
+      inline_keyboard: [
+        [{ url: "https://t.me/bot/app?startapp=order_ord_42" }, { copy_text: { text: "BN-42" } }],
+        [{ url: "https://t.me/bot/app?startapp=wallet" }],
+      ],
+    },
+  });
+});
+
 it("uses the browser when Telegram is absent and opens the order", async () => {
   state.chatId = undefined;
   const e = event("text", "ord_42");

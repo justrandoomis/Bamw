@@ -469,10 +469,8 @@ export async function sendReviewInvitation(
       other one (`sendCopy`): Telegram, or the browser where Telegram does not
       reach. Filed under orders, not promotions.
 
-      The message carries a discount code, but what it is *for* is telling the
-      customer their order is complete and how to rate it. A member who
-      switched promotional messages off would otherwise stop being told their
-      orders had finished, which is not what that switch says it does.
+      This is an invitation, not a coupon. Keep the completion notification
+      available to members who have disabled promotions.
     */
     invitationAttemptedAt = options.now ?? new Date().toISOString();
     const claim = await claimInvitation(String(order.id ?? ""), invitationAttemptedAt);
@@ -487,31 +485,24 @@ export async function sendReviewInvitation(
       Under maintenance the message still says the order is done and how to
       rate it — that part is not a promotion — but it promises no code.
     */
-    const lines = isUnderMaintenance("reviewReward")
-      ? [
-          "🎉 <b>تم اكتمال طلبك بنجاح!</b>",
-          "",
-          `🔖 <b>رقم الطلب:</b> <code>${escapeHtml(String(order.code ?? ""))}</code>`,
-          "",
-          "⭐ <b>يسعدنا تقييمك لطلبك</b>",
-          "",
-          "1️⃣ اضغط الزر بالأسفل لفتح طلبك.",
-          "2️⃣ اكتب رأيك بتسليم المنتجات وأرفق صورة أو مقطعاً.",
-          "",
-          "ℹ️ كود خصم التقييم متوقف مؤقتاً للصيانة.",
-        ]
-      : [
-          "🎉 <b>تم اكتمال طلبك بنجاح!</b>",
-          "",
-          `🔖 <b>رقم الطلب:</b> <code>${escapeHtml(String(order.code ?? ""))}</code>`,
-          "",
-          `⭐ <b>يرجى التقييم للحصول على كود خصم ${REWARD_AMOUNT_IQD.toLocaleString()} دينار</b>`,
-          "",
-          "1️⃣ اضغط الزر بالأسفل لفتح طلبك.",
-          "2️⃣ اكتب رأيك بتسليم المنتجات وأرفق صورة أو مقطعاً.",
-          "3️⃣ علّق على منشور الإنستغرام المثبّت، وأرفق صورة تعليقك.",
-          "4️⃣ بعد موافقة الإدارة يصلك الكود.",
-        ];
+    const lines = [
+      "🎉 <b>اكتمل طلبك</b>",
+      `رقم الطلب  <code>${escapeHtml(String(order.code ?? ""))}</code>`,
+      "",
+      ...(isUnderMaintenance("reviewReward")
+        ? [
+            "يسعدنا أن نعرف رأيك في التسليم. يمكنك إرفاق صورة أو فيديو مع تقييمك.",
+            "مكافأة التقييم متوقفة مؤقتاً للصيانة.",
+          ]
+        : [
+            `للحصول على خصم <b>${REWARD_AMOUNT_IQD.toLocaleString("en-US")} د.ع</b>، يرجى التقييم بهذه الخطوات`,
+            "1️⃣ اكتب رأيك في التسليم وأرفق صورة أو فيديو.",
+            "2️⃣ علّق على منشور الإنستغرام المثبّت.",
+            "3️⃣ أرسل لقطة لتعليقك من صفحة التقييم.",
+            "",
+            "يصلك الكود بعد موافقة الإدارة، بحد أقصى مرة واحدة في الأسبوع.",
+          ]),
+    ];
 
     const { markEventTold, sendCopy } = await import("./member-notify.server");
     const told = {
@@ -524,7 +515,7 @@ export async function sendReviewInvitation(
     const reached = await sendCopy(
       told.type,
       userId,
-      { ...notificationCopy(told), button: "⭐ قيّم طلبك الآن" },
+      { ...notificationCopy(told), button: "تقييم الطلب" },
       { telegramHtml: lines.join("\n") },
     );
 

@@ -1624,24 +1624,9 @@ export async function createOrderForUser(
     buyerChatId && (await memberAllowsNotification(String(user.id ?? ""), "orders"));
   if (buyerChatId && wantsOrderPush) {
     try {
-      const { telegramMiniAppDeepLink } = await import("./telegram.server");
-      await sendTelegramMessage(
-        buyerChatId,
-        `✅ <b>تم إنشاء طلبك بنجاح</b>\n\nرقم الطلب: <code>${code}</code>\nالإجمالي: <b>${total.toLocaleString()} د.ع</b>\n\nاضغط أدناه لمتابعة طلبك مباشرة في تليكرام 👇`,
-        {
-          parse_mode: "HTML",
-          reply_markup: {
-            inline_keyboard: [
-              [
-                {
-                  text: "🎮 متابعة الطلب والمحادثة",
-                  url: telegramMiniAppDeepLink(`order_${order.id}`),
-                },
-              ],
-            ],
-          },
-        },
-      );
+      const { customerReceipt } = await import("./telegram-customer.server");
+      const receipt = customerReceipt(order, needsAddress ? deliveryPrice : 0);
+      await sendTelegramMessage(buyerChatId, receipt.text, receipt.options);
     } catch (err) {
       console.error("[order:telegram_notify_failed]", err);
     }

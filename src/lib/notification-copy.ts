@@ -105,6 +105,7 @@ export interface NotificationCopy {
   path: string;
   /** A Mini App destination, where one exists; the plain link otherwise. */
   startParam?: string;
+  telegramExtra?: { text: string; destination: "wallet" | "support" };
   /** A newer browser notification with the same tag replaces the older one. */
   tag: string;
   /**
@@ -130,23 +131,38 @@ export function notificationCopy(event: MemberEvent): NotificationCopy {
     case "order_shipping":
     case "credentials_sent":
     case "verification_code_sent": {
-      const title = {
-        chat_reply: `رسالة جديدة من ${STAFF_TEAM_NAME}`,
-        order_shipping: "تحديث على شحن طلبك",
-        credentials_sent: "وصلت بيانات طلبك",
-        verification_code_sent: "وصل رمز التحقق",
+      const details = {
+        chat_reply: {
+          emoji: "💬",
+          title: event.orderId ? "رسالة في محادثة طلبك" : `ردّ من ${STAFF_TEAM_NAME}`,
+          line: event.preview.replace(/^(?:💬|📸|🎤|🎁|📋)\s*/u, ""),
+          button: "فتح المحادثة",
+        },
+        order_shipping: {
+          emoji: "🚚",
+          title: "تحديث الشحن",
+          line: "افتح محادثة الطلب للاطّلاع على آخر تفاصيل التوصيل.",
+          button: "متابعة الشحنة",
+        },
+        credentials_sent: {
+          emoji: "🎮",
+          title: "حساب اللعبة جاهز",
+          line: "افتح محادثة الطلب لعرض بيانات الدخول واتّبع تعليمات التفعيل.",
+          button: "عرض بيانات الحساب",
+        },
+        verification_code_sent: {
+          emoji: "🔐",
+          title: "وصل رمز التحقق لطلبك",
+          line: "افتح محادثة الطلب الآن واستخدم الرمز لإكمال تسجيل الدخول.",
+          button: "عرض الرمز",
+        },
       }[event.type];
       const subject = event.subject.trim();
       return {
-        emoji: {
-          chat_reply: "💬",
-          order_shipping: "🚚",
-          credentials_sent: "🎮",
-          verification_code_sent: "🔐",
-        }[event.type],
-        title,
-        lines: [...(subject ? [`في محادثة: ${subject}`] : []), event.preview],
-        button: "فتح المحادثة",
+        emoji: details.emoji,
+        title: details.title,
+        lines: [...(subject ? [subject] : []), details.line],
+        button: details.button,
         path: chatPathFor(event),
         startParam: event.orderId ? `order_${event.orderId}` : `chat_${event.threadId}`,
         tag: `chat-${event.threadId}`,
@@ -174,22 +190,24 @@ export function notificationCopy(event: MemberEvent): NotificationCopy {
             title: "استلمنا طلبك",
             lines: [
               money(event.totalIqd) ? `الإجمالي: ${money(event.totalIqd)}` : "",
-              "نجهّزه الآن، ونخبرك هنا فور وصول بياناته.",
+              "تابع حالة الطلب وتواصل معنا من محادثته.",
             ].filter(Boolean),
           };
         case "order_status":
           return {
             ...base,
             emoji: "📦",
-            title: "تحديث على طلبك",
-            lines: [event.statusText || "تم تحديث حالة طلبك."],
+            title: "تغيّرت حالة طلبك",
+            lines: [event.statusText || "افتح الطلب للاطّلاع على آخر تحديث."],
+            button: "متابعة الطلب",
           };
         case "order_completed":
           return {
             ...base,
             emoji: "🎉",
             title: "اكتمل طلبك",
-            lines: [event.statusText || "تم تسليم طلبك بالكامل. شكراً لثقتك بنا."],
+            lines: [event.statusText || "شكراً لاختيارك بنانتو. إذا احتجت مساعدة، راسلنا في محادثة الطلب."],
+            button: "محادثة الطلب",
           };
         case "order_cancelled":
         case "order_refunded": {
@@ -198,15 +216,17 @@ export function notificationCopy(event: MemberEvent): NotificationCopy {
           return {
             ...base,
             emoji: refunded ? "↩️" : "❌",
-            title: refunded ? "أُعيد مبلغ طلبك إلى محفظتك" : "أُلغي طلبك",
+            title: refunded ? "عاد المبلغ إلى محفظتك" : "أُلغي طلبك",
             lines: [
               event.statusText ||
                 (refunded
                   ? back
-                    ? `أُلغي الطلب وعاد ${back} إلى محفظتك، ويمكنك استخدامه الآن.`
-                    : "أُلغي الطلب وعاد مبلغه إلى محفظتك، ويمكنك استخدامه الآن."
-                  : "إن كان لديك سؤال فراسلنا من محادثة الطلب."),
+                    ? `المبلغ المسترد  ${back}`
+                    : "افتح المحفظة لمراجعة الرصيد."
+                  : "إذا كان لديك استفسار، راسلنا في محادثة الطلب."),
             ],
+            button: "محادثة الطلب",
+            ...(refunded ? { telegramExtra: { text: "عرض المحفظة", destination: "wallet" as const } } : {}),
           };
         }
         case "delivery_overdue":
@@ -215,10 +235,10 @@ export function notificationCopy(event: MemberEvent): NotificationCopy {
             emoji: "⏰",
             title: "تأخّر تسليم طلبك",
             lines: [
-              "مضت 24 ساعة ولم يكتمل التسليم، ونعتذر عن ذلك.",
-              "افتح الطلب لتختار: تنتظر التسليم، أو تسترجع المبلغ إلى محفظتك.",
+              "نعتذر عن التأخير. مرّت 24 ساعة ولم يكتمل التسليم.",
+              "افتح الطلب لاختيار ما يناسبك ومراجعة خيارات استرداد المبلغ.",
             ],
-            button: "اختر ما يناسبك",
+            button: "عرض خيارات الطلب",
           };
       }
       break;
@@ -228,15 +248,14 @@ export function notificationCopy(event: MemberEvent): NotificationCopy {
       const amount = money(event.amountIqd);
       return {
         emoji: "✅",
-        title: "أُضيف الرصيد إلى محفظتك",
+        title: "تم شحن محفظتك",
         lines: [
-          amount
-            ? `تمت الموافقة على طلب الشحن، وأُضيف ${amount} إلى محفظتك.`
-            : "تمت الموافقة على طلب الشحن.",
-          "الرصيد جاهز للاستخدام الآن.",
+          ...(amount ? [`أضفنا إلى رصيدك  ${amount}`] : []),
+          "يمكنك استخدام رصيدك الآن.",
         ],
-        button: "فتح المحفظة",
+        button: "عرض الرصيد",
         path: "/wallet",
+        startParam: "wallet",
         tag: `topup-${event.requestId}`,
       };
     }
@@ -246,11 +265,13 @@ export function notificationCopy(event: MemberEvent): NotificationCopy {
         emoji: "❌",
         title: "لم يُقبل طلب الشحن",
         lines: [
-          ...(amount ? [`المبلغ: ${amount}`] : []),
-          "راجع صورة الإيصال ثم أعد الإرسال، أو راسلنا إن كنت ترى أن هناك خطأ.",
+          ...(amount ? [`مبلغ الطلب  ${amount}`] : []),
+          "تأكد من وضوح الإيصال وصحة المبلغ قبل إعادة الإرسال.",
         ],
         button: "فتح المحفظة",
         path: "/wallet",
+        startParam: "wallet",
+        telegramExtra: { text: "تواصل مع الدعم", destination: "support" },
         tag: `topup-${event.requestId}`,
       };
     }
